@@ -1,0 +1,304 @@
+vehicle_name,fuel_type,vehicle_type,consumption_km_per_l
+ASTON MARTIN DB12 S,gasoline,sedan,7.2
+ASTON MARTIN DB12 V8,gasoline,sedan,7.2
+ASTON MARTIN Vanquish,gasoline,sedan,6.8
+ASTON MARTIN Vanquish Volante,gasoline,sedan,6.8
+ASTON MARTIN Vantage,gasoline,sedan,7.7
+AUDI A3 quattro,gasoline,sedan,11.9
+AUDI A5 quattro,gasoline,sedan,11.1
+AUDI A8 quattro,gasoline,sedan,9.4
+AUDI RS 3,gasoline,sedan,9.4
+AUDI S3,gasoline,sedan,11.1
+AUDI S5 Sport Sedan,gasoline,sedan,9.8
+AUDI S8,gasoline,sedan,7.7
+BMW 228 Gran Coupe,gasoline,sedan,13.2
+BMW 228 xDrive Gran Coupe,gasoline,sedan,12.8
+BMW 430i Convertible,gasoline,sedan,12.3
+BMW 430i Coupe,gasoline,sedan,13.0
+BMW 430i Gran Coupe,gasoline,sedan,12.5
+BMW 530i,gasoline,sedan,13.0
+BMW 540i,gasoline,sedan,11.9
+BMW 740 Sedan,gasoline,sedan,11.1
+BMW 740 xDrive Sedan,gasoline,sedan,11.1
+BMW M2 Coupe,gasoline,sedan,8.1
+BMW M2 M xDrive Coupe,gasoline,sedan,7.7
+BMW M235 xDrive Gran Coupe,gasoline,sedan,11.5
+BMW M240i Coupe,gasoline,sedan,12.5
+BMW M3,gasoline,sedan,8.1
+BMW M3 CS,gasoline,sedan,7.7
+BMW M3 Competition,gasoline,sedan,8.1
+BMW M3 Competition M,gasoline,sedan,7.7
+BMW M4 Competition Coupe,gasoline,sedan,8.1
+BMW M4 Competition M,gasoline,sedan,7.7
+BMW M4 Competition M xDrive Convertible,gasoline,sedan,7.7
+BMW M4 Coupe,gasoline,sedan,8.1
+BMW M440i,gasoline,sedan,12.3
+BMW M440i Convertible,gasoline,sedan,12.3
+BMW M440i Gran Coupe,gasoline,sedan,11.7
+BMW M440i xDrive Coupe,gasoline,sedan,12.3
+CHEVROLET Corvette,gasoline,sedan,7.7
+CHEVROLET Corvette Grand Sport,gasoline,sedan,7.2
+CHEVROLET Corvette Grand Sport X,gasoline,sedan,7.7
+CHEVROLET Corvette Z06,gasoline,sedan,6.4
+CHEVROLET Corvette Z06 Carbon Aero,gasoline,sedan,6.0
+CHEVROLET Corvette ZR1,gasoline,sedan,6.0
+CHEVROLET Corvette ZR1X,gasoline,sedan,6.0
+FERRARI 12Cilindri,gasoline,sedan,6.0
+FERRARI 12Cilindri OPT,gasoline,sedan,6.0
+FERRARI 12Cilindri Spider,gasoline,sedan,6.0
+FERRARI Amalfi,gasoline,sedan,8.1
+FERRARI F80,gasoline,sedan,7.2
+FERRARI Purosangue,gasoline,sedan,5.1
+GENESIS G70,gasoline,sedan,10.0
+GENESIS G80,gasoline,sedan,8.7
+HONDA CR-V,gasoline,sedan,14.9
+HONDA Civic 5Dr,gasoline,sedan,10.2
+HONDA HR-V,gasoline,sedan,11.7
+HONDA Prelude,gasoline,sedan,18.7
+HYUNDAI Sonata,gasoline,sedan,12.0
+HYUNDAI Sonata Hybrid,gasoline,sedan,20.0
+HYUNDAI Sonata Hybrid Blue,gasoline,sedan,21.7
+KIA K4,gasoline,sedan,13.0
+KIA K4 Hatchback,gasoline,sedan,12.3
+KIA K5,gasoline,sedan,12.0
+LEXUS ES 350h,gasoline,sedan,19.1
+LOTUS Emira,gasoline,sedan,8.5
+MASERATI GT2 Stradale,gasoline,sedan,7.7
+MASERATI Grancabrio,gasoline,sedan,8.5
+MASERATI Grancabrio Trofeo,gasoline,sedan,8.5
+MASERATI Granturismo,gasoline,sedan,8.5
+MASERATI Granturismo Trofeo,gasoline,sedan,8.5
+MASERATI MCPURA,gasoline,sedan,7.7
+MASERATI MCPURA Spyder,gasoline,sedan,7.7
+MERCEDES-BENZ AMG CLS 53 4Matic+,gasoline,sedan,9.6
+MERCEDES-BENZ AMG GLC 53 4Matic+,gasoline,sedan,9.4
+MERCEDES-BENZ AMG GT 43,gasoline,sedan,9.4
+MERCEDES-BENZ AMG GT 55 4Matic+,gasoline,sedan,6.8
+MERCEDES-BENZ AMG GT 63 4Matic+,gasoline,sedan,6.8
+MERCEDES-BENZ AMG GT 63 PRO 4Matic+ (coupe),gasoline,sedan,6.8
+MERCEDES-BENZ AMG SL 43,gasoline,sedan,9.8
+MERCEDES-BENZ AMG SL55 4Matic+,gasoline,sedan,6.8
+MERCEDES-BENZ AMG SL63 4Matic+,gasoline,sedan,6.8
+MERCEDES-BENZ C300,gasoline,sedan,12.3
+MERCEDES-BENZ C300 4Matic,gasoline,sedan,11.5
+MERCEDES-BENZ CLA 220,gasoline,sedan,14.0
+MERCEDES-BENZ CLE 300 4Matic,gasoline,sedan,11.5
+MERCEDES-BENZ CLE 450 4Matic,gasoline,sedan,11.1
+MERCEDES-BENZ E350,gasoline,sedan,11.9
+MERCEDES-BENZ E350 4Matic,gasoline,sedan,11.5
+MERCEDES-BENZ E450 4Matic,gasoline,sedan,10.6
+MERCEDES-BENZ E450 4Matic All-Terrain Wagon,gasoline,sedan,10.6
+MERCEDES-BENZ Maybach S 680,gasoline,sedan,6.0
+MERCEDES-BENZ S500 4Matic,gasoline,sedan,9.8
+MERCEDES-BENZ S580 4Matic,gasoline,sedan,8.1
+MERCEDES-BENZ S580 4Matic Maybach,gasoline,sedan,7.7
+MERCEDES-BENZ SL 680 Maybach,gasoline,sedan,6.8
+MINI Cooper C 2 Door,gasoline,sedan,13.2
+MINI Cooper C 4 Door,gasoline,sedan,13.2
+MINI Cooper C Convertible,gasoline,sedan,13.2
+MINI Cooper S 2 Door,gasoline,sedan,13.2
+MINI Cooper S 4 Door,gasoline,sedan,13.2
+MINI Cooper S Convertible,gasoline,sedan,13.2
+MINI JCW 2 Door,gasoline,sedan,12.8
+MINI JCW Convertible,gasoline,sedan,12.8
+NISSAN Sentra,gasoline,sedan,14.0
+NISSAN Sentra SR,gasoline,sedan,13.6
+NISSAN Z,gasoline,sedan,8.9
+NISSAN Z NISMO,gasoline,sedan,7.9
+PORSCHE 911 Carrera,gasoline,sedan,8.9
+PORSCHE 911 Carrera 4 GTS,gasoline,sedan,8.1
+PORSCHE 911 Carrera 4 GTS Cabriolet,gasoline,sedan,8.1
+PORSCHE 911 Carrera 4S,gasoline,sedan,8.5
+PORSCHE 911 Carrera 4S Cabriolet,gasoline,sedan,8.5
+PORSCHE 911 Carrera Cabriolet,gasoline,sedan,8.9
+PORSCHE 911 Carrera GTS,gasoline,sedan,8.5
+PORSCHE 911 Carrera GTS Cabriolet,gasoline,sedan,8.1
+PORSCHE 911 Carrera S,gasoline,sedan,8.5
+PORSCHE 911 Carrera S Cabriolet,gasoline,sedan,8.5
+PORSCHE 911 Carrera T,gasoline,sedan,8.5
+PORSCHE 911 Carrera T Cabriolet,gasoline,sedan,8.1
+PORSCHE 911 GT3,gasoline,sedan,6.4
+PORSCHE 911 GT3 90 F. A. Porsche,gasoline,sedan,6.4
+PORSCHE 911 GT3 S/C,gasoline,sedan,6.4
+PORSCHE 911 GT3 Touring,gasoline,sedan,6.4
+PORSCHE 911 Targa 4 GTS,gasoline,sedan,8.1
+PORSCHE 911 Targa 4S,gasoline,sedan,8.5
+PORSCHE 911 Turbo S,gasoline,sedan,7.7
+PORSCHE 911 Turbo S Cabriolet,gasoline,sedan,7.7
+PORSCHE Panamera,gasoline,sedan,8.9
+PORSCHE Panamera 4,gasoline,sedan,8.9
+PORSCHE Panamera GTS,gasoline,sedan,7.7
+ROLLS-ROYCE Black Badge Ghost,gasoline,sedan,5.5
+ROLLS-ROYCE Ghost,gasoline,sedan,5.5
+ROLLS-ROYCE Ghost Extended,gasoline,sedan,5.5
+ROLLS-ROYCE Phantom,gasoline,sedan,5.5
+ROLLS-ROYCE Phantom Extended,gasoline,sedan,5.5
+SUBARU BRZ,gasoline,sedan,10.0
+SUBARU Impreza,gasoline,sedan,12.3
+TOYOTA Corolla,gasoline,sedan,14.3
+TOYOTA Corolla Hatchback,gasoline,sedan,14.9
+TOYOTA Corolla Hatchback XSE,gasoline,sedan,14.0
+TOYOTA Corolla Hybrid,gasoline,sedan,20.1
+TOYOTA Crown,gasoline,sedan,14.9
+TOYOTA GR86,gasoline,sedan,9.8
+TOYOTA Prius,gasoline,sedan,23.0
+TOYOTA Prius XLE/LTD,gasoline,sedan,21.0
+VOLKSWAGEN GLI,gasoline,sedan,12.3
+VOLKSWAGEN Golf GTI,gasoline,sedan,11.9
+VOLKSWAGEN Golf R,gasoline,sedan,11.1
+VOLKSWAGEN Jetta,gasoline,sedan,14.5
+VOLKSWAGEN Jetta Sport/SE/SEL,gasoline,sedan,14.0
+CHEVROLET Suburban,diesel,suv,9.6
+CHEVROLET Tahoe,diesel,suv,9.8
+GMC Yukon,diesel,suv,9.6
+GMC Yukon XL,diesel,suv,9.6
+ASTON MARTIN DBX,gasoline,suv,6.8
+AUDI Q3,gasoline,suv,10.2
+AUDI Q7 quattro,gasoline,suv,8.1
+AUDI Q8 quattro,gasoline,suv,8.1
+AUDI Q9 quattro,gasoline,suv,7.7
+AUDI RS Q8 Performance,gasoline,suv,6.8
+AUDI SQ5,gasoline,suv,9.8
+AUDI SQ5 Sportback,gasoline,suv,9.8
+AUDI SQ7,gasoline,suv,7.2
+AUDI SQ8,gasoline,suv,6.8
+BENTLEY Bentayga,gasoline,suv,6.8
+BENTLEY Bentayga EWB,gasoline,suv,6.8
+BMW X1 M35i,gasoline,suv,11.5
+BMW X1 xDrive28i,gasoline,suv,11.9
+BMW X2 M35i,gasoline,suv,11.1
+BMW X2 xDrive28i,gasoline,suv,11.9
+BMW X5 40 xDrive,gasoline,suv,11.1
+BMW X6 M Competition,gasoline,suv,6.4
+BMW X6 M60i xDrive,gasoline,suv,8.1
+BMW X6 xDrive40i,gasoline,suv,9.8
+BMW X7 M60i xDrive,gasoline,suv,8.1
+BMW X7 xDrive40i,gasoline,suv,9.4
+BUICK Enclave,gasoline,suv,9.1
+CADILLAC Escalade,gasoline,suv,7.0
+CADILLAC Escalade V,gasoline,suv,5.5
+CHEVROLET Equinox,gasoline,suv,11.3
+CHEVROLET Suburban,gasoline,suv,6.9
+CHEVROLET Tahoe,gasoline,suv,7.1
+CHEVROLET Traverse,gasoline,suv,9.1
+DODGE Durango,gasoline,suv,7.2
+FORD Expedition,gasoline,suv,7.7
+FORD Explorer,gasoline,suv,9.0
+FORD Explorer Tremor,gasoline,suv,8.3
+GENESIS GV70,gasoline,suv,9.1
+GENESIS GV80,gasoline,suv,8.8
+GENESIS GV80 MHEV,gasoline,suv,8.1
+GMC Acadia,gasoline,suv,9.1
+GMC Terrain,gasoline,suv,10.8
+GMC Yukon,gasoline,suv,7.1
+GMC Yukon XL,gasoline,suv,6.9
+HONDA CR-V,gasoline,suv,14.0
+HONDA CR-V AWD TrailSport,gasoline,suv,14.9
+HONDA Passport,gasoline,suv,8.9
+HONDA Passport Trailsport,gasoline,suv,8.5
+HYUNDAI Kona,gasoline,suv,11.9
+HYUNDAI Palisade,gasoline,suv,8.9
+HYUNDAI Palisade Hybrid,gasoline,suv,13.0
+HYUNDAI Palisade Hybrid FWD Blue,gasoline,suv,14.5
+HYUNDAI Palisade XRT Pro,gasoline,suv,8.1
+HYUNDAI Santa Cruz,gasoline,suv,10.4
+HYUNDAI Santa Fe,gasoline,suv,10.0
+HYUNDAI Santa Fe Hybrid,gasoline,suv,15.1
+HYUNDAI Santa Fe XRT,gasoline,suv,8.7
+HYUNDAI Venue,gasoline,suv,13.2
+INFINITI QX60,gasoline,suv,10.2
+INFINITI QX65,gasoline,suv,9.4
+INFINITI QX80,gasoline,suv,7.4
+JEEP Compass,gasoline,suv,10.2
+JEEP Grand Cherokee,gasoline,suv,9.5
+JEEP Grand Cherokee L,gasoline,suv,9.2
+JEEP Grand Wagoneer,gasoline,suv,7.9
+JEEP Grand Wagoneer L,gasoline,suv,7.7
+JEEP Grand Wagoneer L 4x2,gasoline,suv,8.1
+JEEP Wrangler,gasoline,suv,7.8
+KIA Niro,gasoline,suv,21.3
+KIA Seltos,gasoline,suv,11.9
+KIA Sorento,gasoline,suv,10.3
+KIA Sorento Hybrid,gasoline,suv,15.1
+KIA Sportage,gasoline,suv,11.5
+KIA Sportage Hybrid,gasoline,suv,16.2
+KIA Sportage X-pro,gasoline,suv,10.2
+KIA Telluride,gasoline,suv,8.9
+KIA Telluride FE Hybrid,gasoline,suv,14.9
+KIA Telluride Hybrid,gasoline,suv,13.6
+KIA Telluride X-PRO,gasoline,suv,8.1
+LAND ROVER Defender 110 MHEV,gasoline,suv,7.2
+LAND ROVER Defender 110 P300 MHEV,gasoline,suv,8.1
+LAND ROVER Defender 110 Trophy MHEV,gasoline,suv,7.2
+LAND ROVER Defender 130 Outbound,gasoline,suv,7.7
+LAND ROVER Defender 130 P400 MHEV,gasoline,suv,8.1
+LAND ROVER Defender 90 P300 MHEV,gasoline,suv,8.1
+LAND ROVER Defender 90 P400 MHEV,gasoline,suv,8.1
+LAND ROVER Discovery MHEV,gasoline,suv,8.1
+LAND ROVER Range Rover LWB MHEV,gasoline,suv,7.7
+LAND ROVER Range Rover MHEV,gasoline,suv,8.1
+LAND ROVER Range Rover P400 LWB MHEV,gasoline,suv,8.9
+LAND ROVER Range Rover P400 MHEV,gasoline,suv,8.9
+LAND ROVER Range Rover SV LWB MHEV,gasoline,suv,7.7
+LAND ROVER Range Rover SV MHEV,gasoline,suv,7.7
+LAND ROVER Range Rover Sport MHEV,gasoline,suv,7.7
+LAND ROVER Range Rover Sport P360 MHEV,gasoline,suv,9.4
+LAND ROVER Range Rover Sport SVR MHEV,gasoline,suv,7.7
+LINCOLN Aviator,gasoline,suv,8.5
+LINCOLN Navigator,gasoline,suv,7.7
+MASERATI Grecale Modena V6,gasoline,suv,7.7
+MASERATI Grecale Trofeo,gasoline,suv,8.5
+MASERATI Grecale V6,gasoline,suv,7.7
+MERCEDES-BENZ AMG G63,gasoline,suv,6.4
+MERCEDES-BENZ AMG GLE63 4Matic+,gasoline,suv,7.2
+MERCEDES-BENZ AMG GLS63 4Matic+,gasoline,suv,6.8
+MERCEDES-BENZ GLC 300,gasoline,suv,11.5
+MERCEDES-BENZ GLC 300 4Matic,gasoline,suv,11.1
+MERCEDES-BENZ GLE 580 4Matic,gasoline,suv,7.7
+MERCEDES-BENZ GLE350 4Matic,gasoline,suv,9.8
+MERCEDES-BENZ GLE450 4Matic,gasoline,suv,8.9
+MERCEDES-BENZ GLS450 4Matic,gasoline,suv,8.9
+MERCEDES-BENZ GLS580 4Matic,gasoline,suv,7.2
+MERCEDES-BENZ Maybach GLS 680,gasoline,suv,6.8
+MINI Countryman S All4,gasoline,suv,11.5
+MITSUBISHI Outlander Sport,gasoline,suv,11.1
+NISSAN Armada,gasoline,suv,7.4
+NISSAN Armada PRO-4X,gasoline,suv,6.8
+NISSAN Kicks,gasoline,suv,13.0
+NISSAN Murano,gasoline,suv,9.8
+NISSAN Rogue,gasoline,suv,12.5
+NISSAN Rogue Rock Creek,gasoline,suv,11.9
+PORSCHE Cayenne,gasoline,suv,8.1
+PORSCHE Cayenne GTS,gasoline,suv,7.7
+PORSCHE Cayenne S,gasoline,suv,7.7
+PORSCHE Cayenne Turbo GT,gasoline,suv,7.2
+ROLLS-ROYCE Cullinan,gasoline,suv,5.5
+ROLLS-ROYCE Cullinan Black Badge,gasoline,suv,5.5
+SUBARU Ascent,gasoline,suv,9.4
+SUBARU Ascent Limited/Touring/Onyx Edition,gasoline,suv,8.9
+SUBARU Crosstrek,gasoline,suv,12.3
+SUBARU Crosstrek Hybrid,gasoline,suv,16.2
+SUBARU Crosstrek Wilderness,gasoline,suv,11.1
+SUBARU Forester,gasoline,suv,12.3
+SUBARU Forester Wilderness,gasoline,suv,11.1
+SUBARU Outback AWD,gasoline,suv,10.8
+SUBARU Outback Wilderness,gasoline,suv,9.8
+TOYOTA Land Cruiser,gasoline,suv,9.8
+VOLKSWAGEN Atlas,gasoline,suv,10.6
+VOLKSWAGEN Atlas 4Motion,gasoline,suv,9.8
+VOLKSWAGEN Atlas Cross Sport,gasoline,suv,10.2
+VOLKSWAGEN Atlas Cross Sport 4Motion,gasoline,suv,10.2
+VOLKSWAGEN Taos,gasoline,suv,12.8
+VOLKSWAGEN Taos 4Motion,gasoline,suv,11.9
+VOLKSWAGEN Tiguan,gasoline,suv,11.9
+VOLKSWAGEN Tiguan 4Motion,gasoline,suv,11.1
+VOLKSWAGEN Tiguan S,gasoline,suv,12.3
+VOLKSWAGEN Tiguan SEL 4Motion,gasoline,suv,10.6
+VOLVO XC60 B5,gasoline,suv,11.1
+VOLVO XC90 B5,gasoline,suv,10.6
+VOLVO XC90 B6,gasoline,suv,9.8
+CHRYSLER Pacifica,gasoline,van,8.9
+HONDA Odyssey,gasoline,van,9.4
+KIA Carnival,gasoline,van,8.9
+KIA Carnival Hybrid,gasoline,van,13.6
+Motorcycle (typical private 4-stroke),gasoline,motorcycle,40.0

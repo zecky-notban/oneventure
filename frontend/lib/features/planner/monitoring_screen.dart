@@ -1,0 +1,242 @@
+import 'dart:async';
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+
+import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_spacing.dart';
+import '../../core/theme/app_type.dart';
+import '../../core/widgets/app_badge.dart';
+import '../../core/widgets/app_button.dart';
+import '../../core/widgets/app_card.dart';
+import '../../data/itinerary_models.dart';
+import '../../data/planner_service.dart';
+import 'planner_ui.dart';
+
+/// Active travel monitoring, driven by a simulated GPS for now.
+///
+/// The simulation advances along the backend's planned legs, so the screen
+/// shows the same state a real GPS will later: the current leg, the distance
+/// left, the stops completed, and the stops still ahead.
+class MonitoringScreen extends StatefulWidget {
+  const MonitoringScreen({super.key});
+
+  @override
+  State<MonitoringScreen> createState() => _MonitoringScreenState();
+}
+
+class _MonitoringScreenState extends State<MonitoringScreen> {
+  final PlannerStore _store = PlannerStore.instance;
+  Timer? _timer;
+  double _progress = 0;
+  bool _paused = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer.periodic(const Duration(milliseconds: 900), (_) {
+      if (!mounted || _paused) return;
+      setState(() {
+        _progress = math.min(1, _progress + 0.012);
+      });
+      if (_progress >= 1) _timer?.cancel();
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  void _restart() {
+    _timer?.cancel();
+    setState(() {
+      _progress = 0;
+      _paused = false;
+    });
+    _timer = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (!mounted || _paused) return;
+      setState(() => _progress = math.min(1, _progress + 0.012));
+      if (_progress >= 1) _timer?.cancel();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: _store,
+      builder: (context, _) {
+        final itinerary = _store.itinerary;
+        if (itinerary == null || itinerary.stops.isEmpty) {
+          return PlannerScaffold(
+            title: 'Travel monitoring',
+            children: [
+              PlannerEmpty(
+                icon: Icons.near_me_rounded,
+                title: 'No active trip',
+                message: 'Build an itinerary first, then monitoring follows '
+                    'its legs.',
+              ),
+            ],
+          );
+        }
+
+        final legs = itinerary.legs;
+        final travelled = itinerary.distanceKm * _progress;
+        var cumulative = 0.0;
+        ItineraryLeg? current;
+        var remainingMinutes = 0;
+        final completed = <String>[];
+        final upcoming = <String>[];
+        for (final leg in legs) {
+          final end = cumulative + leg.km;
+          if (travelled >= end) {
+            completed.add(leg.to);
+          } else {
+            upcoming.add(leg.to);
+            remainingMinutes += leg.minutes;
+            current ??= leg;
+          }
+          cumulative = end;
+        }
+        final remainingKm = math.max(0.0, itinerary.distanceKm - travelled);
+        final arrived = _progress >= 1;
+        final startName = itinerary.startName ?? _store.preferences.startName;
+
+        return PlannerScaffold(
+          title: 'Travel monitoring',
+          subtitle: 'Simulated GPS · trip in progress',
+          actions: [
+            IconButton(
+              tooltip:
+                  _paused ? 'Resume the simulation' : 'Pause the simulation',
+              onPressed: () => setState(() => _paused = !_paused),
+              icon: Icon(
+                _paused ? Icons.play_arrow_rounded : Icons.pause_rounded,
+              ),
+            ),
+            IconButton(
+              tooltip: 'Restart the simulation',
+              onPressed: _restart,
+              icon: const Icon(Icons.restart_alt_rounded),
+            ),
+          ],
+          children: [
+            AppCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      const StatusDot(
+                        label: 'Simulated GPS',
+                        color: AppColors.coral,
+                      ),
+                      const Spacer(),
+                      AppBadge(
+                        label: arrived ? 'Arrived' : 'On the road',
+                        tone: arrived ? BadgeTone.success : BadgeTone.accent,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                  Text(
+                    arrived
+                        ? 'Back at $startName'
+                        : current == null
+                            ? 'Waiting for the route'
+                            : 'Heading to ${current.to}',
+                    style: AppType.title,
+                  ),
+                  const SizedBox(height: AppSpacing.xs),
+                  Text(
+                    '${km(travelled)} of ${km(itinerary.distanceKm)} · '
+                    '${minutes(remainingMinutes)} remaining',
+                    style: AppType.caption,
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                  PlannerProgress(value: _progress),
+                  const SizedBox(height: AppSpacing.md),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: PlannerStat(
+                          label: 'Distance left',
+                          value: km(remainingKm),
+                          note: 'To the starting location',
+                        ),
+                      ),
+                      Expanded(
+                        child: PlannerStat(
+                          label: 'Stops done',
+                          value: '${completed.length}/${legs.length}',
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: AppSpacing.lg),
+            PlannerSection(
+              title: 'Completed',
+              child: completed.isEmpty
+                  ? const PlannerEmpty(
+                      icon: Icons.check_circle_outline_rounded,
+                      title: 'Nothing completed yet',
+                      message: 'Stops appear here as the simulated trip '
+                          'reaches them.',
+                      compact: true,
+                    )
+                  : Wrap(
+                      spacing: AppSpacing.sm,
+                      runSpacing: AppSpacing.xs,
+                      children: [
+                        for (final name in completed)
+                          AppBadge(
+                            label: name,
+                            tone: BadgeTone.success,
+                            icon: Icons.check_rounded,
+                          ),
+                      ],
+                    ),
+            ),
+            const SizedBox(height: AppSpacing.lg),
+            PlannerSection(
+              title: 'Upcoming',
+              child: upcoming.isEmpty
+                  ? const PlannerEmpty(
+                      icon: Icons.flag_rounded,
+                      title: 'Trip complete',
+                      message: 'Every stop on the itinerary has been reached.',
+                      compact: true,
+                    )
+                  : Wrap(
+                      spacing: AppSpacing.sm,
+                      runSpacing: AppSpacing.xs,
+                      children: [
+                        for (final name in upcoming.take(8))
+                          AppBadge(label: name),
+                      ],
+                    ),
+            ),
+            const SizedBox(height: AppSpacing.lg),
+            AppButton(
+              label: 'Back to the planner',
+              icon: Icons.arrow_back_rounded,
+              variant: ButtonVariant.secondary,
+              onTap: () => Navigator.of(context).pop(),
+            ),
+            const SizedBox(height: AppSpacing.lg),
+            const PlannerDemoNote(
+              label: 'The position, progress, and notifications above are '
+                  'simulated. Real GPS tracking replaces them when the '
+                  'tracking integration lands.',
+            ),
+          ],
+        );
+      },
+    );
+  }
+}

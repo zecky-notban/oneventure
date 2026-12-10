@@ -1,0 +1,63 @@
+name: smartour
+description: "SmarTour — travel planning and fuel optimization for Ilocos Sur's 1st District."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  http: ^1.2.2
+  maplibre_gl: ^0.27.1
+  geolocator: ^14.1.1
+  shared_preferences: ^2.3.2
+  file_saver: ^0.7.0
+  file_selector: ^1.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+    # Generated from the raw Overpass extract by tools/build_map.py.
+    # The --bounds are not decorative: without them the build picks up the
+    # extract's own box, which reaches ~10 km further south into Santa Maria
+    # and Ilocos Sur South. --bounds-margin 0 stops it being re-widened.
+    # Regenerate with:
+    #   python tools/build_map.py map -o frontend/assets/map/ilocos_sur.stmp \
+    #       --bounds 120.340,17.495,120.528,17.890 --bounds-margin 0
+    - assets/map/
+    # A directory entry does NOT recurse: `assets/map/` above picks up only the
+    # files sitting directly in it, so the MapLibre style one level down has to
+    # be declared on its own. Without this line the style is absent from the
+    # bundle, the plugin resolves it to a null asset key, the style never
+    # loads, and the map renders as an empty surface.
+    - assets/map/style/
+
+  fonts:
+    - family: Fraunces
+      fonts:
+        - asset: assets/fonts/Fraunces-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Fraunces-Bold.ttf
+          weight: 700
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Inter-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Inter-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Inter-Bold.ttf
+          weight: 700

@@ -1,0 +1,61 @@
+vehicle_name,fuel_type,vehicle_type,consumption_km_per_l,engine_displacement_cc,model_year,transmission,basis,source
+Honda Click 125i,gasoline,motorcycle,53.0,125,2021,automatic,measured,"Honda Philippines figure, 53 km/L (TopGear PH, most fuel-efficient motorcycles in PH, 2022)"
+Honda TMX 125 Alpha,gasoline,motorcycle,62.5,125,2022,manual,measured,"Honda Philippines figure, 62.5 km/L at 45 kph (TopGear PH, 2022)"
+Honda Dio 110,gasoline,motorcycle,58.3,110,2023,automatic,measured,"Honda Philippines figure, 58.3 km/L (TopGear PH, 2022)"
+Honda Beat 110,gasoline,motorcycle,50.0,110,2024,automatic,segment band,"PH scooter/underbone band 40-55 km/L city, 50-65 km/L highway (calculators.ph, 2026); Honda PH publishes no Beat figure"
+Honda XRM 125,gasoline,motorcycle,45.0,125,2021,manual,segment band,"PH underbone band 40-55 km/L (calculators.ph, 2026)"
+Yamaha Mio i125,gasoline,motorcycle,48.0,125,2022,automatic,segment band,PH scooter band 40-55 km/L; Yamaha Motor PH does not publish fuel-consumption figures
+Yamaha NMAX 155,gasoline,motorcycle,40.0,155,2023,automatic,segment band + literature,Clean Air Asia (2022) PH 2-wheeler 2.5 L/100 km ~ 40 km/L; upper edge of the scooter band for a 155cc
+Yamaha Aerox 155,gasoline,motorcycle,38.0,155,2024,automatic,segment band,"155cc scooter, below the 40-55 km/L small-scooter band because of size and weight"
+Suzuki Raider R150,gasoline,motorcycle,45.0,150,2021,manual,segment band,"PH underbone band 40-55 km/L (calculators.ph, 2026)"
+Suzuki Skydrive 125,gasoline,motorcycle,48.0,125,2022,automatic,segment band,"PH scooter band 40-55 km/L (calculators.ph, 2026)"
+Rusi 125 underbone,gasoline,motorcycle,45.0,125,2023,manual,segment band,"Budget PH brand common in Region I; no published fuel-economy figure, so the underbone band 40-55 km/L (calculators.ph, 2026) is used"
+Toyota Vios 1.3,gasoline,sedan,14.0,1300,2019,automatic,measured + thesis sample,Thesis Table 12 (sedan/gasoline 14.00); AAP economy runs report 10.5 km/L city (CarGuide.PH 2017) and 15.9-19.6 km/L factory claim
+Toyota Wigo 1.0,gasoline,sedan,16.6,1000,2020,manual,measured,"AAP fuel-economy run, 16.65 km/L (CarGuide.PH 2014)"
+Toyota Corolla Altis 1.6,gasoline,sedan,12.0,1600,2021,automatic,segment band,"PH compact-sedan band 10-14 km/L city, 14-18 km/L highway (calculators.ph, 2026)"
+Honda City 1.5,gasoline,sedan,14.5,1500,2022,automatic,measured,"Honda Cars PH / AAP economy run: 25.17 km/L highway (2021), 13.9-24.1 km/L combined estimate (YugaAuto 2022)"
+Honda Brio 1.2,gasoline,sedan,15.0,1200,2023,manual,segment band,"PH subcompact band 13-17 km/L city, 17-22 km/L highway (calculators.ph, 2026)"
+Mitsubishi Mirage G4 1.2,gasoline,sedan,13.5,1200,2016,automatic,measured + band,AAP run 10.0 km/L city (CarGuide.PH 2017); combined band 10-14 km/L
+Nissan Almera 1.5,gasoline,sedan,13.0,1500,2017,automatic,segment band,"PH compact-sedan band 10-14 km/L (calculators.ph, 2026)"
+Hyundai Accent 1.4,gasoline,sedan,13.0,1400,2018,manual,segment band,"PH compact-sedan band 10-14 km/L (calculators.ph, 2026)"
+Kia Rio 1.4,gasoline,sedan,13.0,1400,2019,automatic,measured,"AAP fuel-economy run, 12.98 km/L (CarGuide.PH 2013)"
+Suzuki Swift 1.2,gasoline,sedan,12.5,1200,2020,automatic,measured,"AAP fuel-economy run, 12.5 km/L (CarGuide.PH 2018)"
+Suzuki Dzire 1.2,gasoline,sedan,14.5,1200,2021,manual,segment band,"PH subcompact-sedan band 13-17 km/L city (calculators.ph, 2026)"
+Mazda 2 1.5,gasoline,sedan,12.0,1500,2022,automatic,segment band,"PH compact-sedan band 10-14 km/L (calculators.ph, 2026)"
+Hyundai Accent 1.6 CRDi,diesel,sedan,19.6,1600,2023,automatic,measured,"AAP fuel-economy run, 19.60 km/L (CarGuide.PH 2014) - the only diesel sedan in the catalog"
+Toyota Rush 1.5,gasoline,suv,12.0,1500,2016,manual,segment band,"PH SUV/crossover band 8-12 km/L city, 12-16 km/L highway (calculators.ph, 2026)"
+Toyota Raize 1.0,gasoline,suv,15.0,1000,2017,automatic,segment band,Small turbo crossover at the frugal end of the PH SUV/crossover band
+Mitsubishi Xpander 1.5,gasoline,mpv,13.5,1500,2018,automatic,measured + band,Mitsubishi PH / AAP economy run 21.01-22.94 km/L (2022) is an eco-run best case; real-world combined band is 8-12 city / 12-16 highway
+Suzuki Ertiga 1.4,gasoline,mpv,14.9,1400,2019,manual,measured,"AAP fuel-economy run, 14.9 km/L (CarGuide.PH 2015)"
+Toyota Avanza 1.5,gasoline,mpv,13.0,1500,2020,automatic,segment band,"PH MPV band 8-12 km/L city, 12-16 km/L highway (calculators.ph, 2026)"
+Honda CR-V 2.0,gasoline,suv,11.0,2000,2021,automatic,segment band,"PH SUV/crossover band 8-12 km/L city (calculators.ph, 2026)"
+Honda HR-V 1.8,gasoline,suv,12.5,1800,2022,manual,segment band,"PH SUV/crossover band 8-12 km/L city, 12-16 km/L highway"
+Kia Seltos 1.5,gasoline,suv,12.5,1500,2023,automatic,segment band,"PH SUV/crossover band 8-12 km/L city, 12-16 km/L highway"
+MG ZS 1.5,gasoline,suv,12.0,1500,2016,automatic,segment band,"PH SUV/crossover band 8-12 km/L city (calculators.ph, 2026)"
+Geely Coolray 1.5,gasoline,suv,12.0,1500,2017,manual,segment band,"PH SUV/crossover band 8-12 km/L city (calculators.ph, 2026)"
+Mazda CX-5 2.0,gasoline,suv,11.5,2000,2018,automatic,segment band,"PH SUV/crossover band 8-12 km/L city (calculators.ph, 2026)"
+Ford Territory 1.5,gasoline,suv,11.0,1500,2019,automatic,segment band,"PH SUV/crossover band 8-12 km/L city (calculators.ph, 2026)"
+Toyota Fortuner 2.4,diesel,suv,11.0,2400,2020,manual,segment band,PH diesel SUV band; city figures around 10 km/L for body-on-frame diesels (Autodeal diesel comparison)
+Toyota Innova 2.8,diesel,mpv,12.5,2800,2021,automatic,measured,"AAP fuel-economy run, 12.5 km/L (CarGuide.PH 2016)"
+Mitsubishi Montero Sport 2.4,diesel,suv,11.0,2400,2022,automatic,segment band,PH diesel SUV band ~10-11 km/L city
+Ford Everest 2.0,diesel,suv,11.0,2000,2023,manual,measured + band,"Ford factory claim 9-14 km/L, combined estimate 8.5-18.9 km/L (YugaAuto 2022)"
+Nissan Terra 2.5,diesel,suv,10.5,2500,2016,automatic,segment band,"PH diesel SUV band; Navara-based 4x4 figures 7 km/L city, 18 km/L highway (Autodeal)"
+Isuzu mu-X 3.0,diesel,suv,11.0,3000,2017,automatic,measured,"Autodeal diesel comparison: ~15 km/L highway, ~10 km/L or better city"
+Chevrolet Trailblazer 2.8,diesel,suv,11.0,2800,2018,manual,segment band,PH diesel SUV band ~10-11 km/L city
+Hyundai Tucson 2.0 CRDi,diesel,suv,13.0,2000,2019,automatic,measured,"AAP fuel-economy run, 16.12 km/L (CarGuide.PH 2016); 13.0 used as the real-world combined figure"
+Toyota Hiace Commuter 3.0,diesel,van,10.0,3000,2020,automatic,segment band,"PH van/AUV band 8-11 km/L city, 11-15 km/L highway (calculators.ph, 2026)"
+Mitsubishi L300 2.5,diesel,van,11.0,2500,2021,manual,segment band,"PH van/AUV band 8-11 km/L city (calculators.ph, 2026)"
+Nissan Urvan 2.5,diesel,van,10.0,2500,2022,automatic,segment band,"PH van/AUV band 8-11 km/L city (calculators.ph, 2026)"
+Hyundai Starex 2.5,diesel,van,9.5,2500,2023,automatic,segment band,Large diesel van at the lower end of the PH van/AUV band
+Kia Carnival 2.2,diesel,van,10.5,2200,2016,manual,segment band,"PH van/AUV band 8-11 km/L city (calculators.ph, 2026)"
+Foton TransVan 2.8,diesel,van,10.0,2800,2017,automatic,segment band,"PH van/AUV band 8-11 km/L city (calculators.ph, 2026)"
+Isuzu Traviz 2.5,diesel,van,12.0,2500,2018,automatic,segment band,"Light diesel truck-based carrier, frugal end of the PH van/AUV band"
+Toyota Hilux 2.4,diesel,pickup,13.9,2400,2019,manual,measured,"AAP fuel-economy run, 13.88 km/L (CarGuide.PH 2015)"
+Toyota Hilux Conquest 2.8,diesel,pickup,11.0,2800,2020,automatic,segment band,"PH diesel pickup band 7-10 km/L city, 10-14 km/L highway (calculators.ph, 2026)"
+Ford Ranger 2.0,diesel,pickup,12.0,2000,2021,automatic,measured + band,"Autodeal test of the Wildtrak 4x4: 9 km/L city, 15 km/L highway"
+Ford Ranger Raptor 2.0,diesel,pickup,9.5,2000,2022,manual,segment band,"Heavier 4x4 performance variant, at the lower edge of the pickup band"
+Isuzu D-Max 3.0,diesel,pickup,15.5,3000,2023,automatic,measured + band,"TopGear PH 2026: 18-19 km/L eco run for the 4x2; Autodeal 10.8 km/L city, 17 km/L highway"
+Nissan Navara 2.5,diesel,pickup,12.0,2500,2016,automatic,measured + band,"Autodeal: 7 km/L city, 18 km/L highway (4x4); the 4x2 is higher"
+Mitsubishi Strada 2.4,diesel,pickup,12.0,2400,2017,manual,segment band,"PH diesel pickup band 7-10 km/L city, 10-14 km/L highway (calculators.ph, 2026)"
+Chevrolet Colorado 2.8,diesel,pickup,11.5,2800,2018,automatic,segment band,"PH diesel pickup band 7-10 km/L city, 10-14 km/L highway"
+Mazda BT-50 3.0,diesel,pickup,13.0,3000,2019,automatic,measured + band,TopGear PH 2026: 15.5 km/L mixed driving (4x4 manual); shares the D-Max engine

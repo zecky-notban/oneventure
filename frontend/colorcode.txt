@@ -1,0 +1,58 @@
+# SmarTour — palette & design tokens
+#
+# Canonical values live in code:
+#   core/theme/app_colors.dart    colours + elevation
+#   core/theme/app_type.dart      type scale
+#   core/theme/app_spacing.dart   spacing, radii, durations
+
+# Role rule: rose pink is the ONLY interactive colour. Coral (warm orange) is
+# reserved for live GPS and destructive confirmation. Amber marks heritage
+# categories and ratings; green marks completion and a healthy GPS fix.
+
+# Canvas and surfaces
+background             #FDF1F5   soft rose paper
+surface (cards)        #FFF9FB
+surface alt            #F9E7EE
+surface border         #EFD6DF
+card border            #F0DBE2
+
+# Primary — rose pink. Dark enough to read as text as well as a button fill.
+primary                #C42A61
+primary soft           #E0618F
+primary deep           #A61E4D
+on-primary             #FFF7FA
+focus ring             #E0618F
+
+# Semantic accents. All clear 4.5:1 on the paper background, because they are
+# used as small badge labels too.
+coral (live GPS)       #BC4306
+coral deep             #9E3604
+amber (heritage)       #9A6412
+green (success)        #2F7D5B
+
+# Text
+text primary           #2E1A24
+text secondary         #5A4350
+text faint             #755B68
+
+# Elevation
+shadow low             0x142E1020 · blur 10 · y 3
+shadow high            0x242E1020 · blur 26 · y 10
+accent glow            0x33C42A61 · blur 18 · y 6
+
+# Type scale — Fraunces display + Inter body, weights w400/500/600/700,
+# 12px floor
+display      32 / Fraunces w600 / -0.6 tracking
+title        22 / Fraunces w600 / -0.3 tracking
+heading      17 / Inter w600
+numeric      36 / Inter w700 / -0.8 tracking
+body         14.5 / Inter w400
+bodyStrong   14.5 / Inter w600
+label        13 / Inter w500
+caption      12 / Inter w500
+overline     11 / Inter w600 / +0.9 tracking
+
+# Spacing / radii / motion
+space    4 · 8 · 12 · 16 · 24 · 32
+radius   10 · 14 · 20 · pill
+motion   180ms (state) · 260ms (reveal)

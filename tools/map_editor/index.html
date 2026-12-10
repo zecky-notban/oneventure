@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmarTour Map Editor</title>
+<style>
+  :root {
+    --bg: #0d131d;
+    --surface: #131c2b;
+    --surface-alt: #1b2739;
+    --border: #24334a;
+    --cyan: #00c9db;
+    --coral: #ff5a5a;
+    --amber: #ffc542;
+    --text: #f2f6fa;
+    --text-2: #93a1b5;
+    --text-3: #7c8aa0;
+    --ok: #34c77b;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%;
+    background: var(--bg); color: var(--text);
+    font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    overflow: hidden;
+  }
+  body { display: flex; flex-direction: column; }
+
+  header {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 12px; background: var(--surface);
+    border-bottom: 1px solid var(--border); flex: 0 0 auto;
+  }
+  header h1 {
+    font-size: 13px; font-weight: 700; margin: 0 12px 0 0;
+    letter-spacing: .3px; white-space: nowrap;
+  }
+  header h1 span { color: var(--cyan); }
+
+  button {
+    background: var(--surface-alt); color: var(--text);
+    border: 1px solid var(--border); border-radius: 7px;
+    padding: 6px 11px; font: inherit; font-size: 12px; cursor: pointer;
+    white-space: nowrap;
+  }
+  button:hover:not(:disabled) { border-color: var(--cyan); color: var(--cyan); }
+  button:disabled { opacity: .4; cursor: default; }
+  button.primary {
+    background: var(--cyan); color: #06282c; border-color: var(--cyan); font-weight: 700;
+  }
+  button.primary:hover { filter: brightness(1.1); color: #06282c; }
+  button.danger:hover { border-color: var(--coral); color: var(--coral); }
+  button.toggled { background: rgba(0,201,219,.16); border-color: var(--cyan); color: var(--cyan); }
+  input[type=text], input[type=search], select {
+    background: var(--bg); color: var(--text); border: 1px solid var(--border);
+    border-radius: 7px; padding: 6px 9px; font: inherit; font-size: 12px;
+  }
+  input:focus, select:focus { outline: none; border-color: var(--cyan); }
+  .sep { width: 1px; height: 22px; background: var(--border); margin: 0 4px; }
+  .grow { flex: 1 1 auto; }
+
+  main { flex: 1 1 auto; display: flex; min-height: 0; }
+
+  aside {
+    width: 250px; flex: 0 0 250px; background: var(--surface);
+    display: flex; flex-direction: column; min-height: 0;
+  }
+  aside.right { border-right: none; border-left: 1px solid var(--border); }
+  aside.left { border-right: 1px solid var(--border); }
+  .pane { display: flex; flex-direction: column; min-height: 0; }
+  .pane.grow { flex: 1 1 auto; }
+  .pane h2 {
+    font-size: 10px; text-transform: uppercase; letter-spacing: 1.1px;
+    color: var(--text-3); margin: 0; padding: 10px 12px 6px; font-weight: 700;
+  }
+  .pane-body { overflow-y: auto; padding: 0 10px 10px; }
+  .pane-body::-webkit-scrollbar { width: 9px; }
+  .pane-body::-webkit-scrollbar-thumb { background: var(--surface-alt); border-radius: 5px; }
+
+  .layer-row {
+    display: flex; align-items: center; gap: 7px;
+    padding: 6px 7px; border-radius: 7px; margin-bottom: 3px;
+  }
+  .layer-row:hover { background: var(--surface-alt); }
+  .layer-row .swatch { width: 10px; height: 10px; border-radius: 3px; flex: 0 0 auto; }
+  .layer-row .nm { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .layer-row .ct { color: var(--text-3); font-size: 11px; font-variant-numeric: tabular-nums; }
+  .chip {
+    border: 1px solid var(--border); border-radius: 5px; padding: 1px 6px;
+    font-size: 10px; cursor: pointer; color: var(--text-3); user-select: none;
+  }
+  .chip.off { opacity: .45; }
+  .chip.ex { background: rgba(255,90,90,.18); border-color: var(--coral); color: var(--coral); }
+
+  .poi-row {
+    display: flex; align-items: center; gap: 7px; padding: 5px 7px;
+    border-radius: 6px; cursor: pointer;
+  }
+  .poi-row:hover { background: var(--surface-alt); }
+  .poi-row.sel { background: rgba(0,201,219,.14); }
+  .poi-row .k { font-size: 9px; text-transform: uppercase; color: var(--cyan); letter-spacing: .4px; }
+  .poi-row .n { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .poi-row .x { color: var(--text-3); opacity: 0; }
+  .poi-row:hover .x { opacity: 1; }
+  .poi-row .x:hover { color: var(--coral); }
+  .poi-row.gone { opacity: .4; text-decoration: line-through; }
+
+  #stage { flex: 1 1 auto; position: relative; min-width: 0; background: #0a1018; }
+  canvas { display: block; width: 100%; height: 100%; }
+  canvas.tool-box { cursor: crosshair; }
+  canvas.tool-pin { cursor: copy; }
+  .toolbar-float {
+    position: absolute; top: 10px; right: 10px;
+    display: flex; gap: 5px; background: rgba(13,19,29,.86);
+    border: 1px solid var(--border); border-radius: 9px; padding: 4px;
+  }
+
+  .hint {
+    position: absolute; left: 10px; bottom: 10px; z-index: 5;
+    background: rgba(13,19,29,.9); border: 1px solid var(--border);
+    border-radius: 8px; padding: 6px 10px; color: var(--text-2); font-size: 11px;
+    max-width: 380px; pointer-events: none;
+  }
+
+  #drop {
+    position: absolute; inset: 0; display: none; z-index: 20;
+    background: rgba(0,201,219,.09); border: 2px dashed var(--cyan);
+    align-items: center; justify-content: center; font-size: 15px; color: var(--cyan);
+  }
+  #drop.on { display: flex; }
+
+  footer {
+    flex: 0 0 auto; display: flex; align-items: center; gap: 16px;
+    padding: 6px 12px; background: var(--surface);
+    border-top: 1px solid var(--border); font-size: 11px; color: var(--text-3);
+    font-variant-numeric: tabular-nums;
+  }
+  footer b { color: var(--text-2); font-weight: 600; }
+  .warn { color: var(--coral); }
+  .ok { color: var(--ok); }
+
+  .empty { color: var(--text-3); font-size: 11px; padding: 10px 4px; line-height: 1.6; }
+  .kv { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; }
+  .kv span:first-child { color: var(--text-3); }
+  .kv span:last-child { text-align: right; overflow: hidden; text-overflow: ellipsis; }
+  .sec { border-top: 1px solid var(--border); }
+  label.field { display: block; padding: 5px 0; }
+  label.field > span { display: block; color: var(--text-3); font-size: 11px; margin-bottom: 3px; }
+  label.field input, label.field select { width: 100%; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>SmarTour <span>Map Editor</span></h1>
+  <button id="btnOpen">Open .stmp</button>
+  <input type="file" id="file" accept=".stmp" hidden>
+  <button id="btnOpenEdits">Load edits.json</button>
+  <input type="file" id="fileEdits" accept=".json" hidden>
+  <div class="sep"></div>
+  <button id="btnSaveBlob" disabled>Save .stmp</button>
+  <button id="btnSaveEdits" disabled>Save edits.json</button>
+  <div class="sep"></div>
+  <button id="btnUndo" disabled>Restore all</button>
+  <div class="grow"></div>
+  <span id="docName" class="empty" style="padding:0">no map loaded</span>
+</header>
+
+<main>
+  <!-- ── left: layers ────────────────────────────────────────────── -->
+  <aside class="left">
+    <div class="pane grow">
+      <h2>Layers</h2>
+      <div class="pane-body" id="layers">
+        <div class="empty">Open a <code>.stmp</code> map blob to begin.</div>
+      </div>
+    </div>
+    <div class="pane sec">
+      <h2>Zoom visibility</h2>
+      <div class="pane-body">
+        <div class="kv"><span>building</span><span id="bz">z14</span></div>
+        <div class="empty" style="padding-top:6px">
+          Click a row's <b>eye</b> to hide, <b>x</b> to drop the layer from the
+          saved map.
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── centre: map ──────────────────────────────────────────────── -->
+  <div id="stage">
+    <canvas id="cv"></canvas>
+    <div class="toolbar-float">
+      <button id="tPan"   class="toggled" title="Drag to pan">Pan</button>
+      <button id="tBox"   title="Drag a box to delete everything inside">Box delete</button>
+      <button id="tPin"   title="Click to add a place">Add place</button>
+      <div class="sep"></div>
+      <button id="zIn"  title="Zoom in">+</button>
+      <button id="zOut" title="Zoom out">&minus;</button>
+      <button id="zFit" title="Fit whole district">Fit</button>
+    </div>
+    <div class="hint" id="hint">Drag to pan &middot; scroll to zoom &middot; click a feature to inspect and delete</div>
+    <div id="drop">Drop <code>.stmp</code> here</div>
+  </div>
+
+  <!-- ── right: selection + places ───────────────────────────────── -->
+  <aside class="right">
+    <div class="pane">
+      <h2>Selection</h2>
+      <div class="pane-body" id="props">
+        <div class="empty">Nothing selected.</div>
+      </div>
+    </div>
+    <div class="pane grow sec">
+      <h2>Places &amp; POIs</h2>
+      <div style="padding:0 10px 6px">
+        <input type="search" id="poiSearch" placeholder="Search places…" style="width:100%">
+      </div>
+      <div class="pane-body" id="pois">
+        <div class="empty">—</div>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  <span>zoom <b id="fZoom">—</b></span>
+  <span>cursor <b id="fCoord">—</b></span>
+  <span>features <b id="fFeat">—</b></span>
+  <span>deleted <b id="fDel" class="warn">0</b></span>
+  <span>added <b id="fAdd" class="ok">0</b></span>
+  <div class="grow"></div>
+  <span id="fMsg"></span>
+</footer>
+
+<script src="stmp.js"></script>
+<script>
+'use strict';
+
+const { parse } = STMP;
+
+// ── state ────────────────────────────────────────────────────────────
+let doc = null;
+let fileName = '';
+let tool = 'pan';
+let cam = { cx: 0.5, cy: 0.5, scale: 256 };
+let selection = null;      // { layer, feature }
+let selectedPoi = -1;
+let brush = null;          // { x0, y0, x1, y1 } in world units
+let hover = null;
+let drag = null;
+let grid = null;           // spatial index for hit testing
+
+const MIN_ZOOM = 7, MAX_ZOOM = 17;
+const LAYER_FILL = {
+  landuse: '#182231', green: '#162c24', water: '#12293d', building: '#223047',
+};
+const ROAD_COLOR = [
+  '#5b7590','#54708a','#4e6880','#445b72','#3c5064','#35485a',
+  '#2f4050','#2b3b49','#33475a','#27333f','#2a3743','#2a3743',
+];
+
+const $ = (id) => document.getElementById(id);
+const cv = $('cv');
+const ctx = cv.getContext('2d');
+
+function toast(msg, bad) {
+  $('fMsg').textContent = msg;
+  $('fMsg').className = bad ? 'warn' : 'ok';
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => { $('fMsg').textContent = ''; }, 4200);
+}
+
+// ── projection / camera ──────────────────────────────────────────────
+const zoomOf = () => Math.log2(cam.scale);
+const toScreen = (wx, wy) => [
+  (wx - cam.cx) * cam.scale + cv.clientWidth / 2,
+  (wy - cam.cy) * cam.scale + cv.clientHeight / 2,
+];
+const toWorld = (sx, sy) => [
+  (sx - cv.clientWidth / 2) / cam.scale + cam.cx,
+  (sy - cv.clientHeight / 2) / cam.scale + cam.cy,
+];
+
+function clampCam() {
+  const z = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, zoomOf()));
+  cam.scale = Math.pow(2, z);
+  // Keep the viewport roughly over the map.
+  const halfW = cv.clientWidth / 2 / cam.scale;
+  const halfH = cv.clientHeight / 2 / cam.scale;
+  cam.cx = Math.max(0, Math.min(1, cam.cx));
+  cam.cy = Math.max(0, Math.min(1, cam.cy));
+  cam.cx = Math.min(cam.cx, 1 + halfW * 0.4);
+  cam.cy = Math.min(cam.cy, 1 + halfH * 0.4);
+}
+
+function fitView() {
+  cam.scale = cv.clientWidth / 1.06;
+  cam.cx = 0.5;
+  cam.cy = 0.5;
+  clampCam();
+}
+
+function zoomAt(sx, sy, factor) {
+  const [wx, wy] = toWorld(sx, sy);
+  cam.scale = Math.max(Math.pow(2, MIN_ZOOM),
+                      Math.min(Math.pow(2, MAX_ZOOM), cam.scale * factor));
+  const [nx, ny] = toWorld(sx, sy);
+  cam.cx += wx - nx;
+  cam.cy += wy - ny;
+  clampCam();
+}
+
+// ── spatial index (hit testing + brush) ──────────────────────────────
+const GRID = 128;
+function buildGrid() {
+  const cells = new Map();
+  for (const layer of doc.layers) {
+    layer.features.forEach((f, fi) => {
+      if (f.deleted) return;
+      const x0 = Math.max(0, Math.floor(f.minX * GRID));
+      const x1 = Math.min(GRID - 1, Math.floor(f.maxX * GRID));
+      const y0 = Math.max(0, Math.floor(f.minY * GRID));
+      const y1 = Math.min(GRID - 1, Math.floor(f.maxY * GRID));
+      for (let y = y0; y <= y1; y++) {
+        for (let x = x0; x <= x1; x++) {
+          const key = y * GRID + x;
+          let list = cells.get(key);
+          if (!list) cells.set(key, (list = []));
+          list.push([layer, fi]);
+        }
+      }
+    });
+  }
+  grid = cells;
+}
+
+function candidatesNear(wx, wy, slack) {
+  if (!grid) return [];
+  const out = [];
+  const seen = new Set();
+  const x0 = Math.max(0, Math.floor((wx - slack) * GRID));
+  const x1 = Math.min(GRID - 1, Math.floor((wx + slack) * GRID));
+  const y0 = Math.max(0, Math.floor((wy - slack) * GRID));
+  const y1 = Math.min(GRID - 1, Math.floor((wy + slack) * GRID));
+  for (let y = y0; y <= y1; y++) {
+    for (let x = x0; x <= x1; x++) {
+      const list = grid.get(y * GRID + x);
+      if (!list) continue;
+      for (const entry of list) {
+        const key = entry[0].name + '#' + entry[1];
+        if (seen.has(key)) continue;
+        seen.add(key);
+        out.push(entry);
+      }
+    }
+  }
+  return out;
+}
+
+function pointInPoly(f, x, y) {
+  let inside = false;
+  const p = f.pts;
+  const n = p.length / 2;
+  let jx = p[(n - 1) * 2], jy = p[(n - 1) * 2 + 1];
+  for (let i = 0; i < n; i++) {
+    const ix = p[i * 2], iy = p[i * 2 + 1];
+    if ((iy > y) !== (jy > y) &&
+        x < (jx - ix) * (y - iy) / (jy - iy) + ix) inside = !inside;
+    jx = ix; jy = iy;
+  }
+  return inside;
+}
+
+function distToSeg(ax, ay, bx, by, px, py) {
+  const dx = bx - ax, dy = by - ay;
+  const len2 = dx * dx + dy * dy;
+  if (len2 === 0) return Math.hypot(px - ax, py - ay);
+  let t = ((px - ax) * dx + (py - ay) * dy) / len2;
+  t = t < 0 ? 0 : t > 1 ? 1 : t;
+  return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+}
+
+function distToFeature(f, x, y) {
+  if (f.closed && pointInPoly(f, x, y)) return 0;
+  const p = f.pts;
+  const n = p.length / 2;
+  let best = Infinity;
+  const last = f.closed ? n : n - 1;
+  for (let i = 0; i < last; i++) {
+    const j = (i + 1) % n;
+    const d = distToSeg(p[i*2], p[i*2+1], p[j*2], p[j*2+1], x, y);
+    if (d < best) best = d;
+  }
+  return best;
+}
+
+function pick(sx, sy) {
+  const [wx, wy] = toWorld(sx, sy);
+  const slack = 8 / cam.scale;
+  let best = null, bestD = slack;
+  // Reverse layer order so the topmost layer wins, as it does when drawn.
+  for (let l = doc.layers.length - 1; l >= 0; l--) {
+    const layer = doc.layers[l];
+    if (!layer.visible) continue;
+    for (const [ly, fi] of candidatesNear(wx, wy, slack)) {
+      if (ly !== layer) continue;
+      const f = layer.features[fi];
+      if (f.deleted) continue;
+      const cls = f.cls;
+      if (cls < layer.classMinZoom.length && zoomOf() < layer.classMinZoom[cls]) continue;
+      const d = distToFeature(f, wx, wy);
+      if (d <= bestD) { bestD = d; best = { layer, feature: f, index: fi }; }
+    }
+    if (best) break;
+  }
+  return best;
+}
+
+// ── drawing ──────────────────────────────────────────────────────────
+function resize() {
+  const r = cv.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  cv.width = Math.round(r.width * dpr);
+  cv.height = Math.round(r.height * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+function roadWidth(cls, z) {
+  const base = [3.4,3.0,2.6,2.2,1.9,1.5,1.3,1.2,1.2,0.9,0.8,0.8][cls] || 1;
+  const taper = Math.max(6, Math.min(12, 18 - z)) / 12;
+  return Math.max(0.6, Math.min(5, base * taper));
+}
+
+function draw() {
+  const w = cv.clientWidth, h = cv.clientHeight;
+  ctx.fillStyle = '#0a1018';
+  ctx.fillRect(0, 0, w, h);
+  if (!doc) return;
+  const z = zoomOf();
+
+  // Visible world rect, padded so nothing pops mid-drag.
+  const pad = 0.06;
+  const halfW = w / 2 / cam.scale, halfH = h / 2 / cam.scale;
+  const x0 = cam.cx - halfW * (1 + pad), x1 = cam.cx + halfW * (1 + pad);
+  const y0 = cam.cy - halfH * (1 + pad), y1 = cam.cy + halfH * (1 + pad);
+
+  ctx.save();
+  ctx.translate(w / 2, h / 2);
+  ctx.scale(cam.scale, cam.scale);
+  ctx.translate(-cam.cx, -cam.cy);
+
+  for (const layer of doc.layers) {
+    if (!layer.visible || layer.excluded) continue;
+    const minZ = layer.classMinZoom.length
+      ? Math.min(...layer.classMinZoom) : 0;
+    if (z < minZ) continue;
+
+    if (LAYER_FILL[layer.name]) {
+      ctx.beginPath();
+      let any = false;
+      for (const f of layer.features) {
+        if (f.deleted || !f.closed) continue;
+        if (f.maxX < x0 || f.minX > x1 || f.maxY < y0 || f.minY > y1) continue;
+        tracePath(f, x0, y1);
+        any = true;
+      }
+      if (any) { ctx.fillStyle = LAYER_FILL[layer.name]; ctx.fill(); }
+    }
+
+    if (layer.name === 'building') {
+      ctx.beginPath();
+      let any = false;
+      for (const f of layer.features) {
+        if (f.deleted) continue;
+        if (f.maxX < x0 || f.minX > x1 || f.maxY < y0 || f.minY > y1) continue;
+        tracePath(f, x0, y1);
+        any = true;
+      }
+      if (any) { ctx.fillStyle = LAYER_FILL.building; ctx.fill(); }
+      continue;
+    }
+
+    if (layer.name === 'highway' || layer.name === 'waterway') {
+      const byCls = new Map();
+      for (const f of layer.features) {
+        if (f.deleted) continue;
+        if (f.maxX < x0 || f.minX > x1 || f.maxY < y0 || f.minY > y1) continue;
+        if (f.cls < layer.classMinZoom.length && z < layer.classMinZoom[f.cls]) continue;
+        if (!byCls.has(f.cls)) byCls.set(f.cls, []);
+        byCls.get(f.cls).push(f);
+      }
+      const classes = [...byCls.keys()].sort(
+        (a, b) => (layer.name === 'highway' ? roadWidth(a, z) - roadWidth(b, z) : a - b));
+      for (const cls of classes) {
+        ctx.beginPath();
+        for (const f of byCls.get(cls)) tracePath(f, x0, y1, false);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = (layer.name === 'highway'
+          ? roadWidth(cls, z) : 1.6) / cam.scale;
+        ctx.strokeStyle = layer.name === 'highway'
+          ? ROAD_COLOR[cls % ROAD_COLOR.length]
+          : ['#3d7fa8','#356f96','#2e5f80'][cls % 3];
+        ctx.stroke();
+      }
+    }
+  }
+  ctx.restore();
+
+  drawMarkers(w, h);
+  drawHighlight(w, h);
+  drawBrush();
+  drawLabels(w, h);
+  updateFooter();
+}
+
+function tracePath(f, close) {
+  // Callers cull against the visible rect first, so no per-feature bounds test
+  // is needed here.
+  const p = f.pts;
+  const n = p.length / 2;
+  ctx.moveTo(p[0], p[1]);
+  for (let i = 1; i < n; i++) ctx.lineTo(p[i * 2], p[i * 2 + 1]);
+  if (close !== false && f.closed) ctx.closePath();
+}
+
+function drawMarkers(w, h) {
+  doc.pois.forEach((p, i) => {
+    if (p.deleted) return;
+    const sx = (doc.nxForLon(p.lon) - cam.cx) * cam.scale + w / 2;
+    const sy = (doc.nyForLat(p.lat) - cam.cy) * cam.scale + h / 2;
+    if (sx < -20 || sy < -20 || sx > w + 20 || sy > h + 20) return;
+    const on = i === selectedPoi;
+    ctx.beginPath();
+    ctx.arc(sx, sy, on ? 8 : 6, 0, Math.PI * 2);
+    ctx.fillStyle = p.kind === 'tourism' ? '#ffc542'
+                  : p.kind === 'place' ? '#00c9db' : '#93a1b5';
+    ctx.globalAlpha = p.deleted ? 0.3 : 1;
+    ctx.fill();
+    ctx.globalAlpha = 1;
+    if (on) {
+      ctx.strokeStyle = '#0a1018'; ctx.lineWidth = 2; ctx.stroke();
+    }
+  });
+}
+
+function drawHighlight(w, h) {
+  const drawOne = (layer, f, color, dash) => {
+    const pts = f.pts;
+    const n = pts.length / 2;
+    ctx.beginPath();
+    for (let i = 0; i < n; i++) {
+      const [sx, sy] = toScreen(pts[i * 2], pts[i * 2 + 1]);
+      i === 0 ? ctx.moveTo(sx, sy) : ctx.lineTo(sx, sy);
+    }
+    if (f.closed) ctx.closePath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = dash ? 1.5 : 2.5;
+    if (dash) ctx.setLineDash([4, 3]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  };
+  if (hover && hover !== selection) drawOne(hover.layer, hover.feature, '#7c8aa0', true);
+  if (selection) drawOne(selection.layer, selection.feature, '#00c9db', false);
+}
+
+function drawBrush() {
+  if (!brush) return;
+  const a = toScreen(brush.x0, brush.y0);
+  const b = toScreen(brush.x1, brush.y1);
+  ctx.fillStyle = 'rgba(255,90,90,.12)';
+  ctx.fillRect(a[0], a[1], b[0] - a[0], b[1] - a[1]);
+  ctx.strokeStyle = '#ff5a5a';
+  ctx.lineWidth = 1.5;
+  ctx.setLineDash([5, 3]);
+  ctx.strokeRect(a[0], a[1], b[0] - a[0], b[1] - a[1]);
+  ctx.setLineDash([]);
+}
+
+let labelCache = [];
+function collectLabels(w, h) {
+  const z = zoomOf();
+  labelCache = [];
+  if (z < 12) return;
+  const budget = z >= 15 ? 60 : 26;
+  const halfW = w / 2 / cam.scale, halfH = h / 2 / cam.scale;
+  const inView = (x, y) =>
+    Math.abs(x - cam.cx) < halfW * 1.05 && Math.abs(y - cam.cy) < halfH * 1.05;
+
+  doc.pois.forEach((p, i) => {
+    if (p.deleted || !p.label) return;
+    if (labelCache.length >= budget) return;
+    const x = doc.nxForLon(p.lon), y = doc.nyForLat(p.lat);
+    if (!inView(x, y)) return;
+    labelCache.push({ x, y, text: p.label,
+      color: p.kind === 'place' ? '#00c9db' : '#d6dee8',
+      size: p.kind === 'place' ? 12 : 10.5, weight: p.kind === 'place' ? 600 : 500 });
+  });
+
+  const roads = doc.layerNamed('highway');
+  if (roads) {
+    for (const f of roads.features) {
+      if (labelCache.length >= budget) break;
+      if (f.deleted || !f.labelled || !f.label) continue;
+      const mid = Math.floor(f.pointCount / 2);
+      const x = f.pts[mid * 2], y = f.pts[mid * 2 + 1];
+      if (!inView(x, y)) continue;
+      labelCache.push({ x, y, text: f.label, color: '#d6dee8', size: 10, weight: 500 });
+    }
+  }
+}
+
+function drawLabels(w, h) {
+  collectLabels(w, h);
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'bottom';
+  for (const l of labelCache) {
+    const [sx, sy] = toScreen(l.x, l.y);
+    ctx.font = `${l.weight} ${l.size}px -apple-system, "Segoe UI", Roboto, sans-serif`;
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = 'rgba(10,16,24,.85)';
+    ctx.strokeText(l.text, sx, sy - 3);
+    ctx.fillStyle = l.color;
+    ctx.fillText(l.text, sx, sy - 3);
+  }
+}
+
+function updateFooter() {
+  $('fZoom').textContent = doc ? zoomOf().toFixed(2) : '—';
+  if (!doc) return;
+  $('fFeat').textContent = doc.liveFeatureCount.toLocaleString();
+  const del = doc.deletedFeatureCount;
+  $('fDel').textContent = del.toLocaleString();
+  const add = doc.pois.filter(p => p.added && !p.deleted).length;
+  $('fAdd').textContent = String(add);
+  $('btnUndo').disabled = del === 0 && add === 0;
+  $('btnSaveBlob').disabled = false;
+  $('btnSaveEdits').disabled = false;
+}
+
+// ── panels ───────────────────────────────────────────────────────────
+function renderLayers() {
+  const el = $('layers');
+  if (!doc) { el.innerHTML = '<div class="empty">Open a <code>.stmp</code> map blob to begin.</div>'; return; }
+  el.innerHTML = '';
+  for (const layer of doc.layers) {
+    const live = layer.features.filter(f => !f.deleted).length;
+    const gone = layer.features.length - live;
+    const row = document.createElement('div');
+    row.className = 'layer-row';
+    const sw = document.createElement('span');
+    sw.className = 'swatch';
+    sw.style.background = LAYER_FILL[layer.name] || '#3c5064';
+    const nm = document.createElement('span');
+    nm.className = 'nm';
+    nm.textContent = layer.name;
+    const ct = document.createElement('span');
+    ct.className = 'ct';
+    ct.textContent = gone ? `${live.toLocaleString()} −${gone.toLocaleString()}` : live.toLocaleString();
+    const eye = document.createElement('span');
+    eye.className = 'chip' + (layer.visible ? '' : ' off');
+    eye.textContent = layer.visible ? 'eye' : 'off';
+    eye.title = 'Show / hide on canvas';
+    eye.onclick = (e) => { e.stopPropagation(); layer.visible = !layer.visible; renderLayers(); draw(); };
+    const ex = document.createElement('span');
+    ex.className = 'chip ex' + (layer.excluded ? '' : ' off');
+    ex.textContent = layer.excluded ? 'dropped' : 'x';
+    ex.title = 'Drop this layer from the saved map';
+    ex.onclick = (e) => { e.stopPropagation(); layer.excluded = !layer.excluded; renderLayers(); draw(); };
+    row.append(sw, nm, ct, eye, ex);
+    row.onclick = () => {
+      if (layer.features.length) { selection = { layer, feature: layer.features[0] }; renderProps(); draw(); }
+    };
+    el.appendChild(row);
+  }
+  const b = doc.layerNamed('building');
+  $('bz').textContent = b && b.classMinZoom.length ? 'z' + b.classMinZoom[0] : 'n/a';
+}
+
+function renderProps() {
+  const el = $('props');
+  if (!selection) {
+    el.innerHTML = '<div class="empty">Nothing selected.<br>Click a feature on the map.</div>';
+    return;
+  }
+  const f = selection.feature;
+  const layer = selection.layer;
+  el.innerHTML = '';
+
+  const title = document.createElement('div');
+  title.style.cssText = 'font-weight:700;margin-bottom:6px;word-break:break-word';
+  title.textContent = f.label || (f.closed ? 'Area' : 'Line');
+  el.appendChild(title);
+
+  const kv = (k, v) => {
+    const row = document.createElement('div');
+    row.className = 'kv';
+    const a = document.createElement('span'); a.textContent = k;
+    const b = document.createElement('span'); b.textContent = v;
+    row.append(a, b);
+    el.appendChild(row);
+  };
+  kv('layer', layer.name);
+  kv('class', String(f.cls));
+  kv('kind', f.closed ? 'polygon' : 'polyline');
+  kv('points', String(f.pointCount));
+  if (f.closed) {
+    let area = 0;
+    const p = f.pts, n = f.pointCount;
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n;
+      area += p[i*2] * p[j*2+1] - p[j*2] * p[i*2+1];
+    }
+    // Roughly: world spans ~20 km wide, ~62 km tall.
+    const sqm = Math.abs(area / 2) * 20400 * 62400;
+    kv('area', sqm > 1e6 ? (sqm / 1e6).toFixed(2) + ' km²' : sqm.toFixed(0) + ' m²');
+  }
+  const lon = doc.lonForNx(f.cx), lat = doc.latForNy(f.cy);
+  kv('centre', `${lat.toFixed(5)}, ${lon.toFixed(5)}`);
+
+  const acts = document.createElement('div');
+  acts.style.cssText = 'display:flex;gap:6px;margin-top:10px;flex-wrap:wrap';
+  const del = document.createElement('button');
+  del.className = 'danger';
+  del.style.flex = '1';
+  del.textContent = f.deleted ? 'Restore' : 'Delete';
+  del.onclick = () => {
+    f.deleted = !f.deleted;
+    if (f.deleted && selection && selection.feature === f) selection = null;
+    buildGrid(); renderLayers(); renderProps(); draw();
+    toast(f.deleted ? 'Feature deleted — it will be gone from the saved map.'
+                    : 'Feature restored.');
+  };
+  const wrap = document.createElement('button');
+  wrap.textContent = 'Delete all around (1 km)';
+  wrap.title = 'Delete every feature within 1 km — useful for removing a whole municipality';
+  wrap.onclick = () => {
+    const r = 1000 / 20400;
+    let n = 0;
+    for (const l of doc.layers) n += doc.deleteInRect(l, f.cx - r * 2, f.cy - r, f.cx + r * 2, f.cy + r);
+    buildGrid(); renderLayers(); draw();
+    toast(`Deleted ${n.toLocaleString()} features within 1 km.`, true);
+  };
+  acts.append(del, wrap);
+  el.appendChild(acts);
+}
+
+function renderPois() {
+  const el = $('pois');
+  const q = $('poiSearch').value.trim().toLowerCase();
+  el.innerHTML = '';
+  if (!doc) { el.innerHTML = '<div class="empty">—</div>'; return; }
+  const rows = doc.pois
+    .map((p, i) => ({ p, i }))
+    .filter(({ p }) => !q || (p.label || '').toLowerCase().includes(q) || p.kind.includes(q));
+  if (!rows.length) { el.innerHTML = '<div class="empty">No matches.</div>'; return; }
+
+  for (const { p, i } of rows.slice(0, 500)) {
+    const row = document.createElement('div');
+    row.className = 'poi-row' + (i === selectedPoi ? ' sel' : '') + (p.deleted ? ' gone' : '');
+    const k = document.createElement('span'); k.className = 'k'; k.textContent = p.kind;
+    const n = document.createElement('span'); n.className = 'n'; n.textContent = p.label || '(unnamed)';
+    const x = document.createElement('span'); x.className = 'x'; x.textContent = '✕';
+    x.onclick = (e) => {
+      e.stopPropagation();
+      p.deleted = !p.deleted;
+      renderPois(); draw();
+    };
+    row.append(k, n, x);
+    row.onclick = () => {
+      selectedPoi = i;
+      const sx = (doc.nxForLon(p.lon) - cam.cx) * cam.scale + cv.clientWidth / 2;
+      const sy = (doc.nyForLat(p.lat) - cam.cy) * cam.scale + cv.clientHeight / 2;
+      if (sx < 0 || sy < 0 || sx > cv.clientWidth || sy > cv.clientHeight) {
+        cam.cx = doc.nxForLon(p.lon);
+        cam.cy = doc.nyForLat(p.lat);
+        clampCam();
+      }
+      renderPois(); draw();
+    };
+    el.appendChild(row);
+  }
+  if (rows.length > 500) {
+    const more = document.createElement('div');
+    more.className = 'empty';
+    more.textContent = `…and ${rows.length - 500} more. Use the search box.`;
+    el.appendChild(more);
+  }
+}
+
+// ── add place ────────────────────────────────────────────────────────
+let pendingPin = null;
+function promptAddPlace(sx, sy) {
+  const [wx, wy] = toWorld(sx, sy);
+  pendingPin = { wx, wy };
+  const lon = doc.lonForNx(wx), lat = doc.latForNy(wy);
+  const name = prompt('Name for this place:', '');
+  if (name === null) { pendingPin = null; return; }
+  const kind = prompt("Category (place / tourism / historic / amenity / shop / leisure / food):", 'place');
+  if (kind === null) { pendingPin = null; return; }
+  doc.addPoi({ kind: kind.trim() || 'place', label: name.trim(), lon, lat });
+  renderPois(); draw();
+  toast(`Added "${name}" at ${lat.toFixed(5)}, ${lon.toFixed(5)}.`);
+}
+
+// ── io ───────────────────────────────────────────────────────────────
+function download(data, name, type) {
+  const blob = new Blob([data], { type: type || 'application/octet-stream' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+function loadBlob(buf, name) {
+  try {
+    doc = parse(buf);
+  } catch (e) {
+    toast('Could not read that file: ' + e.message, true);
+    return;
+  }
+  fileName = name.replace(/\.stmp$/i, '');
+  selection = null; selectedPoi = -1; hover = null; brush = null;
+  buildGrid(); fitView();
+  $('docName').textContent = `${fileName}.stmp · ${doc.liveFeatureCount.toLocaleString()} features`;
+  $('docName').style.color = '';
+  renderLayers(); renderProps(); renderPois(); draw();
+  toast('Loaded ' + name);
+}
+
+$('btnOpen').onclick = () => $('file').click();
+$('file').onchange = (e) => {
+  const f = e.target.files[0];
+  if (f) f.arrayBuffer().then(b => loadBlob(b, f.name));
+  e.target.value = '';
+};
+$('btnOpenEdits').onclick = () => $('fileEdits').click();
+$('fileEdits').onchange = (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  f.text().then(txt => applyEdits(JSON.parse(txt)));
+  e.target.value = '';
+};
+
+$('btnSaveBlob').onclick = () => {
+  if (!doc) return;
+  const blob = doc.encode();
+  download(blob, `${fileName || 'map'}.stmp`);
+  toast(`Saved ${(blob.byteLength / 1e6).toFixed(2)} MB. Copy it over frontend/assets/map/ilocos_sur.stmp`);
+};
+$('btnSaveEdits').onclick = () => {
+  if (!doc) return;
+  const json = JSON.stringify(doc.toEdits(), null, 2);
+  download(json, 'edits.json', 'application/json');
+  toast('Saved edits.json — rebuild with: python tools/build_map.py map --edits tools/map_editor/edits.json');
+};
+$('btnUndo').onclick = () => {
+  if (!doc) return;
+  doc.undeleteAll();
+  buildGrid(); renderLayers(); renderProps(); draw();
+  toast('Restored everything.');
+};
+
+function applyEdits(edits) {
+  if (!doc) { toast('Open a .stmp first, then load edits.json.', true); return; }
+  if (edits.format !== 'smartour-map-edits') {
+    toast('Not a Smartour edits file.', true); return;
+  }
+  for (const name of edits.excludedLayers || []) {
+    const l = doc.layerNamed(name);
+    if (l) l.excluded = true;
+  }
+  let n = 0;
+  for (const [name, ids] of Object.entries(edits.removedFeatures || {})) {
+    const l = doc.layerNamed(name);
+    if (!l) continue;
+    for (const id of ids) if (l.features[id]) { l.features[id].deleted = true; n++; }
+  }
+  for (const id of edits.removedPois || []) if (doc.pois[id]) doc.pois[id].deleted = true;
+  for (const p of edits.addedPois || []) doc.addPoi(p);
+  buildGrid(); renderLayers(); renderProps(); renderPois(); draw();
+  toast(`Applied edits: ${n.toLocaleString()} features removed, ${(edits.addedPois||[]).length} places added.`);
+}
+
+// drag & drop
+const stage = $('stage');
+['dragenter','dragover'].forEach(t => stage.addEventListener(t, (e) => {
+  e.preventDefault(); $('drop').classList.add('on');
+}));
+['dragleave','drop'].forEach(t => stage.addEventListener(t, (e) => {
+  e.preventDefault(); if (t === 'dragleave' && e.target !== stage) return;
+  $('drop').classList.remove('on');
+}));
+stage.addEventListener('drop', (e) => {
+  e.preventDefault();
+  const f = e.dataTransfer.files[0];
+  if (!f) return;
+  if (f.name.endsWith('.stmp')) f.arrayBuffer().then(b => loadBlob(b, f.name));
+  else if (f.name.endsWith('.json')) f.text().then(t => applyEdits(JSON.parse(t)));
+});
+
+// ── canvas interaction ───────────────────────────────────────────────
+cv.addEventListener('wheel', (e) => {
+  if (!doc) return;
+  e.preventDefault();
+  const r = cv.getBoundingClientRect();
+  zoomAt(e.clientX - r.left, e.clientY - r.top, e.deltaY < 0 ? 1.18 : 1 / 1.18);
+  draw();
+}, { passive: false });
+
+cv.addEventListener('pointerdown', (e) => {
+  if (!doc) return;
+  cv.setPointerCapture(e.pointerId);
+  const r = cv.getBoundingClientRect();
+  const sx = e.clientX - r.left, sy = e.clientY - r.top;
+  const [wx, wy] = toWorld(sx, sy);
+
+  if (tool === 'box') { drag = { mode: 'box', x0: wx, y0: wy }; brush = { x0: wx, y0: wy, x1: wx, y1: wy }; draw(); return; }
+  if (tool === 'pin') { promptAddPlace(sx, sy); return; }
+  drag = { mode: 'pan', sx, sy, cx: cam.cx, cy: cam.cy };
+});
+
+cv.addEventListener('pointermove', (e) => {
+  if (!doc) return;
+  const r = cv.getBoundingClientRect();
+  const sx = e.clientX - r.left, sy = e.clientY - r.top;
+  const [wx, wy] = toWorld(sx, sy);
+  $('fCoord').textContent = `${doc.latForNy(wy).toFixed(5)}, ${doc.lonForNx(wx).toFixed(5)}`;
+
+  if (drag && drag.mode === 'pan') {
+    cam.cx = drag.cx - (sx - drag.sx) / cam.scale;
+    cam.cy = drag.cy - (sy - drag.sy) / cam.scale;
+    clampCam(); draw();
+    return;
+  }
+  if (drag && drag.mode === 'box') {
+    brush.x1 = wx; brush.y1 = wy; draw();
+    return;
+  }
+  if (tool === 'pan') {
+    const hit = pick(sx, sy);
+    const key = hit && selection &&
+      hit.feature === selection.feature && hit.layer === selection.layer;
+    if (hit !== hover && !key) { hover = hit; draw(); }
+  }
+});
+
+cv.addEventListener('pointerup', (e) => {
+  if (!doc || !drag) { drag = null; return; }
+  const r = cv.getBoundingClientRect();
+  const sx = e.clientX - r.left, sy = e.clientY - r.top;
+
+  if (drag.mode === 'box') {
+    const x0 = Math.min(drag.x0, brush.x1), x1 = Math.max(drag.x0, brush.x1);
+    const y0 = Math.min(drag.y0, brush.y1), y1 = Math.max(drag.y0, brush.y1);
+    if ((x1 - x0) * cam.scale > 4) {
+      const areas = confirm('Delete areas/polygons only?\n\nOK = polygons only\nCancel = everything inside the box');
+      let n = 0;
+      for (const l of doc.layers) {
+        if (!l.visible) continue;
+        n += doc.deleteInRect(l, x0, y0, x1, y1, areas ? { areasOnly: true } : {});
+      }
+      buildGrid(); renderLayers(); draw();
+      toast(`Deleted ${n.toLocaleString()} features. Undo with "Restore all".`, true);
+    }
+    brush = null;
+  } else {
+    const hit = pick(sx, sy);
+    selection = hit;
+    renderProps();
+    draw();
+  }
+  drag = null;
+});
+
+cv.addEventListener('pointerleave', () => { $('fCoord').textContent = '—'; });
+cv.addEventListener('dblclick', (e) => {
+  if (!doc || tool !== 'pan') return;
+  const r = cv.getBoundingClientRect();
+  zoomAt(e.clientX - r.left, e.clientY - r.top, 2);
+  draw();
+});
+
+// ── toolbar ──────────────────────────────────────────────────────────
+function setTool(t) {
+  tool = t;
+  $('tPan').classList.toggle('toggled', t === 'pan');
+  $('tBox').classList.toggle('toggled', t === 'box');
+  $('tPin').classList.toggle('toggled', t === 'pin');
+  cv.className = t === 'box' ? 'tool-box' : t === 'pin' ? 'tool-pin' : '';
+  $('hint').innerHTML = t === 'box'
+    ? 'Drag a box over an area or town to delete everything inside. OK = polygons only, Cancel = all.'
+    : t === 'pin'
+    ? 'Click anywhere on the map to add a new place.'
+    : 'Drag to pan &middot; scroll to zoom &middot; click a feature to inspect and delete &middot; double-click to zoom in';
+}
+$('tPan').onclick = () => setTool('pan');
+$('tBox').onclick = () => setTool('box');
+$('tPin').onclick = () => setTool('pin');
+$('zIn').onclick = () => { zoomAt(cv.clientWidth/2, cv.clientHeight/2, 1.8); draw(); };
+$('zOut').onclick = () => { zoomAt(cv.clientWidth/2, cv.clientHeight/2, 1/1.8); draw(); };
+$('zFit').onclick = () => { fitView(); draw(); };
+$('poiSearch').oninput = renderPois;
+
+window.addEventListener('resize', () => { resize(); draw(); });
+window.addEventListener('keydown', (e) => {
+  if (!doc || e.target.tagName === 'INPUT') return;
+  if ((e.key === 'Delete' || e.key === 'Backspace') && selection) {
+    selection.feature.deleted = !selection.feature.deleted;
+    if (selection.feature.deleted) selection = null;
+    buildGrid(); renderLayers(); renderProps(); draw();
+  }
+  if (e.key === 'Escape') { selection = null; brush = null; renderProps(); draw(); }
+});
+
+resize();
+setTool('pan');
+renderLayers(); renderPois(); draw();
+</script>
+</body>
+</html>

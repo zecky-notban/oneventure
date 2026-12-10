@@ -1,0 +1,2401 @@
+trip_index,vehicle_name,distance_km,fuel_used_l,rated_efficiency,engine_displacement_cc,model_year,vehicle_type,fuel_type,transmission
+0,Honda Click 125i,3.26,0.0609,53.0,125,2021,motorcycle,gasoline,automatic
+1,Honda Click 125i,50.82,0.9649,53.0,125,2021,motorcycle,gasoline,automatic
+2,Honda Click 125i,40.21,0.7893,53.0,125,2021,motorcycle,gasoline,automatic
+3,Honda Click 125i,3.69,0.0726,53.0,125,2021,motorcycle,gasoline,automatic
+4,Honda Click 125i,68.74,1.2865,53.0,125,2021,motorcycle,gasoline,automatic
+5,Honda Click 125i,157.55,3.0028,53.0,125,2021,motorcycle,gasoline,automatic
+6,Honda Click 125i,16.89,0.3014,53.0,125,2021,motorcycle,gasoline,automatic
+7,Honda Click 125i,18.19,0.3469,53.0,125,2021,motorcycle,gasoline,automatic
+8,Honda Click 125i,6.47,0.1284,53.0,125,2021,motorcycle,gasoline,automatic
+9,Honda Click 125i,40.34,0.7343,53.0,125,2021,motorcycle,gasoline,automatic
+10,Honda Click 125i,14.33,0.2953,53.0,125,2021,motorcycle,gasoline,automatic
+11,Honda Click 125i,18.81,0.3744,53.0,125,2021,motorcycle,gasoline,automatic
+12,Honda Click 125i,16.51,0.317,53.0,125,2021,motorcycle,gasoline,automatic
+13,Honda Click 125i,63.35,1.1374,53.0,125,2021,motorcycle,gasoline,automatic
+14,Honda Click 125i,107.67,2.2837,53.0,125,2021,motorcycle,gasoline,automatic
+15,Honda Click 125i,11.64,0.2119,53.0,125,2021,motorcycle,gasoline,automatic
+16,Honda Click 125i,84.19,1.7277,53.0,125,2021,motorcycle,gasoline,automatic
+17,Honda Click 125i,96.65,2.0188,53.0,125,2021,motorcycle,gasoline,automatic
+18,Honda Click 125i,13.79,0.2603,53.0,125,2021,motorcycle,gasoline,automatic
+19,Honda Click 125i,52.14,0.9555,53.0,125,2021,motorcycle,gasoline,automatic
+20,Honda Click 125i,77.58,1.5777,53.0,125,2021,motorcycle,gasoline,automatic
+21,Honda Click 125i,147.06,2.6844,53.0,125,2021,motorcycle,gasoline,automatic
+22,Honda Click 125i,4.94,0.0944,53.0,125,2021,motorcycle,gasoline,automatic
+23,Honda Click 125i,6.27,0.123,53.0,125,2021,motorcycle,gasoline,automatic
+24,Honda Click 125i,84.83,1.5857,53.0,125,2021,motorcycle,gasoline,automatic
+25,Honda Click 125i,18.13,0.3421,53.0,125,2021,motorcycle,gasoline,automatic
+26,Honda Click 125i,4.89,0.0997,53.0,125,2021,motorcycle,gasoline,automatic
+27,Honda Click 125i,173.85,3.3703,53.0,125,2021,motorcycle,gasoline,automatic
+28,Honda Click 125i,40.78,0.8083,53.0,125,2021,motorcycle,gasoline,automatic
+29,Honda Click 125i,76.15,1.5006,53.0,125,2021,motorcycle,gasoline,automatic
+30,Honda Click 125i,117.02,2.3611,53.0,125,2021,motorcycle,gasoline,automatic
+31,Honda Click 125i,3.73,0.0726,53.0,125,2021,motorcycle,gasoline,automatic
+32,Honda Click 125i,36.88,0.7477,53.0,125,2021,motorcycle,gasoline,automatic
+33,Honda Click 125i,15.34,0.3084,53.0,125,2021,motorcycle,gasoline,automatic
+34,Honda Click 125i,12.54,0.2321,53.0,125,2021,motorcycle,gasoline,automatic
+35,Honda Click 125i,43.68,0.7976,53.0,125,2021,motorcycle,gasoline,automatic
+36,Honda Click 125i,67.69,1.2275,53.0,125,2021,motorcycle,gasoline,automatic
+37,Honda Click 125i,48.53,0.9636,53.0,125,2021,motorcycle,gasoline,automatic
+38,Honda Click 125i,132.89,2.7161,53.0,125,2021,motorcycle,gasoline,automatic
+39,Honda Click 125i,18.63,0.3804,53.0,125,2021,motorcycle,gasoline,automatic
+40,Honda TMX 125 Alpha,12.55,0.1854,62.5,125,2022,motorcycle,gasoline,manual
+41,Honda TMX 125 Alpha,117.99,1.7957,62.5,125,2022,motorcycle,gasoline,manual
+42,Honda TMX 125 Alpha,136.8,2.2895,62.5,125,2022,motorcycle,gasoline,manual
+43,Honda TMX 125 Alpha,40.24,0.6416,62.5,125,2022,motorcycle,gasoline,manual
+44,Honda TMX 125 Alpha,3.43,0.0591,62.5,125,2022,motorcycle,gasoline,manual
+45,Honda TMX 125 Alpha,9.88,0.1557,62.5,125,2022,motorcycle,gasoline,manual
+46,Honda TMX 125 Alpha,15.12,0.2225,62.5,125,2022,motorcycle,gasoline,manual
+47,Honda TMX 125 Alpha,50.43,0.8416,62.5,125,2022,motorcycle,gasoline,manual
+48,Honda TMX 125 Alpha,7.08,0.1007,62.5,125,2022,motorcycle,gasoline,manual
+49,Honda TMX 125 Alpha,67.52,1.1468,62.5,125,2022,motorcycle,gasoline,manual
+50,Honda TMX 125 Alpha,12.26,0.206,62.5,125,2022,motorcycle,gasoline,manual
+51,Honda TMX 125 Alpha,7.55,0.1208,62.5,125,2022,motorcycle,gasoline,manual
+52,Honda TMX 125 Alpha,23.12,0.367,62.5,125,2022,motorcycle,gasoline,manual
+53,Honda TMX 125 Alpha,51.89,0.8724,62.5,125,2022,motorcycle,gasoline,manual
+54,Honda TMX 125 Alpha,34.14,0.5134,62.5,125,2022,motorcycle,gasoline,manual
+55,Honda TMX 125 Alpha,78.3,1.3018,62.5,125,2022,motorcycle,gasoline,manual
+56,Honda TMX 125 Alpha,66.11,0.981,62.5,125,2022,motorcycle,gasoline,manual
+57,Honda TMX 125 Alpha,149.33,2.3673,62.5,125,2022,motorcycle,gasoline,manual
+58,Honda TMX 125 Alpha,12.09,0.1882,62.5,125,2022,motorcycle,gasoline,manual
+59,Honda TMX 125 Alpha,9.52,0.1642,62.5,125,2022,motorcycle,gasoline,manual
+60,Honda TMX 125 Alpha,99.61,1.6366,62.5,125,2022,motorcycle,gasoline,manual
+61,Honda TMX 125 Alpha,3.78,0.0624,62.5,125,2022,motorcycle,gasoline,manual
+62,Honda TMX 125 Alpha,8.01,0.1268,62.5,125,2022,motorcycle,gasoline,manual
+63,Honda TMX 125 Alpha,133.01,2.2108,62.5,125,2022,motorcycle,gasoline,manual
+64,Honda TMX 125 Alpha,83.2,1.397,62.5,125,2022,motorcycle,gasoline,manual
+65,Honda TMX 125 Alpha,68.61,1.0901,62.5,125,2022,motorcycle,gasoline,manual
+66,Honda TMX 125 Alpha,66.58,1.0288,62.5,125,2022,motorcycle,gasoline,manual
+67,Honda TMX 125 Alpha,52.2,0.8435,62.5,125,2022,motorcycle,gasoline,manual
+68,Honda TMX 125 Alpha,69.0,1.0626,62.5,125,2022,motorcycle,gasoline,manual
+69,Honda TMX 125 Alpha,104.57,1.7367,62.5,125,2022,motorcycle,gasoline,manual
+70,Honda TMX 125 Alpha,93.38,1.5279,62.5,125,2022,motorcycle,gasoline,manual
+71,Honda TMX 125 Alpha,55.38,0.9514,62.5,125,2022,motorcycle,gasoline,manual
+72,Honda TMX 125 Alpha,87.56,1.3116,62.5,125,2022,motorcycle,gasoline,manual
+73,Honda TMX 125 Alpha,79.63,1.2347,62.5,125,2022,motorcycle,gasoline,manual
+74,Honda TMX 125 Alpha,56.9,0.9475,62.5,125,2022,motorcycle,gasoline,manual
+75,Honda TMX 125 Alpha,12.09,0.2047,62.5,125,2022,motorcycle,gasoline,manual
+76,Honda TMX 125 Alpha,6.6,0.0956,62.5,125,2022,motorcycle,gasoline,manual
+77,Honda TMX 125 Alpha,66.54,1.0287,62.5,125,2022,motorcycle,gasoline,manual
+78,Honda TMX 125 Alpha,18.98,0.2975,62.5,125,2022,motorcycle,gasoline,manual
+79,Honda TMX 125 Alpha,128.51,2.0386,62.5,125,2022,motorcycle,gasoline,manual
+80,Honda Dio 110,15.16,0.2821,58.3,110,2023,motorcycle,gasoline,automatic
+81,Honda Dio 110,40.36,0.6656,58.3,110,2023,motorcycle,gasoline,automatic
+82,Honda Dio 110,77.99,1.3831,58.3,110,2023,motorcycle,gasoline,automatic
+83,Honda Dio 110,82.71,1.3963,58.3,110,2023,motorcycle,gasoline,automatic
+84,Honda Dio 110,36.8,0.6131,58.3,110,2023,motorcycle,gasoline,automatic
+85,Honda Dio 110,66.41,1.0817,58.3,110,2023,motorcycle,gasoline,automatic
+86,Honda Dio 110,20.15,0.3569,58.3,110,2023,motorcycle,gasoline,automatic
+87,Honda Dio 110,103.25,1.8603,58.3,110,2023,motorcycle,gasoline,automatic
+88,Honda Dio 110,12.08,0.2051,58.3,110,2023,motorcycle,gasoline,automatic
+89,Honda Dio 110,195.35,3.4781,58.3,110,2023,motorcycle,gasoline,automatic
+90,Honda Dio 110,6.41,0.1133,58.3,110,2023,motorcycle,gasoline,automatic
+91,Honda Dio 110,9.6,0.1564,58.3,110,2023,motorcycle,gasoline,automatic
+92,Honda Dio 110,29.22,0.4943,58.3,110,2023,motorcycle,gasoline,automatic
+93,Honda Dio 110,6.51,0.1133,58.3,110,2023,motorcycle,gasoline,automatic
+94,Honda Dio 110,27.16,0.4724,58.3,110,2023,motorcycle,gasoline,automatic
+95,Honda Dio 110,103.11,1.7378,58.3,110,2023,motorcycle,gasoline,automatic
+96,Honda Dio 110,15.22,0.2439,58.3,110,2023,motorcycle,gasoline,automatic
+97,Honda Dio 110,101.68,1.8234,58.3,110,2023,motorcycle,gasoline,automatic
+98,Honda Dio 110,137.53,2.47,58.3,110,2023,motorcycle,gasoline,automatic
+99,Honda Dio 110,12.55,0.1991,58.3,110,2023,motorcycle,gasoline,automatic
+100,Honda Dio 110,75.64,1.3708,58.3,110,2023,motorcycle,gasoline,automatic
+101,Honda Dio 110,66.58,1.2285,58.3,110,2023,motorcycle,gasoline,automatic
+102,Honda Dio 110,105.16,1.734,58.3,110,2023,motorcycle,gasoline,automatic
+103,Honda Dio 110,21.37,0.3742,58.3,110,2023,motorcycle,gasoline,automatic
+104,Honda Dio 110,101.47,1.7138,58.3,110,2023,motorcycle,gasoline,automatic
+105,Honda Dio 110,18.53,0.3097,58.3,110,2023,motorcycle,gasoline,automatic
+106,Honda Dio 110,30.95,0.506,58.3,110,2023,motorcycle,gasoline,automatic
+107,Honda Dio 110,76.16,1.4095,58.3,110,2023,motorcycle,gasoline,automatic
+108,Honda Dio 110,22.68,0.3892,58.3,110,2023,motorcycle,gasoline,automatic
+109,Honda Dio 110,68.12,1.2127,58.3,110,2023,motorcycle,gasoline,automatic
+110,Honda Dio 110,105.23,1.716,58.3,110,2023,motorcycle,gasoline,automatic
+111,Honda Dio 110,10.25,0.1661,58.3,110,2023,motorcycle,gasoline,automatic
+112,Honda Dio 110,27.0,0.4871,58.3,110,2023,motorcycle,gasoline,automatic
+113,Honda Dio 110,18.19,0.3387,58.3,110,2023,motorcycle,gasoline,automatic
+114,Honda Dio 110,66.54,1.1789,58.3,110,2023,motorcycle,gasoline,automatic
+115,Honda Dio 110,67.04,1.1322,58.3,110,2023,motorcycle,gasoline,automatic
+116,Honda Dio 110,63.27,1.1714,58.3,110,2023,motorcycle,gasoline,automatic
+117,Honda Dio 110,32.05,0.5737,58.3,110,2023,motorcycle,gasoline,automatic
+118,Honda Dio 110,76.27,1.3253,58.3,110,2023,motorcycle,gasoline,automatic
+119,Honda Dio 110,61.91,1.1616,58.3,110,2023,motorcycle,gasoline,automatic
+120,Honda Beat 110,50.83,0.9757,50.0,110,2024,motorcycle,gasoline,automatic
+121,Honda Beat 110,67.2,1.3693,50.0,110,2024,motorcycle,gasoline,automatic
+122,Honda Beat 110,66.41,1.3147,50.0,110,2024,motorcycle,gasoline,automatic
+123,Honda Beat 110,236.98,4.291,50.0,110,2024,motorcycle,gasoline,automatic
+124,Honda Beat 110,20.84,0.4556,50.0,110,2024,motorcycle,gasoline,automatic
+125,Honda Beat 110,3.26,0.0672,50.0,110,2024,motorcycle,gasoline,automatic
+126,Honda Beat 110,105.02,2.1565,50.0,110,2024,motorcycle,gasoline,automatic
+127,Honda Beat 110,78.42,1.6533,50.0,110,2024,motorcycle,gasoline,automatic
+128,Honda Beat 110,66.81,1.414,50.0,110,2024,motorcycle,gasoline,automatic
+129,Honda Beat 110,66.41,1.4461,50.0,110,2024,motorcycle,gasoline,automatic
+130,Honda Beat 110,66.62,1.4954,50.0,110,2024,motorcycle,gasoline,automatic
+131,Honda Beat 110,15.28,0.3043,50.0,110,2024,motorcycle,gasoline,automatic
+132,Honda Beat 110,15.3,0.3396,50.0,110,2024,motorcycle,gasoline,automatic
+133,Honda Beat 110,15.22,0.2826,50.0,110,2024,motorcycle,gasoline,automatic
+134,Honda Beat 110,12.09,0.2331,50.0,110,2024,motorcycle,gasoline,automatic
+135,Honda Beat 110,6.27,0.1225,50.0,110,2024,motorcycle,gasoline,automatic
+136,Honda Beat 110,47.82,0.9332,50.0,110,2024,motorcycle,gasoline,automatic
+137,Honda Beat 110,66.51,1.3458,50.0,110,2024,motorcycle,gasoline,automatic
+138,Honda Beat 110,42.15,0.8404,50.0,110,2024,motorcycle,gasoline,automatic
+139,Honda Beat 110,50.43,0.9578,50.0,110,2024,motorcycle,gasoline,automatic
+140,Honda Beat 110,30.2,0.5974,50.0,110,2024,motorcycle,gasoline,automatic
+141,Honda Beat 110,9.76,0.1798,50.0,110,2024,motorcycle,gasoline,automatic
+142,Honda Beat 110,58.67,1.2041,50.0,110,2024,motorcycle,gasoline,automatic
+143,Honda Beat 110,79.03,1.6619,50.0,110,2024,motorcycle,gasoline,automatic
+144,Honda Beat 110,58.87,1.236,50.0,110,2024,motorcycle,gasoline,automatic
+145,Honda Beat 110,45.02,0.8809,50.0,110,2024,motorcycle,gasoline,automatic
+146,Honda Beat 110,28.02,0.5666,50.0,110,2024,motorcycle,gasoline,automatic
+147,Honda Beat 110,120.08,2.5522,50.0,110,2024,motorcycle,gasoline,automatic
+148,Honda Beat 110,16.16,0.3199,50.0,110,2024,motorcycle,gasoline,automatic
+149,Honda Beat 110,12.85,0.2502,50.0,110,2024,motorcycle,gasoline,automatic
+150,Honda Beat 110,16.91,0.3208,50.0,110,2024,motorcycle,gasoline,automatic
+151,Honda Beat 110,99.61,2.0476,50.0,110,2024,motorcycle,gasoline,automatic
+152,Honda Beat 110,132.81,2.6229,50.0,110,2024,motorcycle,gasoline,automatic
+153,Honda Beat 110,104.68,2.114,50.0,110,2024,motorcycle,gasoline,automatic
+154,Honda Beat 110,99.61,1.8621,50.0,110,2024,motorcycle,gasoline,automatic
+155,Honda Beat 110,42.74,0.8815,50.0,110,2024,motorcycle,gasoline,automatic
+156,Honda Beat 110,192.16,3.8504,50.0,110,2024,motorcycle,gasoline,automatic
+157,Honda Beat 110,68.68,1.3843,50.0,110,2024,motorcycle,gasoline,automatic
+158,Honda Beat 110,96.34,1.9432,50.0,110,2024,motorcycle,gasoline,automatic
+159,Honda Beat 110,28.24,0.5525,50.0,110,2024,motorcycle,gasoline,automatic
+160,Honda XRM 125,80.48,1.8381,45.0,125,2021,motorcycle,gasoline,manual
+161,Honda XRM 125,7.37,0.1501,45.0,125,2021,motorcycle,gasoline,manual
+162,Honda XRM 125,76.12,1.6562,45.0,125,2021,motorcycle,gasoline,manual
+163,Honda XRM 125,101.08,2.4029,45.0,125,2021,motorcycle,gasoline,manual
+164,Honda XRM 125,58.48,1.1895,45.0,125,2021,motorcycle,gasoline,manual
+165,Honda XRM 125,7.84,0.1613,45.0,125,2021,motorcycle,gasoline,manual
+166,Honda XRM 125,24.17,0.5011,45.0,125,2021,motorcycle,gasoline,manual
+167,Honda XRM 125,15.26,0.3449,45.0,125,2021,motorcycle,gasoline,manual
+168,Honda XRM 125,122.6,2.6444,45.0,125,2021,motorcycle,gasoline,manual
+169,Honda XRM 125,7.41,0.1612,45.0,125,2021,motorcycle,gasoline,manual
+170,Honda XRM 125,70.47,1.5535,45.0,125,2021,motorcycle,gasoline,manual
+171,Honda XRM 125,13.79,0.2993,45.0,125,2021,motorcycle,gasoline,manual
+172,Honda XRM 125,50.8,1.1359,45.0,125,2021,motorcycle,gasoline,manual
+173,Honda XRM 125,50.43,1.0545,45.0,125,2021,motorcycle,gasoline,manual
+174,Honda XRM 125,85.0,1.8936,45.0,125,2021,motorcycle,gasoline,manual
+175,Honda XRM 125,25.47,0.5952,45.0,125,2021,motorcycle,gasoline,manual
+176,Honda XRM 125,50.43,1.0514,45.0,125,2021,motorcycle,gasoline,manual
+177,Honda XRM 125,6.21,0.1353,45.0,125,2021,motorcycle,gasoline,manual
+178,Honda XRM 125,80.41,1.6704,45.0,125,2021,motorcycle,gasoline,manual
+179,Honda XRM 125,13.83,0.2978,45.0,125,2021,motorcycle,gasoline,manual
+180,Honda XRM 125,6.6,0.1363,45.0,125,2021,motorcycle,gasoline,manual
+181,Honda XRM 125,162.97,3.5961,45.0,125,2021,motorcycle,gasoline,manual
+182,Honda XRM 125,100.2,2.1376,45.0,125,2021,motorcycle,gasoline,manual
+183,Honda XRM 125,81.71,1.7395,45.0,125,2021,motorcycle,gasoline,manual
+184,Honda XRM 125,30.2,0.6352,45.0,125,2021,motorcycle,gasoline,manual
+185,Honda XRM 125,132.81,2.876,45.0,125,2021,motorcycle,gasoline,manual
+186,Honda XRM 125,105.69,2.4642,45.0,125,2021,motorcycle,gasoline,manual
+187,Honda XRM 125,7.53,0.1738,45.0,125,2021,motorcycle,gasoline,manual
+188,Honda XRM 125,85.59,2.0019,45.0,125,2021,motorcycle,gasoline,manual
+189,Honda XRM 125,38.66,0.8554,45.0,125,2021,motorcycle,gasoline,manual
+190,Honda XRM 125,18.37,0.4078,45.0,125,2021,motorcycle,gasoline,manual
+191,Honda XRM 125,15.24,0.3141,45.0,125,2021,motorcycle,gasoline,manual
+192,Honda XRM 125,62.85,1.2976,45.0,125,2021,motorcycle,gasoline,manual
+193,Honda XRM 125,8.21,0.1772,45.0,125,2021,motorcycle,gasoline,manual
+194,Honda XRM 125,43.76,0.9947,45.0,125,2021,motorcycle,gasoline,manual
+195,Honda XRM 125,103.06,2.2293,45.0,125,2021,motorcycle,gasoline,manual
+196,Honda XRM 125,23.6,0.5061,45.0,125,2021,motorcycle,gasoline,manual
+197,Honda XRM 125,10.0,0.2281,45.0,125,2021,motorcycle,gasoline,manual
+198,Honda XRM 125,101.83,2.1655,45.0,125,2021,motorcycle,gasoline,manual
+199,Honda XRM 125,69.48,1.5209,45.0,125,2021,motorcycle,gasoline,manual
+200,Yamaha Mio i125,19.9,0.4226,48.0,125,2022,motorcycle,gasoline,automatic
+201,Yamaha Mio i125,66.45,1.4638,48.0,125,2022,motorcycle,gasoline,automatic
+202,Yamaha Mio i125,93.49,1.9598,48.0,125,2022,motorcycle,gasoline,automatic
+203,Yamaha Mio i125,11.86,0.2381,48.0,125,2022,motorcycle,gasoline,automatic
+204,Yamaha Mio i125,3.26,0.067,48.0,125,2022,motorcycle,gasoline,automatic
+205,Yamaha Mio i125,13.95,0.2754,48.0,125,2022,motorcycle,gasoline,automatic
+206,Yamaha Mio i125,175.48,3.5232,48.0,125,2022,motorcycle,gasoline,automatic
+207,Yamaha Mio i125,36.26,0.7803,48.0,125,2022,motorcycle,gasoline,automatic
+208,Yamaha Mio i125,40.21,0.7642,48.0,125,2022,motorcycle,gasoline,automatic
+209,Yamaha Mio i125,109.69,2.4148,48.0,125,2022,motorcycle,gasoline,automatic
+210,Yamaha Mio i125,4.94,0.1022,48.0,125,2022,motorcycle,gasoline,automatic
+211,Yamaha Mio i125,13.7,0.2813,48.0,125,2022,motorcycle,gasoline,automatic
+212,Yamaha Mio i125,68.25,1.3797,48.0,125,2022,motorcycle,gasoline,automatic
+213,Yamaha Mio i125,9.52,0.2138,48.0,125,2022,motorcycle,gasoline,automatic
+214,Yamaha Mio i125,71.65,1.5444,48.0,125,2022,motorcycle,gasoline,automatic
+215,Yamaha Mio i125,85.0,1.8505,48.0,125,2022,motorcycle,gasoline,automatic
+216,Yamaha Mio i125,99.81,2.1292,48.0,125,2022,motorcycle,gasoline,automatic
+217,Yamaha Mio i125,101.63,2.0668,48.0,125,2022,motorcycle,gasoline,automatic
+218,Yamaha Mio i125,99.0,2.0277,48.0,125,2022,motorcycle,gasoline,automatic
+219,Yamaha Mio i125,3.61,0.0767,48.0,125,2022,motorcycle,gasoline,automatic
+220,Yamaha Mio i125,4.45,0.0987,48.0,125,2022,motorcycle,gasoline,automatic
+221,Yamaha Mio i125,51.9,1.135,48.0,125,2022,motorcycle,gasoline,automatic
+222,Yamaha Mio i125,67.79,1.4225,48.0,125,2022,motorcycle,gasoline,automatic
+223,Yamaha Mio i125,12.08,0.2591,48.0,125,2022,motorcycle,gasoline,automatic
+224,Yamaha Mio i125,79.05,1.7872,48.0,125,2022,motorcycle,gasoline,automatic
+225,Yamaha Mio i125,66.41,1.4549,48.0,125,2022,motorcycle,gasoline,automatic
+226,Yamaha Mio i125,5.08,0.1066,48.0,125,2022,motorcycle,gasoline,automatic
+227,Yamaha Mio i125,9.88,0.2123,48.0,125,2022,motorcycle,gasoline,automatic
+228,Yamaha Mio i125,43.18,0.9716,48.0,125,2022,motorcycle,gasoline,automatic
+229,Yamaha Mio i125,109.96,2.5394,48.0,125,2022,motorcycle,gasoline,automatic
+230,Yamaha Mio i125,99.62,2.1926,48.0,125,2022,motorcycle,gasoline,automatic
+231,Yamaha Mio i125,59.13,1.2758,48.0,125,2022,motorcycle,gasoline,automatic
+232,Yamaha Mio i125,12.1,0.2681,48.0,125,2022,motorcycle,gasoline,automatic
+233,Yamaha Mio i125,42.02,0.8221,48.0,125,2022,motorcycle,gasoline,automatic
+234,Yamaha Mio i125,111.3,2.2827,48.0,125,2022,motorcycle,gasoline,automatic
+235,Yamaha Mio i125,43.41,0.8556,48.0,125,2022,motorcycle,gasoline,automatic
+236,Yamaha Mio i125,233.3,4.8089,48.0,125,2022,motorcycle,gasoline,automatic
+237,Yamaha Mio i125,66.72,1.3583,48.0,125,2022,motorcycle,gasoline,automatic
+238,Yamaha Mio i125,18.45,0.4111,48.0,125,2022,motorcycle,gasoline,automatic
+239,Yamaha Mio i125,87.34,1.7364,48.0,125,2022,motorcycle,gasoline,automatic
+240,Yamaha NMAX 155,14.29,0.3763,40.0,155,2023,motorcycle,gasoline,automatic
+241,Yamaha NMAX 155,10.09,0.2654,40.0,155,2023,motorcycle,gasoline,automatic
+242,Yamaha NMAX 155,100.56,2.6562,40.0,155,2023,motorcycle,gasoline,automatic
+243,Yamaha NMAX 155,85.09,2.073,40.0,155,2023,motorcycle,gasoline,automatic
+244,Yamaha NMAX 155,73.87,1.753,40.0,155,2023,motorcycle,gasoline,automatic
+245,Yamaha NMAX 155,50.43,1.2912,40.0,155,2023,motorcycle,gasoline,automatic
+246,Yamaha NMAX 155,155.7,3.9892,40.0,155,2023,motorcycle,gasoline,automatic
+247,Yamaha NMAX 155,50.43,1.3065,40.0,155,2023,motorcycle,gasoline,automatic
+248,Yamaha NMAX 155,7.83,0.2024,40.0,155,2023,motorcycle,gasoline,automatic
+249,Yamaha NMAX 155,100.71,2.5418,40.0,155,2023,motorcycle,gasoline,automatic
+250,Yamaha NMAX 155,16.91,0.4285,40.0,155,2023,motorcycle,gasoline,automatic
+251,Yamaha NMAX 155,92.92,2.3418,40.0,155,2023,motorcycle,gasoline,automatic
+252,Yamaha NMAX 155,6.23,0.1707,40.0,155,2023,motorcycle,gasoline,automatic
+253,Yamaha NMAX 155,22.65,0.5513,40.0,155,2023,motorcycle,gasoline,automatic
+254,Yamaha NMAX 155,39.6,0.9538,40.0,155,2023,motorcycle,gasoline,automatic
+255,Yamaha NMAX 155,15.12,0.3611,40.0,155,2023,motorcycle,gasoline,automatic
+256,Yamaha NMAX 155,78.87,1.9536,40.0,155,2023,motorcycle,gasoline,automatic
+257,Yamaha NMAX 155,84.0,2.1405,40.0,155,2023,motorcycle,gasoline,automatic
+258,Yamaha NMAX 155,118.89,3.1545,40.0,155,2023,motorcycle,gasoline,automatic
+259,Yamaha NMAX 155,68.21,1.6367,40.0,155,2023,motorcycle,gasoline,automatic
+260,Yamaha NMAX 155,9.42,0.2407,40.0,155,2023,motorcycle,gasoline,automatic
+261,Yamaha NMAX 155,31.03,0.7959,40.0,155,2023,motorcycle,gasoline,automatic
+262,Yamaha NMAX 155,8.11,0.2103,40.0,155,2023,motorcycle,gasoline,automatic
+263,Yamaha NMAX 155,68.29,1.8223,40.0,155,2023,motorcycle,gasoline,automatic
+264,Yamaha NMAX 155,31.93,0.7755,40.0,155,2023,motorcycle,gasoline,automatic
+265,Yamaha NMAX 155,18.13,0.4495,40.0,155,2023,motorcycle,gasoline,automatic
+266,Yamaha NMAX 155,40.24,1.0647,40.0,155,2023,motorcycle,gasoline,automatic
+267,Yamaha NMAX 155,3.43,0.0862,40.0,155,2023,motorcycle,gasoline,automatic
+268,Yamaha NMAX 155,6.27,0.1632,40.0,155,2023,motorcycle,gasoline,automatic
+269,Yamaha NMAX 155,67.03,1.7244,40.0,155,2023,motorcycle,gasoline,automatic
+270,Yamaha NMAX 155,166.9,4.461,40.0,155,2023,motorcycle,gasoline,automatic
+271,Yamaha NMAX 155,13.85,0.3449,40.0,155,2023,motorcycle,gasoline,automatic
+272,Yamaha NMAX 155,4.05,0.1076,40.0,155,2023,motorcycle,gasoline,automatic
+273,Yamaha NMAX 155,52.54,1.2739,40.0,155,2023,motorcycle,gasoline,automatic
+274,Yamaha NMAX 155,67.69,1.5922,40.0,155,2023,motorcycle,gasoline,automatic
+275,Yamaha NMAX 155,30.83,0.7543,40.0,155,2023,motorcycle,gasoline,automatic
+276,Yamaha NMAX 155,3.26,0.0796,40.0,155,2023,motorcycle,gasoline,automatic
+277,Yamaha NMAX 155,12.22,0.2889,40.0,155,2023,motorcycle,gasoline,automatic
+278,Yamaha NMAX 155,100.2,2.5964,40.0,155,2023,motorcycle,gasoline,automatic
+279,Yamaha NMAX 155,46.71,1.2615,40.0,155,2023,motorcycle,gasoline,automatic
+280,Yamaha Aerox 155,134.8,3.5811,38.0,155,2024,motorcycle,gasoline,automatic
+281,Yamaha Aerox 155,63.29,1.6705,38.0,155,2024,motorcycle,gasoline,automatic
+282,Yamaha Aerox 155,27.8,0.7624,38.0,155,2024,motorcycle,gasoline,automatic
+283,Yamaha Aerox 155,76.2,2.0781,38.0,155,2024,motorcycle,gasoline,automatic
+284,Yamaha Aerox 155,50.57,1.4271,38.0,155,2024,motorcycle,gasoline,automatic
+285,Yamaha Aerox 155,40.49,1.1076,38.0,155,2024,motorcycle,gasoline,automatic
+286,Yamaha Aerox 155,54.2,1.5333,38.0,155,2024,motorcycle,gasoline,automatic
+287,Yamaha Aerox 155,116.89,3.1937,38.0,155,2024,motorcycle,gasoline,automatic
+288,Yamaha Aerox 155,43.42,1.1658,38.0,155,2024,motorcycle,gasoline,automatic
+289,Yamaha Aerox 155,102.25,2.6472,38.0,155,2024,motorcycle,gasoline,automatic
+290,Yamaha Aerox 155,8.17,0.2026,38.0,155,2024,motorcycle,gasoline,automatic
+291,Yamaha Aerox 155,36.7,0.9101,38.0,155,2024,motorcycle,gasoline,automatic
+292,Yamaha Aerox 155,75.64,1.9412,38.0,155,2024,motorcycle,gasoline,automatic
+293,Yamaha Aerox 155,37.45,1.0257,38.0,155,2024,motorcycle,gasoline,automatic
+294,Yamaha Aerox 155,7.33,0.1966,38.0,155,2024,motorcycle,gasoline,automatic
+295,Yamaha Aerox 155,9.68,0.2585,38.0,155,2024,motorcycle,gasoline,automatic
+296,Yamaha Aerox 155,113.69,3.0098,38.0,155,2024,motorcycle,gasoline,automatic
+297,Yamaha Aerox 155,105.42,3.0335,38.0,155,2024,motorcycle,gasoline,automatic
+298,Yamaha Aerox 155,96.8,2.5471,38.0,155,2024,motorcycle,gasoline,automatic
+299,Yamaha Aerox 155,40.5,1.0338,38.0,155,2024,motorcycle,gasoline,automatic
+300,Yamaha Aerox 155,60.57,1.5652,38.0,155,2024,motorcycle,gasoline,automatic
+301,Yamaha Aerox 155,18.33,0.5191,38.0,155,2024,motorcycle,gasoline,automatic
+302,Yamaha Aerox 155,104.4,2.6315,38.0,155,2024,motorcycle,gasoline,automatic
+303,Yamaha Aerox 155,63.04,1.7346,38.0,155,2024,motorcycle,gasoline,automatic
+304,Yamaha Aerox 155,6.63,0.1726,38.0,155,2024,motorcycle,gasoline,automatic
+305,Yamaha Aerox 155,71.92,1.7882,38.0,155,2024,motorcycle,gasoline,automatic
+306,Yamaha Aerox 155,166.55,4.6116,38.0,155,2024,motorcycle,gasoline,automatic
+307,Yamaha Aerox 155,71.81,1.9245,38.0,155,2024,motorcycle,gasoline,automatic
+308,Yamaha Aerox 155,46.39,1.3228,38.0,155,2024,motorcycle,gasoline,automatic
+309,Yamaha Aerox 155,50.43,1.408,38.0,155,2024,motorcycle,gasoline,automatic
+310,Yamaha Aerox 155,10.04,0.2526,38.0,155,2024,motorcycle,gasoline,automatic
+311,Yamaha Aerox 155,133.02,3.3551,38.0,155,2024,motorcycle,gasoline,automatic
+312,Yamaha Aerox 155,87.18,2.4978,38.0,155,2024,motorcycle,gasoline,automatic
+313,Yamaha Aerox 155,6.27,0.1593,38.0,155,2024,motorcycle,gasoline,automatic
+314,Yamaha Aerox 155,95.69,2.3783,38.0,155,2024,motorcycle,gasoline,automatic
+315,Yamaha Aerox 155,18.13,0.4708,38.0,155,2024,motorcycle,gasoline,automatic
+316,Yamaha Aerox 155,99.62,2.8375,38.0,155,2024,motorcycle,gasoline,automatic
+317,Yamaha Aerox 155,39.54,1.057,38.0,155,2024,motorcycle,gasoline,automatic
+318,Yamaha Aerox 155,46.42,1.2472,38.0,155,2024,motorcycle,gasoline,automatic
+319,Yamaha Aerox 155,40.75,1.0886,38.0,155,2024,motorcycle,gasoline,automatic
+320,Suzuki Raider R150,88.86,2.0919,45.0,150,2021,motorcycle,gasoline,manual
+321,Suzuki Raider R150,50.47,1.151,45.0,150,2021,motorcycle,gasoline,manual
+322,Suzuki Raider R150,56.32,1.2707,45.0,150,2021,motorcycle,gasoline,manual
+323,Suzuki Raider R150,98.57,2.1159,45.0,150,2021,motorcycle,gasoline,manual
+324,Suzuki Raider R150,12.22,0.258,45.0,150,2021,motorcycle,gasoline,manual
+325,Suzuki Raider R150,22.77,0.5152,45.0,150,2021,motorcycle,gasoline,manual
+326,Suzuki Raider R150,18.45,0.3974,45.0,150,2021,motorcycle,gasoline,manual
+327,Suzuki Raider R150,9.88,0.2066,45.0,150,2021,motorcycle,gasoline,manual
+328,Suzuki Raider R150,50.47,1.1073,45.0,150,2021,motorcycle,gasoline,manual
+329,Suzuki Raider R150,40.23,0.8549,45.0,150,2021,motorcycle,gasoline,manual
+330,Suzuki Raider R150,72.67,1.468,45.0,150,2021,motorcycle,gasoline,manual
+331,Suzuki Raider R150,4.94,0.1165,45.0,150,2021,motorcycle,gasoline,manual
+332,Suzuki Raider R150,87.81,1.7186,45.0,150,2021,motorcycle,gasoline,manual
+333,Suzuki Raider R150,68.19,1.5449,45.0,150,2021,motorcycle,gasoline,manual
+334,Suzuki Raider R150,30.99,0.6941,45.0,150,2021,motorcycle,gasoline,manual
+335,Suzuki Raider R150,31.81,0.6877,45.0,150,2021,motorcycle,gasoline,manual
+336,Suzuki Raider R150,34.25,0.7745,45.0,150,2021,motorcycle,gasoline,manual
+337,Suzuki Raider R150,68.33,1.5721,45.0,150,2021,motorcycle,gasoline,manual
+338,Suzuki Raider R150,72.71,1.5443,45.0,150,2021,motorcycle,gasoline,manual
+339,Suzuki Raider R150,132.81,2.7739,45.0,150,2021,motorcycle,gasoline,manual
+340,Suzuki Raider R150,57.28,1.306,45.0,150,2021,motorcycle,gasoline,manual
+341,Suzuki Raider R150,12.08,0.2619,45.0,150,2021,motorcycle,gasoline,manual
+342,Suzuki Raider R150,23.27,0.5312,45.0,150,2021,motorcycle,gasoline,manual
+343,Suzuki Raider R150,80.69,1.7804,45.0,150,2021,motorcycle,gasoline,manual
+344,Suzuki Raider R150,101.54,2.2253,45.0,150,2021,motorcycle,gasoline,manual
+345,Suzuki Raider R150,66.41,1.4406,45.0,150,2021,motorcycle,gasoline,manual
+346,Suzuki Raider R150,12.08,0.2576,45.0,150,2021,motorcycle,gasoline,manual
+347,Suzuki Raider R150,109.01,2.2428,45.0,150,2021,motorcycle,gasoline,manual
+348,Suzuki Raider R150,3.26,0.0755,45.0,150,2021,motorcycle,gasoline,manual
+349,Suzuki Raider R150,80.98,1.7885,45.0,150,2021,motorcycle,gasoline,manual
+350,Suzuki Raider R150,52.2,1.0808,45.0,150,2021,motorcycle,gasoline,manual
+351,Suzuki Raider R150,99.69,2.2219,45.0,150,2021,motorcycle,gasoline,manual
+352,Suzuki Raider R150,15.1,0.3392,45.0,150,2021,motorcycle,gasoline,manual
+353,Suzuki Raider R150,85.48,1.9209,45.0,150,2021,motorcycle,gasoline,manual
+354,Suzuki Raider R150,142.72,3.0743,45.0,150,2021,motorcycle,gasoline,manual
+355,Suzuki Raider R150,23.95,0.4785,45.0,150,2021,motorcycle,gasoline,manual
+356,Suzuki Raider R150,76.2,1.6567,45.0,150,2021,motorcycle,gasoline,manual
+357,Suzuki Raider R150,61.18,1.2882,45.0,150,2021,motorcycle,gasoline,manual
+358,Suzuki Raider R150,27.24,0.5951,45.0,150,2021,motorcycle,gasoline,manual
+359,Suzuki Raider R150,184.35,3.8831,45.0,150,2021,motorcycle,gasoline,manual
+360,Suzuki Skydrive 125,3.43,0.0699,48.0,125,2022,motorcycle,gasoline,automatic
+361,Suzuki Skydrive 125,61.73,1.2475,48.0,125,2022,motorcycle,gasoline,automatic
+362,Suzuki Skydrive 125,40.63,0.89,48.0,125,2022,motorcycle,gasoline,automatic
+363,Suzuki Skydrive 125,66.41,1.4458,48.0,125,2022,motorcycle,gasoline,automatic
+364,Suzuki Skydrive 125,13.89,0.3021,48.0,125,2022,motorcycle,gasoline,automatic
+365,Suzuki Skydrive 125,21.81,0.4948,48.0,125,2022,motorcycle,gasoline,automatic
+366,Suzuki Skydrive 125,45.19,0.9553,48.0,125,2022,motorcycle,gasoline,automatic
+367,Suzuki Skydrive 125,9.89,0.2002,48.0,125,2022,motorcycle,gasoline,automatic
+368,Suzuki Skydrive 125,5.02,0.1084,48.0,125,2022,motorcycle,gasoline,automatic
+369,Suzuki Skydrive 125,75.69,1.5621,48.0,125,2022,motorcycle,gasoline,automatic
+370,Suzuki Skydrive 125,100.85,2.2714,48.0,125,2022,motorcycle,gasoline,automatic
+371,Suzuki Skydrive 125,17.07,0.3659,48.0,125,2022,motorcycle,gasoline,automatic
+372,Suzuki Skydrive 125,24.45,0.5356,48.0,125,2022,motorcycle,gasoline,automatic
+373,Suzuki Skydrive 125,10.34,0.2182,48.0,125,2022,motorcycle,gasoline,automatic
+374,Suzuki Skydrive 125,8.07,0.165,48.0,125,2022,motorcycle,gasoline,automatic
+375,Suzuki Skydrive 125,72.67,1.63,48.0,125,2022,motorcycle,gasoline,automatic
+376,Suzuki Skydrive 125,6.46,0.1351,48.0,125,2022,motorcycle,gasoline,automatic
+377,Suzuki Skydrive 125,13.73,0.2869,48.0,125,2022,motorcycle,gasoline,automatic
+378,Suzuki Skydrive 125,50.43,1.0486,48.0,125,2022,motorcycle,gasoline,automatic
+379,Suzuki Skydrive 125,60.31,1.226,48.0,125,2022,motorcycle,gasoline,automatic
+380,Suzuki Skydrive 125,66.93,1.4451,48.0,125,2022,motorcycle,gasoline,automatic
+381,Suzuki Skydrive 125,50.88,1.1244,48.0,125,2022,motorcycle,gasoline,automatic
+382,Suzuki Skydrive 125,80.41,1.5784,48.0,125,2022,motorcycle,gasoline,automatic
+383,Suzuki Skydrive 125,113.32,2.5521,48.0,125,2022,motorcycle,gasoline,automatic
+384,Suzuki Skydrive 125,6.27,0.124,48.0,125,2022,motorcycle,gasoline,automatic
+385,Suzuki Skydrive 125,8.44,0.176,48.0,125,2022,motorcycle,gasoline,automatic
+386,Suzuki Skydrive 125,24.63,0.5129,48.0,125,2022,motorcycle,gasoline,automatic
+387,Suzuki Skydrive 125,66.67,1.4125,48.0,125,2022,motorcycle,gasoline,automatic
+388,Suzuki Skydrive 125,40.21,0.9556,48.0,125,2022,motorcycle,gasoline,automatic
+389,Suzuki Skydrive 125,135.86,3.1894,48.0,125,2022,motorcycle,gasoline,automatic
+390,Suzuki Skydrive 125,15.1,0.3094,48.0,125,2022,motorcycle,gasoline,automatic
+391,Suzuki Skydrive 125,81.42,1.735,48.0,125,2022,motorcycle,gasoline,automatic
+392,Suzuki Skydrive 125,104.47,2.1504,48.0,125,2022,motorcycle,gasoline,automatic
+393,Suzuki Skydrive 125,62.87,1.4038,48.0,125,2022,motorcycle,gasoline,automatic
+394,Suzuki Skydrive 125,5.26,0.1031,48.0,125,2022,motorcycle,gasoline,automatic
+395,Suzuki Skydrive 125,6.46,0.1341,48.0,125,2022,motorcycle,gasoline,automatic
+396,Suzuki Skydrive 125,42.07,0.8396,48.0,125,2022,motorcycle,gasoline,automatic
+397,Suzuki Skydrive 125,7.41,0.1463,48.0,125,2022,motorcycle,gasoline,automatic
+398,Suzuki Skydrive 125,106.43,2.2097,48.0,125,2022,motorcycle,gasoline,automatic
+399,Suzuki Skydrive 125,12.54,0.2675,48.0,125,2022,motorcycle,gasoline,automatic
+400,Rusi 125 underbone,17.51,0.395,45.0,125,2023,motorcycle,gasoline,manual
+401,Rusi 125 underbone,60.31,1.3073,45.0,125,2023,motorcycle,gasoline,manual
+402,Rusi 125 underbone,24.58,0.5333,45.0,125,2023,motorcycle,gasoline,manual
+403,Rusi 125 underbone,104.98,2.2338,45.0,125,2023,motorcycle,gasoline,manual
+404,Rusi 125 underbone,4.94,0.107,45.0,125,2023,motorcycle,gasoline,manual
+405,Rusi 125 underbone,66.56,1.4731,45.0,125,2023,motorcycle,gasoline,manual
+406,Rusi 125 underbone,5.88,0.1189,45.0,125,2023,motorcycle,gasoline,manual
+407,Rusi 125 underbone,4.94,0.1075,45.0,125,2023,motorcycle,gasoline,manual
+408,Rusi 125 underbone,54.02,1.2167,45.0,125,2023,motorcycle,gasoline,manual
+409,Rusi 125 underbone,27.7,0.6128,45.0,125,2023,motorcycle,gasoline,manual
+410,Rusi 125 underbone,31.02,0.6766,45.0,125,2023,motorcycle,gasoline,manual
+411,Rusi 125 underbone,3.65,0.0863,45.0,125,2023,motorcycle,gasoline,manual
+412,Rusi 125 underbone,10.81,0.2324,45.0,125,2023,motorcycle,gasoline,manual
+413,Rusi 125 underbone,127.28,2.6329,45.0,125,2023,motorcycle,gasoline,manual
+414,Rusi 125 underbone,68.42,1.5677,45.0,125,2023,motorcycle,gasoline,manual
+415,Rusi 125 underbone,12.79,0.2751,45.0,125,2023,motorcycle,gasoline,manual
+416,Rusi 125 underbone,12.68,0.2942,45.0,125,2023,motorcycle,gasoline,manual
+417,Rusi 125 underbone,75.65,1.6742,45.0,125,2023,motorcycle,gasoline,manual
+418,Rusi 125 underbone,66.41,1.5171,45.0,125,2023,motorcycle,gasoline,manual
+419,Rusi 125 underbone,5.42,0.1178,45.0,125,2023,motorcycle,gasoline,manual
+420,Rusi 125 underbone,30.2,0.6582,45.0,125,2023,motorcycle,gasoline,manual
+421,Rusi 125 underbone,14.44,0.2973,45.0,125,2023,motorcycle,gasoline,manual
+422,Rusi 125 underbone,32.0,0.7401,45.0,125,2023,motorcycle,gasoline,manual
+423,Rusi 125 underbone,6.14,0.1305,45.0,125,2023,motorcycle,gasoline,manual
+424,Rusi 125 underbone,30.25,0.6473,45.0,125,2023,motorcycle,gasoline,manual
+425,Rusi 125 underbone,62.68,1.3671,45.0,125,2023,motorcycle,gasoline,manual
+426,Rusi 125 underbone,63.39,1.3825,45.0,125,2023,motorcycle,gasoline,manual
+427,Rusi 125 underbone,90.89,1.8894,45.0,125,2023,motorcycle,gasoline,manual
+428,Rusi 125 underbone,138.9,2.9981,45.0,125,2023,motorcycle,gasoline,manual
+429,Rusi 125 underbone,40.63,0.9524,45.0,125,2023,motorcycle,gasoline,manual
+430,Rusi 125 underbone,53.55,1.1154,45.0,125,2023,motorcycle,gasoline,manual
+431,Rusi 125 underbone,40.79,0.8616,45.0,125,2023,motorcycle,gasoline,manual
+432,Rusi 125 underbone,107.16,2.1928,45.0,125,2023,motorcycle,gasoline,manual
+433,Rusi 125 underbone,9.88,0.2074,45.0,125,2023,motorcycle,gasoline,manual
+434,Rusi 125 underbone,6.6,0.1327,45.0,125,2023,motorcycle,gasoline,manual
+435,Rusi 125 underbone,30.35,0.6537,45.0,125,2023,motorcycle,gasoline,manual
+436,Rusi 125 underbone,11.67,0.2695,45.0,125,2023,motorcycle,gasoline,manual
+437,Rusi 125 underbone,42.16,0.9356,45.0,125,2023,motorcycle,gasoline,manual
+438,Rusi 125 underbone,7.78,0.1749,45.0,125,2023,motorcycle,gasoline,manual
+439,Rusi 125 underbone,19.31,0.433,45.0,125,2023,motorcycle,gasoline,manual
+440,Toyota Vios 1.3,18.53,1.3595,14.0,1300,2019,sedan,gasoline,automatic
+441,Toyota Vios 1.3,66.58,4.7179,14.0,1300,2019,sedan,gasoline,automatic
+442,Toyota Vios 1.3,12.31,0.8991,14.0,1300,2019,sedan,gasoline,automatic
+443,Toyota Vios 1.3,157.66,11.8167,14.0,1300,2019,sedan,gasoline,automatic
+444,Toyota Vios 1.3,12.91,0.9782,14.0,1300,2019,sedan,gasoline,automatic
+445,Toyota Vios 1.3,12.08,0.9164,14.0,1300,2019,sedan,gasoline,automatic
+446,Toyota Vios 1.3,40.21,3.2695,14.0,1300,2019,sedan,gasoline,automatic
+447,Toyota Vios 1.3,50.81,3.6529,14.0,1300,2019,sedan,gasoline,automatic
+448,Toyota Vios 1.3,101.12,8.2397,14.0,1300,2019,sedan,gasoline,automatic
+449,Toyota Vios 1.3,18.13,1.4887,14.0,1300,2019,sedan,gasoline,automatic
+450,Toyota Vios 1.3,6.19,0.467,14.0,1300,2019,sedan,gasoline,automatic
+451,Toyota Vios 1.3,12.08,0.8754,14.0,1300,2019,sedan,gasoline,automatic
+452,Toyota Vios 1.3,66.41,4.8981,14.0,1300,2019,sedan,gasoline,automatic
+453,Toyota Vios 1.3,61.26,4.6972,14.0,1300,2019,sedan,gasoline,automatic
+454,Toyota Vios 1.3,21.46,1.6729,14.0,1300,2019,sedan,gasoline,automatic
+455,Toyota Vios 1.3,107.31,9.0817,14.0,1300,2019,sedan,gasoline,automatic
+456,Toyota Vios 1.3,106.47,8.2804,14.0,1300,2019,sedan,gasoline,automatic
+457,Toyota Vios 1.3,93.46,7.0997,14.0,1300,2019,sedan,gasoline,automatic
+458,Toyota Vios 1.3,8.17,0.5844,14.0,1300,2019,sedan,gasoline,automatic
+459,Toyota Vios 1.3,15.13,1.1632,14.0,1300,2019,sedan,gasoline,automatic
+460,Toyota Vios 1.3,18.13,1.4555,14.0,1300,2019,sedan,gasoline,automatic
+461,Toyota Vios 1.3,135.78,10.0448,14.0,1300,2019,sedan,gasoline,automatic
+462,Toyota Vios 1.3,33.46,2.8362,14.0,1300,2019,sedan,gasoline,automatic
+463,Toyota Vios 1.3,87.73,6.4519,14.0,1300,2019,sedan,gasoline,automatic
+464,Toyota Vios 1.3,50.86,3.883,14.0,1300,2019,sedan,gasoline,automatic
+465,Toyota Vios 1.3,6.19,0.4862,14.0,1300,2019,sedan,gasoline,automatic
+466,Toyota Vios 1.3,8.33,0.615,14.0,1300,2019,sedan,gasoline,automatic
+467,Toyota Vios 1.3,106.56,8.8043,14.0,1300,2019,sedan,gasoline,automatic
+468,Toyota Vios 1.3,24.52,1.885,14.0,1300,2019,sedan,gasoline,automatic
+469,Toyota Vios 1.3,3.3,0.2357,14.0,1300,2019,sedan,gasoline,automatic
+470,Toyota Vios 1.3,100.62,7.9434,14.0,1300,2019,sedan,gasoline,automatic
+471,Toyota Vios 1.3,112.89,8.9112,14.0,1300,2019,sedan,gasoline,automatic
+472,Toyota Vios 1.3,6.48,0.4973,14.0,1300,2019,sedan,gasoline,automatic
+473,Toyota Vios 1.3,50.8,4.3768,14.0,1300,2019,sedan,gasoline,automatic
+474,Toyota Vios 1.3,66.41,5.4076,14.0,1300,2019,sedan,gasoline,automatic
+475,Toyota Vios 1.3,6.46,0.4974,14.0,1300,2019,sedan,gasoline,automatic
+476,Toyota Vios 1.3,102.33,7.6881,14.0,1300,2019,sedan,gasoline,automatic
+477,Toyota Vios 1.3,40.21,3.1321,14.0,1300,2019,sedan,gasoline,automatic
+478,Toyota Vios 1.3,18.39,1.3763,14.0,1300,2019,sedan,gasoline,automatic
+479,Toyota Vios 1.3,6.46,0.4728,14.0,1300,2019,sedan,gasoline,automatic
+480,Toyota Wigo 1.0,19.05,1.1634,16.6,1000,2020,sedan,gasoline,manual
+481,Toyota Wigo 1.0,85.17,5.5102,16.6,1000,2020,sedan,gasoline,manual
+482,Toyota Wigo 1.0,24.93,1.6052,16.6,1000,2020,sedan,gasoline,manual
+483,Toyota Wigo 1.0,74.69,4.7681,16.6,1000,2020,sedan,gasoline,manual
+484,Toyota Wigo 1.0,5.0,0.3002,16.6,1000,2020,sedan,gasoline,manual
+485,Toyota Wigo 1.0,20.15,1.2,16.6,1000,2020,sedan,gasoline,manual
+486,Toyota Wigo 1.0,178.98,10.5771,16.6,1000,2020,sedan,gasoline,manual
+487,Toyota Wigo 1.0,3.61,0.2229,16.6,1000,2020,sedan,gasoline,manual
+488,Toyota Wigo 1.0,12.59,0.8011,16.6,1000,2020,sedan,gasoline,manual
+489,Toyota Wigo 1.0,66.41,4.1793,16.6,1000,2020,sedan,gasoline,manual
+490,Toyota Wigo 1.0,134.3,8.1002,16.6,1000,2020,sedan,gasoline,manual
+491,Toyota Wigo 1.0,6.51,0.392,16.6,1000,2020,sedan,gasoline,manual
+492,Toyota Wigo 1.0,6.27,0.4045,16.6,1000,2020,sedan,gasoline,manual
+493,Toyota Wigo 1.0,19.06,1.1735,16.6,1000,2020,sedan,gasoline,manual
+494,Toyota Wigo 1.0,213.49,13.2364,16.6,1000,2020,sedan,gasoline,manual
+495,Toyota Wigo 1.0,12.6,0.7201,16.6,1000,2020,sedan,gasoline,manual
+496,Toyota Wigo 1.0,30.2,1.7877,16.6,1000,2020,sedan,gasoline,manual
+497,Toyota Wigo 1.0,40.36,2.4546,16.6,1000,2020,sedan,gasoline,manual
+498,Toyota Wigo 1.0,3.26,0.1953,16.6,1000,2020,sedan,gasoline,manual
+499,Toyota Wigo 1.0,58.48,3.7263,16.6,1000,2020,sedan,gasoline,manual
+500,Toyota Wigo 1.0,81.08,4.7499,16.6,1000,2020,sedan,gasoline,manual
+501,Toyota Wigo 1.0,56.81,3.3779,16.6,1000,2020,sedan,gasoline,manual
+502,Toyota Wigo 1.0,66.54,3.9171,16.6,1000,2020,sedan,gasoline,manual
+503,Toyota Wigo 1.0,105.75,6.6165,16.6,1000,2020,sedan,gasoline,manual
+504,Toyota Wigo 1.0,68.35,4.0791,16.6,1000,2020,sedan,gasoline,manual
+505,Toyota Wigo 1.0,5.02,0.2908,16.6,1000,2020,sedan,gasoline,manual
+506,Toyota Wigo 1.0,3.26,0.1998,16.6,1000,2020,sedan,gasoline,manual
+507,Toyota Wigo 1.0,13.95,0.8386,16.6,1000,2020,sedan,gasoline,manual
+508,Toyota Wigo 1.0,76.14,4.9808,16.6,1000,2020,sedan,gasoline,manual
+509,Toyota Wigo 1.0,100.93,6.2526,16.6,1000,2020,sedan,gasoline,manual
+510,Toyota Wigo 1.0,104.49,6.4112,16.6,1000,2020,sedan,gasoline,manual
+511,Toyota Wigo 1.0,72.67,4.5036,16.6,1000,2020,sedan,gasoline,manual
+512,Toyota Wigo 1.0,7.15,0.439,16.6,1000,2020,sedan,gasoline,manual
+513,Toyota Wigo 1.0,92.81,5.4519,16.6,1000,2020,sedan,gasoline,manual
+514,Toyota Wigo 1.0,101.54,6.3409,16.6,1000,2020,sedan,gasoline,manual
+515,Toyota Wigo 1.0,60.35,3.9501,16.6,1000,2020,sedan,gasoline,manual
+516,Toyota Wigo 1.0,10.73,0.6542,16.6,1000,2020,sedan,gasoline,manual
+517,Toyota Wigo 1.0,99.61,6.5728,16.6,1000,2020,sedan,gasoline,manual
+518,Toyota Wigo 1.0,82.69,4.8847,16.6,1000,2020,sedan,gasoline,manual
+519,Toyota Wigo 1.0,55.62,3.5208,16.6,1000,2020,sedan,gasoline,manual
+520,Toyota Corolla Altis 1.6,8.22,0.7882,12.0,1600,2021,sedan,gasoline,automatic
+521,Toyota Corolla Altis 1.6,66.54,6.0834,12.0,1600,2021,sedan,gasoline,automatic
+522,Toyota Corolla Altis 1.6,5.16,0.4942,12.0,1600,2021,sedan,gasoline,automatic
+523,Toyota Corolla Altis 1.6,29.14,2.7207,12.0,1600,2021,sedan,gasoline,automatic
+524,Toyota Corolla Altis 1.6,66.45,5.9211,12.0,1600,2021,sedan,gasoline,automatic
+525,Toyota Corolla Altis 1.6,156.86,15.327,12.0,1600,2021,sedan,gasoline,automatic
+526,Toyota Corolla Altis 1.6,93.03,9.0826,12.0,1600,2021,sedan,gasoline,automatic
+527,Toyota Corolla Altis 1.6,15.24,1.4214,12.0,1600,2021,sedan,gasoline,automatic
+528,Toyota Corolla Altis 1.6,40.1,3.7808,12.0,1600,2021,sedan,gasoline,automatic
+529,Toyota Corolla Altis 1.6,50.6,4.8517,12.0,1600,2021,sedan,gasoline,automatic
+530,Toyota Corolla Altis 1.6,101.53,9.733,12.0,1600,2021,sedan,gasoline,automatic
+531,Toyota Corolla Altis 1.6,46.4,4.3214,12.0,1600,2021,sedan,gasoline,automatic
+532,Toyota Corolla Altis 1.6,10.65,1.081,12.0,1600,2021,sedan,gasoline,automatic
+533,Toyota Corolla Altis 1.6,12.31,1.1522,12.0,1600,2021,sedan,gasoline,automatic
+534,Toyota Corolla Altis 1.6,61.06,5.9562,12.0,1600,2021,sedan,gasoline,automatic
+535,Toyota Corolla Altis 1.6,8.11,0.7527,12.0,1600,2021,sedan,gasoline,automatic
+536,Toyota Corolla Altis 1.6,42.0,3.7411,12.0,1600,2021,sedan,gasoline,automatic
+537,Toyota Corolla Altis 1.6,63.2,5.689,12.0,1600,2021,sedan,gasoline,automatic
+538,Toyota Corolla Altis 1.6,5.09,0.4898,12.0,1600,2021,sedan,gasoline,automatic
+539,Toyota Corolla Altis 1.6,22.43,2.2237,12.0,1600,2021,sedan,gasoline,automatic
+540,Toyota Corolla Altis 1.6,80.69,7.4007,12.0,1600,2021,sedan,gasoline,automatic
+541,Toyota Corolla Altis 1.6,40.34,3.7527,12.0,1600,2021,sedan,gasoline,automatic
+542,Toyota Corolla Altis 1.6,23.27,2.1646,12.0,1600,2021,sedan,gasoline,automatic
+543,Toyota Corolla Altis 1.6,30.45,2.9321,12.0,1600,2021,sedan,gasoline,automatic
+544,Toyota Corolla Altis 1.6,101.8,9.1448,12.0,1600,2021,sedan,gasoline,automatic
+545,Toyota Corolla Altis 1.6,96.83,8.6177,12.0,1600,2021,sedan,gasoline,automatic
+546,Toyota Corolla Altis 1.6,10.6,1.0195,12.0,1600,2021,sedan,gasoline,automatic
+547,Toyota Corolla Altis 1.6,12.08,1.1515,12.0,1600,2021,sedan,gasoline,automatic
+548,Toyota Corolla Altis 1.6,26.32,2.4904,12.0,1600,2021,sedan,gasoline,automatic
+549,Toyota Corolla Altis 1.6,40.37,3.7991,12.0,1600,2021,sedan,gasoline,automatic
+550,Toyota Corolla Altis 1.6,5.43,0.5341,12.0,1600,2021,sedan,gasoline,automatic
+551,Toyota Corolla Altis 1.6,53.89,5.423,12.0,1600,2021,sedan,gasoline,automatic
+552,Toyota Corolla Altis 1.6,56.79,5.2105,12.0,1600,2021,sedan,gasoline,automatic
+553,Toyota Corolla Altis 1.6,12.08,1.0667,12.0,1600,2021,sedan,gasoline,automatic
+554,Toyota Corolla Altis 1.6,15.1,1.4338,12.0,1600,2021,sedan,gasoline,automatic
+555,Toyota Corolla Altis 1.6,50.44,4.7831,12.0,1600,2021,sedan,gasoline,automatic
+556,Toyota Corolla Altis 1.6,27.39,2.4851,12.0,1600,2021,sedan,gasoline,automatic
+557,Toyota Corolla Altis 1.6,118.46,11.3852,12.0,1600,2021,sedan,gasoline,automatic
+558,Toyota Corolla Altis 1.6,42.0,4.1398,12.0,1600,2021,sedan,gasoline,automatic
+559,Toyota Corolla Altis 1.6,40.27,3.4084,12.0,1600,2021,sedan,gasoline,automatic
+560,Honda City 1.5,63.0,5.0388,14.5,1500,2022,sedan,gasoline,automatic
+561,Honda City 1.5,24.73,1.8139,14.5,1500,2022,sedan,gasoline,automatic
+562,Honda City 1.5,140.31,10.3126,14.5,1500,2022,sedan,gasoline,automatic
+563,Honda City 1.5,69.57,5.1802,14.5,1500,2022,sedan,gasoline,automatic
+564,Honda City 1.5,101.54,7.6622,14.5,1500,2022,sedan,gasoline,automatic
+565,Honda City 1.5,61.86,4.6676,14.5,1500,2022,sedan,gasoline,automatic
+566,Honda City 1.5,6.64,0.5234,14.5,1500,2022,sedan,gasoline,automatic
+567,Honda City 1.5,33.72,2.6558,14.5,1500,2022,sedan,gasoline,automatic
+568,Honda City 1.5,13.9,1.1108,14.5,1500,2022,sedan,gasoline,automatic
+569,Honda City 1.5,140.67,10.4508,14.5,1500,2022,sedan,gasoline,automatic
+570,Honda City 1.5,109.46,8.237,14.5,1500,2022,sedan,gasoline,automatic
+571,Honda City 1.5,96.86,7.3696,14.5,1500,2022,sedan,gasoline,automatic
+572,Honda City 1.5,63.24,4.4909,14.5,1500,2022,sedan,gasoline,automatic
+573,Honda City 1.5,9.42,0.7217,14.5,1500,2022,sedan,gasoline,automatic
+574,Honda City 1.5,18.88,1.3599,14.5,1500,2022,sedan,gasoline,automatic
+575,Honda City 1.5,72.77,5.4205,14.5,1500,2022,sedan,gasoline,automatic
+576,Honda City 1.5,134.21,10.335,14.5,1500,2022,sedan,gasoline,automatic
+577,Honda City 1.5,57.18,4.3951,14.5,1500,2022,sedan,gasoline,automatic
+578,Honda City 1.5,58.34,4.2777,14.5,1500,2022,sedan,gasoline,automatic
+579,Honda City 1.5,7.77,0.6136,14.5,1500,2022,sedan,gasoline,automatic
+580,Honda City 1.5,50.54,3.9066,14.5,1500,2022,sedan,gasoline,automatic
+581,Honda City 1.5,22.22,1.6777,14.5,1500,2022,sedan,gasoline,automatic
+582,Honda City 1.5,21.71,1.6687,14.5,1500,2022,sedan,gasoline,automatic
+583,Honda City 1.5,6.27,0.5095,14.5,1500,2022,sedan,gasoline,automatic
+584,Honda City 1.5,113.88,9.0412,14.5,1500,2022,sedan,gasoline,automatic
+585,Honda City 1.5,10.73,0.7961,14.5,1500,2022,sedan,gasoline,automatic
+586,Honda City 1.5,61.44,4.772,14.5,1500,2022,sedan,gasoline,automatic
+587,Honda City 1.5,77.66,6.0039,14.5,1500,2022,sedan,gasoline,automatic
+588,Honda City 1.5,18.13,1.4504,14.5,1500,2022,sedan,gasoline,automatic
+589,Honda City 1.5,107.04,8.3619,14.5,1500,2022,sedan,gasoline,automatic
+590,Honda City 1.5,116.93,9.6543,14.5,1500,2022,sedan,gasoline,automatic
+591,Honda City 1.5,70.18,5.2466,14.5,1500,2022,sedan,gasoline,automatic
+592,Honda City 1.5,5.15,0.3983,14.5,1500,2022,sedan,gasoline,automatic
+593,Honda City 1.5,60.63,4.63,14.5,1500,2022,sedan,gasoline,automatic
+594,Honda City 1.5,101.66,7.4273,14.5,1500,2022,sedan,gasoline,automatic
+595,Honda City 1.5,112.92,8.2773,14.5,1500,2022,sedan,gasoline,automatic
+596,Honda City 1.5,25.63,2.027,14.5,1500,2022,sedan,gasoline,automatic
+597,Honda City 1.5,13.04,0.9896,14.5,1500,2022,sedan,gasoline,automatic
+598,Honda City 1.5,18.65,1.4387,14.5,1500,2022,sedan,gasoline,automatic
+599,Honda City 1.5,56.7,4.0316,14.5,1500,2022,sedan,gasoline,automatic
+600,Honda Brio 1.2,137.46,9.9709,15.0,1200,2023,sedan,gasoline,manual
+601,Honda Brio 1.2,99.61,6.7974,15.0,1200,2023,sedan,gasoline,manual
+602,Honda Brio 1.2,84.02,6.0008,15.0,1200,2023,sedan,gasoline,manual
+603,Honda Brio 1.2,110.7,7.0893,15.0,1200,2023,sedan,gasoline,manual
+604,Honda Brio 1.2,6.27,0.4363,15.0,1200,2023,sedan,gasoline,manual
+605,Honda Brio 1.2,68.45,4.5561,15.0,1200,2023,sedan,gasoline,manual
+606,Honda Brio 1.2,102.13,7.7898,15.0,1200,2023,sedan,gasoline,manual
+607,Honda Brio 1.2,103.54,7.4194,15.0,1200,2023,sedan,gasoline,manual
+608,Honda Brio 1.2,84.5,5.7069,15.0,1200,2023,sedan,gasoline,manual
+609,Honda Brio 1.2,7.41,0.5385,15.0,1200,2023,sedan,gasoline,manual
+610,Honda Brio 1.2,20.85,1.5815,15.0,1200,2023,sedan,gasoline,manual
+611,Honda Brio 1.2,25.8,1.8018,15.0,1200,2023,sedan,gasoline,manual
+612,Honda Brio 1.2,66.54,4.4165,15.0,1200,2023,sedan,gasoline,manual
+613,Honda Brio 1.2,15.13,1.0007,15.0,1200,2023,sedan,gasoline,manual
+614,Honda Brio 1.2,55.15,3.9064,15.0,1200,2023,sedan,gasoline,manual
+615,Honda Brio 1.2,105.71,7.7116,15.0,1200,2023,sedan,gasoline,manual
+616,Honda Brio 1.2,60.36,4.1327,15.0,1200,2023,sedan,gasoline,manual
+617,Honda Brio 1.2,132.82,9.3512,15.0,1200,2023,sedan,gasoline,manual
+618,Honda Brio 1.2,50.43,3.4716,15.0,1200,2023,sedan,gasoline,manual
+619,Honda Brio 1.2,133.16,9.1551,15.0,1200,2023,sedan,gasoline,manual
+620,Honda Brio 1.2,57.21,4.1179,15.0,1200,2023,sedan,gasoline,manual
+621,Honda Brio 1.2,14.19,1.0319,15.0,1200,2023,sedan,gasoline,manual
+622,Honda Brio 1.2,66.51,4.6426,15.0,1200,2023,sedan,gasoline,manual
+623,Honda Brio 1.2,108.15,7.6366,15.0,1200,2023,sedan,gasoline,manual
+624,Honda Brio 1.2,16.13,1.1489,15.0,1200,2023,sedan,gasoline,manual
+625,Honda Brio 1.2,10.32,0.7294,15.0,1200,2023,sedan,gasoline,manual
+626,Honda Brio 1.2,50.48,3.8272,15.0,1200,2023,sedan,gasoline,manual
+627,Honda Brio 1.2,14.51,1.0541,15.0,1200,2023,sedan,gasoline,manual
+628,Honda Brio 1.2,100.85,6.9812,15.0,1200,2023,sedan,gasoline,manual
+629,Honda Brio 1.2,130.68,9.3676,15.0,1200,2023,sedan,gasoline,manual
+630,Honda Brio 1.2,6.24,0.435,15.0,1200,2023,sedan,gasoline,manual
+631,Honda Brio 1.2,60.54,4.1991,15.0,1200,2023,sedan,gasoline,manual
+632,Honda Brio 1.2,50.47,3.4165,15.0,1200,2023,sedan,gasoline,manual
+633,Honda Brio 1.2,52.14,3.5817,15.0,1200,2023,sedan,gasoline,manual
+634,Honda Brio 1.2,68.12,4.7501,15.0,1200,2023,sedan,gasoline,manual
+635,Honda Brio 1.2,145.41,10.7561,15.0,1200,2023,sedan,gasoline,manual
+636,Honda Brio 1.2,40.34,2.8385,15.0,1200,2023,sedan,gasoline,manual
+637,Honda Brio 1.2,46.48,3.2592,15.0,1200,2023,sedan,gasoline,manual
+638,Honda Brio 1.2,18.27,1.2417,15.0,1200,2023,sedan,gasoline,manual
+639,Honda Brio 1.2,10.35,0.7371,15.0,1200,2023,sedan,gasoline,manual
+640,Mitsubishi Mirage G4 1.2,104.9,9.4199,13.5,1200,2016,sedan,gasoline,automatic
+641,Mitsubishi Mirage G4 1.2,76.2,6.1374,13.5,1200,2016,sedan,gasoline,automatic
+642,Mitsubishi Mirage G4 1.2,52.24,4.3664,13.5,1200,2016,sedan,gasoline,automatic
+643,Mitsubishi Mirage G4 1.2,64.76,4.9357,13.5,1200,2016,sedan,gasoline,automatic
+644,Mitsubishi Mirage G4 1.2,133.27,11.5937,13.5,1200,2016,sedan,gasoline,automatic
+645,Mitsubishi Mirage G4 1.2,68.4,5.7706,13.5,1200,2016,sedan,gasoline,automatic
+646,Mitsubishi Mirage G4 1.2,79.9,7.2516,13.5,1200,2016,sedan,gasoline,automatic
+647,Mitsubishi Mirage G4 1.2,5.15,0.4103,13.5,1200,2016,sedan,gasoline,automatic
+648,Mitsubishi Mirage G4 1.2,6.35,0.5905,13.5,1200,2016,sedan,gasoline,automatic
+649,Mitsubishi Mirage G4 1.2,75.81,6.662,13.5,1200,2016,sedan,gasoline,automatic
+650,Mitsubishi Mirage G4 1.2,66.54,5.721,13.5,1200,2016,sedan,gasoline,automatic
+651,Mitsubishi Mirage G4 1.2,12.02,1.0671,13.5,1200,2016,sedan,gasoline,automatic
+652,Mitsubishi Mirage G4 1.2,6.32,0.5648,13.5,1200,2016,sedan,gasoline,automatic
+653,Mitsubishi Mirage G4 1.2,4.22,0.3687,13.5,1200,2016,sedan,gasoline,automatic
+654,Mitsubishi Mirage G4 1.2,19.05,1.6547,13.5,1200,2016,sedan,gasoline,automatic
+655,Mitsubishi Mirage G4 1.2,132.82,11.3826,13.5,1200,2016,sedan,gasoline,automatic
+656,Mitsubishi Mirage G4 1.2,3.26,0.2884,13.5,1200,2016,sedan,gasoline,automatic
+657,Mitsubishi Mirage G4 1.2,41.91,3.6618,13.5,1200,2016,sedan,gasoline,automatic
+658,Mitsubishi Mirage G4 1.2,5.08,0.4243,13.5,1200,2016,sedan,gasoline,automatic
+659,Mitsubishi Mirage G4 1.2,69.73,5.5468,13.5,1200,2016,sedan,gasoline,automatic
+660,Mitsubishi Mirage G4 1.2,71.42,6.4667,13.5,1200,2016,sedan,gasoline,automatic
+661,Mitsubishi Mirage G4 1.2,107.26,9.2164,13.5,1200,2016,sedan,gasoline,automatic
+662,Mitsubishi Mirage G4 1.2,66.34,5.724,13.5,1200,2016,sedan,gasoline,automatic
+663,Mitsubishi Mirage G4 1.2,138.63,11.5956,13.5,1200,2016,sedan,gasoline,automatic
+664,Mitsubishi Mirage G4 1.2,51.89,4.39,13.5,1200,2016,sedan,gasoline,automatic
+665,Mitsubishi Mirage G4 1.2,66.41,5.5241,13.5,1200,2016,sedan,gasoline,automatic
+666,Mitsubishi Mirage G4 1.2,134.12,10.976,13.5,1200,2016,sedan,gasoline,automatic
+667,Mitsubishi Mirage G4 1.2,66.41,5.6876,13.5,1200,2016,sedan,gasoline,automatic
+668,Mitsubishi Mirage G4 1.2,90.76,7.6473,13.5,1200,2016,sedan,gasoline,automatic
+669,Mitsubishi Mirage G4 1.2,54.02,4.2521,13.5,1200,2016,sedan,gasoline,automatic
+670,Mitsubishi Mirage G4 1.2,46.53,4.0389,13.5,1200,2016,sedan,gasoline,automatic
+671,Mitsubishi Mirage G4 1.2,107.21,9.2794,13.5,1200,2016,sedan,gasoline,automatic
+672,Mitsubishi Mirage G4 1.2,101.6,8.5055,13.5,1200,2016,sedan,gasoline,automatic
+673,Mitsubishi Mirage G4 1.2,47.56,4.2077,13.5,1200,2016,sedan,gasoline,automatic
+674,Mitsubishi Mirage G4 1.2,17.11,1.4522,13.5,1200,2016,sedan,gasoline,automatic
+675,Mitsubishi Mirage G4 1.2,101.6,7.5591,13.5,1200,2016,sedan,gasoline,automatic
+676,Mitsubishi Mirage G4 1.2,52.11,4.6322,13.5,1200,2016,sedan,gasoline,automatic
+677,Mitsubishi Mirage G4 1.2,3.45,0.3141,13.5,1200,2016,sedan,gasoline,automatic
+678,Mitsubishi Mirage G4 1.2,48.53,3.9092,13.5,1200,2016,sedan,gasoline,automatic
+679,Mitsubishi Mirage G4 1.2,101.34,9.4246,13.5,1200,2016,sedan,gasoline,automatic
+680,Nissan Almera 1.5,100.35,9.1755,13.0,1500,2017,sedan,gasoline,automatic
+681,Nissan Almera 1.5,28.27,2.3078,13.0,1500,2017,sedan,gasoline,automatic
+682,Nissan Almera 1.5,83.06,7.7171,13.0,1500,2017,sedan,gasoline,automatic
+683,Nissan Almera 1.5,59.95,4.9602,13.0,1500,2017,sedan,gasoline,automatic
+684,Nissan Almera 1.5,58.71,5.0218,13.0,1500,2017,sedan,gasoline,automatic
+685,Nissan Almera 1.5,92.51,8.5516,13.0,1500,2017,sedan,gasoline,automatic
+686,Nissan Almera 1.5,66.46,5.8429,13.0,1500,2017,sedan,gasoline,automatic
+687,Nissan Almera 1.5,217.21,19.3336,13.0,1500,2017,sedan,gasoline,automatic
+688,Nissan Almera 1.5,69.08,6.5167,13.0,1500,2017,sedan,gasoline,automatic
+689,Nissan Almera 1.5,10.72,0.9607,13.0,1500,2017,sedan,gasoline,automatic
+690,Nissan Almera 1.5,27.51,2.5459,13.0,1500,2017,sedan,gasoline,automatic
+691,Nissan Almera 1.5,12.08,1.061,13.0,1500,2017,sedan,gasoline,automatic
+692,Nissan Almera 1.5,6.35,0.5578,13.0,1500,2017,sedan,gasoline,automatic
+693,Nissan Almera 1.5,4.94,0.4565,13.0,1500,2017,sedan,gasoline,automatic
+694,Nissan Almera 1.5,225.91,20.4371,13.0,1500,2017,sedan,gasoline,automatic
+695,Nissan Almera 1.5,46.68,3.9057,13.0,1500,2017,sedan,gasoline,automatic
+696,Nissan Almera 1.5,66.64,5.9562,13.0,1500,2017,sedan,gasoline,automatic
+697,Nissan Almera 1.5,3.26,0.3034,13.0,1500,2017,sedan,gasoline,automatic
+698,Nissan Almera 1.5,50.8,4.7731,13.0,1500,2017,sedan,gasoline,automatic
+699,Nissan Almera 1.5,134.08,12.2519,13.0,1500,2017,sedan,gasoline,automatic
+700,Nissan Almera 1.5,46.39,4.1241,13.0,1500,2017,sedan,gasoline,automatic
+701,Nissan Almera 1.5,5.18,0.52,13.0,1500,2017,sedan,gasoline,automatic
+702,Nissan Almera 1.5,3.36,0.3265,13.0,1500,2017,sedan,gasoline,automatic
+703,Nissan Almera 1.5,55.07,4.6787,13.0,1500,2017,sedan,gasoline,automatic
+704,Nissan Almera 1.5,57.03,5.121,13.0,1500,2017,sedan,gasoline,automatic
+705,Nissan Almera 1.5,42.42,4.0205,13.0,1500,2017,sedan,gasoline,automatic
+706,Nissan Almera 1.5,46.4,4.2944,13.0,1500,2017,sedan,gasoline,automatic
+707,Nissan Almera 1.5,98.58,8.8728,13.0,1500,2017,sedan,gasoline,automatic
+708,Nissan Almera 1.5,56.7,5.4372,13.0,1500,2017,sedan,gasoline,automatic
+709,Nissan Almera 1.5,3.84,0.3121,13.0,1500,2017,sedan,gasoline,automatic
+710,Nissan Almera 1.5,21.8,1.9724,13.0,1500,2017,sedan,gasoline,automatic
+711,Nissan Almera 1.5,91.86,7.9463,13.0,1500,2017,sedan,gasoline,automatic
+712,Nissan Almera 1.5,8.17,0.7875,13.0,1500,2017,sedan,gasoline,automatic
+713,Nissan Almera 1.5,66.62,6.3095,13.0,1500,2017,sedan,gasoline,automatic
+714,Nissan Almera 1.5,98.02,9.2451,13.0,1500,2017,sedan,gasoline,automatic
+715,Nissan Almera 1.5,49.86,4.5396,13.0,1500,2017,sedan,gasoline,automatic
+716,Nissan Almera 1.5,6.27,0.5628,13.0,1500,2017,sedan,gasoline,automatic
+717,Nissan Almera 1.5,7.99,0.6863,13.0,1500,2017,sedan,gasoline,automatic
+718,Nissan Almera 1.5,115.7,10.1628,13.0,1500,2017,sedan,gasoline,automatic
+719,Nissan Almera 1.5,58.61,5.6324,13.0,1500,2017,sedan,gasoline,automatic
+720,Hyundai Accent 1.4,118.47,9.3249,13.0,1400,2018,sedan,gasoline,manual
+721,Hyundai Accent 1.4,17.21,1.3838,13.0,1400,2018,sedan,gasoline,manual
+722,Hyundai Accent 1.4,63.01,5.3995,13.0,1400,2018,sedan,gasoline,manual
+723,Hyundai Accent 1.4,113.6,9.8348,13.0,1400,2018,sedan,gasoline,manual
+724,Hyundai Accent 1.4,50.43,3.9864,13.0,1400,2018,sedan,gasoline,manual
+725,Hyundai Accent 1.4,6.27,0.5254,13.0,1400,2018,sedan,gasoline,manual
+726,Hyundai Accent 1.4,99.67,7.9773,13.0,1400,2018,sedan,gasoline,manual
+727,Hyundai Accent 1.4,116.89,9.2253,13.0,1400,2018,sedan,gasoline,manual
+728,Hyundai Accent 1.4,57.09,4.3171,13.0,1400,2018,sedan,gasoline,manual
+729,Hyundai Accent 1.4,28.92,2.3477,13.0,1400,2018,sedan,gasoline,manual
+730,Hyundai Accent 1.4,31.15,2.3371,13.0,1400,2018,sedan,gasoline,manual
+731,Hyundai Accent 1.4,60.99,5.1306,13.0,1400,2018,sedan,gasoline,manual
+732,Hyundai Accent 1.4,12.72,1.0328,13.0,1400,2018,sedan,gasoline,manual
+733,Hyundai Accent 1.4,30.2,2.5335,13.0,1400,2018,sedan,gasoline,manual
+734,Hyundai Accent 1.4,114.31,9.3051,13.0,1400,2018,sedan,gasoline,manual
+735,Hyundai Accent 1.4,32.0,2.6059,13.0,1400,2018,sedan,gasoline,manual
+736,Hyundai Accent 1.4,17.54,1.4995,13.0,1400,2018,sedan,gasoline,manual
+737,Hyundai Accent 1.4,22.83,1.8295,13.0,1400,2018,sedan,gasoline,manual
+738,Hyundai Accent 1.4,5.55,0.4619,13.0,1400,2018,sedan,gasoline,manual
+739,Hyundai Accent 1.4,16.71,1.3674,13.0,1400,2018,sedan,gasoline,manual
+740,Hyundai Accent 1.4,11.11,0.9446,13.0,1400,2018,sedan,gasoline,manual
+741,Hyundai Accent 1.4,100.2,8.5773,13.0,1400,2018,sedan,gasoline,manual
+742,Hyundai Accent 1.4,116.63,9.7227,13.0,1400,2018,sedan,gasoline,manual
+743,Hyundai Accent 1.4,24.9,1.848,13.0,1400,2018,sedan,gasoline,manual
+744,Hyundai Accent 1.4,7.41,0.6165,13.0,1400,2018,sedan,gasoline,manual
+745,Hyundai Accent 1.4,17.52,1.3391,13.0,1400,2018,sedan,gasoline,manual
+746,Hyundai Accent 1.4,67.69,5.4035,13.0,1400,2018,sedan,gasoline,manual
+747,Hyundai Accent 1.4,27.53,2.3451,13.0,1400,2018,sedan,gasoline,manual
+748,Hyundai Accent 1.4,71.32,6.0077,13.0,1400,2018,sedan,gasoline,manual
+749,Hyundai Accent 1.4,10.34,0.8301,13.0,1400,2018,sedan,gasoline,manual
+750,Hyundai Accent 1.4,3.26,0.281,13.0,1400,2018,sedan,gasoline,manual
+751,Hyundai Accent 1.4,46.63,3.6356,13.0,1400,2018,sedan,gasoline,manual
+752,Hyundai Accent 1.4,6.14,0.4913,13.0,1400,2018,sedan,gasoline,manual
+753,Hyundai Accent 1.4,7.78,0.5855,13.0,1400,2018,sedan,gasoline,manual
+754,Hyundai Accent 1.4,55.72,4.5964,13.0,1400,2018,sedan,gasoline,manual
+755,Hyundai Accent 1.4,24.52,2.046,13.0,1400,2018,sedan,gasoline,manual
+756,Hyundai Accent 1.4,66.41,4.9494,13.0,1400,2018,sedan,gasoline,manual
+757,Hyundai Accent 1.4,175.74,14.0032,13.0,1400,2018,sedan,gasoline,manual
+758,Hyundai Accent 1.4,78.66,6.2169,13.0,1400,2018,sedan,gasoline,manual
+759,Hyundai Accent 1.4,9.7,0.8056,13.0,1400,2018,sedan,gasoline,manual
+760,Kia Rio 1.4,15.13,1.3232,13.0,1400,2019,sedan,gasoline,automatic
+761,Kia Rio 1.4,75.92,6.1758,13.0,1400,2019,sedan,gasoline,automatic
+762,Kia Rio 1.4,13.81,1.1511,13.0,1400,2019,sedan,gasoline,automatic
+763,Kia Rio 1.4,9.88,0.8852,13.0,1400,2019,sedan,gasoline,automatic
+764,Kia Rio 1.4,137.01,10.9238,13.0,1400,2019,sedan,gasoline,automatic
+765,Kia Rio 1.4,147.2,12.4917,13.0,1400,2019,sedan,gasoline,automatic
+766,Kia Rio 1.4,104.77,8.325,13.0,1400,2019,sedan,gasoline,automatic
+767,Kia Rio 1.4,43.52,3.7989,13.0,1400,2019,sedan,gasoline,automatic
+768,Kia Rio 1.4,18.54,1.7137,13.0,1400,2019,sedan,gasoline,automatic
+769,Kia Rio 1.4,181.62,14.7534,13.0,1400,2019,sedan,gasoline,automatic
+770,Kia Rio 1.4,15.4,1.3991,13.0,1400,2019,sedan,gasoline,automatic
+771,Kia Rio 1.4,15.1,1.2419,13.0,1400,2019,sedan,gasoline,automatic
+772,Kia Rio 1.4,9.88,0.8096,13.0,1400,2019,sedan,gasoline,automatic
+773,Kia Rio 1.4,7.6,0.6417,13.0,1400,2019,sedan,gasoline,automatic
+774,Kia Rio 1.4,75.89,6.2918,13.0,1400,2019,sedan,gasoline,automatic
+775,Kia Rio 1.4,62.53,5.7346,13.0,1400,2019,sedan,gasoline,automatic
+776,Kia Rio 1.4,12.08,0.9777,13.0,1400,2019,sedan,gasoline,automatic
+777,Kia Rio 1.4,18.82,1.6312,13.0,1400,2019,sedan,gasoline,automatic
+778,Kia Rio 1.4,243.88,20.7273,13.0,1400,2019,sedan,gasoline,automatic
+779,Kia Rio 1.4,87.79,7.5812,13.0,1400,2019,sedan,gasoline,automatic
+780,Kia Rio 1.4,36.67,3.0057,13.0,1400,2019,sedan,gasoline,automatic
+781,Kia Rio 1.4,12.55,1.1666,13.0,1400,2019,sedan,gasoline,automatic
+782,Kia Rio 1.4,134.39,11.2069,13.0,1400,2019,sedan,gasoline,automatic
+783,Kia Rio 1.4,18.68,1.5459,13.0,1400,2019,sedan,gasoline,automatic
+784,Kia Rio 1.4,67.23,5.8571,13.0,1400,2019,sedan,gasoline,automatic
+785,Kia Rio 1.4,21.37,1.8207,13.0,1400,2019,sedan,gasoline,automatic
+786,Kia Rio 1.4,18.54,1.4307,13.0,1400,2019,sedan,gasoline,automatic
+787,Kia Rio 1.4,15.61,1.2656,13.0,1400,2019,sedan,gasoline,automatic
+788,Kia Rio 1.4,15.1,1.3504,13.0,1400,2019,sedan,gasoline,automatic
+789,Kia Rio 1.4,133.6,11.4964,13.0,1400,2019,sedan,gasoline,automatic
+790,Kia Rio 1.4,109.93,8.9183,13.0,1400,2019,sedan,gasoline,automatic
+791,Kia Rio 1.4,3.43,0.272,13.0,1400,2019,sedan,gasoline,automatic
+792,Kia Rio 1.4,106.92,8.9663,13.0,1400,2019,sedan,gasoline,automatic
+793,Kia Rio 1.4,104.83,9.3833,13.0,1400,2019,sedan,gasoline,automatic
+794,Kia Rio 1.4,24.17,2.0612,13.0,1400,2019,sedan,gasoline,automatic
+795,Kia Rio 1.4,5.17,0.4363,13.0,1400,2019,sedan,gasoline,automatic
+796,Kia Rio 1.4,44.03,3.5554,13.0,1400,2019,sedan,gasoline,automatic
+797,Kia Rio 1.4,70.1,5.9346,13.0,1400,2019,sedan,gasoline,automatic
+798,Kia Rio 1.4,10.13,0.8249,13.0,1400,2019,sedan,gasoline,automatic
+799,Kia Rio 1.4,25.46,2.0215,13.0,1400,2019,sedan,gasoline,automatic
+800,Suzuki Swift 1.2,13.1,1.1487,12.5,1200,2020,sedan,gasoline,automatic
+801,Suzuki Swift 1.2,50.67,4.4179,12.5,1200,2020,sedan,gasoline,automatic
+802,Suzuki Swift 1.2,75.81,6.3764,12.5,1200,2020,sedan,gasoline,automatic
+803,Suzuki Swift 1.2,124.85,10.4206,12.5,1200,2020,sedan,gasoline,automatic
+804,Suzuki Swift 1.2,60.5,5.2888,12.5,1200,2020,sedan,gasoline,automatic
+805,Suzuki Swift 1.2,3.26,0.2695,12.5,1200,2020,sedan,gasoline,automatic
+806,Suzuki Swift 1.2,66.83,6.172,12.5,1200,2020,sedan,gasoline,automatic
+807,Suzuki Swift 1.2,78.37,6.9778,12.5,1200,2020,sedan,gasoline,automatic
+808,Suzuki Swift 1.2,40.21,3.436,12.5,1200,2020,sedan,gasoline,automatic
+809,Suzuki Swift 1.2,63.46,5.3088,12.5,1200,2020,sedan,gasoline,automatic
+810,Suzuki Swift 1.2,9.88,0.9034,12.5,1200,2020,sedan,gasoline,automatic
+811,Suzuki Swift 1.2,7.6,0.6039,12.5,1200,2020,sedan,gasoline,automatic
+812,Suzuki Swift 1.2,18.49,1.6322,12.5,1200,2020,sedan,gasoline,automatic
+813,Suzuki Swift 1.2,96.74,8.7458,12.5,1200,2020,sedan,gasoline,automatic
+814,Suzuki Swift 1.2,13.95,1.2501,12.5,1200,2020,sedan,gasoline,automatic
+815,Suzuki Swift 1.2,120.29,10.9197,12.5,1200,2020,sedan,gasoline,automatic
+816,Suzuki Swift 1.2,66.41,6.1127,12.5,1200,2020,sedan,gasoline,automatic
+817,Suzuki Swift 1.2,3.92,0.3691,12.5,1200,2020,sedan,gasoline,automatic
+818,Suzuki Swift 1.2,132.81,11.2424,12.5,1200,2020,sedan,gasoline,automatic
+819,Suzuki Swift 1.2,21.54,1.9183,12.5,1200,2020,sedan,gasoline,automatic
+820,Suzuki Swift 1.2,57.18,4.9269,12.5,1200,2020,sedan,gasoline,automatic
+821,Suzuki Swift 1.2,15.33,1.3012,12.5,1200,2020,sedan,gasoline,automatic
+822,Suzuki Swift 1.2,105.42,9.6373,12.5,1200,2020,sedan,gasoline,automatic
+823,Suzuki Swift 1.2,117.5,9.6494,12.5,1200,2020,sedan,gasoline,automatic
+824,Suzuki Swift 1.2,123.23,10.2571,12.5,1200,2020,sedan,gasoline,automatic
+825,Suzuki Swift 1.2,15.24,1.3596,12.5,1200,2020,sedan,gasoline,automatic
+826,Suzuki Swift 1.2,26.09,2.1409,12.5,1200,2020,sedan,gasoline,automatic
+827,Suzuki Swift 1.2,15.1,1.442,12.5,1200,2020,sedan,gasoline,automatic
+828,Suzuki Swift 1.2,68.47,5.7388,12.5,1200,2020,sedan,gasoline,automatic
+829,Suzuki Swift 1.2,66.92,5.3162,12.5,1200,2020,sedan,gasoline,automatic
+830,Suzuki Swift 1.2,50.6,4.5505,12.5,1200,2020,sedan,gasoline,automatic
+831,Suzuki Swift 1.2,12.54,1.0751,12.5,1200,2020,sedan,gasoline,automatic
+832,Suzuki Swift 1.2,63.3,5.5636,12.5,1200,2020,sedan,gasoline,automatic
+833,Suzuki Swift 1.2,13.85,1.1802,12.5,1200,2020,sedan,gasoline,automatic
+834,Suzuki Swift 1.2,58.55,5.1249,12.5,1200,2020,sedan,gasoline,automatic
+835,Suzuki Swift 1.2,175.91,15.7611,12.5,1200,2020,sedan,gasoline,automatic
+836,Suzuki Swift 1.2,7.57,0.671,12.5,1200,2020,sedan,gasoline,automatic
+837,Suzuki Swift 1.2,55.6,5.254,12.5,1200,2020,sedan,gasoline,automatic
+838,Suzuki Swift 1.2,48.27,4.208,12.5,1200,2020,sedan,gasoline,automatic
+839,Suzuki Swift 1.2,104.81,9.128,12.5,1200,2020,sedan,gasoline,automatic
+840,Suzuki Dzire 1.2,104.43,8.3049,14.5,1200,2021,sedan,gasoline,manual
+841,Suzuki Dzire 1.2,4.89,0.3586,14.5,1200,2021,sedan,gasoline,manual
+842,Suzuki Dzire 1.2,67.18,4.7267,14.5,1200,2021,sedan,gasoline,manual
+843,Suzuki Dzire 1.2,8.23,0.5873,14.5,1200,2021,sedan,gasoline,manual
+844,Suzuki Dzire 1.2,21.41,1.6624,14.5,1200,2021,sedan,gasoline,manual
+845,Suzuki Dzire 1.2,66.54,4.9794,14.5,1200,2021,sedan,gasoline,manual
+846,Suzuki Dzire 1.2,60.62,4.4811,14.5,1200,2021,sedan,gasoline,manual
+847,Suzuki Dzire 1.2,15.1,1.0684,14.5,1200,2021,sedan,gasoline,manual
+848,Suzuki Dzire 1.2,27.53,1.9576,14.5,1200,2021,sedan,gasoline,manual
+849,Suzuki Dzire 1.2,46.81,3.542,14.5,1200,2021,sedan,gasoline,manual
+850,Suzuki Dzire 1.2,21.54,1.6017,14.5,1200,2021,sedan,gasoline,manual
+851,Suzuki Dzire 1.2,62.68,4.6139,14.5,1200,2021,sedan,gasoline,manual
+852,Suzuki Dzire 1.2,213.58,15.7787,14.5,1200,2021,sedan,gasoline,manual
+853,Suzuki Dzire 1.2,69.08,5.2197,14.5,1200,2021,sedan,gasoline,manual
+854,Suzuki Dzire 1.2,12.26,0.8831,14.5,1200,2021,sedan,gasoline,manual
+855,Suzuki Dzire 1.2,90.44,6.4554,14.5,1200,2021,sedan,gasoline,manual
+856,Suzuki Dzire 1.2,12.08,0.8962,14.5,1200,2021,sedan,gasoline,manual
+857,Suzuki Dzire 1.2,132.91,10.1768,14.5,1200,2021,sedan,gasoline,manual
+858,Suzuki Dzire 1.2,15.75,1.0191,14.5,1200,2021,sedan,gasoline,manual
+859,Suzuki Dzire 1.2,133.95,10.3644,14.5,1200,2021,sedan,gasoline,manual
+860,Suzuki Dzire 1.2,7.78,0.5392,14.5,1200,2021,sedan,gasoline,manual
+861,Suzuki Dzire 1.2,16.46,1.231,14.5,1200,2021,sedan,gasoline,manual
+862,Suzuki Dzire 1.2,138.24,10.6063,14.5,1200,2021,sedan,gasoline,manual
+863,Suzuki Dzire 1.2,68.39,4.7447,14.5,1200,2021,sedan,gasoline,manual
+864,Suzuki Dzire 1.2,71.58,5.7181,14.5,1200,2021,sedan,gasoline,manual
+865,Suzuki Dzire 1.2,128.34,9.4581,14.5,1200,2021,sedan,gasoline,manual
+866,Suzuki Dzire 1.2,62.7,4.4931,14.5,1200,2021,sedan,gasoline,manual
+867,Suzuki Dzire 1.2,42.51,3.0206,14.5,1200,2021,sedan,gasoline,manual
+868,Suzuki Dzire 1.2,60.31,3.9913,14.5,1200,2021,sedan,gasoline,manual
+869,Suzuki Dzire 1.2,76.35,5.2263,14.5,1200,2021,sedan,gasoline,manual
+870,Suzuki Dzire 1.2,15.9,1.1619,14.5,1200,2021,sedan,gasoline,manual
+871,Suzuki Dzire 1.2,102.8,7.4199,14.5,1200,2021,sedan,gasoline,manual
+872,Suzuki Dzire 1.2,26.32,1.9667,14.5,1200,2021,sedan,gasoline,manual
+873,Suzuki Dzire 1.2,50.62,3.7801,14.5,1200,2021,sedan,gasoline,manual
+874,Suzuki Dzire 1.2,54.36,3.8949,14.5,1200,2021,sedan,gasoline,manual
+875,Suzuki Dzire 1.2,100.77,6.9449,14.5,1200,2021,sedan,gasoline,manual
+876,Suzuki Dzire 1.2,9.41,0.6554,14.5,1200,2021,sedan,gasoline,manual
+877,Suzuki Dzire 1.2,12.08,0.9115,14.5,1200,2021,sedan,gasoline,manual
+878,Suzuki Dzire 1.2,102.67,7.5707,14.5,1200,2021,sedan,gasoline,manual
+879,Suzuki Dzire 1.2,9.88,0.7123,14.5,1200,2021,sedan,gasoline,manual
+880,Mazda 2 1.5,15.47,1.4472,12.0,1500,2022,sedan,gasoline,automatic
+881,Mazda 2 1.5,51.89,4.5159,12.0,1500,2022,sedan,gasoline,automatic
+882,Mazda 2 1.5,40.21,3.8527,12.0,1500,2022,sedan,gasoline,automatic
+883,Mazda 2 1.5,11.63,1.1333,12.0,1500,2022,sedan,gasoline,automatic
+884,Mazda 2 1.5,80.41,7.1977,12.0,1500,2022,sedan,gasoline,automatic
+885,Mazda 2 1.5,64.0,5.6338,12.0,1500,2022,sedan,gasoline,automatic
+886,Mazda 2 1.5,80.67,8.0004,12.0,1500,2022,sedan,gasoline,automatic
+887,Mazda 2 1.5,75.64,6.9531,12.0,1500,2022,sedan,gasoline,automatic
+888,Mazda 2 1.5,14.29,1.3324,12.0,1500,2022,sedan,gasoline,automatic
+889,Mazda 2 1.5,46.45,4.3713,12.0,1500,2022,sedan,gasoline,automatic
+890,Mazda 2 1.5,8.2,0.767,12.0,1500,2022,sedan,gasoline,automatic
+891,Mazda 2 1.5,52.31,4.6306,12.0,1500,2022,sedan,gasoline,automatic
+892,Mazda 2 1.5,72.68,6.3922,12.0,1500,2022,sedan,gasoline,automatic
+893,Mazda 2 1.5,24.65,2.1116,12.0,1500,2022,sedan,gasoline,automatic
+894,Mazda 2 1.5,17.02,1.6404,12.0,1500,2022,sedan,gasoline,automatic
+895,Mazda 2 1.5,24.17,2.2718,12.0,1500,2022,sedan,gasoline,automatic
+896,Mazda 2 1.5,86.1,7.5121,12.0,1500,2022,sedan,gasoline,automatic
+897,Mazda 2 1.5,7.57,0.707,12.0,1500,2022,sedan,gasoline,automatic
+898,Mazda 2 1.5,33.54,2.8903,12.0,1500,2022,sedan,gasoline,automatic
+899,Mazda 2 1.5,76.56,6.7421,12.0,1500,2022,sedan,gasoline,automatic
+900,Mazda 2 1.5,66.56,6.1495,12.0,1500,2022,sedan,gasoline,automatic
+901,Mazda 2 1.5,9.4,0.896,12.0,1500,2022,sedan,gasoline,automatic
+902,Mazda 2 1.5,133.42,12.3542,12.0,1500,2022,sedan,gasoline,automatic
+903,Mazda 2 1.5,24.31,2.2536,12.0,1500,2022,sedan,gasoline,automatic
+904,Mazda 2 1.5,96.53,8.694,12.0,1500,2022,sedan,gasoline,automatic
+905,Mazda 2 1.5,123.91,12.0226,12.0,1500,2022,sedan,gasoline,automatic
+906,Mazda 2 1.5,66.51,5.9029,12.0,1500,2022,sedan,gasoline,automatic
+907,Mazda 2 1.5,12.08,1.2147,12.0,1500,2022,sedan,gasoline,automatic
+908,Mazda 2 1.5,21.34,2.0024,12.0,1500,2022,sedan,gasoline,automatic
+909,Mazda 2 1.5,102.39,9.44,12.0,1500,2022,sedan,gasoline,automatic
+910,Mazda 2 1.5,81.26,7.5093,12.0,1500,2022,sedan,gasoline,automatic
+911,Mazda 2 1.5,75.64,6.7634,12.0,1500,2022,sedan,gasoline,automatic
+912,Mazda 2 1.5,49.65,4.6116,12.0,1500,2022,sedan,gasoline,automatic
+913,Mazda 2 1.5,122.3,11.748,12.0,1500,2022,sedan,gasoline,automatic
+914,Mazda 2 1.5,113.38,10.6224,12.0,1500,2022,sedan,gasoline,automatic
+915,Mazda 2 1.5,5.42,0.4559,12.0,1500,2022,sedan,gasoline,automatic
+916,Mazda 2 1.5,10.06,0.8972,12.0,1500,2022,sedan,gasoline,automatic
+917,Mazda 2 1.5,58.13,5.4198,12.0,1500,2022,sedan,gasoline,automatic
+918,Mazda 2 1.5,15.47,1.4695,12.0,1500,2022,sedan,gasoline,automatic
+919,Mazda 2 1.5,99.61,9.744,12.0,1500,2022,sedan,gasoline,automatic
+920,Hyundai Accent 1.6 CRDi,139.58,7.0658,19.6,1600,2023,sedan,diesel,automatic
+921,Hyundai Accent 1.6 CRDi,14.22,0.7955,19.6,1600,2023,sedan,diesel,automatic
+922,Hyundai Accent 1.6 CRDi,15.62,0.8594,19.6,1600,2023,sedan,diesel,automatic
+923,Hyundai Accent 1.6 CRDi,10.41,0.5347,19.6,1600,2023,sedan,diesel,automatic
+924,Hyundai Accent 1.6 CRDi,46.72,2.6898,19.6,1600,2023,sedan,diesel,automatic
+925,Hyundai Accent 1.6 CRDi,60.7,3.4877,19.6,1600,2023,sedan,diesel,automatic
+926,Hyundai Accent 1.6 CRDi,136.24,7.8567,19.6,1600,2023,sedan,diesel,automatic
+927,Hyundai Accent 1.6 CRDi,102.83,5.4676,19.6,1600,2023,sedan,diesel,automatic
+928,Hyundai Accent 1.6 CRDi,50.65,2.7962,19.6,1600,2023,sedan,diesel,automatic
+929,Hyundai Accent 1.6 CRDi,56.7,3.3859,19.6,1600,2023,sedan,diesel,automatic
+930,Hyundai Accent 1.6 CRDi,50.46,2.9176,19.6,1600,2023,sedan,diesel,automatic
+931,Hyundai Accent 1.6 CRDi,20.2,1.1361,19.6,1600,2023,sedan,diesel,automatic
+932,Hyundai Accent 1.6 CRDi,77.75,4.2183,19.6,1600,2023,sedan,diesel,automatic
+933,Hyundai Accent 1.6 CRDi,40.49,2.37,19.6,1600,2023,sedan,diesel,automatic
+934,Hyundai Accent 1.6 CRDi,3.26,0.1815,19.6,1600,2023,sedan,diesel,automatic
+935,Hyundai Accent 1.6 CRDi,27.81,1.672,19.6,1600,2023,sedan,diesel,automatic
+936,Hyundai Accent 1.6 CRDi,27.67,1.5563,19.6,1600,2023,sedan,diesel,automatic
+937,Hyundai Accent 1.6 CRDi,83.4,4.6666,19.6,1600,2023,sedan,diesel,automatic
+938,Hyundai Accent 1.6 CRDi,85.49,4.455,19.6,1600,2023,sedan,diesel,automatic
+939,Hyundai Accent 1.6 CRDi,22.98,1.3113,19.6,1600,2023,sedan,diesel,automatic
+940,Hyundai Accent 1.6 CRDi,9.88,0.5693,19.6,1600,2023,sedan,diesel,automatic
+941,Hyundai Accent 1.6 CRDi,67.69,3.7147,19.6,1600,2023,sedan,diesel,automatic
+942,Hyundai Accent 1.6 CRDi,9.88,0.5149,19.6,1600,2023,sedan,diesel,automatic
+943,Hyundai Accent 1.6 CRDi,40.21,2.2407,19.6,1600,2023,sedan,diesel,automatic
+944,Hyundai Accent 1.6 CRDi,18.39,1.0273,19.6,1600,2023,sedan,diesel,automatic
+945,Hyundai Accent 1.6 CRDi,10.06,0.5756,19.6,1600,2023,sedan,diesel,automatic
+946,Hyundai Accent 1.6 CRDi,177.65,10.6141,19.6,1600,2023,sedan,diesel,automatic
+947,Hyundai Accent 1.6 CRDi,85.76,4.4289,19.6,1600,2023,sedan,diesel,automatic
+948,Hyundai Accent 1.6 CRDi,66.41,3.3501,19.6,1600,2023,sedan,diesel,automatic
+949,Hyundai Accent 1.6 CRDi,40.34,2.4053,19.6,1600,2023,sedan,diesel,automatic
+950,Hyundai Accent 1.6 CRDi,72.67,4.0149,19.6,1600,2023,sedan,diesel,automatic
+951,Hyundai Accent 1.6 CRDi,50.47,2.6641,19.6,1600,2023,sedan,diesel,automatic
+952,Hyundai Accent 1.6 CRDi,90.34,5.2718,19.6,1600,2023,sedan,diesel,automatic
+953,Hyundai Accent 1.6 CRDi,100.87,5.4189,19.6,1600,2023,sedan,diesel,automatic
+954,Hyundai Accent 1.6 CRDi,4.94,0.2783,19.6,1600,2023,sedan,diesel,automatic
+955,Hyundai Accent 1.6 CRDi,66.47,3.6042,19.6,1600,2023,sedan,diesel,automatic
+956,Hyundai Accent 1.6 CRDi,99.87,5.1174,19.6,1600,2023,sedan,diesel,automatic
+957,Hyundai Accent 1.6 CRDi,57.07,2.9061,19.6,1600,2023,sedan,diesel,automatic
+958,Hyundai Accent 1.6 CRDi,126.67,6.8861,19.6,1600,2023,sedan,diesel,automatic
+959,Hyundai Accent 1.6 CRDi,78.64,4.2152,19.6,1600,2023,sedan,diesel,automatic
+960,Toyota Rush 1.5,40.21,3.6267,12.0,1500,2016,suv,gasoline,manual
+961,Toyota Rush 1.5,18.68,1.7285,12.0,1500,2016,suv,gasoline,manual
+962,Toyota Rush 1.5,55.24,5.4375,12.0,1500,2016,suv,gasoline,manual
+963,Toyota Rush 1.5,85.53,8.1558,12.0,1500,2016,suv,gasoline,manual
+964,Toyota Rush 1.5,14.92,1.4458,12.0,1500,2016,suv,gasoline,manual
+965,Toyota Rush 1.5,42.74,4.119,12.0,1500,2016,suv,gasoline,manual
+966,Toyota Rush 1.5,66.64,6.411,12.0,1500,2016,suv,gasoline,manual
+967,Toyota Rush 1.5,3.92,0.349,12.0,1500,2016,suv,gasoline,manual
+968,Toyota Rush 1.5,99.81,9.0226,12.0,1500,2016,suv,gasoline,manual
+969,Toyota Rush 1.5,85.21,7.7286,12.0,1500,2016,suv,gasoline,manual
+970,Toyota Rush 1.5,16.19,1.5784,12.0,1500,2016,suv,gasoline,manual
+971,Toyota Rush 1.5,80.41,7.4123,12.0,1500,2016,suv,gasoline,manual
+972,Toyota Rush 1.5,66.51,6.2562,12.0,1500,2016,suv,gasoline,manual
+973,Toyota Rush 1.5,23.42,2.021,12.0,1500,2016,suv,gasoline,manual
+974,Toyota Rush 1.5,81.68,7.187,12.0,1500,2016,suv,gasoline,manual
+975,Toyota Rush 1.5,7.0,0.6834,12.0,1500,2016,suv,gasoline,manual
+976,Toyota Rush 1.5,50.67,4.6979,12.0,1500,2016,suv,gasoline,manual
+977,Toyota Rush 1.5,76.15,7.1304,12.0,1500,2016,suv,gasoline,manual
+978,Toyota Rush 1.5,18.39,1.8923,12.0,1500,2016,suv,gasoline,manual
+979,Toyota Rush 1.5,36.73,3.2571,12.0,1500,2016,suv,gasoline,manual
+980,Toyota Rush 1.5,122.7,10.8467,12.0,1500,2016,suv,gasoline,manual
+981,Toyota Rush 1.5,76.16,7.4673,12.0,1500,2016,suv,gasoline,manual
+982,Toyota Rush 1.5,145.33,13.8461,12.0,1500,2016,suv,gasoline,manual
+983,Toyota Rush 1.5,63.17,5.7428,12.0,1500,2016,suv,gasoline,manual
+984,Toyota Rush 1.5,6.27,0.5807,12.0,1500,2016,suv,gasoline,manual
+985,Toyota Rush 1.5,25.88,2.4592,12.0,1500,2016,suv,gasoline,manual
+986,Toyota Rush 1.5,58.75,5.357,12.0,1500,2016,suv,gasoline,manual
+987,Toyota Rush 1.5,66.76,6.5104,12.0,1500,2016,suv,gasoline,manual
+988,Toyota Rush 1.5,3.61,0.3548,12.0,1500,2016,suv,gasoline,manual
+989,Toyota Rush 1.5,60.0,5.7002,12.0,1500,2016,suv,gasoline,manual
+990,Toyota Rush 1.5,23.22,2.1329,12.0,1500,2016,suv,gasoline,manual
+991,Toyota Rush 1.5,13.08,1.1073,12.0,1500,2016,suv,gasoline,manual
+992,Toyota Rush 1.5,3.3,0.3032,12.0,1500,2016,suv,gasoline,manual
+993,Toyota Rush 1.5,121.21,11.4359,12.0,1500,2016,suv,gasoline,manual
+994,Toyota Rush 1.5,9.42,0.9497,12.0,1500,2016,suv,gasoline,manual
+995,Toyota Rush 1.5,22.92,1.9351,12.0,1500,2016,suv,gasoline,manual
+996,Toyota Rush 1.5,233.82,22.2254,12.0,1500,2016,suv,gasoline,manual
+997,Toyota Rush 1.5,60.72,5.4915,12.0,1500,2016,suv,gasoline,manual
+998,Toyota Rush 1.5,100.85,9.1605,12.0,1500,2016,suv,gasoline,manual
+999,Toyota Rush 1.5,66.46,6.1145,12.0,1500,2016,suv,gasoline,manual
+1000,Toyota Raize 1.0,101.54,7.4502,15.0,1000,2017,suv,gasoline,automatic
+1001,Toyota Raize 1.0,72.77,5.8177,15.0,1000,2017,suv,gasoline,automatic
+1002,Toyota Raize 1.0,50.88,4.1528,15.0,1000,2017,suv,gasoline,automatic
+1003,Toyota Raize 1.0,27.54,1.9171,15.0,1000,2017,suv,gasoline,automatic
+1004,Toyota Raize 1.0,122.87,9.2641,15.0,1000,2017,suv,gasoline,automatic
+1005,Toyota Raize 1.0,6.71,0.5446,15.0,1000,2017,suv,gasoline,automatic
+1006,Toyota Raize 1.0,7.41,0.5168,15.0,1000,2017,suv,gasoline,automatic
+1007,Toyota Raize 1.0,10.59,0.8273,15.0,1000,2017,suv,gasoline,automatic
+1008,Toyota Raize 1.0,45.57,3.7111,15.0,1000,2017,suv,gasoline,automatic
+1009,Toyota Raize 1.0,110.6,7.6578,15.0,1000,2017,suv,gasoline,automatic
+1010,Toyota Raize 1.0,10.59,0.8408,15.0,1000,2017,suv,gasoline,automatic
+1011,Toyota Raize 1.0,6.78,0.5222,15.0,1000,2017,suv,gasoline,automatic
+1012,Toyota Raize 1.0,17.43,1.3235,15.0,1000,2017,suv,gasoline,automatic
+1013,Toyota Raize 1.0,6.85,0.5431,15.0,1000,2017,suv,gasoline,automatic
+1014,Toyota Raize 1.0,123.69,9.903,15.0,1000,2017,suv,gasoline,automatic
+1015,Toyota Raize 1.0,72.8,5.2836,15.0,1000,2017,suv,gasoline,automatic
+1016,Toyota Raize 1.0,21.33,1.7929,15.0,1000,2017,suv,gasoline,automatic
+1017,Toyota Raize 1.0,113.69,8.8117,15.0,1000,2017,suv,gasoline,automatic
+1018,Toyota Raize 1.0,11.84,0.9621,15.0,1000,2017,suv,gasoline,automatic
+1019,Toyota Raize 1.0,92.79,7.4959,15.0,1000,2017,suv,gasoline,automatic
+1020,Toyota Raize 1.0,10.06,0.8284,15.0,1000,2017,suv,gasoline,automatic
+1021,Toyota Raize 1.0,16.21,1.3014,15.0,1000,2017,suv,gasoline,automatic
+1022,Toyota Raize 1.0,80.41,5.9004,15.0,1000,2017,suv,gasoline,automatic
+1023,Toyota Raize 1.0,134.72,9.4528,15.0,1000,2017,suv,gasoline,automatic
+1024,Toyota Raize 1.0,40.38,3.0492,15.0,1000,2017,suv,gasoline,automatic
+1025,Toyota Raize 1.0,138.04,10.7865,15.0,1000,2017,suv,gasoline,automatic
+1026,Toyota Raize 1.0,21.35,1.6757,15.0,1000,2017,suv,gasoline,automatic
+1027,Toyota Raize 1.0,54.04,4.0128,15.0,1000,2017,suv,gasoline,automatic
+1028,Toyota Raize 1.0,100.31,7.9969,15.0,1000,2017,suv,gasoline,automatic
+1029,Toyota Raize 1.0,139.51,10.7043,15.0,1000,2017,suv,gasoline,automatic
+1030,Toyota Raize 1.0,100.12,8.4189,15.0,1000,2017,suv,gasoline,automatic
+1031,Toyota Raize 1.0,47.9,3.5896,15.0,1000,2017,suv,gasoline,automatic
+1032,Toyota Raize 1.0,63.3,4.9709,15.0,1000,2017,suv,gasoline,automatic
+1033,Toyota Raize 1.0,22.65,1.6188,15.0,1000,2017,suv,gasoline,automatic
+1034,Toyota Raize 1.0,40.52,3.1155,15.0,1000,2017,suv,gasoline,automatic
+1035,Toyota Raize 1.0,52.64,4.2429,15.0,1000,2017,suv,gasoline,automatic
+1036,Toyota Raize 1.0,40.21,2.7646,15.0,1000,2017,suv,gasoline,automatic
+1037,Toyota Raize 1.0,91.08,7.3835,15.0,1000,2017,suv,gasoline,automatic
+1038,Toyota Raize 1.0,109.26,8.2872,15.0,1000,2017,suv,gasoline,automatic
+1039,Toyota Raize 1.0,123.64,9.1437,15.0,1000,2017,suv,gasoline,automatic
+1040,Mitsubishi Xpander 1.5,12.27,1.047,13.5,1500,2018,mpv,gasoline,automatic
+1041,Mitsubishi Xpander 1.5,58.51,4.926,13.5,1500,2018,mpv,gasoline,automatic
+1042,Mitsubishi Xpander 1.5,30.2,2.4055,13.5,1500,2018,mpv,gasoline,automatic
+1043,Mitsubishi Xpander 1.5,11.46,0.9492,13.5,1500,2018,mpv,gasoline,automatic
+1044,Mitsubishi Xpander 1.5,115.07,9.2903,13.5,1500,2018,mpv,gasoline,automatic
+1045,Mitsubishi Xpander 1.5,25.39,1.9623,13.5,1500,2018,mpv,gasoline,automatic
+1046,Mitsubishi Xpander 1.5,12.64,1.1597,13.5,1500,2018,mpv,gasoline,automatic
+1047,Mitsubishi Xpander 1.5,3.39,0.2692,13.5,1500,2018,mpv,gasoline,automatic
+1048,Mitsubishi Xpander 1.5,51.89,4.3371,13.5,1500,2018,mpv,gasoline,automatic
+1049,Mitsubishi Xpander 1.5,126.0,10.824,13.5,1500,2018,mpv,gasoline,automatic
+1050,Mitsubishi Xpander 1.5,77.63,6.3516,13.5,1500,2018,mpv,gasoline,automatic
+1051,Mitsubishi Xpander 1.5,40.23,3.3518,13.5,1500,2018,mpv,gasoline,automatic
+1052,Mitsubishi Xpander 1.5,22.92,1.8486,13.5,1500,2018,mpv,gasoline,automatic
+1053,Mitsubishi Xpander 1.5,41.91,3.566,13.5,1500,2018,mpv,gasoline,automatic
+1054,Mitsubishi Xpander 1.5,73.23,6.2995,13.5,1500,2018,mpv,gasoline,automatic
+1055,Mitsubishi Xpander 1.5,14.29,1.1005,13.5,1500,2018,mpv,gasoline,automatic
+1056,Mitsubishi Xpander 1.5,13.94,1.1884,13.5,1500,2018,mpv,gasoline,automatic
+1057,Mitsubishi Xpander 1.5,50.43,4.4624,13.5,1500,2018,mpv,gasoline,automatic
+1058,Mitsubishi Xpander 1.5,116.87,10.159,13.5,1500,2018,mpv,gasoline,automatic
+1059,Mitsubishi Xpander 1.5,66.9,5.3321,13.5,1500,2018,mpv,gasoline,automatic
+1060,Mitsubishi Xpander 1.5,68.21,5.35,13.5,1500,2018,mpv,gasoline,automatic
+1061,Mitsubishi Xpander 1.5,17.13,1.4342,13.5,1500,2018,mpv,gasoline,automatic
+1062,Mitsubishi Xpander 1.5,51.07,4.3664,13.5,1500,2018,mpv,gasoline,automatic
+1063,Mitsubishi Xpander 1.5,7.41,0.6135,13.5,1500,2018,mpv,gasoline,automatic
+1064,Mitsubishi Xpander 1.5,18.13,1.4829,13.5,1500,2018,mpv,gasoline,automatic
+1065,Mitsubishi Xpander 1.5,5.21,0.4113,13.5,1500,2018,mpv,gasoline,automatic
+1066,Mitsubishi Xpander 1.5,67.69,5.548,13.5,1500,2018,mpv,gasoline,automatic
+1067,Mitsubishi Xpander 1.5,54.78,4.4534,13.5,1500,2018,mpv,gasoline,automatic
+1068,Mitsubishi Xpander 1.5,23.4,2.0392,13.5,1500,2018,mpv,gasoline,automatic
+1069,Mitsubishi Xpander 1.5,46.39,3.8421,13.5,1500,2018,mpv,gasoline,automatic
+1070,Mitsubishi Xpander 1.5,82.32,7.2239,13.5,1500,2018,mpv,gasoline,automatic
+1071,Mitsubishi Xpander 1.5,56.68,4.4444,13.5,1500,2018,mpv,gasoline,automatic
+1072,Mitsubishi Xpander 1.5,44.99,3.5384,13.5,1500,2018,mpv,gasoline,automatic
+1073,Mitsubishi Xpander 1.5,18.13,1.54,13.5,1500,2018,mpv,gasoline,automatic
+1074,Mitsubishi Xpander 1.5,15.69,1.295,13.5,1500,2018,mpv,gasoline,automatic
+1075,Mitsubishi Xpander 1.5,15.1,1.2842,13.5,1500,2018,mpv,gasoline,automatic
+1076,Mitsubishi Xpander 1.5,14.86,1.3074,13.5,1500,2018,mpv,gasoline,automatic
+1077,Mitsubishi Xpander 1.5,18.55,1.5,13.5,1500,2018,mpv,gasoline,automatic
+1078,Mitsubishi Xpander 1.5,5.04,0.392,13.5,1500,2018,mpv,gasoline,automatic
+1079,Mitsubishi Xpander 1.5,40.21,3.2095,13.5,1500,2018,mpv,gasoline,automatic
+1080,Suzuki Ertiga 1.4,22.65,1.5692,14.9,1400,2019,mpv,gasoline,manual
+1081,Suzuki Ertiga 1.4,233.27,15.9441,14.9,1400,2019,mpv,gasoline,manual
+1082,Suzuki Ertiga 1.4,132.81,9.2569,14.9,1400,2019,mpv,gasoline,manual
+1083,Suzuki Ertiga 1.4,15.1,1.1142,14.9,1400,2019,mpv,gasoline,manual
+1084,Suzuki Ertiga 1.4,102.45,6.9135,14.9,1400,2019,mpv,gasoline,manual
+1085,Suzuki Ertiga 1.4,111.45,8.4708,14.9,1400,2019,mpv,gasoline,manual
+1086,Suzuki Ertiga 1.4,133.16,9.4598,14.9,1400,2019,mpv,gasoline,manual
+1087,Suzuki Ertiga 1.4,10.04,0.7452,14.9,1400,2019,mpv,gasoline,manual
+1088,Suzuki Ertiga 1.4,50.43,3.4878,14.9,1400,2019,mpv,gasoline,manual
+1089,Suzuki Ertiga 1.4,102.33,7.1417,14.9,1400,2019,mpv,gasoline,manual
+1090,Suzuki Ertiga 1.4,72.99,4.9784,14.9,1400,2019,mpv,gasoline,manual
+1091,Suzuki Ertiga 1.4,9.52,0.6872,14.9,1400,2019,mpv,gasoline,manual
+1092,Suzuki Ertiga 1.4,68.16,4.831,14.9,1400,2019,mpv,gasoline,manual
+1093,Suzuki Ertiga 1.4,4.94,0.3301,14.9,1400,2019,mpv,gasoline,manual
+1094,Suzuki Ertiga 1.4,136.69,10.2323,14.9,1400,2019,mpv,gasoline,manual
+1095,Suzuki Ertiga 1.4,3.61,0.2524,14.9,1400,2019,mpv,gasoline,manual
+1096,Suzuki Ertiga 1.4,5.02,0.3935,14.9,1400,2019,mpv,gasoline,manual
+1097,Suzuki Ertiga 1.4,13.85,0.9493,14.9,1400,2019,mpv,gasoline,manual
+1098,Suzuki Ertiga 1.4,81.04,6.2455,14.9,1400,2019,mpv,gasoline,manual
+1099,Suzuki Ertiga 1.4,50.8,3.5356,14.9,1400,2019,mpv,gasoline,manual
+1100,Suzuki Ertiga 1.4,19.05,1.3985,14.9,1400,2019,mpv,gasoline,manual
+1101,Suzuki Ertiga 1.4,3.26,0.2507,14.9,1400,2019,mpv,gasoline,manual
+1102,Suzuki Ertiga 1.4,129.74,9.7174,14.9,1400,2019,mpv,gasoline,manual
+1103,Suzuki Ertiga 1.4,70.09,5.2088,14.9,1400,2019,mpv,gasoline,manual
+1104,Suzuki Ertiga 1.4,133.49,9.6143,14.9,1400,2019,mpv,gasoline,manual
+1105,Suzuki Ertiga 1.4,9.6,0.7052,14.9,1400,2019,mpv,gasoline,manual
+1106,Suzuki Ertiga 1.4,71.72,5.2635,14.9,1400,2019,mpv,gasoline,manual
+1107,Suzuki Ertiga 1.4,58.18,4.1431,14.9,1400,2019,mpv,gasoline,manual
+1108,Suzuki Ertiga 1.4,123.17,8.8797,14.9,1400,2019,mpv,gasoline,manual
+1109,Suzuki Ertiga 1.4,4.94,0.3459,14.9,1400,2019,mpv,gasoline,manual
+1110,Suzuki Ertiga 1.4,13.95,0.9227,14.9,1400,2019,mpv,gasoline,manual
+1111,Suzuki Ertiga 1.4,6.28,0.4314,14.9,1400,2019,mpv,gasoline,manual
+1112,Suzuki Ertiga 1.4,9.7,0.6929,14.9,1400,2019,mpv,gasoline,manual
+1113,Suzuki Ertiga 1.4,132.81,10.4561,14.9,1400,2019,mpv,gasoline,manual
+1114,Suzuki Ertiga 1.4,6.77,0.4844,14.9,1400,2019,mpv,gasoline,manual
+1115,Suzuki Ertiga 1.4,22.97,1.6152,14.9,1400,2019,mpv,gasoline,manual
+1116,Suzuki Ertiga 1.4,108.31,7.8865,14.9,1400,2019,mpv,gasoline,manual
+1117,Suzuki Ertiga 1.4,66.41,4.7697,14.9,1400,2019,mpv,gasoline,manual
+1118,Suzuki Ertiga 1.4,46.81,3.1866,14.9,1400,2019,mpv,gasoline,manual
+1119,Suzuki Ertiga 1.4,33.82,2.4245,14.9,1400,2019,mpv,gasoline,manual
+1120,Toyota Avanza 1.5,137.73,11.2911,13.0,1500,2020,mpv,gasoline,automatic
+1121,Toyota Avanza 1.5,36.9,3.236,13.0,1500,2020,mpv,gasoline,automatic
+1122,Toyota Avanza 1.5,121.25,9.8544,13.0,1500,2020,mpv,gasoline,automatic
+1123,Toyota Avanza 1.5,9.88,0.7798,13.0,1500,2020,mpv,gasoline,automatic
+1124,Toyota Avanza 1.5,122.97,10.2137,13.0,1500,2020,mpv,gasoline,automatic
+1125,Toyota Avanza 1.5,75.9,6.4208,13.0,1500,2020,mpv,gasoline,automatic
+1126,Toyota Avanza 1.5,85.6,6.8992,13.0,1500,2020,mpv,gasoline,automatic
+1127,Toyota Avanza 1.5,57.07,5.2668,13.0,1500,2020,mpv,gasoline,automatic
+1128,Toyota Avanza 1.5,66.61,5.5163,13.0,1500,2020,mpv,gasoline,automatic
+1129,Toyota Avanza 1.5,50.55,4.2101,13.0,1500,2020,mpv,gasoline,automatic
+1130,Toyota Avanza 1.5,66.96,5.6719,13.0,1500,2020,mpv,gasoline,automatic
+1131,Toyota Avanza 1.5,21.11,1.804,13.0,1500,2020,mpv,gasoline,automatic
+1132,Toyota Avanza 1.5,4.94,0.4359,13.0,1500,2020,mpv,gasoline,automatic
+1133,Toyota Avanza 1.5,127.12,10.6546,13.0,1500,2020,mpv,gasoline,automatic
+1134,Toyota Avanza 1.5,50.44,4.3195,13.0,1500,2020,mpv,gasoline,automatic
+1135,Toyota Avanza 1.5,169.69,15.2977,13.0,1500,2020,mpv,gasoline,automatic
+1136,Toyota Avanza 1.5,73.07,6.5593,13.0,1500,2020,mpv,gasoline,automatic
+1137,Toyota Avanza 1.5,15.62,1.2774,13.0,1500,2020,mpv,gasoline,automatic
+1138,Toyota Avanza 1.5,6.78,0.5774,13.0,1500,2020,mpv,gasoline,automatic
+1139,Toyota Avanza 1.5,50.43,4.1682,13.0,1500,2020,mpv,gasoline,automatic
+1140,Toyota Avanza 1.5,7.11,0.5675,13.0,1500,2020,mpv,gasoline,automatic
+1141,Toyota Avanza 1.5,6.46,0.5474,13.0,1500,2020,mpv,gasoline,automatic
+1142,Toyota Avanza 1.5,100.85,8.0112,13.0,1500,2020,mpv,gasoline,automatic
+1143,Toyota Avanza 1.5,69.59,6.05,13.0,1500,2020,mpv,gasoline,automatic
+1144,Toyota Avanza 1.5,13.68,1.1057,13.0,1500,2020,mpv,gasoline,automatic
+1145,Toyota Avanza 1.5,28.02,2.3248,13.0,1500,2020,mpv,gasoline,automatic
+1146,Toyota Avanza 1.5,101.2,8.8511,13.0,1500,2020,mpv,gasoline,automatic
+1147,Toyota Avanza 1.5,28.76,2.4974,13.0,1500,2020,mpv,gasoline,automatic
+1148,Toyota Avanza 1.5,6.37,0.5826,13.0,1500,2020,mpv,gasoline,automatic
+1149,Toyota Avanza 1.5,137.71,12.2876,13.0,1500,2020,mpv,gasoline,automatic
+1150,Toyota Avanza 1.5,15.12,1.2832,13.0,1500,2020,mpv,gasoline,automatic
+1151,Toyota Avanza 1.5,68.22,5.63,13.0,1500,2020,mpv,gasoline,automatic
+1152,Toyota Avanza 1.5,12.55,1.1365,13.0,1500,2020,mpv,gasoline,automatic
+1153,Toyota Avanza 1.5,60.31,5.1196,13.0,1500,2020,mpv,gasoline,automatic
+1154,Toyota Avanza 1.5,12.49,1.0759,13.0,1500,2020,mpv,gasoline,automatic
+1155,Toyota Avanza 1.5,22.7,1.894,13.0,1500,2020,mpv,gasoline,automatic
+1156,Toyota Avanza 1.5,18.13,1.4267,13.0,1500,2020,mpv,gasoline,automatic
+1157,Toyota Avanza 1.5,12.54,1.097,13.0,1500,2020,mpv,gasoline,automatic
+1158,Toyota Avanza 1.5,42.0,3.568,13.0,1500,2020,mpv,gasoline,automatic
+1159,Toyota Avanza 1.5,17.23,1.5484,13.0,1500,2020,mpv,gasoline,automatic
+1160,Honda CR-V 2.0,60.74,6.144,11.0,2000,2021,suv,gasoline,automatic
+1161,Honda CR-V 2.0,53.52,5.8088,11.0,2000,2021,suv,gasoline,automatic
+1162,Honda CR-V 2.0,46.52,4.6701,11.0,2000,2021,suv,gasoline,automatic
+1163,Honda CR-V 2.0,22.86,2.4117,11.0,2000,2021,suv,gasoline,automatic
+1164,Honda CR-V 2.0,6.51,0.676,11.0,2000,2021,suv,gasoline,automatic
+1165,Honda CR-V 2.0,68.21,7.3232,11.0,2000,2021,suv,gasoline,automatic
+1166,Honda CR-V 2.0,113.47,11.8917,11.0,2000,2021,suv,gasoline,automatic
+1167,Honda CR-V 2.0,106.74,11.3441,11.0,2000,2021,suv,gasoline,automatic
+1168,Honda CR-V 2.0,68.24,7.3508,11.0,2000,2021,suv,gasoline,automatic
+1169,Honda CR-V 2.0,22.92,2.4303,11.0,2000,2021,suv,gasoline,automatic
+1170,Honda CR-V 2.0,21.33,2.0667,11.0,2000,2021,suv,gasoline,automatic
+1171,Honda CR-V 2.0,43.75,4.4681,11.0,2000,2021,suv,gasoline,automatic
+1172,Honda CR-V 2.0,92.89,9.6668,11.0,2000,2021,suv,gasoline,automatic
+1173,Honda CR-V 2.0,24.17,2.6109,11.0,2000,2021,suv,gasoline,automatic
+1174,Honda CR-V 2.0,9.42,0.9772,11.0,2000,2021,suv,gasoline,automatic
+1175,Honda CR-V 2.0,18.13,1.9454,11.0,2000,2021,suv,gasoline,automatic
+1176,Honda CR-V 2.0,12.2,1.2189,11.0,2000,2021,suv,gasoline,automatic
+1177,Honda CR-V 2.0,3.61,0.3911,11.0,2000,2021,suv,gasoline,automatic
+1178,Honda CR-V 2.0,81.56,7.8545,11.0,2000,2021,suv,gasoline,automatic
+1179,Honda CR-V 2.0,15.1,1.5894,11.0,2000,2021,suv,gasoline,automatic
+1180,Honda CR-V 2.0,3.26,0.3332,11.0,2000,2021,suv,gasoline,automatic
+1181,Honda CR-V 2.0,12.08,1.177,11.0,2000,2021,suv,gasoline,automatic
+1182,Honda CR-V 2.0,107.0,11.0269,11.0,2000,2021,suv,gasoline,automatic
+1183,Honda CR-V 2.0,9.37,0.9135,11.0,2000,2021,suv,gasoline,automatic
+1184,Honda CR-V 2.0,5.04,0.4893,11.0,2000,2021,suv,gasoline,automatic
+1185,Honda CR-V 2.0,15.12,1.6474,11.0,2000,2021,suv,gasoline,automatic
+1186,Honda CR-V 2.0,135.38,14.2896,11.0,2000,2021,suv,gasoline,automatic
+1187,Honda CR-V 2.0,8.07,0.8955,11.0,2000,2021,suv,gasoline,automatic
+1188,Honda CR-V 2.0,137.0,15.1956,11.0,2000,2021,suv,gasoline,automatic
+1189,Honda CR-V 2.0,18.68,1.8184,11.0,2000,2021,suv,gasoline,automatic
+1190,Honda CR-V 2.0,80.47,8.9595,11.0,2000,2021,suv,gasoline,automatic
+1191,Honda CR-V 2.0,127.24,13.2756,11.0,2000,2021,suv,gasoline,automatic
+1192,Honda CR-V 2.0,18.13,1.9566,11.0,2000,2021,suv,gasoline,automatic
+1193,Honda CR-V 2.0,72.67,7.8501,11.0,2000,2021,suv,gasoline,automatic
+1194,Honda CR-V 2.0,17.15,1.86,11.0,2000,2021,suv,gasoline,automatic
+1195,Honda CR-V 2.0,10.19,1.0789,11.0,2000,2021,suv,gasoline,automatic
+1196,Honda CR-V 2.0,12.08,1.26,11.0,2000,2021,suv,gasoline,automatic
+1197,Honda CR-V 2.0,62.67,6.6797,11.0,2000,2021,suv,gasoline,automatic
+1198,Honda CR-V 2.0,75.69,7.4983,11.0,2000,2021,suv,gasoline,automatic
+1199,Honda CR-V 2.0,43.43,4.2089,11.0,2000,2021,suv,gasoline,automatic
+1200,Honda HR-V 1.8,99.61,8.1578,12.5,1800,2022,suv,gasoline,manual
+1201,Honda HR-V 1.8,15.1,1.273,12.5,1800,2022,suv,gasoline,manual
+1202,Honda HR-V 1.8,109.22,9.3479,12.5,1800,2022,suv,gasoline,manual
+1203,Honda HR-V 1.8,6.28,0.5983,12.5,1800,2022,suv,gasoline,manual
+1204,Honda HR-V 1.8,50.92,4.6169,12.5,1800,2022,suv,gasoline,manual
+1205,Honda HR-V 1.8,50.57,4.4493,12.5,1800,2022,suv,gasoline,manual
+1206,Honda HR-V 1.8,67.4,6.1078,12.5,1800,2022,suv,gasoline,manual
+1207,Honda HR-V 1.8,99.81,8.2695,12.5,1800,2022,suv,gasoline,manual
+1208,Honda HR-V 1.8,9.88,0.8437,12.5,1800,2022,suv,gasoline,manual
+1209,Honda HR-V 1.8,4.03,0.3381,12.5,1800,2022,suv,gasoline,manual
+1210,Honda HR-V 1.8,24.17,2.208,12.5,1800,2022,suv,gasoline,manual
+1211,Honda HR-V 1.8,30.17,2.6351,12.5,1800,2022,suv,gasoline,manual
+1212,Honda HR-V 1.8,6.83,0.6217,12.5,1800,2022,suv,gasoline,manual
+1213,Honda HR-V 1.8,15.11,1.249,12.5,1800,2022,suv,gasoline,manual
+1214,Honda HR-V 1.8,25.64,2.2106,12.5,1800,2022,suv,gasoline,manual
+1215,Honda HR-V 1.8,101.85,8.2474,12.5,1800,2022,suv,gasoline,manual
+1216,Honda HR-V 1.8,108.39,9.8793,12.5,1800,2022,suv,gasoline,manual
+1217,Honda HR-V 1.8,52.68,4.9486,12.5,1800,2022,suv,gasoline,manual
+1218,Honda HR-V 1.8,15.13,1.2296,12.5,1800,2022,suv,gasoline,manual
+1219,Honda HR-V 1.8,42.67,3.7526,12.5,1800,2022,suv,gasoline,manual
+1220,Honda HR-V 1.8,40.21,3.2977,12.5,1800,2022,suv,gasoline,manual
+1221,Honda HR-V 1.8,40.37,3.6358,12.5,1800,2022,suv,gasoline,manual
+1222,Honda HR-V 1.8,217.04,19.103,12.5,1800,2022,suv,gasoline,manual
+1223,Honda HR-V 1.8,5.02,0.4446,12.5,1800,2022,suv,gasoline,manual
+1224,Honda HR-V 1.8,40.23,3.4659,12.5,1800,2022,suv,gasoline,manual
+1225,Honda HR-V 1.8,87.57,7.6319,12.5,1800,2022,suv,gasoline,manual
+1226,Honda HR-V 1.8,42.41,3.6068,12.5,1800,2022,suv,gasoline,manual
+1227,Honda HR-V 1.8,30.31,2.592,12.5,1800,2022,suv,gasoline,manual
+1228,Honda HR-V 1.8,7.41,0.6545,12.5,1800,2022,suv,gasoline,manual
+1229,Honda HR-V 1.8,68.93,6.1198,12.5,1800,2022,suv,gasoline,manual
+1230,Honda HR-V 1.8,3.43,0.3008,12.5,1800,2022,suv,gasoline,manual
+1231,Honda HR-V 1.8,133.28,11.4939,12.5,1800,2022,suv,gasoline,manual
+1232,Honda HR-V 1.8,55.48,5.0183,12.5,1800,2022,suv,gasoline,manual
+1233,Honda HR-V 1.8,91.84,7.794,12.5,1800,2022,suv,gasoline,manual
+1234,Honda HR-V 1.8,50.43,4.3419,12.5,1800,2022,suv,gasoline,manual
+1235,Honda HR-V 1.8,22.65,1.96,12.5,1800,2022,suv,gasoline,manual
+1236,Honda HR-V 1.8,67.14,5.8634,12.5,1800,2022,suv,gasoline,manual
+1237,Honda HR-V 1.8,13.68,1.0917,12.5,1800,2022,suv,gasoline,manual
+1238,Honda HR-V 1.8,78.7,7.035,12.5,1800,2022,suv,gasoline,manual
+1239,Honda HR-V 1.8,145.33,12.9215,12.5,1800,2022,suv,gasoline,manual
+1240,Kia Seltos 1.5,62.48,5.8687,12.5,1500,2023,suv,gasoline,automatic
+1241,Kia Seltos 1.5,81.48,7.3419,12.5,1500,2023,suv,gasoline,automatic
+1242,Kia Seltos 1.5,20.47,1.8434,12.5,1500,2023,suv,gasoline,automatic
+1243,Kia Seltos 1.5,13.73,1.3081,12.5,1500,2023,suv,gasoline,automatic
+1244,Kia Seltos 1.5,66.7,5.4217,12.5,1500,2023,suv,gasoline,automatic
+1245,Kia Seltos 1.5,66.62,6.021,12.5,1500,2023,suv,gasoline,automatic
+1246,Kia Seltos 1.5,13.79,1.2176,12.5,1500,2023,suv,gasoline,automatic
+1247,Kia Seltos 1.5,216.91,20.0535,12.5,1500,2023,suv,gasoline,automatic
+1248,Kia Seltos 1.5,4.3,0.3642,12.5,1500,2023,suv,gasoline,automatic
+1249,Kia Seltos 1.5,40.34,3.4683,12.5,1500,2023,suv,gasoline,automatic
+1250,Kia Seltos 1.5,18.27,1.5632,12.5,1500,2023,suv,gasoline,automatic
+1251,Kia Seltos 1.5,79.23,7.3614,12.5,1500,2023,suv,gasoline,automatic
+1252,Kia Seltos 1.5,76.24,6.9173,12.5,1500,2023,suv,gasoline,automatic
+1253,Kia Seltos 1.5,90.79,7.3481,12.5,1500,2023,suv,gasoline,automatic
+1254,Kia Seltos 1.5,41.91,3.7356,12.5,1500,2023,suv,gasoline,automatic
+1255,Kia Seltos 1.5,66.98,5.9399,12.5,1500,2023,suv,gasoline,automatic
+1256,Kia Seltos 1.5,30.89,2.6303,12.5,1500,2023,suv,gasoline,automatic
+1257,Kia Seltos 1.5,160.74,14.2835,12.5,1500,2023,suv,gasoline,automatic
+1258,Kia Seltos 1.5,21.72,1.8824,12.5,1500,2023,suv,gasoline,automatic
+1259,Kia Seltos 1.5,15.1,1.2487,12.5,1500,2023,suv,gasoline,automatic
+1260,Kia Seltos 1.5,40.57,3.5316,12.5,1500,2023,suv,gasoline,automatic
+1261,Kia Seltos 1.5,7.7,0.6863,12.5,1500,2023,suv,gasoline,automatic
+1262,Kia Seltos 1.5,9.52,0.8469,12.5,1500,2023,suv,gasoline,automatic
+1263,Kia Seltos 1.5,117.37,10.0938,12.5,1500,2023,suv,gasoline,automatic
+1264,Kia Seltos 1.5,6.84,0.6207,12.5,1500,2023,suv,gasoline,automatic
+1265,Kia Seltos 1.5,52.21,4.6771,12.5,1500,2023,suv,gasoline,automatic
+1266,Kia Seltos 1.5,25.76,2.4632,12.5,1500,2023,suv,gasoline,automatic
+1267,Kia Seltos 1.5,66.58,5.8547,12.5,1500,2023,suv,gasoline,automatic
+1268,Kia Seltos 1.5,104.4,9.7716,12.5,1500,2023,suv,gasoline,automatic
+1269,Kia Seltos 1.5,133.33,10.7336,12.5,1500,2023,suv,gasoline,automatic
+1270,Kia Seltos 1.5,17.77,1.6648,12.5,1500,2023,suv,gasoline,automatic
+1271,Kia Seltos 1.5,106.55,9.4229,12.5,1500,2023,suv,gasoline,automatic
+1272,Kia Seltos 1.5,180.99,15.4003,12.5,1500,2023,suv,gasoline,automatic
+1273,Kia Seltos 1.5,12.54,1.1359,12.5,1500,2023,suv,gasoline,automatic
+1274,Kia Seltos 1.5,13.3,1.0877,12.5,1500,2023,suv,gasoline,automatic
+1275,Kia Seltos 1.5,6.27,0.5502,12.5,1500,2023,suv,gasoline,automatic
+1276,Kia Seltos 1.5,33.79,3.2486,12.5,1500,2023,suv,gasoline,automatic
+1277,Kia Seltos 1.5,101.8,8.9839,12.5,1500,2023,suv,gasoline,automatic
+1278,Kia Seltos 1.5,6.86,0.6512,12.5,1500,2023,suv,gasoline,automatic
+1279,Kia Seltos 1.5,13.59,1.2272,12.5,1500,2023,suv,gasoline,automatic
+1280,MG ZS 1.5,5.05,0.5102,12.0,1500,2016,suv,gasoline,automatic
+1281,MG ZS 1.5,9.42,0.9229,12.0,1500,2016,suv,gasoline,automatic
+1282,MG ZS 1.5,66.41,6.6925,12.0,1500,2016,suv,gasoline,automatic
+1283,MG ZS 1.5,11.66,1.1688,12.0,1500,2016,suv,gasoline,automatic
+1284,MG ZS 1.5,50.47,4.8368,12.0,1500,2016,suv,gasoline,automatic
+1285,MG ZS 1.5,15.1,1.4358,12.0,1500,2016,suv,gasoline,automatic
+1286,MG ZS 1.5,12.18,1.2129,12.0,1500,2016,suv,gasoline,automatic
+1287,MG ZS 1.5,40.21,4.0027,12.0,1500,2016,suv,gasoline,automatic
+1288,MG ZS 1.5,133.01,13.8159,12.0,1500,2016,suv,gasoline,automatic
+1289,MG ZS 1.5,40.24,3.9804,12.0,1500,2016,suv,gasoline,automatic
+1290,MG ZS 1.5,24.17,2.3262,12.0,1500,2016,suv,gasoline,automatic
+1291,MG ZS 1.5,7.53,0.7135,12.0,1500,2016,suv,gasoline,automatic
+1292,MG ZS 1.5,52.24,5.3279,12.0,1500,2016,suv,gasoline,automatic
+1293,MG ZS 1.5,16.93,1.7109,12.0,1500,2016,suv,gasoline,automatic
+1294,MG ZS 1.5,6.27,0.5918,12.0,1500,2016,suv,gasoline,automatic
+1295,MG ZS 1.5,30.25,3.0939,12.0,1500,2016,suv,gasoline,automatic
+1296,MG ZS 1.5,9.56,0.9842,12.0,1500,2016,suv,gasoline,automatic
+1297,MG ZS 1.5,22.65,2.2906,12.0,1500,2016,suv,gasoline,automatic
+1298,MG ZS 1.5,4.94,0.458,12.0,1500,2016,suv,gasoline,automatic
+1299,MG ZS 1.5,20.11,2.101,12.0,1500,2016,suv,gasoline,automatic
+1300,MG ZS 1.5,113.32,10.7189,12.0,1500,2016,suv,gasoline,automatic
+1301,MG ZS 1.5,131.8,13.1044,12.0,1500,2016,suv,gasoline,automatic
+1302,MG ZS 1.5,12.22,1.1665,12.0,1500,2016,suv,gasoline,automatic
+1303,MG ZS 1.5,15.48,1.5938,12.0,1500,2016,suv,gasoline,automatic
+1304,MG ZS 1.5,66.58,6.9329,12.0,1500,2016,suv,gasoline,automatic
+1305,MG ZS 1.5,12.22,1.1313,12.0,1500,2016,suv,gasoline,automatic
+1306,MG ZS 1.5,36.8,3.5159,12.0,1500,2016,suv,gasoline,automatic
+1307,MG ZS 1.5,14.29,1.3449,12.0,1500,2016,suv,gasoline,automatic
+1308,MG ZS 1.5,74.76,7.5925,12.0,1500,2016,suv,gasoline,automatic
+1309,MG ZS 1.5,66.58,6.3296,12.0,1500,2016,suv,gasoline,automatic
+1310,MG ZS 1.5,15.1,1.4513,12.0,1500,2016,suv,gasoline,automatic
+1311,MG ZS 1.5,110.97,10.15,12.0,1500,2016,suv,gasoline,automatic
+1312,MG ZS 1.5,24.52,2.439,12.0,1500,2016,suv,gasoline,automatic
+1313,MG ZS 1.5,84.41,8.6116,12.0,1500,2016,suv,gasoline,automatic
+1314,MG ZS 1.5,102.08,10.2413,12.0,1500,2016,suv,gasoline,automatic
+1315,MG ZS 1.5,12.26,1.1182,12.0,1500,2016,suv,gasoline,automatic
+1316,MG ZS 1.5,5.02,0.4662,12.0,1500,2016,suv,gasoline,automatic
+1317,MG ZS 1.5,48.19,4.36,12.0,1500,2016,suv,gasoline,automatic
+1318,MG ZS 1.5,87.83,8.8365,12.0,1500,2016,suv,gasoline,automatic
+1319,MG ZS 1.5,52.6,5.3935,12.0,1500,2016,suv,gasoline,automatic
+1320,Geely Coolray 1.5,7.41,0.7055,12.0,1500,2017,suv,gasoline,manual
+1321,Geely Coolray 1.5,22.65,2.1808,12.0,1500,2017,suv,gasoline,manual
+1322,Geely Coolray 1.5,18.36,1.8102,12.0,1500,2017,suv,gasoline,manual
+1323,Geely Coolray 1.5,92.79,8.9015,12.0,1500,2017,suv,gasoline,manual
+1324,Geely Coolray 1.5,68.26,6.3586,12.0,1500,2017,suv,gasoline,manual
+1325,Geely Coolray 1.5,21.58,2.1476,12.0,1500,2017,suv,gasoline,manual
+1326,Geely Coolray 1.5,15.79,1.5465,12.0,1500,2017,suv,gasoline,manual
+1327,Geely Coolray 1.5,66.41,5.878,12.0,1500,2017,suv,gasoline,manual
+1328,Geely Coolray 1.5,36.79,3.3553,12.0,1500,2017,suv,gasoline,manual
+1329,Geely Coolray 1.5,23.01,2.1867,12.0,1500,2017,suv,gasoline,manual
+1330,Geely Coolray 1.5,65.47,6.0539,12.0,1500,2017,suv,gasoline,manual
+1331,Geely Coolray 1.5,67.4,6.4231,12.0,1500,2017,suv,gasoline,manual
+1332,Geely Coolray 1.5,65.19,6.3858,12.0,1500,2017,suv,gasoline,manual
+1333,Geely Coolray 1.5,7.41,0.7251,12.0,1500,2017,suv,gasoline,manual
+1334,Geely Coolray 1.5,19.99,2.0361,12.0,1500,2017,suv,gasoline,manual
+1335,Geely Coolray 1.5,27.56,2.5932,12.0,1500,2017,suv,gasoline,manual
+1336,Geely Coolray 1.5,157.33,14.0314,12.0,1500,2017,suv,gasoline,manual
+1337,Geely Coolray 1.5,22.65,2.0387,12.0,1500,2017,suv,gasoline,manual
+1338,Geely Coolray 1.5,71.41,7.149,12.0,1500,2017,suv,gasoline,manual
+1339,Geely Coolray 1.5,117.99,11.5949,12.0,1500,2017,suv,gasoline,manual
+1340,Geely Coolray 1.5,5.04,0.5024,12.0,1500,2017,suv,gasoline,manual
+1341,Geely Coolray 1.5,77.84,7.3779,12.0,1500,2017,suv,gasoline,manual
+1342,Geely Coolray 1.5,50.56,5.0749,12.0,1500,2017,suv,gasoline,manual
+1343,Geely Coolray 1.5,58.13,5.1839,12.0,1500,2017,suv,gasoline,manual
+1344,Geely Coolray 1.5,68.85,6.4528,12.0,1500,2017,suv,gasoline,manual
+1345,Geely Coolray 1.5,65.39,6.4484,12.0,1500,2017,suv,gasoline,manual
+1346,Geely Coolray 1.5,15.34,1.4381,12.0,1500,2017,suv,gasoline,manual
+1347,Geely Coolray 1.5,113.51,10.8001,12.0,1500,2017,suv,gasoline,manual
+1348,Geely Coolray 1.5,7.09,0.6246,12.0,1500,2017,suv,gasoline,manual
+1349,Geely Coolray 1.5,138.16,13.2934,12.0,1500,2017,suv,gasoline,manual
+1350,Geely Coolray 1.5,6.27,0.576,12.0,1500,2017,suv,gasoline,manual
+1351,Geely Coolray 1.5,76.39,7.3822,12.0,1500,2017,suv,gasoline,manual
+1352,Geely Coolray 1.5,12.08,1.0558,12.0,1500,2017,suv,gasoline,manual
+1353,Geely Coolray 1.5,225.54,20.6765,12.0,1500,2017,suv,gasoline,manual
+1354,Geely Coolray 1.5,52.23,5.2492,12.0,1500,2017,suv,gasoline,manual
+1355,Geely Coolray 1.5,7.41,0.7244,12.0,1500,2017,suv,gasoline,manual
+1356,Geely Coolray 1.5,15.71,1.4747,12.0,1500,2017,suv,gasoline,manual
+1357,Geely Coolray 1.5,52.39,4.7151,12.0,1500,2017,suv,gasoline,manual
+1358,Geely Coolray 1.5,92.96,8.214,12.0,1500,2017,suv,gasoline,manual
+1359,Geely Coolray 1.5,73.53,7.1432,12.0,1500,2017,suv,gasoline,manual
+1360,Mazda CX-5 2.0,50.43,4.9243,11.5,2000,2018,suv,gasoline,automatic
+1361,Mazda CX-5 2.0,80.72,8.5779,11.5,2000,2018,suv,gasoline,automatic
+1362,Mazda CX-5 2.0,40.52,3.6742,11.5,2000,2018,suv,gasoline,automatic
+1363,Mazda CX-5 2.0,56.12,5.4914,11.5,2000,2018,suv,gasoline,automatic
+1364,Mazda CX-5 2.0,66.41,6.4294,11.5,2000,2018,suv,gasoline,automatic
+1365,Mazda CX-5 2.0,3.8,0.3543,11.5,2000,2018,suv,gasoline,automatic
+1366,Mazda CX-5 2.0,84.84,7.9653,11.5,2000,2018,suv,gasoline,automatic
+1367,Mazda CX-5 2.0,56.62,5.3988,11.5,2000,2018,suv,gasoline,automatic
+1368,Mazda CX-5 2.0,66.41,6.4691,11.5,2000,2018,suv,gasoline,automatic
+1369,Mazda CX-5 2.0,6.27,0.6281,11.5,2000,2018,suv,gasoline,automatic
+1370,Mazda CX-5 2.0,12.08,1.2431,11.5,2000,2018,suv,gasoline,automatic
+1371,Mazda CX-5 2.0,40.34,4.0474,11.5,2000,2018,suv,gasoline,automatic
+1372,Mazda CX-5 2.0,40.21,4.0874,11.5,2000,2018,suv,gasoline,automatic
+1373,Mazda CX-5 2.0,6.19,0.6146,11.5,2000,2018,suv,gasoline,automatic
+1374,Mazda CX-5 2.0,9.41,0.8689,11.5,2000,2018,suv,gasoline,automatic
+1375,Mazda CX-5 2.0,133.71,13.9704,11.5,2000,2018,suv,gasoline,automatic
+1376,Mazda CX-5 2.0,3.8,0.3895,11.5,2000,2018,suv,gasoline,automatic
+1377,Mazda CX-5 2.0,87.99,8.8996,11.5,2000,2018,suv,gasoline,automatic
+1378,Mazda CX-5 2.0,73.67,7.5103,11.5,2000,2018,suv,gasoline,automatic
+1379,Mazda CX-5 2.0,113.85,10.8836,11.5,2000,2018,suv,gasoline,automatic
+1380,Mazda CX-5 2.0,7.41,0.7729,11.5,2000,2018,suv,gasoline,automatic
+1381,Mazda CX-5 2.0,6.7,0.6429,11.5,2000,2018,suv,gasoline,automatic
+1382,Mazda CX-5 2.0,68.21,6.9718,11.5,2000,2018,suv,gasoline,automatic
+1383,Mazda CX-5 2.0,57.39,5.9069,11.5,2000,2018,suv,gasoline,automatic
+1384,Mazda CX-5 2.0,11.4,1.0874,11.5,2000,2018,suv,gasoline,automatic
+1385,Mazda CX-5 2.0,18.13,1.717,11.5,2000,2018,suv,gasoline,automatic
+1386,Mazda CX-5 2.0,17.08,1.8437,11.5,2000,2018,suv,gasoline,automatic
+1387,Mazda CX-5 2.0,52.2,5.5596,11.5,2000,2018,suv,gasoline,automatic
+1388,Mazda CX-5 2.0,4.94,0.4571,11.5,2000,2018,suv,gasoline,automatic
+1389,Mazda CX-5 2.0,16.69,1.5557,11.5,2000,2018,suv,gasoline,automatic
+1390,Mazda CX-5 2.0,93.72,9.6899,11.5,2000,2018,suv,gasoline,automatic
+1391,Mazda CX-5 2.0,14.09,1.2901,11.5,2000,2018,suv,gasoline,automatic
+1392,Mazda CX-5 2.0,20.56,2.1866,11.5,2000,2018,suv,gasoline,automatic
+1393,Mazda CX-5 2.0,12.08,1.2261,11.5,2000,2018,suv,gasoline,automatic
+1394,Mazda CX-5 2.0,23.04,2.2054,11.5,2000,2018,suv,gasoline,automatic
+1395,Mazda CX-5 2.0,5.04,0.5378,11.5,2000,2018,suv,gasoline,automatic
+1396,Mazda CX-5 2.0,169.5,16.4759,11.5,2000,2018,suv,gasoline,automatic
+1397,Mazda CX-5 2.0,66.9,6.1377,11.5,2000,2018,suv,gasoline,automatic
+1398,Mazda CX-5 2.0,9.88,0.9774,11.5,2000,2018,suv,gasoline,automatic
+1399,Mazda CX-5 2.0,18.13,1.5971,11.5,2000,2018,suv,gasoline,automatic
+1400,Ford Territory 1.5,99.67,9.4804,11.0,1500,2019,suv,gasoline,automatic
+1401,Ford Territory 1.5,111.67,11.6949,11.0,1500,2019,suv,gasoline,automatic
+1402,Ford Territory 1.5,9.2,0.9694,11.0,1500,2019,suv,gasoline,automatic
+1403,Ford Territory 1.5,18.39,1.752,11.0,1500,2019,suv,gasoline,automatic
+1404,Ford Territory 1.5,77.52,7.7974,11.0,1500,2019,suv,gasoline,automatic
+1405,Ford Territory 1.5,108.16,10.5517,11.0,1500,2019,suv,gasoline,automatic
+1406,Ford Territory 1.5,61.36,6.2023,11.0,1500,2019,suv,gasoline,automatic
+1407,Ford Territory 1.5,58.31,5.9915,11.0,1500,2019,suv,gasoline,automatic
+1408,Ford Territory 1.5,50.84,5.3857,11.0,1500,2019,suv,gasoline,automatic
+1409,Ford Territory 1.5,15.1,1.4885,11.0,1500,2019,suv,gasoline,automatic
+1410,Ford Territory 1.5,25.53,2.4611,11.0,1500,2019,suv,gasoline,automatic
+1411,Ford Territory 1.5,69.96,6.5462,11.0,1500,2019,suv,gasoline,automatic
+1412,Ford Territory 1.5,25.44,2.7033,11.0,1500,2019,suv,gasoline,automatic
+1413,Ford Territory 1.5,6.37,0.5861,11.0,1500,2019,suv,gasoline,automatic
+1414,Ford Territory 1.5,105.21,10.1618,11.0,1500,2019,suv,gasoline,automatic
+1415,Ford Territory 1.5,15.1,1.6286,11.0,1500,2019,suv,gasoline,automatic
+1416,Ford Territory 1.5,68.27,7.4464,11.0,1500,2019,suv,gasoline,automatic
+1417,Ford Territory 1.5,52.9,5.2835,11.0,1500,2019,suv,gasoline,automatic
+1418,Ford Territory 1.5,108.39,10.5516,11.0,1500,2019,suv,gasoline,automatic
+1419,Ford Territory 1.5,83.98,8.3971,11.0,1500,2019,suv,gasoline,automatic
+1420,Ford Territory 1.5,52.96,5.2256,11.0,1500,2019,suv,gasoline,automatic
+1421,Ford Territory 1.5,18.21,1.9109,11.0,1500,2019,suv,gasoline,automatic
+1422,Ford Territory 1.5,73.74,7.2873,11.0,1500,2019,suv,gasoline,automatic
+1423,Ford Territory 1.5,33.77,3.679,11.0,1500,2019,suv,gasoline,automatic
+1424,Ford Territory 1.5,75.64,7.7975,11.0,1500,2019,suv,gasoline,automatic
+1425,Ford Territory 1.5,66.41,6.5596,11.0,1500,2019,suv,gasoline,automatic
+1426,Ford Territory 1.5,40.23,3.9087,11.0,1500,2019,suv,gasoline,automatic
+1427,Ford Territory 1.5,15.38,1.4906,11.0,1500,2019,suv,gasoline,automatic
+1428,Ford Territory 1.5,3.41,0.3276,11.0,1500,2019,suv,gasoline,automatic
+1429,Ford Territory 1.5,18.82,2.0115,11.0,1500,2019,suv,gasoline,automatic
+1430,Ford Territory 1.5,68.17,6.6489,11.0,1500,2019,suv,gasoline,automatic
+1431,Ford Territory 1.5,6.27,0.6767,11.0,1500,2019,suv,gasoline,automatic
+1432,Ford Territory 1.5,50.43,5.144,11.0,1500,2019,suv,gasoline,automatic
+1433,Ford Territory 1.5,42.37,4.228,11.0,1500,2019,suv,gasoline,automatic
+1434,Ford Territory 1.5,89.5,8.4494,11.0,1500,2019,suv,gasoline,automatic
+1435,Ford Territory 1.5,171.97,17.8052,11.0,1500,2019,suv,gasoline,automatic
+1436,Ford Territory 1.5,12.54,1.2272,11.0,1500,2019,suv,gasoline,automatic
+1437,Ford Territory 1.5,34.3,3.4548,11.0,1500,2019,suv,gasoline,automatic
+1438,Ford Territory 1.5,85.57,8.7945,11.0,1500,2019,suv,gasoline,automatic
+1439,Ford Territory 1.5,12.08,1.1952,11.0,1500,2019,suv,gasoline,automatic
+1440,Toyota Fortuner 2.4,9.88,0.9016,11.0,2400,2020,suv,diesel,manual
+1441,Toyota Fortuner 2.4,24.17,2.4865,11.0,2400,2020,suv,diesel,manual
+1442,Toyota Fortuner 2.4,80.98,8.279,11.0,2400,2020,suv,diesel,manual
+1443,Toyota Fortuner 2.4,5.24,0.5305,11.0,2400,2020,suv,diesel,manual
+1444,Toyota Fortuner 2.4,3.26,0.3216,11.0,2400,2020,suv,diesel,manual
+1445,Toyota Fortuner 2.4,105.36,9.6984,11.0,2400,2020,suv,diesel,manual
+1446,Toyota Fortuner 2.4,108.73,11.5059,11.0,2400,2020,suv,diesel,manual
+1447,Toyota Fortuner 2.4,11.24,1.1416,11.0,2400,2020,suv,diesel,manual
+1448,Toyota Fortuner 2.4,80.69,7.6761,11.0,2400,2020,suv,diesel,manual
+1449,Toyota Fortuner 2.4,177.52,17.6454,11.0,2400,2020,suv,diesel,manual
+1450,Toyota Fortuner 2.4,52.85,5.3154,11.0,2400,2020,suv,diesel,manual
+1451,Toyota Fortuner 2.4,115.02,11.4657,11.0,2400,2020,suv,diesel,manual
+1452,Toyota Fortuner 2.4,46.46,4.5548,11.0,2400,2020,suv,diesel,manual
+1453,Toyota Fortuner 2.4,10.0,0.9898,11.0,2400,2020,suv,diesel,manual
+1454,Toyota Fortuner 2.4,85.05,8.161,11.0,2400,2020,suv,diesel,manual
+1455,Toyota Fortuner 2.4,42.53,4.1824,11.0,2400,2020,suv,diesel,manual
+1456,Toyota Fortuner 2.4,65.51,6.6442,11.0,2400,2020,suv,diesel,manual
+1457,Toyota Fortuner 2.4,6.61,0.6436,11.0,2400,2020,suv,diesel,manual
+1458,Toyota Fortuner 2.4,101.16,9.4072,11.0,2400,2020,suv,diesel,manual
+1459,Toyota Fortuner 2.4,18.17,1.7459,11.0,2400,2020,suv,diesel,manual
+1460,Toyota Fortuner 2.4,41.94,3.9748,11.0,2400,2020,suv,diesel,manual
+1461,Toyota Fortuner 2.4,100.92,9.9998,11.0,2400,2020,suv,diesel,manual
+1462,Toyota Fortuner 2.4,17.06,1.774,11.0,2400,2020,suv,diesel,manual
+1463,Toyota Fortuner 2.4,30.36,3.1206,11.0,2400,2020,suv,diesel,manual
+1464,Toyota Fortuner 2.4,137.73,14.7192,11.0,2400,2020,suv,diesel,manual
+1465,Toyota Fortuner 2.4,21.61,2.1345,11.0,2400,2020,suv,diesel,manual
+1466,Toyota Fortuner 2.4,66.41,6.4722,11.0,2400,2020,suv,diesel,manual
+1467,Toyota Fortuner 2.4,9.77,0.9655,11.0,2400,2020,suv,diesel,manual
+1468,Toyota Fortuner 2.4,24.52,2.5614,11.0,2400,2020,suv,diesel,manual
+1469,Toyota Fortuner 2.4,52.25,5.3259,11.0,2400,2020,suv,diesel,manual
+1470,Toyota Fortuner 2.4,3.3,0.3186,11.0,2400,2020,suv,diesel,manual
+1471,Toyota Fortuner 2.4,40.24,4.209,11.0,2400,2020,suv,diesel,manual
+1472,Toyota Fortuner 2.4,27.02,2.4755,11.0,2400,2020,suv,diesel,manual
+1473,Toyota Fortuner 2.4,12.54,1.2261,11.0,2400,2020,suv,diesel,manual
+1474,Toyota Fortuner 2.4,12.08,1.1566,11.0,2400,2020,suv,diesel,manual
+1475,Toyota Fortuner 2.4,9.52,1.0116,11.0,2400,2020,suv,diesel,manual
+1476,Toyota Fortuner 2.4,65.6,6.3495,11.0,2400,2020,suv,diesel,manual
+1477,Toyota Fortuner 2.4,51.22,5.0111,11.0,2400,2020,suv,diesel,manual
+1478,Toyota Fortuner 2.4,16.08,1.6434,11.0,2400,2020,suv,diesel,manual
+1479,Toyota Fortuner 2.4,81.44,7.7998,11.0,2400,2020,suv,diesel,manual
+1480,Toyota Innova 2.8,3.3,0.2873,12.5,2800,2021,mpv,diesel,automatic
+1481,Toyota Innova 2.8,26.15,2.3919,12.5,2800,2021,mpv,diesel,automatic
+1482,Toyota Innova 2.8,12.08,1.1404,12.5,2800,2021,mpv,diesel,automatic
+1483,Toyota Innova 2.8,66.54,6.3726,12.5,2800,2021,mpv,diesel,automatic
+1484,Toyota Innova 2.8,102.87,8.6108,12.5,2800,2021,mpv,diesel,automatic
+1485,Toyota Innova 2.8,31.61,2.9559,12.5,2800,2021,mpv,diesel,automatic
+1486,Toyota Innova 2.8,13.68,1.1382,12.5,2800,2021,mpv,diesel,automatic
+1487,Toyota Innova 2.8,4.89,0.4689,12.5,2800,2021,mpv,diesel,automatic
+1488,Toyota Innova 2.8,125.45,10.8974,12.5,2800,2021,mpv,diesel,automatic
+1489,Toyota Innova 2.8,52.2,5.0064,12.5,2800,2021,mpv,diesel,automatic
+1490,Toyota Innova 2.8,40.37,4.0427,12.5,2800,2021,mpv,diesel,automatic
+1491,Toyota Innova 2.8,21.67,2.0072,12.5,2800,2021,mpv,diesel,automatic
+1492,Toyota Innova 2.8,59.94,5.8445,12.5,2800,2021,mpv,diesel,automatic
+1493,Toyota Innova 2.8,134.34,12.3849,12.5,2800,2021,mpv,diesel,automatic
+1494,Toyota Innova 2.8,5.66,0.5666,12.5,2800,2021,mpv,diesel,automatic
+1495,Toyota Innova 2.8,104.73,9.3597,12.5,2800,2021,mpv,diesel,automatic
+1496,Toyota Innova 2.8,13.51,1.1397,12.5,2800,2021,mpv,diesel,automatic
+1497,Toyota Innova 2.8,72.67,6.4499,12.5,2800,2021,mpv,diesel,automatic
+1498,Toyota Innova 2.8,106.42,10.1664,12.5,2800,2021,mpv,diesel,automatic
+1499,Toyota Innova 2.8,68.55,6.2904,12.5,2800,2021,mpv,diesel,automatic
+1500,Toyota Innova 2.8,15.13,1.3842,12.5,2800,2021,mpv,diesel,automatic
+1501,Toyota Innova 2.8,55.15,5.0204,12.5,2800,2021,mpv,diesel,automatic
+1502,Toyota Innova 2.8,3.43,0.3093,12.5,2800,2021,mpv,diesel,automatic
+1503,Toyota Innova 2.8,96.51,8.7568,12.5,2800,2021,mpv,diesel,automatic
+1504,Toyota Innova 2.8,62.5,5.3117,12.5,2800,2021,mpv,diesel,automatic
+1505,Toyota Innova 2.8,81.68,7.3255,12.5,2800,2021,mpv,diesel,automatic
+1506,Toyota Innova 2.8,21.33,1.8231,12.5,2800,2021,mpv,diesel,automatic
+1507,Toyota Innova 2.8,32.15,3.08,12.5,2800,2021,mpv,diesel,automatic
+1508,Toyota Innova 2.8,50.54,5.2164,12.5,2800,2021,mpv,diesel,automatic
+1509,Toyota Innova 2.8,90.8,8.7555,12.5,2800,2021,mpv,diesel,automatic
+1510,Toyota Innova 2.8,22.65,2.1276,12.5,2800,2021,mpv,diesel,automatic
+1511,Toyota Innova 2.8,6.63,0.6285,12.5,2800,2021,mpv,diesel,automatic
+1512,Toyota Innova 2.8,99.81,8.5982,12.5,2800,2021,mpv,diesel,automatic
+1513,Toyota Innova 2.8,83.49,7.9554,12.5,2800,2021,mpv,diesel,automatic
+1514,Toyota Innova 2.8,46.39,4.3647,12.5,2800,2021,mpv,diesel,automatic
+1515,Toyota Innova 2.8,5.42,0.4736,12.5,2800,2021,mpv,diesel,automatic
+1516,Toyota Innova 2.8,68.62,6.485,12.5,2800,2021,mpv,diesel,automatic
+1517,Toyota Innova 2.8,85.34,8.0267,12.5,2800,2021,mpv,diesel,automatic
+1518,Toyota Innova 2.8,25.09,2.5314,12.5,2800,2021,mpv,diesel,automatic
+1519,Toyota Innova 2.8,46.72,4.1996,12.5,2800,2021,mpv,diesel,automatic
+1520,Mitsubishi Montero Sport 2.4,21.42,2.2566,11.0,2400,2022,suv,diesel,automatic
+1521,Mitsubishi Montero Sport 2.4,184.32,18.126,11.0,2400,2022,suv,diesel,automatic
+1522,Mitsubishi Montero Sport 2.4,47.08,4.7989,11.0,2400,2022,suv,diesel,automatic
+1523,Mitsubishi Montero Sport 2.4,55.72,5.7746,11.0,2400,2022,suv,diesel,automatic
+1524,Mitsubishi Montero Sport 2.4,137.88,13.5923,11.0,2400,2022,suv,diesel,automatic
+1525,Mitsubishi Montero Sport 2.4,58.13,6.0885,11.0,2400,2022,suv,diesel,automatic
+1526,Mitsubishi Montero Sport 2.4,50.8,5.3873,11.0,2400,2022,suv,diesel,automatic
+1527,Mitsubishi Montero Sport 2.4,72.8,7.5887,11.0,2400,2022,suv,diesel,automatic
+1528,Mitsubishi Montero Sport 2.4,14.29,1.3888,11.0,2400,2022,suv,diesel,automatic
+1529,Mitsubishi Montero Sport 2.4,48.3,5.0713,11.0,2400,2022,suv,diesel,automatic
+1530,Mitsubishi Montero Sport 2.4,25.38,2.7093,11.0,2400,2022,suv,diesel,automatic
+1531,Mitsubishi Montero Sport 2.4,99.61,9.8068,11.0,2400,2022,suv,diesel,automatic
+1532,Mitsubishi Montero Sport 2.4,4.94,0.5184,11.0,2400,2022,suv,diesel,automatic
+1533,Mitsubishi Montero Sport 2.4,133.16,13.6432,11.0,2400,2022,suv,diesel,automatic
+1534,Mitsubishi Montero Sport 2.4,56.7,6.1581,11.0,2400,2022,suv,diesel,automatic
+1535,Mitsubishi Montero Sport 2.4,50.43,5.3927,11.0,2400,2022,suv,diesel,automatic
+1536,Mitsubishi Montero Sport 2.4,66.45,7.0115,11.0,2400,2022,suv,diesel,automatic
+1537,Mitsubishi Montero Sport 2.4,14.6,1.4873,11.0,2400,2022,suv,diesel,automatic
+1538,Mitsubishi Montero Sport 2.4,50.43,5.3165,11.0,2400,2022,suv,diesel,automatic
+1539,Mitsubishi Montero Sport 2.4,5.94,0.6275,11.0,2400,2022,suv,diesel,automatic
+1540,Mitsubishi Montero Sport 2.4,81.0,8.1697,11.0,2400,2022,suv,diesel,automatic
+1541,Mitsubishi Montero Sport 2.4,56.56,5.6807,11.0,2400,2022,suv,diesel,automatic
+1542,Mitsubishi Montero Sport 2.4,7.41,0.7672,11.0,2400,2022,suv,diesel,automatic
+1543,Mitsubishi Montero Sport 2.4,52.24,5.2664,11.0,2400,2022,suv,diesel,automatic
+1544,Mitsubishi Montero Sport 2.4,44.9,4.7232,11.0,2400,2022,suv,diesel,automatic
+1545,Mitsubishi Montero Sport 2.4,14.55,1.4909,11.0,2400,2022,suv,diesel,automatic
+1546,Mitsubishi Montero Sport 2.4,135.23,13.907,11.0,2400,2022,suv,diesel,automatic
+1547,Mitsubishi Montero Sport 2.4,40.57,4.2138,11.0,2400,2022,suv,diesel,automatic
+1548,Mitsubishi Montero Sport 2.4,17.15,1.8023,11.0,2400,2022,suv,diesel,automatic
+1549,Mitsubishi Montero Sport 2.4,87.59,8.8572,11.0,2400,2022,suv,diesel,automatic
+1550,Mitsubishi Montero Sport 2.4,6.68,0.683,11.0,2400,2022,suv,diesel,automatic
+1551,Mitsubishi Montero Sport 2.4,67.2,6.5403,11.0,2400,2022,suv,diesel,automatic
+1552,Mitsubishi Montero Sport 2.4,3.43,0.3521,11.0,2400,2022,suv,diesel,automatic
+1553,Mitsubishi Montero Sport 2.4,18.39,1.9617,11.0,2400,2022,suv,diesel,automatic
+1554,Mitsubishi Montero Sport 2.4,99.47,10.2657,11.0,2400,2022,suv,diesel,automatic
+1555,Mitsubishi Montero Sport 2.4,104.27,10.7743,11.0,2400,2022,suv,diesel,automatic
+1556,Mitsubishi Montero Sport 2.4,28.39,2.9952,11.0,2400,2022,suv,diesel,automatic
+1557,Mitsubishi Montero Sport 2.4,226.1,22.4488,11.0,2400,2022,suv,diesel,automatic
+1558,Mitsubishi Montero Sport 2.4,89.0,9.4683,11.0,2400,2022,suv,diesel,automatic
+1559,Mitsubishi Montero Sport 2.4,67.98,7.0427,11.0,2400,2022,suv,diesel,automatic
+1560,Ford Everest 2.0,24.17,2.2696,11.0,2000,2023,suv,diesel,manual
+1561,Ford Everest 2.0,75.65,7.5202,11.0,2000,2023,suv,diesel,manual
+1562,Ford Everest 2.0,5.04,0.4645,11.0,2000,2023,suv,diesel,manual
+1563,Ford Everest 2.0,22.91,2.2991,11.0,2000,2023,suv,diesel,manual
+1564,Ford Everest 2.0,60.5,5.7511,11.0,2000,2023,suv,diesel,manual
+1565,Ford Everest 2.0,46.77,4.658,11.0,2000,2023,suv,diesel,manual
+1566,Ford Everest 2.0,50.43,4.9099,11.0,2000,2023,suv,diesel,manual
+1567,Ford Everest 2.0,88.96,8.3465,11.0,2000,2023,suv,diesel,manual
+1568,Ford Everest 2.0,79.2,7.2557,11.0,2000,2023,suv,diesel,manual
+1569,Ford Everest 2.0,53.88,5.1278,11.0,2000,2023,suv,diesel,manual
+1570,Ford Everest 2.0,84.04,8.3372,11.0,2000,2023,suv,diesel,manual
+1571,Ford Everest 2.0,10.59,0.9852,11.0,2000,2023,suv,diesel,manual
+1572,Ford Everest 2.0,53.48,5.4986,11.0,2000,2023,suv,diesel,manual
+1573,Ford Everest 2.0,24.43,2.2894,11.0,2000,2023,suv,diesel,manual
+1574,Ford Everest 2.0,158.14,16.0289,11.0,2000,2023,suv,diesel,manual
+1575,Ford Everest 2.0,113.49,11.1887,11.0,2000,2023,suv,diesel,manual
+1576,Ford Everest 2.0,46.61,4.1754,11.0,2000,2023,suv,diesel,manual
+1577,Ford Everest 2.0,31.6,3.0955,11.0,2000,2023,suv,diesel,manual
+1578,Ford Everest 2.0,42.82,4.2053,11.0,2000,2023,suv,diesel,manual
+1579,Ford Everest 2.0,11.93,1.0979,11.0,2000,2023,suv,diesel,manual
+1580,Ford Everest 2.0,11.66,1.1698,11.0,2000,2023,suv,diesel,manual
+1581,Ford Everest 2.0,66.82,6.4038,11.0,2000,2023,suv,diesel,manual
+1582,Ford Everest 2.0,76.2,7.5392,11.0,2000,2023,suv,diesel,manual
+1583,Ford Everest 2.0,43.62,4.7224,11.0,2000,2023,suv,diesel,manual
+1584,Ford Everest 2.0,101.8,9.9151,11.0,2000,2023,suv,diesel,manual
+1585,Ford Everest 2.0,8.48,0.8797,11.0,2000,2023,suv,diesel,manual
+1586,Ford Everest 2.0,104.67,10.743,11.0,2000,2023,suv,diesel,manual
+1587,Ford Everest 2.0,6.28,0.5761,11.0,2000,2023,suv,diesel,manual
+1588,Ford Everest 2.0,15.12,1.5044,11.0,2000,2023,suv,diesel,manual
+1589,Ford Everest 2.0,15.1,1.3434,11.0,2000,2023,suv,diesel,manual
+1590,Ford Everest 2.0,50.93,4.6304,11.0,2000,2023,suv,diesel,manual
+1591,Ford Everest 2.0,81.42,8.0401,11.0,2000,2023,suv,diesel,manual
+1592,Ford Everest 2.0,41.53,4.0904,11.0,2000,2023,suv,diesel,manual
+1593,Ford Everest 2.0,50.47,4.4845,11.0,2000,2023,suv,diesel,manual
+1594,Ford Everest 2.0,4.94,0.4991,11.0,2000,2023,suv,diesel,manual
+1595,Ford Everest 2.0,4.94,0.4776,11.0,2000,2023,suv,diesel,manual
+1596,Ford Everest 2.0,63.04,6.1845,11.0,2000,2023,suv,diesel,manual
+1597,Ford Everest 2.0,30.58,2.8356,11.0,2000,2023,suv,diesel,manual
+1598,Ford Everest 2.0,54.19,4.9808,11.0,2000,2023,suv,diesel,manual
+1599,Ford Everest 2.0,22.65,2.1925,11.0,2000,2023,suv,diesel,manual
+1600,Nissan Terra 2.5,12.22,1.403,10.5,2500,2016,suv,diesel,automatic
+1601,Nissan Terra 2.5,66.54,7.579,10.5,2500,2016,suv,diesel,automatic
+1602,Nissan Terra 2.5,5.15,0.5993,10.5,2500,2016,suv,diesel,automatic
+1603,Nissan Terra 2.5,8.2,0.9242,10.5,2500,2016,suv,diesel,automatic
+1604,Nissan Terra 2.5,66.41,7.5178,10.5,2500,2016,suv,diesel,automatic
+1605,Nissan Terra 2.5,6.6,0.7375,10.5,2500,2016,suv,diesel,automatic
+1606,Nissan Terra 2.5,50.56,5.9582,10.5,2500,2016,suv,diesel,automatic
+1607,Nissan Terra 2.5,104.98,12.4628,10.5,2500,2016,suv,diesel,automatic
+1608,Nissan Terra 2.5,40.53,4.581,10.5,2500,2016,suv,diesel,automatic
+1609,Nissan Terra 2.5,24.61,2.9169,10.5,2500,2016,suv,diesel,automatic
+1610,Nissan Terra 2.5,67.91,7.5413,10.5,2500,2016,suv,diesel,automatic
+1611,Nissan Terra 2.5,132.81,15.5923,10.5,2500,2016,suv,diesel,automatic
+1612,Nissan Terra 2.5,68.55,7.9775,10.5,2500,2016,suv,diesel,automatic
+1613,Nissan Terra 2.5,6.27,0.7651,10.5,2500,2016,suv,diesel,automatic
+1614,Nissan Terra 2.5,98.65,11.2909,10.5,2500,2016,suv,diesel,automatic
+1615,Nissan Terra 2.5,57.55,6.9758,10.5,2500,2016,suv,diesel,automatic
+1616,Nissan Terra 2.5,12.08,1.3846,10.5,2500,2016,suv,diesel,automatic
+1617,Nissan Terra 2.5,6.72,0.7445,10.5,2500,2016,suv,diesel,automatic
+1618,Nissan Terra 2.5,31.38,3.6527,10.5,2500,2016,suv,diesel,automatic
+1619,Nissan Terra 2.5,90.58,11.0711,10.5,2500,2016,suv,diesel,automatic
+1620,Nissan Terra 2.5,20.77,2.3776,10.5,2500,2016,suv,diesel,automatic
+1621,Nissan Terra 2.5,50.96,6.0979,10.5,2500,2016,suv,diesel,automatic
+1622,Nissan Terra 2.5,20.44,2.3737,10.5,2500,2016,suv,diesel,automatic
+1623,Nissan Terra 2.5,20.16,2.2447,10.5,2500,2016,suv,diesel,automatic
+1624,Nissan Terra 2.5,78.09,9.0511,10.5,2500,2016,suv,diesel,automatic
+1625,Nissan Terra 2.5,54.2,6.2807,10.5,2500,2016,suv,diesel,automatic
+1626,Nissan Terra 2.5,66.41,7.5279,10.5,2500,2016,suv,diesel,automatic
+1627,Nissan Terra 2.5,60.86,6.7901,10.5,2500,2016,suv,diesel,automatic
+1628,Nissan Terra 2.5,80.48,8.8098,10.5,2500,2016,suv,diesel,automatic
+1629,Nissan Terra 2.5,108.0,13.0435,10.5,2500,2016,suv,diesel,automatic
+1630,Nissan Terra 2.5,76.2,9.3055,10.5,2500,2016,suv,diesel,automatic
+1631,Nissan Terra 2.5,140.07,15.045,10.5,2500,2016,suv,diesel,automatic
+1632,Nissan Terra 2.5,80.81,8.8211,10.5,2500,2016,suv,diesel,automatic
+1633,Nissan Terra 2.5,59.21,6.9041,10.5,2500,2016,suv,diesel,automatic
+1634,Nissan Terra 2.5,15.1,1.6499,10.5,2500,2016,suv,diesel,automatic
+1635,Nissan Terra 2.5,40.21,4.2446,10.5,2500,2016,suv,diesel,automatic
+1636,Nissan Terra 2.5,236.46,27.3941,10.5,2500,2016,suv,diesel,automatic
+1637,Nissan Terra 2.5,76.88,8.183,10.5,2500,2016,suv,diesel,automatic
+1638,Nissan Terra 2.5,100.85,12.2444,10.5,2500,2016,suv,diesel,automatic
+1639,Nissan Terra 2.5,51.23,6.0522,10.5,2500,2016,suv,diesel,automatic
+1640,Isuzu mu-X 3.0,28.92,3.3573,11.0,3000,2017,suv,diesel,automatic
+1641,Isuzu mu-X 3.0,9.88,1.1203,11.0,3000,2017,suv,diesel,automatic
+1642,Isuzu mu-X 3.0,86.55,9.4236,11.0,3000,2017,suv,diesel,automatic
+1643,Isuzu mu-X 3.0,5.04,0.5707,11.0,3000,2017,suv,diesel,automatic
+1644,Isuzu mu-X 3.0,20.11,2.1127,11.0,3000,2017,suv,diesel,automatic
+1645,Isuzu mu-X 3.0,32.01,3.7032,11.0,3000,2017,suv,diesel,automatic
+1646,Isuzu mu-X 3.0,134.08,13.9164,11.0,3000,2017,suv,diesel,automatic
+1647,Isuzu mu-X 3.0,136.83,16.2553,11.0,3000,2017,suv,diesel,automatic
+1648,Isuzu mu-X 3.0,100.88,11.8992,11.0,3000,2017,suv,diesel,automatic
+1649,Isuzu mu-X 3.0,40.34,4.4879,11.0,3000,2017,suv,diesel,automatic
+1650,Isuzu mu-X 3.0,134.14,15.1093,11.0,3000,2017,suv,diesel,automatic
+1651,Isuzu mu-X 3.0,106.74,11.7883,11.0,3000,2017,suv,diesel,automatic
+1652,Isuzu mu-X 3.0,40.84,4.5499,11.0,3000,2017,suv,diesel,automatic
+1653,Isuzu mu-X 3.0,9.9,1.1051,11.0,3000,2017,suv,diesel,automatic
+1654,Isuzu mu-X 3.0,50.43,5.6917,11.0,3000,2017,suv,diesel,automatic
+1655,Isuzu mu-X 3.0,69.72,7.7478,11.0,3000,2017,suv,diesel,automatic
+1656,Isuzu mu-X 3.0,67.0,7.3255,11.0,3000,2017,suv,diesel,automatic
+1657,Isuzu mu-X 3.0,18.13,1.9902,11.0,3000,2017,suv,diesel,automatic
+1658,Isuzu mu-X 3.0,110.91,12.0878,11.0,3000,2017,suv,diesel,automatic
+1659,Isuzu mu-X 3.0,65.48,7.1514,11.0,3000,2017,suv,diesel,automatic
+1660,Isuzu mu-X 3.0,4.94,0.5795,11.0,3000,2017,suv,diesel,automatic
+1661,Isuzu mu-X 3.0,12.74,1.5213,11.0,3000,2017,suv,diesel,automatic
+1662,Isuzu mu-X 3.0,14.11,1.5328,11.0,3000,2017,suv,diesel,automatic
+1663,Isuzu mu-X 3.0,55.36,6.8791,11.0,3000,2017,suv,diesel,automatic
+1664,Isuzu mu-X 3.0,66.54,6.7156,11.0,3000,2017,suv,diesel,automatic
+1665,Isuzu mu-X 3.0,56.77,6.4635,11.0,3000,2017,suv,diesel,automatic
+1666,Isuzu mu-X 3.0,160.12,18.4335,11.0,3000,2017,suv,diesel,automatic
+1667,Isuzu mu-X 3.0,7.41,0.8274,11.0,3000,2017,suv,diesel,automatic
+1668,Isuzu mu-X 3.0,62.35,7.214,11.0,3000,2017,suv,diesel,automatic
+1669,Isuzu mu-X 3.0,51.89,5.4097,11.0,3000,2017,suv,diesel,automatic
+1670,Isuzu mu-X 3.0,15.49,1.7634,11.0,3000,2017,suv,diesel,automatic
+1671,Isuzu mu-X 3.0,66.58,7.6009,11.0,3000,2017,suv,diesel,automatic
+1672,Isuzu mu-X 3.0,32.18,3.4237,11.0,3000,2017,suv,diesel,automatic
+1673,Isuzu mu-X 3.0,67.27,7.5298,11.0,3000,2017,suv,diesel,automatic
+1674,Isuzu mu-X 3.0,15.45,1.7944,11.0,3000,2017,suv,diesel,automatic
+1675,Isuzu mu-X 3.0,21.89,2.674,11.0,3000,2017,suv,diesel,automatic
+1676,Isuzu mu-X 3.0,71.57,7.9936,11.0,3000,2017,suv,diesel,automatic
+1677,Isuzu mu-X 3.0,67.35,7.4933,11.0,3000,2017,suv,diesel,automatic
+1678,Isuzu mu-X 3.0,4.94,0.5307,11.0,3000,2017,suv,diesel,automatic
+1679,Isuzu mu-X 3.0,101.54,12.0473,11.0,3000,2017,suv,diesel,automatic
+1680,Chevrolet Trailblazer 2.8,11.44,1.1078,11.0,2800,2018,suv,diesel,manual
+1681,Chevrolet Trailblazer 2.8,58.59,5.9374,11.0,2800,2018,suv,diesel,manual
+1682,Chevrolet Trailblazer 2.8,31.92,3.1821,11.0,2800,2018,suv,diesel,manual
+1683,Chevrolet Trailblazer 2.8,40.38,3.7024,11.0,2800,2018,suv,diesel,manual
+1684,Chevrolet Trailblazer 2.8,113.06,11.2329,11.0,2800,2018,suv,diesel,manual
+1685,Chevrolet Trailblazer 2.8,42.13,4.2639,11.0,2800,2018,suv,diesel,manual
+1686,Chevrolet Trailblazer 2.8,22.65,2.3855,11.0,2800,2018,suv,diesel,manual
+1687,Chevrolet Trailblazer 2.8,30.44,3.205,11.0,2800,2018,suv,diesel,manual
+1688,Chevrolet Trailblazer 2.8,50.54,4.8741,11.0,2800,2018,suv,diesel,manual
+1689,Chevrolet Trailblazer 2.8,40.4,4.055,11.0,2800,2018,suv,diesel,manual
+1690,Chevrolet Trailblazer 2.8,100.57,9.6125,11.0,2800,2018,suv,diesel,manual
+1691,Chevrolet Trailblazer 2.8,18.27,1.8304,11.0,2800,2018,suv,diesel,manual
+1692,Chevrolet Trailblazer 2.8,45.16,4.293,11.0,2800,2018,suv,diesel,manual
+1693,Chevrolet Trailblazer 2.8,67.29,6.5082,11.0,2800,2018,suv,diesel,manual
+1694,Chevrolet Trailblazer 2.8,23.1,2.2482,11.0,2800,2018,suv,diesel,manual
+1695,Chevrolet Trailblazer 2.8,62.87,6.6716,11.0,2800,2018,suv,diesel,manual
+1696,Chevrolet Trailblazer 2.8,68.22,6.6683,11.0,2800,2018,suv,diesel,manual
+1697,Chevrolet Trailblazer 2.8,234.01,22.3765,11.0,2800,2018,suv,diesel,manual
+1698,Chevrolet Trailblazer 2.8,51.96,5.827,11.0,2800,2018,suv,diesel,manual
+1699,Chevrolet Trailblazer 2.8,5.21,0.5283,11.0,2800,2018,suv,diesel,manual
+1700,Chevrolet Trailblazer 2.8,46.4,4.8243,11.0,2800,2018,suv,diesel,manual
+1701,Chevrolet Trailblazer 2.8,7.53,0.8111,11.0,2800,2018,suv,diesel,manual
+1702,Chevrolet Trailblazer 2.8,74.43,8.0582,11.0,2800,2018,suv,diesel,manual
+1703,Chevrolet Trailblazer 2.8,63.13,6.5404,11.0,2800,2018,suv,diesel,manual
+1704,Chevrolet Trailblazer 2.8,6.28,0.6277,11.0,2800,2018,suv,diesel,manual
+1705,Chevrolet Trailblazer 2.8,30.55,2.9136,11.0,2800,2018,suv,diesel,manual
+1706,Chevrolet Trailblazer 2.8,33.82,3.4121,11.0,2800,2018,suv,diesel,manual
+1707,Chevrolet Trailblazer 2.8,7.57,0.77,11.0,2800,2018,suv,diesel,manual
+1708,Chevrolet Trailblazer 2.8,72.74,7.2699,11.0,2800,2018,suv,diesel,manual
+1709,Chevrolet Trailblazer 2.8,123.09,12.3599,11.0,2800,2018,suv,diesel,manual
+1710,Chevrolet Trailblazer 2.8,106.84,10.9708,11.0,2800,2018,suv,diesel,manual
+1711,Chevrolet Trailblazer 2.8,12.22,1.2813,11.0,2800,2018,suv,diesel,manual
+1712,Chevrolet Trailblazer 2.8,40.21,4.477,11.0,2800,2018,suv,diesel,manual
+1713,Chevrolet Trailblazer 2.8,30.45,3.2633,11.0,2800,2018,suv,diesel,manual
+1714,Chevrolet Trailblazer 2.8,5.0,0.473,11.0,2800,2018,suv,diesel,manual
+1715,Chevrolet Trailblazer 2.8,56.71,5.5805,11.0,2800,2018,suv,diesel,manual
+1716,Chevrolet Trailblazer 2.8,3.26,0.3202,11.0,2800,2018,suv,diesel,manual
+1717,Chevrolet Trailblazer 2.8,67.04,6.8858,11.0,2800,2018,suv,diesel,manual
+1718,Chevrolet Trailblazer 2.8,21.37,2.0253,11.0,2800,2018,suv,diesel,manual
+1719,Chevrolet Trailblazer 2.8,57.59,6.1163,11.0,2800,2018,suv,diesel,manual
+1720,Hyundai Tucson 2.0 CRDi,6.59,0.5366,13.0,2000,2019,suv,diesel,automatic
+1721,Hyundai Tucson 2.0 CRDi,4.94,0.4135,13.0,2000,2019,suv,diesel,automatic
+1722,Hyundai Tucson 2.0 CRDi,93.7,8.5418,13.0,2000,2019,suv,diesel,automatic
+1723,Hyundai Tucson 2.0 CRDi,117.07,10.1099,13.0,2000,2019,suv,diesel,automatic
+1724,Hyundai Tucson 2.0 CRDi,80.45,6.7744,13.0,2000,2019,suv,diesel,automatic
+1725,Hyundai Tucson 2.0 CRDi,63.32,5.9105,13.0,2000,2019,suv,diesel,automatic
+1726,Hyundai Tucson 2.0 CRDi,106.79,9.11,13.0,2000,2019,suv,diesel,automatic
+1727,Hyundai Tucson 2.0 CRDi,4.94,0.4595,13.0,2000,2019,suv,diesel,automatic
+1728,Hyundai Tucson 2.0 CRDi,72.84,6.0192,13.0,2000,2019,suv,diesel,automatic
+1729,Hyundai Tucson 2.0 CRDi,74.19,6.277,13.0,2000,2019,suv,diesel,automatic
+1730,Hyundai Tucson 2.0 CRDi,52.24,4.2586,13.0,2000,2019,suv,diesel,automatic
+1731,Hyundai Tucson 2.0 CRDi,13.68,1.0767,13.0,2000,2019,suv,diesel,automatic
+1732,Hyundai Tucson 2.0 CRDi,20.21,1.6073,13.0,2000,2019,suv,diesel,automatic
+1733,Hyundai Tucson 2.0 CRDi,56.66,4.9551,13.0,2000,2019,suv,diesel,automatic
+1734,Hyundai Tucson 2.0 CRDi,22.79,1.9429,13.0,2000,2019,suv,diesel,automatic
+1735,Hyundai Tucson 2.0 CRDi,134.92,11.6676,13.0,2000,2019,suv,diesel,automatic
+1736,Hyundai Tucson 2.0 CRDi,145.87,12.2626,13.0,2000,2019,suv,diesel,automatic
+1737,Hyundai Tucson 2.0 CRDi,49.68,3.8875,13.0,2000,2019,suv,diesel,automatic
+1738,Hyundai Tucson 2.0 CRDi,17.27,1.4358,13.0,2000,2019,suv,diesel,automatic
+1739,Hyundai Tucson 2.0 CRDi,80.71,7.3643,13.0,2000,2019,suv,diesel,automatic
+1740,Hyundai Tucson 2.0 CRDi,51.89,4.5493,13.0,2000,2019,suv,diesel,automatic
+1741,Hyundai Tucson 2.0 CRDi,5.02,0.406,13.0,2000,2019,suv,diesel,automatic
+1742,Hyundai Tucson 2.0 CRDi,50.77,4.1026,13.0,2000,2019,suv,diesel,automatic
+1743,Hyundai Tucson 2.0 CRDi,83.54,6.8941,13.0,2000,2019,suv,diesel,automatic
+1744,Hyundai Tucson 2.0 CRDi,40.41,3.4626,13.0,2000,2019,suv,diesel,automatic
+1745,Hyundai Tucson 2.0 CRDi,67.17,5.979,13.0,2000,2019,suv,diesel,automatic
+1746,Hyundai Tucson 2.0 CRDi,63.83,5.6029,13.0,2000,2019,suv,diesel,automatic
+1747,Hyundai Tucson 2.0 CRDi,24.17,2.1004,13.0,2000,2019,suv,diesel,automatic
+1748,Hyundai Tucson 2.0 CRDi,133.68,11.8725,13.0,2000,2019,suv,diesel,automatic
+1749,Hyundai Tucson 2.0 CRDi,43.83,3.7072,13.0,2000,2019,suv,diesel,automatic
+1750,Hyundai Tucson 2.0 CRDi,40.35,3.5508,13.0,2000,2019,suv,diesel,automatic
+1751,Hyundai Tucson 2.0 CRDi,46.81,3.7379,13.0,2000,2019,suv,diesel,automatic
+1752,Hyundai Tucson 2.0 CRDi,8.54,0.7787,13.0,2000,2019,suv,diesel,automatic
+1753,Hyundai Tucson 2.0 CRDi,76.51,6.2487,13.0,2000,2019,suv,diesel,automatic
+1754,Hyundai Tucson 2.0 CRDi,24.52,2.0808,13.0,2000,2019,suv,diesel,automatic
+1755,Hyundai Tucson 2.0 CRDi,4.89,0.3876,13.0,2000,2019,suv,diesel,automatic
+1756,Hyundai Tucson 2.0 CRDi,6.6,0.5292,13.0,2000,2019,suv,diesel,automatic
+1757,Hyundai Tucson 2.0 CRDi,5.04,0.4338,13.0,2000,2019,suv,diesel,automatic
+1758,Hyundai Tucson 2.0 CRDi,56.66,4.9511,13.0,2000,2019,suv,diesel,automatic
+1759,Hyundai Tucson 2.0 CRDi,30.31,2.4252,13.0,2000,2019,suv,diesel,automatic
+1760,Toyota Hiace Commuter 3.0,74.62,9.0447,10.0,3000,2020,van,diesel,automatic
+1761,Toyota Hiace Commuter 3.0,14.29,1.7666,10.0,3000,2020,van,diesel,automatic
+1762,Toyota Hiace Commuter 3.0,76.36,9.5293,10.0,3000,2020,van,diesel,automatic
+1763,Toyota Hiace Commuter 3.0,32.15,4.2037,10.0,3000,2020,van,diesel,automatic
+1764,Toyota Hiace Commuter 3.0,15.33,1.87,10.0,3000,2020,van,diesel,automatic
+1765,Toyota Hiace Commuter 3.0,13.68,1.6814,10.0,3000,2020,van,diesel,automatic
+1766,Toyota Hiace Commuter 3.0,118.56,13.3894,10.0,3000,2020,van,diesel,automatic
+1767,Toyota Hiace Commuter 3.0,81.82,9.5041,10.0,3000,2020,van,diesel,automatic
+1768,Toyota Hiace Commuter 3.0,15.1,1.6846,10.0,3000,2020,van,diesel,automatic
+1769,Toyota Hiace Commuter 3.0,59.94,7.2663,10.0,3000,2020,van,diesel,automatic
+1770,Toyota Hiace Commuter 3.0,82.92,10.1978,10.0,3000,2020,van,diesel,automatic
+1771,Toyota Hiace Commuter 3.0,17.46,2.124,10.0,3000,2020,van,diesel,automatic
+1772,Toyota Hiace Commuter 3.0,5.23,0.6168,10.0,3000,2020,van,diesel,automatic
+1773,Toyota Hiace Commuter 3.0,66.73,8.1352,10.0,3000,2020,van,diesel,automatic
+1774,Toyota Hiace Commuter 3.0,68.16,8.4623,10.0,3000,2020,van,diesel,automatic
+1775,Toyota Hiace Commuter 3.0,4.94,0.6078,10.0,3000,2020,van,diesel,automatic
+1776,Toyota Hiace Commuter 3.0,5.04,0.5642,10.0,3000,2020,van,diesel,automatic
+1777,Toyota Hiace Commuter 3.0,52.33,5.9565,10.0,3000,2020,van,diesel,automatic
+1778,Toyota Hiace Commuter 3.0,71.03,8.7909,10.0,3000,2020,van,diesel,automatic
+1779,Toyota Hiace Commuter 3.0,40.76,4.9678,10.0,3000,2020,van,diesel,automatic
+1780,Toyota Hiace Commuter 3.0,29.06,3.3049,10.0,3000,2020,van,diesel,automatic
+1781,Toyota Hiace Commuter 3.0,13.76,1.5199,10.0,3000,2020,van,diesel,automatic
+1782,Toyota Hiace Commuter 3.0,24.6,2.8786,10.0,3000,2020,van,diesel,automatic
+1783,Toyota Hiace Commuter 3.0,68.48,8.6012,10.0,3000,2020,van,diesel,automatic
+1784,Toyota Hiace Commuter 3.0,9.6,1.1368,10.0,3000,2020,van,diesel,automatic
+1785,Toyota Hiace Commuter 3.0,246.88,29.9577,10.0,3000,2020,van,diesel,automatic
+1786,Toyota Hiace Commuter 3.0,80.47,9.5014,10.0,3000,2020,van,diesel,automatic
+1787,Toyota Hiace Commuter 3.0,5.03,0.5716,10.0,3000,2020,van,diesel,automatic
+1788,Toyota Hiace Commuter 3.0,41.91,4.6435,10.0,3000,2020,van,diesel,automatic
+1789,Toyota Hiace Commuter 3.0,80.67,9.6382,10.0,3000,2020,van,diesel,automatic
+1790,Toyota Hiace Commuter 3.0,155.23,17.1104,10.0,3000,2020,van,diesel,automatic
+1791,Toyota Hiace Commuter 3.0,133.16,15.3038,10.0,3000,2020,van,diesel,automatic
+1792,Toyota Hiace Commuter 3.0,101.83,10.9224,10.0,3000,2020,van,diesel,automatic
+1793,Toyota Hiace Commuter 3.0,12.8,1.3925,10.0,3000,2020,van,diesel,automatic
+1794,Toyota Hiace Commuter 3.0,27.72,3.3188,10.0,3000,2020,van,diesel,automatic
+1795,Toyota Hiace Commuter 3.0,40.71,4.7596,10.0,3000,2020,van,diesel,automatic
+1796,Toyota Hiace Commuter 3.0,181.99,19.6249,10.0,3000,2020,van,diesel,automatic
+1797,Toyota Hiace Commuter 3.0,15.44,1.7972,10.0,3000,2020,van,diesel,automatic
+1798,Toyota Hiace Commuter 3.0,15.22,1.8428,10.0,3000,2020,van,diesel,automatic
+1799,Toyota Hiace Commuter 3.0,137.48,16.4393,10.0,3000,2020,van,diesel,automatic
+1800,Mitsubishi L300 2.5,117.35,11.1994,11.0,2500,2021,van,diesel,manual
+1801,Mitsubishi L300 2.5,66.87,6.5761,11.0,2500,2021,van,diesel,manual
+1802,Mitsubishi L300 2.5,7.41,0.7811,11.0,2500,2021,van,diesel,manual
+1803,Mitsubishi L300 2.5,17.26,1.8212,11.0,2500,2021,van,diesel,manual
+1804,Mitsubishi L300 2.5,7.41,0.7225,11.0,2500,2021,van,diesel,manual
+1805,Mitsubishi L300 2.5,22.65,2.1103,11.0,2500,2021,van,diesel,manual
+1806,Mitsubishi L300 2.5,12.24,1.2687,11.0,2500,2021,van,diesel,manual
+1807,Mitsubishi L300 2.5,60.73,5.4187,11.0,2500,2021,van,diesel,manual
+1808,Mitsubishi L300 2.5,18.55,1.6976,11.0,2500,2021,van,diesel,manual
+1809,Mitsubishi L300 2.5,17.23,1.8469,11.0,2500,2021,van,diesel,manual
+1810,Mitsubishi L300 2.5,233.34,22.3412,11.0,2500,2021,van,diesel,manual
+1811,Mitsubishi L300 2.5,52.21,5.2903,11.0,2500,2021,van,diesel,manual
+1812,Mitsubishi L300 2.5,58.61,6.0974,11.0,2500,2021,van,diesel,manual
+1813,Mitsubishi L300 2.5,12.46,1.2309,11.0,2500,2021,van,diesel,manual
+1814,Mitsubishi L300 2.5,103.11,9.1819,11.0,2500,2021,van,diesel,manual
+1815,Mitsubishi L300 2.5,66.61,6.8621,11.0,2500,2021,van,diesel,manual
+1816,Mitsubishi L300 2.5,34.51,3.5802,11.0,2500,2021,van,diesel,manual
+1817,Mitsubishi L300 2.5,40.21,3.7942,11.0,2500,2021,van,diesel,manual
+1818,Mitsubishi L300 2.5,41.91,4.2888,11.0,2500,2021,van,diesel,manual
+1819,Mitsubishi L300 2.5,41.91,4.2919,11.0,2500,2021,van,diesel,manual
+1820,Mitsubishi L300 2.5,6.4,0.5971,11.0,2500,2021,van,diesel,manual
+1821,Mitsubishi L300 2.5,4.89,0.489,11.0,2500,2021,van,diesel,manual
+1822,Mitsubishi L300 2.5,5.21,0.5715,11.0,2500,2021,van,diesel,manual
+1823,Mitsubishi L300 2.5,18.93,1.8467,11.0,2500,2021,van,diesel,manual
+1824,Mitsubishi L300 2.5,21.37,2.1035,11.0,2500,2021,van,diesel,manual
+1825,Mitsubishi L300 2.5,75.64,7.4728,11.0,2500,2021,van,diesel,manual
+1826,Mitsubishi L300 2.5,22.95,2.2469,11.0,2500,2021,van,diesel,manual
+1827,Mitsubishi L300 2.5,12.08,1.2858,11.0,2500,2021,van,diesel,manual
+1828,Mitsubishi L300 2.5,41.91,4.2306,11.0,2500,2021,van,diesel,manual
+1829,Mitsubishi L300 2.5,93.81,8.8494,11.0,2500,2021,van,diesel,manual
+1830,Mitsubishi L300 2.5,63.33,6.2234,11.0,2500,2021,van,diesel,manual
+1831,Mitsubishi L300 2.5,12.73,1.2443,11.0,2500,2021,van,diesel,manual
+1832,Mitsubishi L300 2.5,66.98,7.0242,11.0,2500,2021,van,diesel,manual
+1833,Mitsubishi L300 2.5,21.35,2.1379,11.0,2500,2021,van,diesel,manual
+1834,Mitsubishi L300 2.5,67.69,6.5968,11.0,2500,2021,van,diesel,manual
+1835,Mitsubishi L300 2.5,15.72,1.6393,11.0,2500,2021,van,diesel,manual
+1836,Mitsubishi L300 2.5,57.99,5.4032,11.0,2500,2021,van,diesel,manual
+1837,Mitsubishi L300 2.5,100.85,10.1068,11.0,2500,2021,van,diesel,manual
+1838,Mitsubishi L300 2.5,5.02,0.4851,11.0,2500,2021,van,diesel,manual
+1839,Mitsubishi L300 2.5,15.1,1.5838,11.0,2500,2021,van,diesel,manual
+1840,Nissan Urvan 2.5,30.2,3.4307,10.0,2500,2022,van,diesel,automatic
+1841,Nissan Urvan 2.5,75.91,8.6724,10.0,2500,2022,van,diesel,automatic
+1842,Nissan Urvan 2.5,30.32,3.3983,10.0,2500,2022,van,diesel,automatic
+1843,Nissan Urvan 2.5,50.6,5.5476,10.0,2500,2022,van,diesel,automatic
+1844,Nissan Urvan 2.5,100.6,11.8042,10.0,2500,2022,van,diesel,automatic
+1845,Nissan Urvan 2.5,78.35,9.0265,10.0,2500,2022,van,diesel,automatic
+1846,Nissan Urvan 2.5,102.28,11.1729,10.0,2500,2022,van,diesel,automatic
+1847,Nissan Urvan 2.5,17.16,2.1171,10.0,2500,2022,van,diesel,automatic
+1848,Nissan Urvan 2.5,10.22,1.0737,10.0,2500,2022,van,diesel,automatic
+1849,Nissan Urvan 2.5,113.98,13.5307,10.0,2500,2022,van,diesel,automatic
+1850,Nissan Urvan 2.5,176.2,20.3549,10.0,2500,2022,van,diesel,automatic
+1851,Nissan Urvan 2.5,100.85,11.5783,10.0,2500,2022,van,diesel,automatic
+1852,Nissan Urvan 2.5,69.44,7.9292,10.0,2500,2022,van,diesel,automatic
+1853,Nissan Urvan 2.5,15.44,1.5803,10.0,2500,2022,van,diesel,automatic
+1854,Nissan Urvan 2.5,4.94,0.5671,10.0,2500,2022,van,diesel,automatic
+1855,Nissan Urvan 2.5,9.88,1.1986,10.0,2500,2022,van,diesel,automatic
+1856,Nissan Urvan 2.5,69.63,8.0797,10.0,2500,2022,van,diesel,automatic
+1857,Nissan Urvan 2.5,100.93,12.3858,10.0,2500,2022,van,diesel,automatic
+1858,Nissan Urvan 2.5,106.6,13.1301,10.0,2500,2022,van,diesel,automatic
+1859,Nissan Urvan 2.5,74.41,8.9975,10.0,2500,2022,van,diesel,automatic
+1860,Nissan Urvan 2.5,145.43,17.1479,10.0,2500,2022,van,diesel,automatic
+1861,Nissan Urvan 2.5,23.11,2.4609,10.0,2500,2022,van,diesel,automatic
+1862,Nissan Urvan 2.5,18.45,2.1614,10.0,2500,2022,van,diesel,automatic
+1863,Nissan Urvan 2.5,9.88,1.1321,10.0,2500,2022,van,diesel,automatic
+1864,Nissan Urvan 2.5,61.51,6.353,10.0,2500,2022,van,diesel,automatic
+1865,Nissan Urvan 2.5,8.42,0.9596,10.0,2500,2022,van,diesel,automatic
+1866,Nissan Urvan 2.5,9.55,1.1383,10.0,2500,2022,van,diesel,automatic
+1867,Nissan Urvan 2.5,37.09,4.097,10.0,2500,2022,van,diesel,automatic
+1868,Nissan Urvan 2.5,5.63,0.6553,10.0,2500,2022,van,diesel,automatic
+1869,Nissan Urvan 2.5,6.45,0.7177,10.0,2500,2022,van,diesel,automatic
+1870,Nissan Urvan 2.5,66.41,8.276,10.0,2500,2022,van,diesel,automatic
+1871,Nissan Urvan 2.5,6.6,0.6892,10.0,2500,2022,van,diesel,automatic
+1872,Nissan Urvan 2.5,18.88,2.1885,10.0,2500,2022,van,diesel,automatic
+1873,Nissan Urvan 2.5,77.14,8.943,10.0,2500,2022,van,diesel,automatic
+1874,Nissan Urvan 2.5,4.89,0.5696,10.0,2500,2022,van,diesel,automatic
+1875,Nissan Urvan 2.5,63.0,7.5657,10.0,2500,2022,van,diesel,automatic
+1876,Nissan Urvan 2.5,82.03,9.7874,10.0,2500,2022,van,diesel,automatic
+1877,Nissan Urvan 2.5,14.29,1.6797,10.0,2500,2022,van,diesel,automatic
+1878,Nissan Urvan 2.5,12.22,1.3731,10.0,2500,2022,van,diesel,automatic
+1879,Nissan Urvan 2.5,30.85,3.459,10.0,2500,2022,van,diesel,automatic
+1880,Hyundai Starex 2.5,50.6,6.06,9.5,2500,2023,van,diesel,automatic
+1881,Hyundai Starex 2.5,3.26,0.3838,9.5,2500,2023,van,diesel,automatic
+1882,Hyundai Starex 2.5,22.65,2.6254,9.5,2500,2023,van,diesel,automatic
+1883,Hyundai Starex 2.5,9.88,1.2529,9.5,2500,2023,van,diesel,automatic
+1884,Hyundai Starex 2.5,30.59,3.6391,9.5,2500,2023,van,diesel,automatic
+1885,Hyundai Starex 2.5,43.73,5.1901,9.5,2500,2023,van,diesel,automatic
+1886,Hyundai Starex 2.5,66.71,8.7817,9.5,2500,2023,van,diesel,automatic
+1887,Hyundai Starex 2.5,100.4,11.4819,9.5,2500,2023,van,diesel,automatic
+1888,Hyundai Starex 2.5,7.41,0.9451,9.5,2500,2023,van,diesel,automatic
+1889,Hyundai Starex 2.5,15.45,1.7335,9.5,2500,2023,van,diesel,automatic
+1890,Hyundai Starex 2.5,8.1,0.9653,9.5,2500,2023,van,diesel,automatic
+1891,Hyundai Starex 2.5,145.6,17.2108,9.5,2500,2023,van,diesel,automatic
+1892,Hyundai Starex 2.5,66.41,7.8361,9.5,2500,2023,van,diesel,automatic
+1893,Hyundai Starex 2.5,70.79,8.0433,9.5,2500,2023,van,diesel,automatic
+1894,Hyundai Starex 2.5,6.4,0.7856,9.5,2500,2023,van,diesel,automatic
+1895,Hyundai Starex 2.5,11.16,1.3695,9.5,2500,2023,van,diesel,automatic
+1896,Hyundai Starex 2.5,4.89,0.5832,9.5,2500,2023,van,diesel,automatic
+1897,Hyundai Starex 2.5,66.51,7.9803,9.5,2500,2023,van,diesel,automatic
+1898,Hyundai Starex 2.5,3.61,0.4611,9.5,2500,2023,van,diesel,automatic
+1899,Hyundai Starex 2.5,111.9,13.6153,9.5,2500,2023,van,diesel,automatic
+1900,Hyundai Starex 2.5,50.43,5.7925,9.5,2500,2023,van,diesel,automatic
+1901,Hyundai Starex 2.5,66.67,8.148,9.5,2500,2023,van,diesel,automatic
+1902,Hyundai Starex 2.5,5.04,0.6017,9.5,2500,2023,van,diesel,automatic
+1903,Hyundai Starex 2.5,108.54,13.8535,9.5,2500,2023,van,diesel,automatic
+1904,Hyundai Starex 2.5,17.33,2.1527,9.5,2500,2023,van,diesel,automatic
+1905,Hyundai Starex 2.5,138.8,17.7088,9.5,2500,2023,van,diesel,automatic
+1906,Hyundai Starex 2.5,3.61,0.413,9.5,2500,2023,van,diesel,automatic
+1907,Hyundai Starex 2.5,100.66,12.1207,9.5,2500,2023,van,diesel,automatic
+1908,Hyundai Starex 2.5,78.66,9.1049,9.5,2500,2023,van,diesel,automatic
+1909,Hyundai Starex 2.5,18.35,2.2494,9.5,2500,2023,van,diesel,automatic
+1910,Hyundai Starex 2.5,101.36,11.3521,9.5,2500,2023,van,diesel,automatic
+1911,Hyundai Starex 2.5,3.64,0.4466,9.5,2500,2023,van,diesel,automatic
+1912,Hyundai Starex 2.5,8.49,0.9496,9.5,2500,2023,van,diesel,automatic
+1913,Hyundai Starex 2.5,12.18,1.5537,9.5,2500,2023,van,diesel,automatic
+1914,Hyundai Starex 2.5,106.55,12.6954,9.5,2500,2023,van,diesel,automatic
+1915,Hyundai Starex 2.5,40.24,4.9048,9.5,2500,2023,van,diesel,automatic
+1916,Hyundai Starex 2.5,19.31,2.1896,9.5,2500,2023,van,diesel,automatic
+1917,Hyundai Starex 2.5,41.91,4.8937,9.5,2500,2023,van,diesel,automatic
+1918,Hyundai Starex 2.5,60.75,6.9285,9.5,2500,2023,van,diesel,automatic
+1919,Hyundai Starex 2.5,15.12,1.7599,9.5,2500,2023,van,diesel,automatic
+1920,Kia Carnival 2.2,15.47,1.7055,10.5,2200,2016,van,diesel,manual
+1921,Kia Carnival 2.2,12.54,1.3422,10.5,2200,2016,van,diesel,manual
+1922,Kia Carnival 2.2,67.76,7.1302,10.5,2200,2016,van,diesel,manual
+1923,Kia Carnival 2.2,132.92,14.8654,10.5,2200,2016,van,diesel,manual
+1924,Kia Carnival 2.2,4.89,0.565,10.5,2200,2016,van,diesel,manual
+1925,Kia Carnival 2.2,6.51,0.7487,10.5,2200,2016,van,diesel,manual
+1926,Kia Carnival 2.2,66.41,7.4644,10.5,2200,2016,van,diesel,manual
+1927,Kia Carnival 2.2,6.82,0.7553,10.5,2200,2016,van,diesel,manual
+1928,Kia Carnival 2.2,136.06,15.2515,10.5,2200,2016,van,diesel,manual
+1929,Kia Carnival 2.2,15.34,1.7909,10.5,2200,2016,van,diesel,manual
+1930,Kia Carnival 2.2,9.9,1.0954,10.5,2200,2016,van,diesel,manual
+1931,Kia Carnival 2.2,12.4,1.3708,10.5,2200,2016,van,diesel,manual
+1932,Kia Carnival 2.2,53.49,6.1322,10.5,2200,2016,van,diesel,manual
+1933,Kia Carnival 2.2,12.09,1.4345,10.5,2200,2016,van,diesel,manual
+1934,Kia Carnival 2.2,12.08,1.3747,10.5,2200,2016,van,diesel,manual
+1935,Kia Carnival 2.2,7.13,0.7695,10.5,2200,2016,van,diesel,manual
+1936,Kia Carnival 2.2,20.75,2.1438,10.5,2200,2016,van,diesel,manual
+1937,Kia Carnival 2.2,15.82,1.8604,10.5,2200,2016,van,diesel,manual
+1938,Kia Carnival 2.2,68.29,6.9663,10.5,2200,2016,van,diesel,manual
+1939,Kia Carnival 2.2,6.83,0.76,10.5,2200,2016,van,diesel,manual
+1940,Kia Carnival 2.2,8.22,0.8251,10.5,2200,2016,van,diesel,manual
+1941,Kia Carnival 2.2,93.18,10.1329,10.5,2200,2016,van,diesel,manual
+1942,Kia Carnival 2.2,96.52,10.6896,10.5,2200,2016,van,diesel,manual
+1943,Kia Carnival 2.2,78.4,7.8784,10.5,2200,2016,van,diesel,manual
+1944,Kia Carnival 2.2,15.89,1.6909,10.5,2200,2016,van,diesel,manual
+1945,Kia Carnival 2.2,40.35,4.2793,10.5,2200,2016,van,diesel,manual
+1946,Kia Carnival 2.2,54.31,6.4452,10.5,2200,2016,van,diesel,manual
+1947,Kia Carnival 2.2,55.74,6.2983,10.5,2200,2016,van,diesel,manual
+1948,Kia Carnival 2.2,68.0,7.2971,10.5,2200,2016,van,diesel,manual
+1949,Kia Carnival 2.2,67.47,7.3062,10.5,2200,2016,van,diesel,manual
+1950,Kia Carnival 2.2,6.78,0.7829,10.5,2200,2016,van,diesel,manual
+1951,Kia Carnival 2.2,52.2,5.8154,10.5,2200,2016,van,diesel,manual
+1952,Kia Carnival 2.2,9.52,1.0034,10.5,2200,2016,van,diesel,manual
+1953,Kia Carnival 2.2,77.99,7.827,10.5,2200,2016,van,diesel,manual
+1954,Kia Carnival 2.2,53.09,5.5991,10.5,2200,2016,van,diesel,manual
+1955,Kia Carnival 2.2,67.69,7.1588,10.5,2200,2016,van,diesel,manual
+1956,Kia Carnival 2.2,87.91,9.5356,10.5,2200,2016,van,diesel,manual
+1957,Kia Carnival 2.2,123.07,13.9501,10.5,2200,2016,van,diesel,manual
+1958,Kia Carnival 2.2,99.61,11.0016,10.5,2200,2016,van,diesel,manual
+1959,Kia Carnival 2.2,60.64,6.328,10.5,2200,2016,van,diesel,manual
+1960,Foton TransVan 2.8,15.13,1.9002,10.0,2800,2017,van,diesel,automatic
+1961,Foton TransVan 2.8,93.53,11.7434,10.0,2800,2017,van,diesel,automatic
+1962,Foton TransVan 2.8,73.07,8.7176,10.0,2800,2017,van,diesel,automatic
+1963,Foton TransVan 2.8,118.54,14.6418,10.0,2800,2017,van,diesel,automatic
+1964,Foton TransVan 2.8,12.27,1.4921,10.0,2800,2017,van,diesel,automatic
+1965,Foton TransVan 2.8,12.08,1.4577,10.0,2800,2017,van,diesel,automatic
+1966,Foton TransVan 2.8,124.35,14.2763,10.0,2800,2017,van,diesel,automatic
+1967,Foton TransVan 2.8,75.64,8.498,10.0,2800,2017,van,diesel,automatic
+1968,Foton TransVan 2.8,18.6,2.2803,10.0,2800,2017,van,diesel,automatic
+1969,Foton TransVan 2.8,12.08,1.4424,10.0,2800,2017,van,diesel,automatic
+1970,Foton TransVan 2.8,132.82,16.2965,10.0,2800,2017,van,diesel,automatic
+1971,Foton TransVan 2.8,50.43,6.2024,10.0,2800,2017,van,diesel,automatic
+1972,Foton TransVan 2.8,51.97,6.1399,10.0,2800,2017,van,diesel,automatic
+1973,Foton TransVan 2.8,9.2,1.1418,10.0,2800,2017,van,diesel,automatic
+1974,Foton TransVan 2.8,84.82,10.0001,10.0,2800,2017,van,diesel,automatic
+1975,Foton TransVan 2.8,136.71,17.0532,10.0,2800,2017,van,diesel,automatic
+1976,Foton TransVan 2.8,6.25,0.7845,10.0,2800,2017,van,diesel,automatic
+1977,Foton TransVan 2.8,5.34,0.6544,10.0,2800,2017,van,diesel,automatic
+1978,Foton TransVan 2.8,65.74,7.7682,10.0,2800,2017,van,diesel,automatic
+1979,Foton TransVan 2.8,78.88,9.6709,10.0,2800,2017,van,diesel,automatic
+1980,Foton TransVan 2.8,117.0,13.9417,10.0,2800,2017,van,diesel,automatic
+1981,Foton TransVan 2.8,134.87,17.6826,10.0,2800,2017,van,diesel,automatic
+1982,Foton TransVan 2.8,34.64,4.3256,10.0,2800,2017,van,diesel,automatic
+1983,Foton TransVan 2.8,18.69,2.4,10.0,2800,2017,van,diesel,automatic
+1984,Foton TransVan 2.8,10.59,1.2786,10.0,2800,2017,van,diesel,automatic
+1985,Foton TransVan 2.8,98.66,12.5019,10.0,2800,2017,van,diesel,automatic
+1986,Foton TransVan 2.8,8.53,1.0412,10.0,2800,2017,van,diesel,automatic
+1987,Foton TransVan 2.8,51.19,6.2228,10.0,2800,2017,van,diesel,automatic
+1988,Foton TransVan 2.8,72.76,9.2748,10.0,2800,2017,van,diesel,automatic
+1989,Foton TransVan 2.8,100.85,12.7895,10.0,2800,2017,van,diesel,automatic
+1990,Foton TransVan 2.8,134.47,16.6071,10.0,2800,2017,van,diesel,automatic
+1991,Foton TransVan 2.8,104.89,12.3524,10.0,2800,2017,van,diesel,automatic
+1992,Foton TransVan 2.8,4.94,0.567,10.0,2800,2017,van,diesel,automatic
+1993,Foton TransVan 2.8,18.27,2.256,10.0,2800,2017,van,diesel,automatic
+1994,Foton TransVan 2.8,35.17,4.1501,10.0,2800,2017,van,diesel,automatic
+1995,Foton TransVan 2.8,48.1,5.8312,10.0,2800,2017,van,diesel,automatic
+1996,Foton TransVan 2.8,5.81,0.6991,10.0,2800,2017,van,diesel,automatic
+1997,Foton TransVan 2.8,66.77,8.3384,10.0,2800,2017,van,diesel,automatic
+1998,Foton TransVan 2.8,17.25,1.9631,10.0,2800,2017,van,diesel,automatic
+1999,Foton TransVan 2.8,68.45,8.8977,10.0,2800,2017,van,diesel,automatic
+2000,Isuzu Traviz 2.5,234.7,22.1964,12.0,2500,2018,van,diesel,automatic
+2001,Isuzu Traviz 2.5,92.17,8.1438,12.0,2500,2018,van,diesel,automatic
+2002,Isuzu Traviz 2.5,68.28,6.1207,12.0,2500,2018,van,diesel,automatic
+2003,Isuzu Traviz 2.5,50.54,4.4697,12.0,2500,2018,van,diesel,automatic
+2004,Isuzu Traviz 2.5,75.65,7.4595,12.0,2500,2018,van,diesel,automatic
+2005,Isuzu Traviz 2.5,66.41,6.0827,12.0,2500,2018,van,diesel,automatic
+2006,Isuzu Traviz 2.5,100.21,9.6779,12.0,2500,2018,van,diesel,automatic
+2007,Isuzu Traviz 2.5,72.68,6.8854,12.0,2500,2018,van,diesel,automatic
+2008,Isuzu Traviz 2.5,67.84,6.6894,12.0,2500,2018,van,diesel,automatic
+2009,Isuzu Traviz 2.5,30.2,2.6974,12.0,2500,2018,van,diesel,automatic
+2010,Isuzu Traviz 2.5,66.96,6.6004,12.0,2500,2018,van,diesel,automatic
+2011,Isuzu Traviz 2.5,40.64,4.0281,12.0,2500,2018,van,diesel,automatic
+2012,Isuzu Traviz 2.5,67.3,6.3849,12.0,2500,2018,van,diesel,automatic
+2013,Isuzu Traviz 2.5,60.54,5.8975,12.0,2500,2018,van,diesel,automatic
+2014,Isuzu Traviz 2.5,40.49,3.6755,12.0,2500,2018,van,diesel,automatic
+2015,Isuzu Traviz 2.5,69.9,5.9834,12.0,2500,2018,van,diesel,automatic
+2016,Isuzu Traviz 2.5,15.13,1.4262,12.0,2500,2018,van,diesel,automatic
+2017,Isuzu Traviz 2.5,50.91,4.7767,12.0,2500,2018,van,diesel,automatic
+2018,Isuzu Traviz 2.5,101.98,9.9103,12.0,2500,2018,van,diesel,automatic
+2019,Isuzu Traviz 2.5,70.11,6.6669,12.0,2500,2018,van,diesel,automatic
+2020,Isuzu Traviz 2.5,70.65,6.6643,12.0,2500,2018,van,diesel,automatic
+2021,Isuzu Traviz 2.5,61.54,5.7374,12.0,2500,2018,van,diesel,automatic
+2022,Isuzu Traviz 2.5,12.39,1.2503,12.0,2500,2018,van,diesel,automatic
+2023,Isuzu Traviz 2.5,54.0,5.354,12.0,2500,2018,van,diesel,automatic
+2024,Isuzu Traviz 2.5,109.35,10.3551,12.0,2500,2018,van,diesel,automatic
+2025,Isuzu Traviz 2.5,103.41,10.9097,12.0,2500,2018,van,diesel,automatic
+2026,Isuzu Traviz 2.5,15.1,1.3442,12.0,2500,2018,van,diesel,automatic
+2027,Isuzu Traviz 2.5,15.58,1.5258,12.0,2500,2018,van,diesel,automatic
+2028,Isuzu Traviz 2.5,90.75,8.3313,12.0,2500,2018,van,diesel,automatic
+2029,Isuzu Traviz 2.5,17.02,1.5676,12.0,2500,2018,van,diesel,automatic
+2030,Isuzu Traviz 2.5,9.4,0.8877,12.0,2500,2018,van,diesel,automatic
+2031,Isuzu Traviz 2.5,46.62,4.5969,12.0,2500,2018,van,diesel,automatic
+2032,Isuzu Traviz 2.5,6.64,0.6309,12.0,2500,2018,van,diesel,automatic
+2033,Isuzu Traviz 2.5,5.23,0.5172,12.0,2500,2018,van,diesel,automatic
+2034,Isuzu Traviz 2.5,108.14,10.8518,12.0,2500,2018,van,diesel,automatic
+2035,Isuzu Traviz 2.5,3.3,0.3473,12.0,2500,2018,van,diesel,automatic
+2036,Isuzu Traviz 2.5,100.2,9.2439,12.0,2500,2018,van,diesel,automatic
+2037,Isuzu Traviz 2.5,133.24,12.8471,12.0,2500,2018,van,diesel,automatic
+2038,Isuzu Traviz 2.5,21.56,1.9771,12.0,2500,2018,van,diesel,automatic
+2039,Isuzu Traviz 2.5,21.45,1.8593,12.0,2500,2018,van,diesel,automatic
+2040,Toyota Hilux 2.4,72.32,6.3384,13.9,2400,2019,pickup,diesel,manual
+2041,Toyota Hilux 2.4,27.73,2.1603,13.9,2400,2019,pickup,diesel,manual
+2042,Toyota Hilux 2.4,66.8,5.2628,13.9,2400,2019,pickup,diesel,manual
+2043,Toyota Hilux 2.4,41.36,3.3626,13.9,2400,2019,pickup,diesel,manual
+2044,Toyota Hilux 2.4,85.06,6.7105,13.9,2400,2019,pickup,diesel,manual
+2045,Toyota Hilux 2.4,20.85,1.7062,13.9,2400,2019,pickup,diesel,manual
+2046,Toyota Hilux 2.4,67.38,5.2147,13.9,2400,2019,pickup,diesel,manual
+2047,Toyota Hilux 2.4,50.47,3.8739,13.9,2400,2019,pickup,diesel,manual
+2048,Toyota Hilux 2.4,66.99,5.3846,13.9,2400,2019,pickup,diesel,manual
+2049,Toyota Hilux 2.4,6.46,0.506,13.9,2400,2019,pickup,diesel,manual
+2050,Toyota Hilux 2.4,6.27,0.4863,13.9,2400,2019,pickup,diesel,manual
+2051,Toyota Hilux 2.4,133.25,10.4453,13.9,2400,2019,pickup,diesel,manual
+2052,Toyota Hilux 2.4,67.08,5.0179,13.9,2400,2019,pickup,diesel,manual
+2053,Toyota Hilux 2.4,50.43,4.0714,13.9,2400,2019,pickup,diesel,manual
+2054,Toyota Hilux 2.4,63.68,5.1398,13.9,2400,2019,pickup,diesel,manual
+2055,Toyota Hilux 2.4,72.8,5.4406,13.9,2400,2019,pickup,diesel,manual
+2056,Toyota Hilux 2.4,15.1,1.1989,13.9,2400,2019,pickup,diesel,manual
+2057,Toyota Hilux 2.4,5.02,0.412,13.9,2400,2019,pickup,diesel,manual
+2058,Toyota Hilux 2.4,101.54,7.9686,13.9,2400,2019,pickup,diesel,manual
+2059,Toyota Hilux 2.4,4.94,0.3623,13.9,2400,2019,pickup,diesel,manual
+2060,Toyota Hilux 2.4,3.26,0.2444,13.9,2400,2019,pickup,diesel,manual
+2061,Toyota Hilux 2.4,106.95,8.9059,13.9,2400,2019,pickup,diesel,manual
+2062,Toyota Hilux 2.4,4.27,0.3345,13.9,2400,2019,pickup,diesel,manual
+2063,Toyota Hilux 2.4,84.0,6.4689,13.9,2400,2019,pickup,diesel,manual
+2064,Toyota Hilux 2.4,9.73,0.7963,13.9,2400,2019,pickup,diesel,manual
+2065,Toyota Hilux 2.4,42.42,3.2276,13.9,2400,2019,pickup,diesel,manual
+2066,Toyota Hilux 2.4,132.04,10.6753,13.9,2400,2019,pickup,diesel,manual
+2067,Toyota Hilux 2.4,132.81,10.1494,13.9,2400,2019,pickup,diesel,manual
+2068,Toyota Hilux 2.4,20.94,1.7697,13.9,2400,2019,pickup,diesel,manual
+2069,Toyota Hilux 2.4,72.84,6.2154,13.9,2400,2019,pickup,diesel,manual
+2070,Toyota Hilux 2.4,66.58,5.6545,13.9,2400,2019,pickup,diesel,manual
+2071,Toyota Hilux 2.4,97.08,7.2149,13.9,2400,2019,pickup,diesel,manual
+2072,Toyota Hilux 2.4,52.25,4.3789,13.9,2400,2019,pickup,diesel,manual
+2073,Toyota Hilux 2.4,87.75,7.4298,13.9,2400,2019,pickup,diesel,manual
+2074,Toyota Hilux 2.4,114.14,8.5334,13.9,2400,2019,pickup,diesel,manual
+2075,Toyota Hilux 2.4,45.07,3.5104,13.9,2400,2019,pickup,diesel,manual
+2076,Toyota Hilux 2.4,68.35,5.2447,13.9,2400,2019,pickup,diesel,manual
+2077,Toyota Hilux 2.4,50.79,4.0333,13.9,2400,2019,pickup,diesel,manual
+2078,Toyota Hilux 2.4,13.68,1.0429,13.9,2400,2019,pickup,diesel,manual
+2079,Toyota Hilux 2.4,12.13,0.9685,13.9,2400,2019,pickup,diesel,manual
+2080,Toyota Hilux Conquest 2.8,18.96,1.9812,11.0,2800,2020,pickup,diesel,automatic
+2081,Toyota Hilux Conquest 2.8,81.5,8.0174,11.0,2800,2020,pickup,diesel,automatic
+2082,Toyota Hilux Conquest 2.8,50.54,5.4843,11.0,2800,2020,pickup,diesel,automatic
+2083,Toyota Hilux Conquest 2.8,12.08,1.1954,11.0,2800,2020,pickup,diesel,automatic
+2084,Toyota Hilux Conquest 2.8,73.15,7.4961,11.0,2800,2020,pickup,diesel,automatic
+2085,Toyota Hilux Conquest 2.8,60.56,6.394,11.0,2800,2020,pickup,diesel,automatic
+2086,Toyota Hilux Conquest 2.8,30.3,3.1729,11.0,2800,2020,pickup,diesel,automatic
+2087,Toyota Hilux Conquest 2.8,4.89,0.5066,11.0,2800,2020,pickup,diesel,automatic
+2088,Toyota Hilux Conquest 2.8,51.95,6.1067,11.0,2800,2020,pickup,diesel,automatic
+2089,Toyota Hilux Conquest 2.8,61.75,6.6274,11.0,2800,2020,pickup,diesel,automatic
+2090,Toyota Hilux Conquest 2.8,17.02,1.8696,11.0,2800,2020,pickup,diesel,automatic
+2091,Toyota Hilux Conquest 2.8,12.3,1.3983,11.0,2800,2020,pickup,diesel,automatic
+2092,Toyota Hilux Conquest 2.8,50.8,5.3262,11.0,2800,2020,pickup,diesel,automatic
+2093,Toyota Hilux Conquest 2.8,66.41,7.2155,11.0,2800,2020,pickup,diesel,automatic
+2094,Toyota Hilux Conquest 2.8,14.08,1.5852,11.0,2800,2020,pickup,diesel,automatic
+2095,Toyota Hilux Conquest 2.8,28.27,2.8882,11.0,2800,2020,pickup,diesel,automatic
+2096,Toyota Hilux Conquest 2.8,3.43,0.3622,11.0,2800,2020,pickup,diesel,automatic
+2097,Toyota Hilux Conquest 2.8,123.7,12.7588,11.0,2800,2020,pickup,diesel,automatic
+2098,Toyota Hilux Conquest 2.8,53.96,5.7307,11.0,2800,2020,pickup,diesel,automatic
+2099,Toyota Hilux Conquest 2.8,73.0,7.4067,11.0,2800,2020,pickup,diesel,automatic
+2100,Toyota Hilux Conquest 2.8,40.23,3.8713,11.0,2800,2020,pickup,diesel,automatic
+2101,Toyota Hilux Conquest 2.8,66.41,6.844,11.0,2800,2020,pickup,diesel,automatic
+2102,Toyota Hilux Conquest 2.8,92.23,10.0718,11.0,2800,2020,pickup,diesel,automatic
+2103,Toyota Hilux Conquest 2.8,50.44,5.2315,11.0,2800,2020,pickup,diesel,automatic
+2104,Toyota Hilux Conquest 2.8,83.08,9.0304,11.0,2800,2020,pickup,diesel,automatic
+2105,Toyota Hilux Conquest 2.8,66.63,7.645,11.0,2800,2020,pickup,diesel,automatic
+2106,Toyota Hilux Conquest 2.8,30.89,3.1531,11.0,2800,2020,pickup,diesel,automatic
+2107,Toyota Hilux Conquest 2.8,3.39,0.3566,11.0,2800,2020,pickup,diesel,automatic
+2108,Toyota Hilux Conquest 2.8,24.52,2.4365,11.0,2800,2020,pickup,diesel,automatic
+2109,Toyota Hilux Conquest 2.8,81.21,8.4358,11.0,2800,2020,pickup,diesel,automatic
+2110,Toyota Hilux Conquest 2.8,103.86,11.209,11.0,2800,2020,pickup,diesel,automatic
+2111,Toyota Hilux Conquest 2.8,51.89,5.9953,11.0,2800,2020,pickup,diesel,automatic
+2112,Toyota Hilux Conquest 2.8,72.67,7.3789,11.0,2800,2020,pickup,diesel,automatic
+2113,Toyota Hilux Conquest 2.8,92.41,9.9534,11.0,2800,2020,pickup,diesel,automatic
+2114,Toyota Hilux Conquest 2.8,50.88,5.5421,11.0,2800,2020,pickup,diesel,automatic
+2115,Toyota Hilux Conquest 2.8,68.35,7.2997,11.0,2800,2020,pickup,diesel,automatic
+2116,Toyota Hilux Conquest 2.8,117.38,12.0153,11.0,2800,2020,pickup,diesel,automatic
+2117,Toyota Hilux Conquest 2.8,42.15,4.1739,11.0,2800,2020,pickup,diesel,automatic
+2118,Toyota Hilux Conquest 2.8,37.42,4.2509,11.0,2800,2020,pickup,diesel,automatic
+2119,Toyota Hilux Conquest 2.8,92.66,9.9756,11.0,2800,2020,pickup,diesel,automatic
+2120,Ford Ranger 2.0,9.88,0.8816,12.0,2000,2021,pickup,diesel,automatic
+2121,Ford Ranger 2.0,50.63,4.7107,12.0,2000,2021,pickup,diesel,automatic
+2122,Ford Ranger 2.0,100.85,9.0935,12.0,2000,2021,pickup,diesel,automatic
+2123,Ford Ranger 2.0,6.19,0.5824,12.0,2000,2021,pickup,diesel,automatic
+2124,Ford Ranger 2.0,120.2,11.1534,12.0,2000,2021,pickup,diesel,automatic
+2125,Ford Ranger 2.0,63.02,6.0785,12.0,2000,2021,pickup,diesel,automatic
+2126,Ford Ranger 2.0,8.33,0.7211,12.0,2000,2021,pickup,diesel,automatic
+2127,Ford Ranger 2.0,41.04,4.0224,12.0,2000,2021,pickup,diesel,automatic
+2128,Ford Ranger 2.0,15.34,1.4545,12.0,2000,2021,pickup,diesel,automatic
+2129,Ford Ranger 2.0,66.41,6.1829,12.0,2000,2021,pickup,diesel,automatic
+2130,Ford Ranger 2.0,9.4,0.8685,12.0,2000,2021,pickup,diesel,automatic
+2131,Ford Ranger 2.0,80.41,7.2877,12.0,2000,2021,pickup,diesel,automatic
+2132,Ford Ranger 2.0,50.43,4.9199,12.0,2000,2021,pickup,diesel,automatic
+2133,Ford Ranger 2.0,6.87,0.5923,12.0,2000,2021,pickup,diesel,automatic
+2134,Ford Ranger 2.0,3.61,0.3358,12.0,2000,2021,pickup,diesel,automatic
+2135,Ford Ranger 2.0,5.0,0.4823,12.0,2000,2021,pickup,diesel,automatic
+2136,Ford Ranger 2.0,66.67,5.8232,12.0,2000,2021,pickup,diesel,automatic
+2137,Ford Ranger 2.0,20.44,1.8416,12.0,2000,2021,pickup,diesel,automatic
+2138,Ford Ranger 2.0,7.67,0.7132,12.0,2000,2021,pickup,diesel,automatic
+2139,Ford Ranger 2.0,172.57,15.9233,12.0,2000,2021,pickup,diesel,automatic
+2140,Ford Ranger 2.0,115.7,10.8559,12.0,2000,2021,pickup,diesel,automatic
+2141,Ford Ranger 2.0,135.95,13.2968,12.0,2000,2021,pickup,diesel,automatic
+2142,Ford Ranger 2.0,9.52,0.9193,12.0,2000,2021,pickup,diesel,automatic
+2143,Ford Ranger 2.0,21.5,1.8008,12.0,2000,2021,pickup,diesel,automatic
+2144,Ford Ranger 2.0,19.05,1.8779,12.0,2000,2021,pickup,diesel,automatic
+2145,Ford Ranger 2.0,9.88,0.9104,12.0,2000,2021,pickup,diesel,automatic
+2146,Ford Ranger 2.0,40.49,3.831,12.0,2000,2021,pickup,diesel,automatic
+2147,Ford Ranger 2.0,40.21,3.7794,12.0,2000,2021,pickup,diesel,automatic
+2148,Ford Ranger 2.0,79.86,7.7593,12.0,2000,2021,pickup,diesel,automatic
+2149,Ford Ranger 2.0,12.08,1.0932,12.0,2000,2021,pickup,diesel,automatic
+2150,Ford Ranger 2.0,86.38,8.0935,12.0,2000,2021,pickup,diesel,automatic
+2151,Ford Ranger 2.0,14.78,1.4116,12.0,2000,2021,pickup,diesel,automatic
+2152,Ford Ranger 2.0,40.36,3.7002,12.0,2000,2021,pickup,diesel,automatic
+2153,Ford Ranger 2.0,40.35,3.6456,12.0,2000,2021,pickup,diesel,automatic
+2154,Ford Ranger 2.0,81.58,6.9729,12.0,2000,2021,pickup,diesel,automatic
+2155,Ford Ranger 2.0,27.51,2.4555,12.0,2000,2021,pickup,diesel,automatic
+2156,Ford Ranger 2.0,67.47,6.5714,12.0,2000,2021,pickup,diesel,automatic
+2157,Ford Ranger 2.0,4.94,0.4817,12.0,2000,2021,pickup,diesel,automatic
+2158,Ford Ranger 2.0,46.56,4.247,12.0,2000,2021,pickup,diesel,automatic
+2159,Ford Ranger 2.0,140.3,14.059,12.0,2000,2021,pickup,diesel,automatic
+2160,Ford Ranger Raptor 2.0,20.03,2.4158,9.5,2000,2022,pickup,diesel,manual
+2161,Ford Ranger Raptor 2.0,49.95,6.106,9.5,2000,2022,pickup,diesel,manual
+2162,Ford Ranger Raptor 2.0,169.67,18.8489,9.5,2000,2022,pickup,diesel,manual
+2163,Ford Ranger Raptor 2.0,15.28,1.7057,9.5,2000,2022,pickup,diesel,manual
+2164,Ford Ranger Raptor 2.0,52.45,5.6453,9.5,2000,2022,pickup,diesel,manual
+2165,Ford Ranger Raptor 2.0,64.39,6.8248,9.5,2000,2022,pickup,diesel,manual
+2166,Ford Ranger Raptor 2.0,50.94,5.8941,9.5,2000,2022,pickup,diesel,manual
+2167,Ford Ranger Raptor 2.0,50.54,5.9845,9.5,2000,2022,pickup,diesel,manual
+2168,Ford Ranger Raptor 2.0,6.9,0.7681,9.5,2000,2022,pickup,diesel,manual
+2169,Ford Ranger Raptor 2.0,58.32,6.3953,9.5,2000,2022,pickup,diesel,manual
+2170,Ford Ranger Raptor 2.0,42.27,4.6266,9.5,2000,2022,pickup,diesel,manual
+2171,Ford Ranger Raptor 2.0,3.62,0.4146,9.5,2000,2022,pickup,diesel,manual
+2172,Ford Ranger Raptor 2.0,6.4,0.7802,9.5,2000,2022,pickup,diesel,manual
+2173,Ford Ranger Raptor 2.0,57.25,6.6063,9.5,2000,2022,pickup,diesel,manual
+2174,Ford Ranger Raptor 2.0,170.63,18.7064,9.5,2000,2022,pickup,diesel,manual
+2175,Ford Ranger Raptor 2.0,68.16,7.5252,9.5,2000,2022,pickup,diesel,manual
+2176,Ford Ranger Raptor 2.0,50.44,6.1263,9.5,2000,2022,pickup,diesel,manual
+2177,Ford Ranger Raptor 2.0,177.04,21.1398,9.5,2000,2022,pickup,diesel,manual
+2178,Ford Ranger Raptor 2.0,46.67,4.9337,9.5,2000,2022,pickup,diesel,manual
+2179,Ford Ranger Raptor 2.0,101.16,10.6426,9.5,2000,2022,pickup,diesel,manual
+2180,Ford Ranger Raptor 2.0,101.75,11.0285,9.5,2000,2022,pickup,diesel,manual
+2181,Ford Ranger Raptor 2.0,21.39,2.381,9.5,2000,2022,pickup,diesel,manual
+2182,Ford Ranger Raptor 2.0,12.75,1.5059,9.5,2000,2022,pickup,diesel,manual
+2183,Ford Ranger Raptor 2.0,46.85,5.0707,9.5,2000,2022,pickup,diesel,manual
+2184,Ford Ranger Raptor 2.0,15.1,1.7585,9.5,2000,2022,pickup,diesel,manual
+2185,Ford Ranger Raptor 2.0,42.66,4.6266,9.5,2000,2022,pickup,diesel,manual
+2186,Ford Ranger Raptor 2.0,60.99,6.6119,9.5,2000,2022,pickup,diesel,manual
+2187,Ford Ranger Raptor 2.0,60.78,6.6799,9.5,2000,2022,pickup,diesel,manual
+2188,Ford Ranger Raptor 2.0,3.36,0.3582,9.5,2000,2022,pickup,diesel,manual
+2189,Ford Ranger Raptor 2.0,40.21,4.2868,9.5,2000,2022,pickup,diesel,manual
+2190,Ford Ranger Raptor 2.0,3.26,0.375,9.5,2000,2022,pickup,diesel,manual
+2191,Ford Ranger Raptor 2.0,32.36,3.4243,9.5,2000,2022,pickup,diesel,manual
+2192,Ford Ranger Raptor 2.0,13.83,1.5658,9.5,2000,2022,pickup,diesel,manual
+2193,Ford Ranger Raptor 2.0,193.6,20.9902,9.5,2000,2022,pickup,diesel,manual
+2194,Ford Ranger Raptor 2.0,90.46,10.71,9.5,2000,2022,pickup,diesel,manual
+2195,Ford Ranger Raptor 2.0,12.08,1.3082,9.5,2000,2022,pickup,diesel,manual
+2196,Ford Ranger Raptor 2.0,72.6,7.876,9.5,2000,2022,pickup,diesel,manual
+2197,Ford Ranger Raptor 2.0,50.44,5.356,9.5,2000,2022,pickup,diesel,manual
+2198,Ford Ranger Raptor 2.0,3.26,0.3677,9.5,2000,2022,pickup,diesel,manual
+2199,Ford Ranger Raptor 2.0,40.21,4.6709,9.5,2000,2022,pickup,diesel,manual
+2200,Isuzu D-Max 3.0,15.62,1.2032,15.5,3000,2023,pickup,diesel,automatic
+2201,Isuzu D-Max 3.0,30.96,2.5334,15.5,3000,2023,pickup,diesel,automatic
+2202,Isuzu D-Max 3.0,131.04,10.2264,15.5,3000,2023,pickup,diesel,automatic
+2203,Isuzu D-Max 3.0,84.77,6.4474,15.5,3000,2023,pickup,diesel,automatic
+2204,Isuzu D-Max 3.0,20.33,1.4332,15.5,3000,2023,pickup,diesel,automatic
+2205,Isuzu D-Max 3.0,3.61,0.2743,15.5,3000,2023,pickup,diesel,automatic
+2206,Isuzu D-Max 3.0,75.81,6.1035,15.5,3000,2023,pickup,diesel,automatic
+2207,Isuzu D-Max 3.0,60.31,4.4504,15.5,3000,2023,pickup,diesel,automatic
+2208,Isuzu D-Max 3.0,75.83,5.0719,15.5,3000,2023,pickup,diesel,automatic
+2209,Isuzu D-Max 3.0,40.23,2.9336,15.5,3000,2023,pickup,diesel,automatic
+2210,Isuzu D-Max 3.0,42.19,3.3762,15.5,3000,2023,pickup,diesel,automatic
+2211,Isuzu D-Max 3.0,9.35,0.7212,15.5,3000,2023,pickup,diesel,automatic
+2212,Isuzu D-Max 3.0,12.55,0.9137,15.5,3000,2023,pickup,diesel,automatic
+2213,Isuzu D-Max 3.0,50.43,3.6883,15.5,3000,2023,pickup,diesel,automatic
+2214,Isuzu D-Max 3.0,78.15,5.7024,15.5,3000,2023,pickup,diesel,automatic
+2215,Isuzu D-Max 3.0,60.36,4.4378,15.5,3000,2023,pickup,diesel,automatic
+2216,Isuzu D-Max 3.0,35.4,2.7826,15.5,3000,2023,pickup,diesel,automatic
+2217,Isuzu D-Max 3.0,40.41,3.3194,15.5,3000,2023,pickup,diesel,automatic
+2218,Isuzu D-Max 3.0,66.51,4.6503,15.5,3000,2023,pickup,diesel,automatic
+2219,Isuzu D-Max 3.0,137.49,9.7001,15.5,3000,2023,pickup,diesel,automatic
+2220,Isuzu D-Max 3.0,15.13,1.2694,15.5,3000,2023,pickup,diesel,automatic
+2221,Isuzu D-Max 3.0,52.11,3.8008,15.5,3000,2023,pickup,diesel,automatic
+2222,Isuzu D-Max 3.0,66.67,5.432,15.5,3000,2023,pickup,diesel,automatic
+2223,Isuzu D-Max 3.0,4.08,0.2829,15.5,3000,2023,pickup,diesel,automatic
+2224,Isuzu D-Max 3.0,9.4,0.7054,15.5,3000,2023,pickup,diesel,automatic
+2225,Isuzu D-Max 3.0,87.49,6.8103,15.5,3000,2023,pickup,diesel,automatic
+2226,Isuzu D-Max 3.0,40.37,3.0829,15.5,3000,2023,pickup,diesel,automatic
+2227,Isuzu D-Max 3.0,47.53,3.4136,15.5,3000,2023,pickup,diesel,automatic
+2228,Isuzu D-Max 3.0,100.85,7.74,15.5,3000,2023,pickup,diesel,automatic
+2229,Isuzu D-Max 3.0,18.8,1.4182,15.5,3000,2023,pickup,diesel,automatic
+2230,Isuzu D-Max 3.0,85.05,6.5083,15.5,3000,2023,pickup,diesel,automatic
+2231,Isuzu D-Max 3.0,12.09,0.894,15.5,3000,2023,pickup,diesel,automatic
+2232,Isuzu D-Max 3.0,42.03,2.9838,15.5,3000,2023,pickup,diesel,automatic
+2233,Isuzu D-Max 3.0,132.82,9.5462,15.5,3000,2023,pickup,diesel,automatic
+2234,Isuzu D-Max 3.0,15.13,1.1064,15.5,3000,2023,pickup,diesel,automatic
+2235,Isuzu D-Max 3.0,50.43,3.6156,15.5,3000,2023,pickup,diesel,automatic
+2236,Isuzu D-Max 3.0,21.39,1.5871,15.5,3000,2023,pickup,diesel,automatic
+2237,Isuzu D-Max 3.0,40.79,2.8837,15.5,3000,2023,pickup,diesel,automatic
+2238,Isuzu D-Max 3.0,9.4,0.7501,15.5,3000,2023,pickup,diesel,automatic
+2239,Isuzu D-Max 3.0,60.57,4.3722,15.5,3000,2023,pickup,diesel,automatic
+2240,Nissan Navara 2.5,23.4,2.3104,12.0,2500,2016,pickup,diesel,automatic
+2241,Nissan Navara 2.5,42.7,4.0484,12.0,2500,2016,pickup,diesel,automatic
+2242,Nissan Navara 2.5,139.87,13.7372,12.0,2500,2016,pickup,diesel,automatic
+2243,Nissan Navara 2.5,99.61,10.4511,12.0,2500,2016,pickup,diesel,automatic
+2244,Nissan Navara 2.5,52.86,5.0106,12.0,2500,2016,pickup,diesel,automatic
+2245,Nissan Navara 2.5,3.61,0.3466,12.0,2500,2016,pickup,diesel,automatic
+2246,Nissan Navara 2.5,10.79,1.1134,12.0,2500,2016,pickup,diesel,automatic
+2247,Nissan Navara 2.5,50.78,5.2315,12.0,2500,2016,pickup,diesel,automatic
+2248,Nissan Navara 2.5,15.34,1.4618,12.0,2500,2016,pickup,diesel,automatic
+2249,Nissan Navara 2.5,80.41,8.2797,12.0,2500,2016,pickup,diesel,automatic
+2250,Nissan Navara 2.5,100.86,10.7389,12.0,2500,2016,pickup,diesel,automatic
+2251,Nissan Navara 2.5,9.52,0.9845,12.0,2500,2016,pickup,diesel,automatic
+2252,Nissan Navara 2.5,131.71,14.0038,12.0,2500,2016,pickup,diesel,automatic
+2253,Nissan Navara 2.5,58.58,5.8707,12.0,2500,2016,pickup,diesel,automatic
+2254,Nissan Navara 2.5,105.13,10.382,12.0,2500,2016,pickup,diesel,automatic
+2255,Nissan Navara 2.5,108.6,10.6536,12.0,2500,2016,pickup,diesel,automatic
+2256,Nissan Navara 2.5,124.61,12.2684,12.0,2500,2016,pickup,diesel,automatic
+2257,Nissan Navara 2.5,161.81,17.0069,12.0,2500,2016,pickup,diesel,automatic
+2258,Nissan Navara 2.5,6.35,0.6074,12.0,2500,2016,pickup,diesel,automatic
+2259,Nissan Navara 2.5,92.23,9.6769,12.0,2500,2016,pickup,diesel,automatic
+2260,Nissan Navara 2.5,3.43,0.3607,12.0,2500,2016,pickup,diesel,automatic
+2261,Nissan Navara 2.5,71.29,7.0052,12.0,2500,2016,pickup,diesel,automatic
+2262,Nissan Navara 2.5,7.24,0.7126,12.0,2500,2016,pickup,diesel,automatic
+2263,Nissan Navara 2.5,12.74,1.2831,12.0,2500,2016,pickup,diesel,automatic
+2264,Nissan Navara 2.5,80.41,8.6427,12.0,2500,2016,pickup,diesel,automatic
+2265,Nissan Navara 2.5,40.23,3.8294,12.0,2500,2016,pickup,diesel,automatic
+2266,Nissan Navara 2.5,40.62,4.4075,12.0,2500,2016,pickup,diesel,automatic
+2267,Nissan Navara 2.5,144.14,14.8235,12.0,2500,2016,pickup,diesel,automatic
+2268,Nissan Navara 2.5,40.35,3.9987,12.0,2500,2016,pickup,diesel,automatic
+2269,Nissan Navara 2.5,20.78,2.1526,12.0,2500,2016,pickup,diesel,automatic
+2270,Nissan Navara 2.5,90.68,9.377,12.0,2500,2016,pickup,diesel,automatic
+2271,Nissan Navara 2.5,12.54,1.3043,12.0,2500,2016,pickup,diesel,automatic
+2272,Nissan Navara 2.5,9.4,0.9453,12.0,2500,2016,pickup,diesel,automatic
+2273,Nissan Navara 2.5,16.89,1.6581,12.0,2500,2016,pickup,diesel,automatic
+2274,Nissan Navara 2.5,29.25,2.8808,12.0,2500,2016,pickup,diesel,automatic
+2275,Nissan Navara 2.5,16.91,1.7846,12.0,2500,2016,pickup,diesel,automatic
+2276,Nissan Navara 2.5,80.46,7.8713,12.0,2500,2016,pickup,diesel,automatic
+2277,Nissan Navara 2.5,3.26,0.3249,12.0,2500,2016,pickup,diesel,automatic
+2278,Nissan Navara 2.5,158.55,15.5982,12.0,2500,2016,pickup,diesel,automatic
+2279,Nissan Navara 2.5,16.23,1.7056,12.0,2500,2016,pickup,diesel,automatic
+2280,Mitsubishi Strada 2.4,50.77,5.0719,12.0,2400,2017,pickup,diesel,manual
+2281,Mitsubishi Strada 2.4,30.66,2.9093,12.0,2400,2017,pickup,diesel,manual
+2282,Mitsubishi Strada 2.4,102.85,10.5633,12.0,2400,2017,pickup,diesel,manual
+2283,Mitsubishi Strada 2.4,90.03,8.4592,12.0,2400,2017,pickup,diesel,manual
+2284,Mitsubishi Strada 2.4,15.6,1.4659,12.0,2400,2017,pickup,diesel,manual
+2285,Mitsubishi Strada 2.4,6.85,0.6289,12.0,2400,2017,pickup,diesel,manual
+2286,Mitsubishi Strada 2.4,17.07,1.4949,12.0,2400,2017,pickup,diesel,manual
+2287,Mitsubishi Strada 2.4,13.78,1.1982,12.0,2400,2017,pickup,diesel,manual
+2288,Mitsubishi Strada 2.4,40.21,3.8983,12.0,2400,2017,pickup,diesel,manual
+2289,Mitsubishi Strada 2.4,92.8,8.7041,12.0,2400,2017,pickup,diesel,manual
+2290,Mitsubishi Strada 2.4,103.1,9.4947,12.0,2400,2017,pickup,diesel,manual
+2291,Mitsubishi Strada 2.4,11.52,1.2125,12.0,2400,2017,pickup,diesel,manual
+2292,Mitsubishi Strada 2.4,10.59,0.9784,12.0,2400,2017,pickup,diesel,manual
+2293,Mitsubishi Strada 2.4,40.34,3.8793,12.0,2400,2017,pickup,diesel,manual
+2294,Mitsubishi Strada 2.4,15.45,1.5672,12.0,2400,2017,pickup,diesel,manual
+2295,Mitsubishi Strada 2.4,40.21,3.8707,12.0,2400,2017,pickup,diesel,manual
+2296,Mitsubishi Strada 2.4,60.52,5.7386,12.0,2400,2017,pickup,diesel,manual
+2297,Mitsubishi Strada 2.4,19.03,1.7558,12.0,2400,2017,pickup,diesel,manual
+2298,Mitsubishi Strada 2.4,60.57,5.4167,12.0,2400,2017,pickup,diesel,manual
+2299,Mitsubishi Strada 2.4,30.68,3.128,12.0,2400,2017,pickup,diesel,manual
+2300,Mitsubishi Strada 2.4,92.24,8.8661,12.0,2400,2017,pickup,diesel,manual
+2301,Mitsubishi Strada 2.4,66.87,6.4486,12.0,2400,2017,pickup,diesel,manual
+2302,Mitsubishi Strada 2.4,42.66,4.5345,12.0,2400,2017,pickup,diesel,manual
+2303,Mitsubishi Strada 2.4,30.89,3.0278,12.0,2400,2017,pickup,diesel,manual
+2304,Mitsubishi Strada 2.4,27.88,2.7364,12.0,2400,2017,pickup,diesel,manual
+2305,Mitsubishi Strada 2.4,46.39,4.1615,12.0,2400,2017,pickup,diesel,manual
+2306,Mitsubishi Strada 2.4,52.0,4.7197,12.0,2400,2017,pickup,diesel,manual
+2307,Mitsubishi Strada 2.4,54.04,4.7674,12.0,2400,2017,pickup,diesel,manual
+2308,Mitsubishi Strada 2.4,13.03,1.2908,12.0,2400,2017,pickup,diesel,manual
+2309,Mitsubishi Strada 2.4,145.33,14.5624,12.0,2400,2017,pickup,diesel,manual
+2310,Mitsubishi Strada 2.4,26.3,2.3296,12.0,2400,2017,pickup,diesel,manual
+2311,Mitsubishi Strada 2.4,67.3,6.6165,12.0,2400,2017,pickup,diesel,manual
+2312,Mitsubishi Strada 2.4,81.14,7.4777,12.0,2400,2017,pickup,diesel,manual
+2313,Mitsubishi Strada 2.4,50.92,4.6644,12.0,2400,2017,pickup,diesel,manual
+2314,Mitsubishi Strada 2.4,145.84,13.9774,12.0,2400,2017,pickup,diesel,manual
+2315,Mitsubishi Strada 2.4,41.91,3.9595,12.0,2400,2017,pickup,diesel,manual
+2316,Mitsubishi Strada 2.4,52.2,5.2869,12.0,2400,2017,pickup,diesel,manual
+2317,Mitsubishi Strada 2.4,4.94,0.511,12.0,2400,2017,pickup,diesel,manual
+2318,Mitsubishi Strada 2.4,38.02,3.7287,12.0,2400,2017,pickup,diesel,manual
+2319,Mitsubishi Strada 2.4,12.08,1.0901,12.0,2400,2017,pickup,diesel,manual
+2320,Chevrolet Colorado 2.8,46.4,4.6436,11.5,2800,2018,pickup,diesel,automatic
+2321,Chevrolet Colorado 2.8,15.1,1.4474,11.5,2800,2018,pickup,diesel,automatic
+2322,Chevrolet Colorado 2.8,18.19,1.8543,11.5,2800,2018,pickup,diesel,automatic
+2323,Chevrolet Colorado 2.8,12.08,1.175,11.5,2800,2018,pickup,diesel,automatic
+2324,Chevrolet Colorado 2.8,24.17,2.474,11.5,2800,2018,pickup,diesel,automatic
+2325,Chevrolet Colorado 2.8,87.91,8.1618,11.5,2800,2018,pickup,diesel,automatic
+2326,Chevrolet Colorado 2.8,93.27,9.7821,11.5,2800,2018,pickup,diesel,automatic
+2327,Chevrolet Colorado 2.8,13.09,1.1815,11.5,2800,2018,pickup,diesel,automatic
+2328,Chevrolet Colorado 2.8,97.07,10.184,11.5,2800,2018,pickup,diesel,automatic
+2329,Chevrolet Colorado 2.8,64.86,6.6824,11.5,2800,2018,pickup,diesel,automatic
+2330,Chevrolet Colorado 2.8,50.67,5.6192,11.5,2800,2018,pickup,diesel,automatic
+2331,Chevrolet Colorado 2.8,36.92,3.9314,11.5,2800,2018,pickup,diesel,automatic
+2332,Chevrolet Colorado 2.8,66.41,6.3991,11.5,2800,2018,pickup,diesel,automatic
+2333,Chevrolet Colorado 2.8,50.97,4.8596,11.5,2800,2018,pickup,diesel,automatic
+2334,Chevrolet Colorado 2.8,6.27,0.6275,11.5,2800,2018,pickup,diesel,automatic
+2335,Chevrolet Colorado 2.8,80.38,7.947,11.5,2800,2018,pickup,diesel,automatic
+2336,Chevrolet Colorado 2.8,21.33,2.2038,11.5,2800,2018,pickup,diesel,automatic
+2337,Chevrolet Colorado 2.8,54.14,5.6964,11.5,2800,2018,pickup,diesel,automatic
+2338,Chevrolet Colorado 2.8,4.94,0.5023,11.5,2800,2018,pickup,diesel,automatic
+2339,Chevrolet Colorado 2.8,9.61,0.8792,11.5,2800,2018,pickup,diesel,automatic
+2340,Chevrolet Colorado 2.8,99.98,10.1469,11.5,2800,2018,pickup,diesel,automatic
+2341,Chevrolet Colorado 2.8,19.93,2.0148,11.5,2800,2018,pickup,diesel,automatic
+2342,Chevrolet Colorado 2.8,66.58,6.5412,11.5,2800,2018,pickup,diesel,automatic
+2343,Chevrolet Colorado 2.8,40.21,4.2614,11.5,2800,2018,pickup,diesel,automatic
+2344,Chevrolet Colorado 2.8,128.58,12.3857,11.5,2800,2018,pickup,diesel,automatic
+2345,Chevrolet Colorado 2.8,102.36,9.8867,11.5,2800,2018,pickup,diesel,automatic
+2346,Chevrolet Colorado 2.8,133.74,13.3049,11.5,2800,2018,pickup,diesel,automatic
+2347,Chevrolet Colorado 2.8,81.08,7.9316,11.5,2800,2018,pickup,diesel,automatic
+2348,Chevrolet Colorado 2.8,14.87,1.6032,11.5,2800,2018,pickup,diesel,automatic
+2349,Chevrolet Colorado 2.8,52.2,4.8637,11.5,2800,2018,pickup,diesel,automatic
+2350,Chevrolet Colorado 2.8,22.65,2.1581,11.5,2800,2018,pickup,diesel,automatic
+2351,Chevrolet Colorado 2.8,76.11,7.0224,11.5,2800,2018,pickup,diesel,automatic
+2352,Chevrolet Colorado 2.8,4.94,0.5398,11.5,2800,2018,pickup,diesel,automatic
+2353,Chevrolet Colorado 2.8,85.22,8.4101,11.5,2800,2018,pickup,diesel,automatic
+2354,Chevrolet Colorado 2.8,108.88,10.511,11.5,2800,2018,pickup,diesel,automatic
+2355,Chevrolet Colorado 2.8,19.91,2.131,11.5,2800,2018,pickup,diesel,automatic
+2356,Chevrolet Colorado 2.8,132.81,13.3746,11.5,2800,2018,pickup,diesel,automatic
+2357,Chevrolet Colorado 2.8,114.14,11.0319,11.5,2800,2018,pickup,diesel,automatic
+2358,Chevrolet Colorado 2.8,18.06,1.8703,11.5,2800,2018,pickup,diesel,automatic
+2359,Chevrolet Colorado 2.8,61.46,6.39,11.5,2800,2018,pickup,diesel,automatic
+2360,Mazda BT-50 3.0,137.76,12.8346,13.0,3000,2019,pickup,diesel,automatic
+2361,Mazda BT-50 3.0,75.69,6.8436,13.0,3000,2019,pickup,diesel,automatic
+2362,Mazda BT-50 3.0,66.58,6.0121,13.0,3000,2019,pickup,diesel,automatic
+2363,Mazda BT-50 3.0,105.02,10.0674,13.0,3000,2019,pickup,diesel,automatic
+2364,Mazda BT-50 3.0,88.01,8.4363,13.0,3000,2019,pickup,diesel,automatic
+2365,Mazda BT-50 3.0,7.53,0.6517,13.0,3000,2019,pickup,diesel,automatic
+2366,Mazda BT-50 3.0,62.77,5.8493,13.0,3000,2019,pickup,diesel,automatic
+2367,Mazda BT-50 3.0,52.23,4.5015,13.0,3000,2019,pickup,diesel,automatic
+2368,Mazda BT-50 3.0,70.34,6.9371,13.0,3000,2019,pickup,diesel,automatic
+2369,Mazda BT-50 3.0,110.82,9.7336,13.0,3000,2019,pickup,diesel,automatic
+2370,Mazda BT-50 3.0,60.31,5.7235,13.0,3000,2019,pickup,diesel,automatic
+2371,Mazda BT-50 3.0,47.69,4.42,13.0,3000,2019,pickup,diesel,automatic
+2372,Mazda BT-50 3.0,104.96,9.8374,13.0,3000,2019,pickup,diesel,automatic
+2373,Mazda BT-50 3.0,21.44,1.9293,13.0,3000,2019,pickup,diesel,automatic
+2374,Mazda BT-50 3.0,12.31,1.1221,13.0,3000,2019,pickup,diesel,automatic
+2375,Mazda BT-50 3.0,23.63,2.142,13.0,3000,2019,pickup,diesel,automatic
+2376,Mazda BT-50 3.0,75.95,6.8719,13.0,3000,2019,pickup,diesel,automatic
+2377,Mazda BT-50 3.0,91.45,8.7437,13.0,3000,2019,pickup,diesel,automatic
+2378,Mazda BT-50 3.0,133.16,11.8436,13.0,3000,2019,pickup,diesel,automatic
+2379,Mazda BT-50 3.0,23.17,2.0396,13.0,3000,2019,pickup,diesel,automatic
+2380,Mazda BT-50 3.0,114.32,10.0813,13.0,3000,2019,pickup,diesel,automatic
+2381,Mazda BT-50 3.0,70.47,5.7787,13.0,3000,2019,pickup,diesel,automatic
+2382,Mazda BT-50 3.0,41.91,3.7206,13.0,3000,2019,pickup,diesel,automatic
+2383,Mazda BT-50 3.0,42.15,3.7723,13.0,3000,2019,pickup,diesel,automatic
+2384,Mazda BT-50 3.0,60.57,5.3017,13.0,3000,2019,pickup,diesel,automatic
+2385,Mazda BT-50 3.0,75.9,6.5863,13.0,3000,2019,pickup,diesel,automatic
+2386,Mazda BT-50 3.0,116.87,10.3029,13.0,3000,2019,pickup,diesel,automatic
+2387,Mazda BT-50 3.0,15.1,1.3775,13.0,3000,2019,pickup,diesel,automatic
+2388,Mazda BT-50 3.0,54.11,4.7053,13.0,3000,2019,pickup,diesel,automatic
+2389,Mazda BT-50 3.0,5.02,0.4427,13.0,3000,2019,pickup,diesel,automatic
+2390,Mazda BT-50 3.0,8.28,0.7559,13.0,3000,2019,pickup,diesel,automatic
+2391,Mazda BT-50 3.0,32.36,2.6928,13.0,3000,2019,pickup,diesel,automatic
+2392,Mazda BT-50 3.0,27.25,2.3526,13.0,3000,2019,pickup,diesel,automatic
+2393,Mazda BT-50 3.0,84.53,7.7211,13.0,3000,2019,pickup,diesel,automatic
+2394,Mazda BT-50 3.0,214.03,17.8128,13.0,3000,2019,pickup,diesel,automatic
+2395,Mazda BT-50 3.0,10.09,0.8742,13.0,3000,2019,pickup,diesel,automatic
+2396,Mazda BT-50 3.0,101.96,9.4876,13.0,3000,2019,pickup,diesel,automatic
+2397,Mazda BT-50 3.0,247.4,21.7987,13.0,3000,2019,pickup,diesel,automatic
+2398,Mazda BT-50 3.0,4.94,0.4649,13.0,3000,2019,pickup,diesel,automatic
+2399,Mazda BT-50 3.0,15.1,1.403,13.0,3000,2019,pickup,diesel,automatic
