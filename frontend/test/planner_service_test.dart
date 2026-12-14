@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:smartour/data/api_client.dart';
-import 'package:smartour/data/app_store.dart';
-import 'package:smartour/data/auth_service.dart';
-import 'package:smartour/data/itinerary_models.dart';
-import 'package:smartour/data/planner_models.dart';
-import 'package:smartour/data/planner_service.dart';
+import 'package:oneventure/data/api_client.dart';
+import 'package:oneventure/data/app_store.dart';
+import 'package:oneventure/data/auth_service.dart';
+import 'package:oneventure/data/itinerary_models.dart';
+import 'package:oneventure/data/planner_models.dart';
+import 'package:oneventure/data/planner_service.dart';
 
 import 'fake_backend.dart';
 
@@ -19,7 +19,7 @@ void main() {
   setUp(() async {
     SharedPreferences.setMockInitialValues(<String, Object>{});
     ApiClient.debugInstance = ApiClient.forTest(
-      httpClient: FakeSmarTourBackend(),
+      httpClient: FakeOneVentureBackend(),
     );
     AuthService.instance.signOut();
     await AuthService.instance.signIn(
@@ -104,6 +104,51 @@ void main() {
       expect(plan.warnings, ['Fuel uses the formula fallback']);
     });
 
+    test('ItineraryPlan.fromJson reads the fuel price source and plan method',
+        () {
+      final plan = ItineraryPlan.fromJson(_planJson());
+
+      expect(plan.fuelPrice, isNotNull);
+      expect(plan.fuelPrice!.source, 'route-station');
+      expect(plan.fuelPrice!.usedStation, isTrue);
+      expect(plan.fuelPrice!.stationName, 'Shell Bantay');
+      expect(plan.fuelPrice!.stationTown, 'Bantay');
+      expect(plan.fuelPrice!.stationDetourKm, closeTo(0.31, 1e-9));
+      expect(plan.fuelPrice!.districtPrice, 62.5);
+      expect(plan.fuelPrice!.stationsConsidered, 3);
+      expect(plan.fuelPrice!.corridorMin, closeTo(62.1, 1e-9));
+      expect(plan.fuelPrice!.corridorMax, closeTo(62.8, 1e-9));
+      expect(plan.fuelPrice!.corridorAverage, closeTo(62.47, 1e-9));
+      expect(plan.pricedAtRouteStation, isTrue);
+      expect(plan.builtWithDecisionTree, isTrue);
+      expect(plan.planMethod, 'decision-tree plan search');
+      expect(plan.planOptionsEvaluated, 2);
+      expect(plan.planSelectedReason, contains('fuel model'));
+
+      // A district-price response parses just as plainly.
+      final districtPlan = ItineraryPlan.fromJson({
+        ..._planJson(),
+        'price_per_liter': 62.5,
+        'fuel_price': {
+          'price_per_liter': 62.5,
+          'source': 'district-price',
+          'used_station': false,
+          'station': null,
+          'district_price_php': 62.5,
+          'stations_considered': 0,
+          'corridor_min_php': null,
+          'corridor_max_php': null,
+          'corridor_average_php': null,
+        },
+        'plan_method': 'fuel-model plan search (Decision Tree unavailable)',
+        'plan_options_evaluated': 1,
+        'plan_selected_reason': '',
+      });
+      expect(districtPlan.pricedAtRouteStation, isFalse);
+      expect(districtPlan.builtWithDecisionTree, isFalse);
+      expect(districtPlan.fuelPrice!.stationName, isNull);
+    });
+
     test('BudgetBreakdown projects the backend plan without recomputing', () {
       final plan = ItineraryPlan.fromJson(_planJson());
       final budget = BudgetBreakdown.fromPlan(
@@ -126,6 +171,12 @@ void main() {
         budget.lines.map((line) => line.label),
         containsAll(<String>['Fuel', 'Meals', 'Lodging']),
       );
+      // The fuel line says where its per-litre price came from.
+      final fuelNote = budget.lines
+          .firstWhere((line) => line.label == 'Fuel')
+          .note!;
+      expect(fuelNote, contains('Shell Bantay'));
+      expect(fuelNote, contains('62.50'));
     });
   });
 
@@ -329,6 +380,32 @@ Map<String, dynamic> _planJson() => {
       'remaining_budget_php': 10268.75,
       'vehicle_id': 3,
       'price_per_liter': 62.5,
+      'fuel_price': {
+        'price_per_liter': 62.5,
+        'source': 'route-station',
+        'used_station': true,
+        'station': {
+          'destination_id': 12,
+          'name': 'Shell Bantay',
+          'town': 'Bantay',
+          'latitude': 17.5848,
+          'longitude': 120.3918,
+          'fuel_type': 'gasoline',
+          'price_per_liter': 62.5,
+          'detour_km': 0.31,
+        },
+        'district_price_php': 62.5,
+        'stations_considered': 3,
+        'corridor_min_php': 62.1,
+        'corridor_max_php': 62.8,
+        'corridor_average_php': 62.47,
+      },
+      'plan_method': 'decision-tree plan search',
+      'plan_options_evaluated': 2,
+      'plan_selected_reason':
+          'Priced 2 route options with the fuel model and chose the '
+          'content-first plan with the best content value per peso of '
+          'predicted fuel.',
       'method': 'decision_tree',
       'model_version': 'dt-2026.1',
       'fallback_reason': null,

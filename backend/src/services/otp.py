@@ -31,9 +31,9 @@ PURPOSE_EMAIL_CHANGE = "email_change"
 
 _PURPOSES = {PURPOSE_SIGNUP, PURPOSE_RESET, PURPOSE_EMAIL_CHANGE}
 _SUBJECTS = {
-    PURPOSE_SIGNUP: "Your SmarTour verification code",
-    PURPOSE_RESET: "Reset your SmarTour password",
-    PURPOSE_EMAIL_CHANGE: "Confirm your new SmarTour email",
+    PURPOSE_SIGNUP: "Your oneVenture verification code",
+    PURPOSE_RESET: "Reset your oneVenture password",
+    PURPOSE_EMAIL_CHANGE: "Confirm your new oneVenture email",
 }
 _MAX_ATTEMPTS = 5
 
@@ -166,7 +166,7 @@ def verify_code(conn, email: str, purpose: str, code: str) -> bool:
 
 def _body(code: str) -> str:
     return (
-        f"Your SmarTour verification code is {code}.\n\n"
+        f"Your oneVenture verification code is {code}.\n\n"
         f"It expires in {settings.otp_ttl_minutes} minutes. If you did not ask "
         f"for this, ignore this email.\n"
     )
@@ -252,10 +252,10 @@ def send_lgu_account_email(
     """Send the login details for an LGU Admin account made by the Admin."""
     text = (
         f"Hello {name},\n\n"
-        f"The SmarTour Admin made an LGU Admin account for {municipality}.\n\n"
+        f"The oneVenture Admin made an LGU Admin account for {municipality}.\n\n"
         f"Email: {email}\n"
         f"Temporary password: {temporary_password}\n\n"
         f"Log in at {settings.app_login_url} and change this password in "
         "Profile.\n"
     )
-    _deliver(email, "Your SmarTour LGU Admin account", text)
+    _deliver(email, "Your oneVenture LGU Admin account", text)

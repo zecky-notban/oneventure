@@ -1,4 +1,4 @@
-# SmarTour — Flutter app (Ilocos Sur 1st District)
+# oneVenture — Flutter app (Ilocos Sur 1st District)
 
 Light **pink**, travel-field-guide style companion for planning and costing
 trips around the **First Congressional District of Ilocos Sur**. The app covers the thesis
@@ -40,7 +40,7 @@ lib/
 │   ├── itinerary_models.dart     # Transport models for backend responses
 │   ├── fuel_models.dart          # FuelEstimate (backend figure or fallback)
 │   ├── gps_service.dart          # Geolocator stream wrapper
-│   └── smartour_api.dart         # GET /places (map labels)
+│   └── oneventure_api.dart         # GET /places (map labels)
 └── features/
     ├── auth/                     # Login, sign-up, profile, AuthGate
     ├── shell/shell.dart          # Home · Explore · Plan · Track
@@ -59,7 +59,7 @@ lib/
 ## Backend connection (online-only)
 
 The app talks to the FastAPI backend through `lib/data/api_client.dart`
-(base URL from `SMARTOUR_API_BASE`; `http://10.0.2.2:8000` on the Android
+(base URL from `ONEVENTURE_API_BASE`; `http://10.0.2.2:8000` on the Android
 emulator). There is **no bundled seed data**: the store starts empty and is
 populated from the backend on every start and sync. The device cache
 (`shared_preferences`) holds the **session only** — token and user — never
@@ -141,9 +141,11 @@ else. There is no client-side ranking, routing, fuel, or budget math.
    *Vehicle & start* (Admin vehicle catalog, GPS current position or a known
    place), and *Review*.
 2. **Recommendations** — `POST /itinerary/candidates` returns the backend's
-   ranked picker rows (score, reason, round-trip cost per row). The Traveler
-   selects stops, or taps **Auto-plan** to let `POST /itinerary/recommend`
-   choose a diverse, budget-fitting set.
+   ranked picker rows (score, reason, round-trip cost per row, each priced
+   with the Decision Tree and the station prices along that round trip). The
+   Traveler selects stops, or taps **Auto-plan** to let
+   `POST /itinerary/recommend` price several stop-set/route options with the
+   Decision Tree and keep the best content value per peso of predicted fuel.
 3. **Itinerary** — the backend's day-by-day route: per-day legs (including the
    drive home and the next morning's drive out), distances, visit minutes, and
    overnight towns with nightly cost. Every gas station within a short detour
@@ -151,8 +153,11 @@ else. There is no client-side ranking, routing, fuel, or budget math.
    price — refuelling options, never trip stops.
 4. **Budget** — the whole-trip cost the server computed: fuel (Decision Tree
    when its artifact is loaded, labelled formula fallback otherwise), entrance
-   fees, meals, and lodging, against the Traveler's budget. The plan is saved
-   as a backend trip via `POST /trips`.
+   fees, meals, and lodging, against the Traveler's budget. The fuel line
+   names the station whose pump price was used — the cheapest one on the
+   planned drive, or the district-wide price when no priced station sits on
+   the route — and the plan method badge says the Decision Tree generated the
+   plan. The plan is saved as a backend trip via `POST /trips`.
 
 Manual picks are **never silently trimmed**: if the selected stops exceed the
 budget, the app shows the real over-budget figure and asks to continue or go
@@ -171,9 +176,10 @@ from the synced catalog, so tracking can always be demonstrated.
 backend from the current position, streams the GPS track to it, and closes it
 when the arrival detector confirms the destination. Arrival needs three
 consecutive fixes inside 60 m with accuracy no worse than 60 m, so one stray
-reading cannot save a segment that was never driven. Opened from a saved trip,
-the session follows that trip's stops. Fuel figures on the saved segment are
-the backend's estimate, never a measurement.
+reading cannot save a segment that was never driven. The arrival is saved and
+the trip advances automatically, with no rating prompt in the way. Opened from a
+saved trip, the session follows that trip's stops. Fuel figures on the saved
+segment are the backend's estimate, never a measurement.
 
 **Fuel stops along the route**: gas stations (Admin-maintained or published by
 an LGU Admin, each with per-product pump prices) that sit within a corridor
@@ -324,8 +330,8 @@ and holds this machine's values. Both keys are read with
 
 | Key | What it is |
 | --- | --- |
-| `SMARTOUR_API_BASE` | FastAPI base URL (`http://10.0.2.2:8000` on the Android emulator, your LAN IP on a phone) |
-| `SMARTOUR_ROUTE_BASE` | OSRM base URL for road geometry |
+| `ONEVENTURE_API_BASE` | FastAPI base URL (`http://10.0.2.2:8000` on the Android emulator, your LAN IP on a phone) |
+| `ONEVENTURE_ROUTE_BASE` | OSRM base URL for road geometry |
 
 **Only public configuration belongs here.** Anything compiled into the app can
 be extracted from the binary, so API keys, passwords, and tokens live in
@@ -350,7 +356,7 @@ token is kept on the device. Removing a row in the database and re-syncing
 removes it from the app.
 
 The map uses OpenFreeMap vector tiles through MapLibre. The optional curated
-labels are fetched from the sibling FastAPI service at the `SMARTOUR_API_BASE`
+labels are fetched from the sibling FastAPI service at the `ONEVENTURE_API_BASE`
 address from your `.env`.
 
 ### Route lines
@@ -361,7 +367,7 @@ the whole path through the traveler's position and the trip's stops; Plan, trip
 details, and Track all share it. The default engine is
 OSRM's public demo server (`https://router.project-osrm.org`), which needs no key
 but is a shared demo instance with no rate-limit guarantee — point
-`SMARTOUR_ROUTE_BASE` (in `.env`) at a self-hosted OSRM or the project's own
+`ONEVENTURE_ROUTE_BASE` (in `.env`) at a self-hosted OSRM or the project's own
 backend for anything beyond a demo. A provider that wants an API key has to be
 proxied by the backend — a key shipped in the app is not a secret.
 

@@ -1,4 +1,4 @@
-"""Offline model training utilities for SmarTour.
+"""Offline model training utilities for oneVenture.
 
 Run training from the ``backend/`` directory::
 

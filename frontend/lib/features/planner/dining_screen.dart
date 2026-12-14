@@ -47,6 +47,11 @@ class _DiningScreenState extends State<DiningScreen> {
       builder: (context, _) {
         final prefs = _store.preferences;
         final itinerary = _store.itinerary;
+        final trip = _store.selectedPlan;
+        final tripFood = [
+          for (final destination in trip?.destinations ?? const <Destination>[])
+            if (destination.isRestaurant) destination,
+        ];
         final eateries = AppStore.instance.destinations
             .where((d) => d.isRestaurant)
             .toList()
@@ -61,7 +66,9 @@ class _DiningScreenState extends State<DiningScreen> {
 
         return PlannerScaffold(
           title: 'Where to eat',
-          subtitle: '${prefs.travelers} travelers · prices per person',
+          subtitle: trip != null
+              ? 'Rates for ${trip.name}'
+              : '${prefs.travelers} travelers · prices per person',
           children: [
             AppCard(
               child: Column(
@@ -70,23 +77,47 @@ class _DiningScreenState extends State<DiningScreen> {
                   Text('MEAL BUDGET', style: AppType.overline),
                   const SizedBox(height: AppSpacing.xs),
                   Text(
-                    itinerary == null
-                        ? 'Build an itinerary to price the trip\'s meals.'
-                        : '${peso(itinerary.mealCost)} for the whole trip',
+                    trip != null
+                        ? 'Not stored with a saved trip'
+                        : itinerary == null
+                            ? 'Build an itinerary to price the trip\'s meals.'
+                            : '${peso(itinerary.mealCost)} for the whole trip',
                     style: AppType.title,
                   ),
                   const SizedBox(height: AppSpacing.xs),
                   Text(
-                    allowance == null
-                        ? 'The backend uses a labelled per-day meal allowance '
-                            'plus the food stops on the route.'
-                        : 'At least ${peso(allowance)} per traveler per day, '
-                            'plus the food stops on the route.',
+                    trip != null
+                        ? 'Meals are priced while you plan. The rates below '
+                            'are catalog prices, per person.'
+                        : allowance == null
+                            ? 'The backend uses a labelled per-day meal '
+                                'allowance plus the food stops on the route.'
+                            : 'At least ${peso(allowance)} per traveler per '
+                                'day, plus the food stops on the route.',
                     style: AppType.caption,
                   ),
                 ],
               ),
             ),
+            if (tripFood.isNotEmpty) ...[
+              const SizedBox(height: AppSpacing.lg),
+              PlannerSection(
+                title: 'Food stops in the selected trip',
+                caption: 'Stops saved with the trip in the Planner.',
+                child: Column(
+                  children: [
+                    for (final eatery in tripFood) ...[
+                      _EateryCard(
+                        eatery: eatery,
+                        travelers: prefs.travelers,
+                        fallback: _defaultMealCost(eatery.category),
+                      ),
+                      const SizedBox(height: AppSpacing.md),
+                    ],
+                  ],
+                ),
+              ),
+            ],
             const SizedBox(height: AppSpacing.lg),
             PlannerSection(
               title: 'Food spots in the catalog',

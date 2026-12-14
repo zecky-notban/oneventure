@@ -180,7 +180,7 @@ class DestinationDetailScreen extends StatelessWidget {
                       const SizedBox(height: AppSpacing.xl),
                       AppInfoNote(
                         message: 'The map uses OpenStreetMap data. Location '
-                            'details are maintained by the SmarTour team.',
+                            'details are maintained by the oneVenture team.',
                       ),
                     ],
                   ),

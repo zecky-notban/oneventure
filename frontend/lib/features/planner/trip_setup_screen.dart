@@ -517,7 +517,7 @@ class _TripSetupScreenState extends State<TripSetupScreen> {
               const SizedBox(width: AppSpacing.sm),
               Expanded(
                 child: Text(
-                  'Next, the SmarTour server ranks destinations for your trip. '
+                  'Next, the oneVenture server ranks destinations for your trip. '
                   'Nothing is added to the plan until you select it, and every '
                   'stop stays replaceable.',
                   style: AppType.caption,

@@ -7,7 +7,7 @@ import '../theme/app_type.dart';
 import '../widgets/app_button.dart';
 import 'curated_map_panel.dart' show MapAttribution;
 import 'district_bounds.dart';
-import 'smartour_map.dart';
+import 'oneventure_map.dart';
 
 /// The coordinate a user chose on [LocationPickerScreen].
 typedef PickedLocation = ({double latitude, double longitude});
@@ -59,7 +59,7 @@ class LocationPickerScreen extends StatefulWidget {
 
 class _LocationPickerScreenState extends State<LocationPickerScreen> {
   final GpsService _gps = GpsService();
-  final GlobalKey<SmartourMapState> _mapKey = GlobalKey();
+  final GlobalKey<OneVentureMapState> _mapKey = GlobalKey();
 
   double? _latitude;
   double? _longitude;
@@ -129,7 +129,7 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
         surfaceTintColor: Colors.transparent,
         title: Text(widget.title, style: AppType.heading),
       ),
-      body: SmartourMap(
+      body: OneVentureMap(
         key: _mapKey,
         markers: _hasPin
             ? [

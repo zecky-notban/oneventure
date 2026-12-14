@@ -1,6 +1,11 @@
 """Create Trip, View Itinerary, Save and View Trips, and Trip Records
 (thesis Table 5). Every trip snapshots the vehicle efficiency and the fuel
-price row used, so later admin updates never rewrite saved trips."""
+price used, so later admin updates never rewrite saved trips.
+
+Fuel is priced the same way the itinerary prices it: at the cheapest station
+published on the planned drive, falling back to the district-wide row. The
+``fuel_price_id`` column keeps the district row the fallback came from, while
+``fuel_price_per_litre`` snapshots the price actually charged."""
 
 from __future__ import annotations
 
@@ -10,6 +15,7 @@ from pydantic import BaseModel, Field
 from src.database import get_conn
 from src.services import route_planner
 from src.services.fuel_estimation import estimate_fuel
+from src.services.fuel_pricing import load_fuel_stations, select_route_price
 from src.routers.prediction import _destinations, _vehicle
 from src.security import get_current_user, require_admin
 
@@ -211,6 +217,13 @@ def _compute_and_persist(
         vehicle["rated_efficiency"],
         vehicle=vehicle,
     )
+    # Price the drive at the cheapest station published along it — the same
+    # rule the auto-itinerary uses, so a saved plan never silently re-prices.
+    route_price = select_route_price(
+        points,
+        load_fuel_stations(cur, vehicle["fuel_type"]),
+        fallback_price=price,
+    )
     liters = prediction.liters
     travel_time = route_planner.travel_time_minutes(distance)
     trip_name = (name or "").strip() or _default_name(ordered)
@@ -233,8 +246,9 @@ def _compute_and_persist(
             (
                 user_id, vehicle["vehicle_id"], price_row_id, trip_name,
                 trip_status,
-                distance, travel_time, liters, liters * price,
-                vehicle["fuel_type"], price, vehicle["rated_efficiency"],
+                distance, travel_time, liters, liters * route_price.price_per_liter,
+                vehicle["fuel_type"], route_price.price_per_liter,
+                vehicle["rated_efficiency"],
                 start["latitude"] if start else None,
                 start["longitude"] if start else None,
                 start.get("name") if start else None,
@@ -270,8 +284,9 @@ def _compute_and_persist(
             """,
             (
                 vehicle["vehicle_id"], price_row_id, trip_name,
-                distance, travel_time, liters, liters * price,
-                vehicle["fuel_type"], price, vehicle["rated_efficiency"],
+                distance, travel_time, liters, liters * route_price.price_per_liter,
+                vehicle["fuel_type"], route_price.price_per_liter,
+                vehicle["rated_efficiency"],
                 start["latitude"] if start else None,
                 start["longitude"] if start else None,
                 start.get("name") if start else None,

@@ -17,16 +17,16 @@ Future<void> main() async {
       systemNavigationBarIconBrightness: Brightness.dark,
     ),
   );
-  runApp(const SmartourApp());
+  runApp(const OneVentureApp());
 }
 
-class SmartourApp extends StatelessWidget {
-  const SmartourApp({super.key});
+class OneVentureApp extends StatelessWidget {
+  const OneVentureApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'SmarTour',
+      title: 'oneVenture',
       debugShowCheckedModeBanner: false,
       theme: buildAppTheme(),
       scrollBehavior: const AppScrollBehavior(),

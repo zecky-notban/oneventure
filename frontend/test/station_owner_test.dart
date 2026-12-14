@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:smartour/core/app_nav.dart';
-import 'package:smartour/core/map/smartour_map.dart';
-import 'package:smartour/data/api_client.dart';
-import 'package:smartour/data/auth_service.dart';
-import 'package:smartour/data/models.dart';
-import 'package:smartour/data/station_service.dart';
-import 'package:smartour/main.dart';
+import 'package:oneventure/core/app_nav.dart';
+import 'package:oneventure/core/map/oneventure_map.dart';
+import 'package:oneventure/data/api_client.dart';
+import 'package:oneventure/data/auth_service.dart';
+import 'package:oneventure/data/models.dart';
+import 'package:oneventure/data/station_service.dart';
+import 'package:oneventure/main.dart';
 
 import 'fake_backend.dart';
 
@@ -14,16 +14,16 @@ void main() {
   // The native map cannot be built under the test binding (no platform
   // channel), so the form test stubs it like widget_test.dart does.
   setUp(() {
-    SmartourMap.debugSurfaceBuilder = (context) => const SizedBox.expand();
+    OneVentureMap.debugSurfaceBuilder = (context) => const SizedBox.expand();
     AppNav.instance.go(0);
     AuthService.instance.signOut();
     ApiClient.debugInstance = ApiClient.forTest(
-      httpClient: FakeSmarTourBackend(),
+      httpClient: FakeOneVentureBackend(),
     );
     StationStore.instance.resetForTest();
   });
 
-  tearDown(() => SmartourMap.debugSurfaceBuilder = null);
+  tearDown(() => OneVentureMap.debugSurfaceBuilder = null);
 
   /// The Admin makes the LGU account, then the LGU signs in with the returned
   /// temporary password.
@@ -165,7 +165,7 @@ void main() {
     addTearDown(tester.view.reset);
 
     await signInLgu('owner-ui@test.ph', 'Vigan City');
-    await tester.pumpWidget(const SmartourApp());
+    await tester.pumpWidget(const OneVentureApp());
 
     for (var i = 0; i < 60 && find.text('My stations').evaluate().isEmpty; i++) {
       await tester.pump(const Duration(milliseconds: 25));

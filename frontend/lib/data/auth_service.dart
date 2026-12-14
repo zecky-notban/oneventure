@@ -207,7 +207,7 @@ class AuthService extends ChangeNotifier {
   }) async {
     if (accountType == UserRole.lguAdmin) {
       throw AuthException(
-        'LGU Admin accounts are made by the SmarTour Admin. Ask your '
+        'LGU Admin accounts are made by the oneVenture Admin. Ask your '
         'municipal office for an account.',
       );
     }

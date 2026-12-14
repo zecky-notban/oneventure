@@ -32,11 +32,11 @@ const _navTargets = [
 ];
 
 /// Hosts the four traveler tabs and the floating nav bar.
-class SmarTourShell extends StatefulWidget {
-  const SmarTourShell({super.key});
+class OneVentureShell extends StatefulWidget {
+  const OneVentureShell({super.key});
 
   @override
-  State<SmarTourShell> createState() => _SmarTourShellState();
+  State<OneVentureShell> createState() => _OneVentureShellState();
 }
 
 /// Built once, on first activation, then kept for the life of the app.
@@ -68,7 +68,7 @@ class _LazyTabState extends State<_LazyTab> {
   }
 }
 
-class _SmarTourShellState extends State<SmarTourShell> {
+class _OneVentureShellState extends State<OneVentureShell> {
   /// Tabs the user has actually opened.
   final Set<int> _visited = {0};
 
@@ -113,7 +113,7 @@ class _SmarTourShellState extends State<SmarTourShell> {
             ),
         ],
       ),
-      bottomNavigationBar: _SmarTourNavBar(
+      bottomNavigationBar: _OneVentureNavBar(
         currentIndex: AppNav.instance.index,
         onTap: AppNav.instance.go,
       ),
@@ -122,11 +122,11 @@ class _SmarTourShellState extends State<SmarTourShell> {
 }
 
 /// Fixed four-tab bar with a warm surface and a teal selected pill.
-class _SmarTourNavBar extends StatelessWidget {
+class _OneVentureNavBar extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onTap;
 
-  const _SmarTourNavBar({required this.currentIndex, required this.onTap});
+  const _OneVentureNavBar({required this.currentIndex, required this.onTap});
 
   @override
   Widget build(BuildContext context) {

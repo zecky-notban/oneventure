@@ -6,12 +6,17 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_type.dart';
+import '../../core/utils/trip_estimator.dart';
 import '../../core/widgets/app_badge.dart';
 import '../../core/widgets/app_button.dart';
 import '../../core/widgets/app_card.dart';
-import '../../data/itinerary_models.dart';
+import '../../data/gps_service.dart';
+import '../../data/models.dart';
 import '../../data/planner_service.dart';
 import 'planner_ui.dart';
+
+/// One leg of the simulated route.
+typedef _MonitorLeg = ({String to, double km, int minutes});
 
 /// Active travel monitoring, driven by a simulated GPS for now.
 ///
@@ -62,30 +67,98 @@ class _MonitoringScreenState extends State<MonitoringScreen> {
     });
   }
 
+  /// Legs of the saved trip, in stop order.
+  ///
+  /// The saved trip stores the stops and the total distance, not the road
+  /// geometry. The total is spread across the legs in proportion to the
+  /// straight-line chords, so the progress bar still ends at the saved total.
+  List<_MonitorLeg> _tripLegs(Trip trip) {
+    final stops = trip.destinations;
+    if (stops.isEmpty) return const [];
+    final start = trip.start;
+    final origin = start != null
+        ? (latitude: start.latitude, longitude: start.longitude)
+        : (latitude: stops.first.latitude, longitude: stops.first.longitude);
+    final targets = start != null ? stops : stops.skip(1).toList();
+    if (targets.isEmpty) return const [];
+
+    final straight = <double>[];
+    var totalMeters = 0.0;
+    var previous = origin;
+    for (final destination in targets) {
+      final meters = distanceMeters(
+        GpsFix(
+          latitude: previous.latitude,
+          longitude: previous.longitude,
+          speedMps: 0,
+          accuracyM: 0,
+        ),
+        GpsFix(
+          latitude: destination.latitude,
+          longitude: destination.longitude,
+          speedMps: 0,
+          accuracyM: 0,
+        ),
+      );
+      straight.add(meters);
+      totalMeters += meters;
+      previous = (
+        latitude: destination.latitude,
+        longitude: destination.longitude,
+      );
+    }
+
+    final scale = totalMeters <= 0
+        ? 0.0
+        : trip.totalDistanceKm * 1000 / totalMeters;
+    return [
+      for (var i = 0; i < targets.length; i++)
+        (
+          to: targets[i].name,
+          km: straight[i] * scale / 1000,
+          minutes: scale <= 0
+              ? 0
+              : ((straight[i] * scale / 1000) /
+                          TripEstimator.averageSpeedKmh *
+                      60)
+                  .round(),
+        ),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
       listenable: _store,
       builder: (context, _) {
+        final trip = _store.selectedPlan;
         final itinerary = _store.itinerary;
-        if (itinerary == null || itinerary.stops.isEmpty) {
+        final hasTrip = trip != null && trip.destinations.isNotEmpty;
+        if (!hasTrip && (itinerary == null || itinerary.stops.isEmpty)) {
           return PlannerScaffold(
             title: 'Travel monitoring',
             children: [
-              PlannerEmpty(
+              const PlannerEmpty(
                 icon: Icons.near_me_rounded,
                 title: 'No active trip',
-                message: 'Build an itinerary first, then monitoring follows '
-                    'its legs.',
+                message: 'Select a trip in the Planner, or build an '
+                    'itinerary, then monitoring follows its stops.',
               ),
             ],
           );
         }
 
-        final legs = itinerary.legs;
-        final travelled = itinerary.distanceKm * _progress;
+        final legs = hasTrip
+            ? _tripLegs(trip)
+            : <_MonitorLeg>[
+                for (final leg in itinerary!.legs)
+                  (to: leg.to, km: leg.km, minutes: leg.minutes),
+              ];
+        final totalKm =
+            hasTrip ? trip.totalDistanceKm : itinerary!.distanceKm;
+        final travelled = totalKm * _progress;
         var cumulative = 0.0;
-        ItineraryLeg? current;
+        _MonitorLeg? current;
         var remainingMinutes = 0;
         final completed = <String>[];
         final upcoming = <String>[];
@@ -100,9 +173,11 @@ class _MonitoringScreenState extends State<MonitoringScreen> {
           }
           cumulative = end;
         }
-        final remainingKm = math.max(0.0, itinerary.distanceKm - travelled);
+        final remainingKm = math.max(0.0, totalKm - travelled);
         final arrived = _progress >= 1;
-        final startName = itinerary.startName ?? _store.preferences.startName;
+        final startName = hasTrip
+            ? (trip.start?.name ?? _store.preferences.startName)
+            : (itinerary!.startName ?? _store.preferences.startName);
 
         return PlannerScaffold(
           title: 'Travel monitoring',
@@ -151,7 +226,7 @@ class _MonitoringScreenState extends State<MonitoringScreen> {
                   ),
                   const SizedBox(height: AppSpacing.xs),
                   Text(
-                    '${km(travelled)} of ${km(itinerary.distanceKm)} · '
+                    '${km(travelled)} of ${km(totalKm)} · '
                     '${minutes(remainingMinutes)} remaining',
                     style: AppType.caption,
                   ),

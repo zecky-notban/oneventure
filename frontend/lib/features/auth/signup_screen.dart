@@ -28,7 +28,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
   String? _error;
 
   /// Public sign-up makes Travelers and Place Owners. LGU Admin accounts are
-  /// created by the SmarTour Admin.
+  /// created by the oneVenture Admin.
   UserRole _accountType = UserRole.traveler;
 
   @override

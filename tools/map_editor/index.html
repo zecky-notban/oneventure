@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SmarTour Map Editor</title>
+<title>oneVenture Map Editor</title>
 <style>
   :root {
     --bg: #0d131d;
@@ -153,7 +153,7 @@
 <body>
 
 <header>
-  <h1>SmarTour <span>Map Editor</span></h1>
+  <h1>oneVenture <span>Map Editor</span></h1>
   <button id="btnOpen">Open .stmp</button>
   <input type="file" id="file" accept=".stmp" hidden>
   <button id="btnOpenEdits">Load edits.json</button>
@@ -867,7 +867,7 @@ $('btnUndo').onclick = () => {
 function applyEdits(edits) {
   if (!doc) { toast('Open a .stmp first, then load edits.json.', true); return; }
   if (edits.format !== 'smartour-map-edits') {
-    toast('Not a Smartour edits file.', true); return;
+    toast('Not a oneVenture edits file.', true); return;
   }
   for (const name of edits.excludedLayers || []) {
     const l = doc.layerNamed(name);

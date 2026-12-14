@@ -8,7 +8,7 @@ import 'auth_service.dart';
 import 'gps_service.dart';
 import 'models.dart';
 
-/// Frontend state for SmarTour: the destinations, vehicles, fuel prices, and
+/// Frontend state for oneVenture: the destinations, vehicles, fuel prices, and
 /// trips the screens render.
 ///
 /// **Fully online.** The store holds only what the FastAPI backend reports —

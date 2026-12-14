@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Convert a raw Overpass OSM XML extract into the compact binary the SmarTour
+"""Convert a raw Overpass OSM XML extract into the compact binary the oneVenture
 Flutter app loads.
 
 The source extract (``map``) is ~119 MB of XML covering the whole Philippines.
@@ -17,7 +17,7 @@ Rebuilding the shipped asset
         --bounds 120.340,17.495,120.528,17.890 --bounds-margin 0
 
 ``--bounds`` is not optional in practice. The extract's own declared bounds run
-~10 km further south than SmarTour covers, into Santa Maria and Ilocos Sur
+~10 km further south than oneVenture covers, into Santa Maria and Ilocos Sur
 South, and without an explicit box those towns are paid for in asset size,
 decode time and every frame of panning. The shipped box covers Vigan, Bantay,
 Caoayan, San Vicente, San Ildefonso, Santo Domingo, Magsingal, San Juan,
@@ -322,7 +322,7 @@ def classify(tags: dict[str, str]) -> tuple[str, int, int] | None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(
-        description="Convert an Overpass OSM XML extract to the SmarTour .stmp map blob.")
+        description="Convert an Overpass OSM XML extract to the oneVenture .stmp map blob.")
     ap.add_argument("source", type=Path)
     ap.add_argument("-o", "--output", type=Path, required=True)
     ap.add_argument("--building-tolerance", type=float, default=0.7,

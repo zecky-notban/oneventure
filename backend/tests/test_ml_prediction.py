@@ -76,8 +76,8 @@ def test_training_writes_an_artifact_and_prediction_uses_it(tmp_path, monkeypatc
         "model_version"
     ]
 
-    monkeypatch.setenv("SMARTOUR_FUEL_MODEL_PATH", str(model_path))
-    monkeypatch.setenv("SMARTOUR_FUEL_MODEL_METADATA", str(meta_path))
+    monkeypatch.setenv("ONEVENTURE_FUEL_MODEL_PATH", str(model_path))
+    monkeypatch.setenv("ONEVENTURE_FUEL_MODEL_METADATA", str(meta_path))
     clear_model_cache()
     try:
         prediction = fuel_estimation.estimate_fuel(
@@ -95,10 +95,10 @@ def test_training_writes_an_artifact_and_prediction_uses_it(tmp_path, monkeypatc
 
 def test_missing_artifact_falls_back_to_the_labelled_formula(tmp_path, monkeypatch):
     monkeypatch.setenv(
-        "SMARTOUR_FUEL_MODEL_PATH", str(tmp_path / "missing.joblib")
+        "ONEVENTURE_FUEL_MODEL_PATH", str(tmp_path / "missing.joblib")
     )
     monkeypatch.setenv(
-        "SMARTOUR_FUEL_MODEL_METADATA", str(tmp_path / "missing.json")
+        "ONEVENTURE_FUEL_MODEL_METADATA", str(tmp_path / "missing.json")
     )
     clear_model_cache()
     try:
@@ -124,10 +124,10 @@ def test_formula_can_be_requested_without_a_fallback_reason():
 
 def test_fallback_can_be_disabled(tmp_path, monkeypatch):
     monkeypatch.setenv(
-        "SMARTOUR_FUEL_MODEL_PATH", str(tmp_path / "missing.joblib")
+        "ONEVENTURE_FUEL_MODEL_PATH", str(tmp_path / "missing.joblib")
     )
     monkeypatch.setenv(
-        "SMARTOUR_FUEL_MODEL_METADATA", str(tmp_path / "missing.json")
+        "ONEVENTURE_FUEL_MODEL_METADATA", str(tmp_path / "missing.json")
     )
     clear_model_cache()
     try:
@@ -161,8 +161,8 @@ def test_non_tree_artifact_is_rejected(tmp_path, monkeypatch):
             }
         )
     )
-    monkeypatch.setenv("SMARTOUR_FUEL_MODEL_PATH", str(model_path))
-    monkeypatch.setenv("SMARTOUR_FUEL_MODEL_METADATA", str(meta_path))
+    monkeypatch.setenv("ONEVENTURE_FUEL_MODEL_PATH", str(model_path))
+    monkeypatch.setenv("ONEVENTURE_FUEL_MODEL_METADATA", str(meta_path))
     clear_model_cache()
     try:
         with pytest.raises(ModelSchemaError, match="DecisionTreeRegressor"):

@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:smartour/data/api_client.dart';
-import 'package:smartour/data/app_store.dart';
-import 'package:smartour/data/auth_service.dart';
-import 'package:smartour/data/models.dart';
-import 'package:smartour/data/place_service.dart';
-import 'package:smartour/core/map/smartour_map.dart';
-import 'package:smartour/features/explore/destination_detail_screen.dart';
-import 'package:smartour/main.dart';
+import 'package:oneventure/data/api_client.dart';
+import 'package:oneventure/data/app_store.dart';
+import 'package:oneventure/data/auth_service.dart';
+import 'package:oneventure/data/models.dart';
+import 'package:oneventure/data/place_service.dart';
+import 'package:oneventure/core/map/oneventure_map.dart';
+import 'package:oneventure/features/explore/destination_detail_screen.dart';
+import 'package:oneventure/main.dart';
 
 import 'fake_backend.dart';
 
@@ -46,9 +46,9 @@ void main() {
   // The native map cannot be built under the test binding (no platform
   // channel), so the detail screen test stubs it like widget_test.dart does.
   setUp(() {
-    SmartourMap.debugSurfaceBuilder = (context) => const SizedBox.expand();
+    OneVentureMap.debugSurfaceBuilder = (context) => const SizedBox.expand();
   });
-  tearDown(() => SmartourMap.debugSurfaceBuilder = null);
+  tearDown(() => OneVentureMap.debugSurfaceBuilder = null);
 
   /// Pins the location through the map picker. The harness's mocked geolocator
   /// answers with a fixed Vigan fix, so "My location" is deterministic.
@@ -63,7 +63,7 @@ void main() {
   setUp(() {
     AuthService.instance.signOut();
     ApiClient.debugInstance = ApiClient.forTest(
-      httpClient: FakeSmarTourBackend(),
+      httpClient: FakeOneVentureBackend(),
     );
     PlaceStore.instance.resetForTest();
   });
@@ -393,7 +393,7 @@ void main() {
       accountType: UserRole.placeOwner,
       delay: Duration.zero,
     );
-    await tester.pumpWidget(const SmartourApp());
+    await tester.pumpWidget(const OneVentureApp());
 
     for (var i = 0; i < 60 && find.text('My places').evaluate().isEmpty; i++) {
       await tester.pump(const Duration(milliseconds: 25));
@@ -478,7 +478,7 @@ void main() {
       accountType: UserRole.placeOwner,
       delay: Duration.zero,
     );
-    await tester.pumpWidget(const SmartourApp());
+    await tester.pumpWidget(const OneVentureApp());
 
     for (var i = 0; i < 60 && find.text('No places yet').evaluate().isEmpty; i++) {
       await tester.pump(const Duration(milliseconds: 25));
@@ -640,7 +640,7 @@ void main() {
       password: AuthService.demoAdminPassword,
       delay: Duration.zero,
     );
-    await tester.pumpWidget(const SmartourApp());
+    await tester.pumpWidget(const OneVentureApp());
     for (
       var i = 0;
       i < 60 && find.text('Admin Overview').evaluate().isEmpty;

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
 
-/// SmarTour type scale — light travel field guide.
+/// oneVenture type scale — light travel field guide.
 ///
 /// Fraunces carries display and page titles; Inter carries everything else.
 /// Weights are limited to w400/w500/w600/w700 and the smallest step is 12px.

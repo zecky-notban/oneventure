@@ -5,7 +5,7 @@ import 'app_colors.dart';
 import 'app_spacing.dart';
 import 'app_type.dart';
 
-/// Builds the global light theme used by every SmarTour screen.
+/// Builds the global light theme used by every oneVenture screen.
 ThemeData buildAppTheme() {
   const scheme = ColorScheme.light(
     primary: AppColors.primary,

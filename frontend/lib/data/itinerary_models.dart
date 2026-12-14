@@ -150,6 +150,59 @@ class ItineraryLeg {
       );
 }
 
+/// Where the plan's per-litre fuel price came from.
+///
+/// The backend prices fuel at the cheapest gas station that sits on the planned
+/// drive (LGU Admin pump prices differ by municipality) and falls back to the
+/// district-wide table when no priced station is on the route. [source] is
+/// `route-station` or `district-price`.
+class ItineraryFuelPrice {
+  final double pricePerLitre;
+  final String source;
+  final bool usedStation;
+  final String? stationName;
+  final String? stationTown;
+  final double? stationDetourKm;
+  final double districtPrice;
+  final int stationsConsidered;
+  final double? corridorMin;
+  final double? corridorMax;
+  final double? corridorAverage;
+
+  const ItineraryFuelPrice({
+    required this.pricePerLitre,
+    required this.source,
+    required this.usedStation,
+    required this.districtPrice,
+    this.stationName,
+    this.stationTown,
+    this.stationDetourKm,
+    this.stationsConsidered = 0,
+    this.corridorMin,
+    this.corridorMax,
+    this.corridorAverage,
+  });
+
+  factory ItineraryFuelPrice.fromJson(Map<String, dynamic> json) =>
+      ItineraryFuelPrice(
+        pricePerLitre: _num(json['price_per_liter']),
+        source: _text(json['source'], 'district-price'),
+        usedStation: json['used_station'] == true,
+        stationName:
+            json['station'] == null ? null : _text(json['station']['name']),
+        stationTown:
+            json['station'] == null ? null : _text(json['station']['town']),
+        stationDetourKm: json['station'] == null
+            ? null
+            : _num(json['station']['detour_km']),
+        districtPrice: _num(json['district_price_php']),
+        stationsConsidered: _int(json['stations_considered']),
+        corridorMin: (json['corridor_min_php'] as num?)?.toDouble(),
+        corridorMax: (json['corridor_max_php'] as num?)?.toDouble(),
+        corridorAverage: (json['corridor_average_php'] as num?)?.toDouble(),
+      );
+}
+
 /// One day of the backend's itinerary.
 class ItineraryDay {
   final int day;
@@ -211,6 +264,17 @@ class ItineraryPlan {
   final int travelers;
   final int? vehicleId;
   final double? pricePerLitre;
+
+  /// Where [pricePerLitre] came from: a station on the drive or the district
+  /// table. Null on older backend responses.
+  final ItineraryFuelPrice? fuelPrice;
+
+  /// How the plan itself was generated, e.g. `decision-tree plan search`.
+  final String planMethod;
+
+  /// How many stop-set/order options the fuel model priced before choosing.
+  final int planOptionsEvaluated;
+  final String planSelectedReason;
   final String method;
   final String? modelVersion;
   final String? fallbackReason;
@@ -236,6 +300,10 @@ class ItineraryPlan {
     required this.travelers,
     this.vehicleId,
     this.pricePerLitre,
+    this.fuelPrice,
+    this.planMethod = '',
+    this.planOptionsEvaluated = 0,
+    this.planSelectedReason = '',
     required this.method,
     this.modelVersion,
     this.fallbackReason,
@@ -243,6 +311,12 @@ class ItineraryPlan {
   });
 
   bool get usedFallback => fallbackReason != null;
+
+  /// The plan was generated with the Decision Tree, not the labelled fallback.
+  bool get builtWithDecisionTree => planMethod.startsWith('decision-tree');
+
+  /// Fuel is priced at a station that actually sits on the planned drive.
+  bool get pricedAtRouteStation => fuelPrice?.usedStation ?? false;
 
   factory ItineraryPlan.fromJson(Map<String, dynamic> json) {
     final start = json['start'] as Map<String, dynamic>?;
@@ -276,6 +350,14 @@ class ItineraryPlan {
       travelers: _int(request?['travelers'], 1),
       vehicleId: (json['vehicle_id'] as num?)?.toInt(),
       pricePerLitre: (json['price_per_liter'] as num?)?.toDouble(),
+      fuelPrice: json['fuel_price'] == null
+          ? null
+          : ItineraryFuelPrice.fromJson(
+              json['fuel_price'] as Map<String, dynamic>,
+            ),
+      planMethod: _text(json['plan_method']),
+      planOptionsEvaluated: _int(json['plan_options_evaluated']),
+      planSelectedReason: _text(json['plan_selected_reason']),
       method: _text(json['method']),
       modelVersion: json['model_version'] as String?,
       fallbackReason: json['fallback_reason'] as String?,

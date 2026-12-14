@@ -9,6 +9,8 @@ import '../../core/widgets/app_button.dart';
 import '../../core/widgets/app_card.dart';
 import '../../core/widgets/app_snack_bar.dart';
 import '../../data/api_client.dart';
+import '../../data/itinerary_models.dart';
+import '../../data/models.dart';
 import '../../data/planner_models.dart';
 import '../../data/planner_service.dart';
 import 'itinerary_screen.dart';
@@ -16,7 +18,10 @@ import 'planner_ui.dart';
 
 /// The backend's complete cost of the trip: fuel, meals, rooms, and fees.
 class BudgetScreen extends StatefulWidget {
-  const BudgetScreen({super.key});
+  /// Shows the cost recorded with the trip selected in the Planner.
+  final bool showSavedTrip;
+
+  const BudgetScreen({super.key, this.showSavedTrip = false});
 
   @override
   State<BudgetScreen> createState() => _BudgetScreenState();
@@ -46,11 +51,11 @@ class _BudgetScreenState extends State<BudgetScreen> {
         return;
       }
       // Saved: say where it landed, then leave the planning flow. The
-      // Planner tab's "Upcoming trip" section shows the saved trip the moment
-      // this lands there, because the trip now lives on the backend.
+      // Planner tab's trip dropdown shows the saved trip the moment this
+      // lands there, because the trip now lives on the backend.
       showAppSnack(
         context,
-        'Saved "${plan.name}" — see it under Upcoming trip on the Planner.',
+        'Saved "${plan.name}" — it is now the selected trip in the Planner.',
       );
       Navigator.of(context).popUntil((route) => route.isFirst);
       AppNav.instance.go(AppNav.planner);
@@ -66,6 +71,10 @@ class _BudgetScreenState extends State<BudgetScreen> {
     return ListenableBuilder(
       listenable: _store,
       builder: (context, _) {
+        final saved = _store.selectedPlan;
+        if (widget.showSavedTrip && saved != null) {
+          return _savedTripView(saved);
+        }
         final itinerary = _store.itinerary;
         final budget = _store.budget;
         if (itinerary == null || itinerary.stops.isEmpty || budget.isEmpty) {
@@ -75,7 +84,8 @@ class _BudgetScreenState extends State<BudgetScreen> {
               PlannerEmpty(
                 icon: Icons.payments_rounded,
                 title: 'No budget yet',
-                message: 'Build the itinerary first, then every planned cost '
+                message:
+                    'Build the itinerary first, then every planned cost '
                     'appears here — fuel, meals, rooms, fees, and the return '
                     'journey.',
                 action: AppButton(
@@ -115,7 +125,7 @@ class _BudgetScreenState extends State<BudgetScreen> {
                       Text(
                         prefs.hasBudgetRange
                             ? 'of ${peso(prefs.budgetMin)}–'
-                                '${peso(budget.budget)}'
+                                  '${peso(budget.budget)}'
                             : 'of ${peso(budget.budget)}',
                         style: AppType.label,
                       ),
@@ -134,7 +144,7 @@ class _BudgetScreenState extends State<BudgetScreen> {
                           over
                               ? '${peso(budget.remaining.abs())} over budget'
                               : '${peso(budget.remaining)} left in the '
-                                  'budget',
+                                    'budget',
                           style: AppType.bodyStrong.copyWith(
                             color: over ? AppColors.coral : AppColors.green,
                           ),
@@ -174,10 +184,7 @@ class _BudgetScreenState extends State<BudgetScreen> {
                 child: Column(
                   children: [
                     for (var i = 0; i < budget.lines.length; i++) ...[
-                      _LineRow(
-                        line: budget.lines[i],
-                        total: budget.total,
-                      ),
+                      _LineRow(line: budget.lines[i], total: budget.total),
                       if (i < budget.lines.length - 1)
                         const Divider(height: AppSpacing.xl),
                     ],
@@ -185,6 +192,16 @@ class _BudgetScreenState extends State<BudgetScreen> {
                 ),
               ),
             ),
+            if (itinerary.fuelPrice != null) ...[
+              const SizedBox(height: AppSpacing.lg),
+              PlannerSection(
+                title: 'Where the fuel price came from',
+                caption:
+                    'Pump prices differ by municipality, so the plan is priced '
+                    'at a station on the drive when one is published there.',
+                child: _FuelPriceCard(price: itinerary.fuelPrice!),
+              ),
+            ],
             if (itinerary.warnings.isNotEmpty) ...[
               const SizedBox(height: AppSpacing.lg),
               PlannerSection(
@@ -232,8 +249,20 @@ class _BudgetScreenState extends State<BudgetScreen> {
                 ),
                 if (itinerary.modelVersion != null)
                   AppBadge(label: 'model ${itinerary.modelVersion}'),
+                if (itinerary.planMethod.isNotEmpty)
+                  AppBadge(
+                    label: itinerary.planMethod,
+                    tone: itinerary.builtWithDecisionTree
+                        ? BadgeTone.success
+                        : BadgeTone.warning,
+                    icon: Icons.route_rounded,
+                  ),
               ],
             ),
+            if (itinerary.planSelectedReason.isNotEmpty) ...[
+              const SizedBox(height: AppSpacing.sm),
+              Text(itinerary.planSelectedReason, style: AppType.captionMuted),
+            ],
             const SizedBox(height: AppSpacing.lg),
             AppButton(
               label: 'View the itinerary',
@@ -257,6 +286,177 @@ class _BudgetScreenState extends State<BudgetScreen> {
           ],
         );
       },
+    );
+  }
+
+  /// The saved trip's cost. Fuel is the recorded figure; food and transient
+  /// (lodging) are estimated from the catalog rates.
+  Widget _savedTripView(Trip trip) {
+    final cost = estimateSavedTripCost(
+      trip,
+      travelers: _store.preferences.travelers,
+      fallbackDays: _store.preferences.days,
+    );
+    final lines = <BudgetLine>[
+      BudgetLine(
+        label: 'Fuel (recorded)',
+        amount: trip.expense,
+        note:
+            '${litres(trip.predictedFuelL)} at '
+            '₱${trip.fuelPricePerLitre.toStringAsFixed(2)}/L',
+      ),
+      BudgetLine(
+        label: 'Food (estimated)',
+        amount: cost.food,
+        note:
+            '${cost.travelers} '
+            '${cost.travelers == 1 ? 'traveler' : 'travelers'} · '
+            '${cost.days} ${cost.days == 1 ? 'day' : 'days'}',
+      ),
+      if (cost.transient > 0)
+        BudgetLine(
+          label: 'Transient (estimated)',
+          amount: cost.transient,
+          note:
+              '${cost.nights} ${cost.nights == 1 ? 'night' : 'nights'} · '
+              '${peso(cost.nightly)}/night'
+              '${cost.usesDefaultRate ? ' default' : ' catalog'} rate',
+        ),
+    ];
+    final total = lines.fold<double>(0, (sum, line) => sum + line.amount);
+    return PlannerScaffold(
+      title: 'Saved trip cost',
+      subtitle: trip.name,
+      children: [
+        AppCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('ESTIMATED TRIP COST', style: AppType.overline),
+              const SizedBox(height: AppSpacing.xs),
+              Text(
+                peso(total),
+                style: AppType.numeric.copyWith(color: AppColors.primary),
+              ),
+              const SizedBox(height: AppSpacing.xs),
+              Text(
+                'Fuel is the saved cost. Food and transient are estimates from '
+                'the catalog rates.',
+                style: AppType.caption,
+              ),
+              const SizedBox(height: AppSpacing.md),
+              Row(
+                children: [
+                  Expanded(
+                    child: PlannerStat(
+                      label: 'Per traveler',
+                      value: peso(total / cost.travelers),
+                    ),
+                  ),
+                  Expanded(
+                    child: PlannerStat(
+                      label: 'Per day',
+                      value: peso(total / cost.days),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        PlannerSection(
+          title: 'Where the money goes',
+          caption: 'Recorded fuel plus the estimated food and transient cost.',
+          child: AppCard(
+            child: Column(
+              children: [
+                for (var i = 0; i < lines.length; i++) ...[
+                  _LineRow(line: lines[i], total: total),
+                  if (i < lines.length - 1)
+                    const Divider(height: AppSpacing.xl),
+                ],
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        PlannerSection(
+          title: 'Trip facts',
+          child: AppCard(
+            child: Column(
+              children: [
+                _SavedFact(label: 'Vehicle', value: trip.vehicle.type),
+                const Divider(height: AppSpacing.xl),
+                _SavedFact(label: 'Fuel type', value: trip.fuelType.label),
+                const Divider(height: AppSpacing.xl),
+                _SavedFact(
+                  label: 'Travel time',
+                  value: minutes(trip.travelTimeMin),
+                ),
+                const Divider(height: AppSpacing.xl),
+                _SavedFact(label: 'Stops', value: '${trip.stops.length}'),
+                if (trip.start != null) ...[
+                  const Divider(height: AppSpacing.xl),
+                  _SavedFact(label: 'Start', value: trip.start!.name),
+                ],
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        AppCard(
+          color: AppColors.surfaceAlt,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(
+                Icons.info_outline_rounded,
+                size: 18,
+                color: AppColors.amber,
+              ),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(
+                child: Text(
+                  'A saved trip records its fuel cost. The food cost uses the '
+                  'meal rates of its food stops and the daily meal allowance. '
+                  'The transient cost uses the cheapest nightly rate of its '
+                  'lodging stops, or the default nightly rate. Both estimates '
+                  'use the traveler count in the Planner settings.',
+                  style: AppType.caption,
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        const PlannerDemoNote(),
+      ],
+    );
+  }
+}
+
+/// One labelled fact of a saved trip.
+class _SavedFact extends StatelessWidget {
+  final String label;
+  final String value;
+
+  const _SavedFact({required this.label, required this.value});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(child: Text(label, style: AppType.captionMuted)),
+        const SizedBox(width: AppSpacing.sm),
+        Flexible(
+          child: Text(
+            value,
+            textAlign: TextAlign.end,
+            style: AppType.bodyStrong,
+          ),
+        ),
+      ],
     );
   }
 }
@@ -299,6 +499,94 @@ class _LineRow extends StatelessWidget {
           ],
         ),
       ],
+    );
+  }
+}
+
+/// Explains the per-litre figure behind the fuel line: the station on the
+/// planned drive that set it, the prices it was compared against, and the
+/// district price it replaces.
+class _FuelPriceCard extends StatelessWidget {
+  final ItineraryFuelPrice price;
+
+  const _FuelPriceCard({required this.price});
+
+  @override
+  Widget build(BuildContext context) {
+    final station = price.usedStation;
+    return AppCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 34,
+                height: 34,
+                decoration: BoxDecoration(
+                  color: AppColors.surfaceAlt,
+                  borderRadius: AppRadius.allMd,
+                ),
+                child: Icon(
+                  station
+                      ? Icons.local_gas_station_rounded
+                      : Icons.public_rounded,
+                  size: 18,
+                  color: AppColors.primary,
+                ),
+              ),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      station
+                          ? (price.stationName ?? 'Station on the route')
+                          : 'District-wide price',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppType.bodyStrong,
+                    ),
+                    const SizedBox(height: 1),
+                    Text(
+                      station
+                          ? '${price.stationTown?.isEmpty ?? true ? 'On the route' : price.stationTown}'
+                                ' · ₱${price.pricePerLitre.toStringAsFixed(2)}/L'
+                          : 'No priced station sits on this drive · '
+                                '₱${price.pricePerLitre.toStringAsFixed(2)}/L',
+                      style: AppType.captionMuted,
+                    ),
+                  ],
+                ),
+              ),
+              AppBadge(
+                label: station ? 'Route station' : 'District price',
+                tone: station ? BadgeTone.success : BadgeTone.warning,
+              ),
+            ],
+          ),
+          if (station && price.stationsConsidered > 1) ...[
+            const SizedBox(height: AppSpacing.sm),
+            Text(
+              'Compared ${price.stationsConsidered} stations along the drive: '
+              '₱${price.corridorMin?.toStringAsFixed(2) ?? '—'}–'
+              '₱${price.corridorMax?.toStringAsFixed(2) ?? '—'}/L'
+              '${price.corridorAverage == null ? '' : ', averaging ₱${price.corridorAverage!.toStringAsFixed(2)}/L'}.',
+              style: AppType.captionMuted,
+            ),
+          ],
+          if (station && price.districtPrice > 0) ...[
+            const SizedBox(height: AppSpacing.xs),
+            Text(
+              'The district table lists '
+              '₱${price.districtPrice.toStringAsFixed(2)}/L; this plan uses the '
+              'station instead.',
+              style: AppType.captionMuted,
+            ),
+          ],
+        ],
+      ),
     );
   }
 }

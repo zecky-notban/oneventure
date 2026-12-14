@@ -14,12 +14,12 @@ import 'package:flutter_test/flutter_test.dart';
 /// invisible: it looks like an empty paper-coloured box rather than an error.
 ///
 /// The widget tests all substitute a placeholder for the map surface (see
-/// `SmartourMap.debugSurfaceBuilder` in `widget_test.dart`), so nothing else
+/// `OneVentureMap.debugSurfaceBuilder` in `widget_test.dart`), so nothing else
 /// would ever catch this. These assert against the real asset bundle instead.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  const stylePath = 'assets/map/style/smartour_light.json';
+  const stylePath = 'assets/map/style/oneventure_light.json';
 
   test('the MapLibre style asset is declared and present in the bundle', () async {
     // Loading it is the assertion: an asset missing from pubspec.yaml fails

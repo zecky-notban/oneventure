@@ -1,4 +1,4 @@
-# SmarTour — palette & design tokens
+# oneVenture — palette & design tokens
 #
 # Canonical values live in code:
 #   core/theme/app_colors.dart    colours + elevation

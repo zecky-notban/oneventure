@@ -3,9 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../core/app_nav.dart';
-import '../../core/theme/app_colors.dart';
-import '../../core/theme/app_spacing.dart';
-import '../../core/widgets/app_loading.dart';
+import '../../core/widgets/loading_screen.dart';
 import '../../data/app_store.dart';
 import '../../data/auth_service.dart';
 import '../admin/admin_shell.dart';
@@ -76,7 +74,7 @@ class _AuthGateState extends State<AuthGate> {
 
   @override
   Widget build(BuildContext context) {
-    if (!_ready) return const _SplashGate(key: ValueKey('splash'));
+    if (!_ready) return const LoadingScreen(key: ValueKey('splash'));
     final auth = AuthService.instance;
     final Widget child;
     if (auth.isAdmin) {
@@ -89,46 +87,11 @@ class _AuthGateState extends State<AuthGate> {
       // The login wall: no traveler surface exists behind it.
       child = const LoginScreen(key: ValueKey('login-wall'), gate: true);
     } else {
-      child = const SmarTourShell(key: ValueKey('shell'));
+      child = const OneVentureShell(key: ValueKey('shell'));
     }
     return AnimatedSwitcher(
       duration: const Duration(milliseconds: 320),
       child: child,
-    );
-  }
-}
-
-/// Brief branded splash while the session and offline cache are restored.
-class _SplashGate extends StatelessWidget {
-  const _SplashGate({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 68,
-              height: 68,
-              decoration: BoxDecoration(
-                gradient: AppColors.primaryGradient,
-                borderRadius: AppRadius.allLg,
-                boxShadow: AppColors.accentGlow,
-              ),
-              child: const Icon(
-                Icons.travel_explore_rounded,
-                color: AppColors.onPrimary,
-                size: 34,
-              ),
-            ),
-            const SizedBox(height: AppSpacing.lg),
-            const AppLoading(label: 'Loading your district…'),
-          ],
-        ),
-      ),
     );
   }
 }

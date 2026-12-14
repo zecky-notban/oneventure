@@ -1,4 +1,4 @@
-# SmarTour backend — reference data + PostgreSQL (Supabase) + FastAPI
+# oneVenture backend — reference data + PostgreSQL (Supabase) + FastAPI
 
 ## API (`app.py`)
 
@@ -22,8 +22,8 @@ Endpoints (thesis Table 5):
 | Vehicles | `GET /vehicles`, admin `POST/PUT/DELETE /vehicles/{id}` — `rated_efficiency` (km/L) is mandatory and must be `> 0`; `make`, `model`, `model_year`, `engine_displacement_cc` and `transmission` are optional specs |
 | Fuel prices | `GET /fuel-prices`, admin `PUT /fuel-prices/{fuel_type}` |
 | Prediction | `POST /predict` (distance + vehicle → liters + pesos), `POST /estimate` (Optimize Route: nearest-neighbour ordering + totals). Both use the Decision Tree when a trained artifact exists and return `method`/`model_version`/`fallback_reason` so the formula fallback is never mistaken for a model prediction |
-| Auto-itinerary | `GET /itinerary/defaults`, `POST /itinerary/candidates` (ranked picker rows), `POST /itinerary/recommend` — structured preferences (area, interests, notes, days, travelers, budget, vehicle) → TF-IDF ranked stops, optimized route, and a total-cost budget covering fuel + entrance + meals + lodging. `destination_ids` switches to manual mode: the Traveler's picks are priced and never silently dropped — an over-budget result is returned with a warning |
-| Trips | `POST /trips`, `GET /trips[?status=]`, `GET/PUT/DELETE /trips/{id}` — every save **snapshots** `fuel_price_id`, `fuel_price_per_litre`, `rated_efficiency`, so later admin updates never rewrite saved trips |
+| Auto-itinerary | `GET /itinerary/defaults`, `POST /itinerary/candidates` (ranked picker rows), `POST /itinerary/recommend` — structured preferences (area, interests, notes, days, travelers, budget, vehicle) → the Decision Tree ranks stops, prices several stop-set/route options, and the best content value per peso of predicted fuel wins. The response carries `plan_method`, `plan_options_evaluated`, `plan_selected_reason` and `fuel_price` (the station that set the per-litre price). `destination_ids` switches to manual mode: the Traveler's picks are priced and never silently dropped — an over-budget result is returned with a warning |
+| Trips | `POST /trips`, `GET /trips[?status=]`, `GET/PUT/DELETE /trips/{id}` — every save **snapshots** `fuel_price_id` (the district fallback row), `fuel_price_per_litre` (the price actually used: the cheapest station on the route, else the district row), `rated_efficiency`, so later admin updates never rewrite saved trips |
 | Trip records | `POST /trip-records` (any account), `GET /trip-records` (Admin) — real-world labels for training and validating the Decision Tree (thesis Table 19) |
 | Trip segments | `POST /trip-segments` (idempotent on `client_segment_id`), `POST /trip-segments/{id}/points`, `POST /trip-segments/{id}/finish` (idempotent), `POST /trip-segments/{id}/fuel-confirmation` (idempotent per answer), `GET /trip-segments[?trip_id=&status=]` — one row per destination actually reached, written by the app's arrival detector |
 | Dataset export | `GET /trip-dataset` (Admin) — completed segments with `quality_flags`; the label is `confirmed_fuel_l` (`status` `confirmed` / `corrected`), a self-reported figure, never a measurement, or `fuel_feedback` for `rated` rows |
@@ -80,9 +80,13 @@ gasoline (else the first product) for older clients. A station added by the LGU 
 `lgu_status = 'approved'`, but it stays `verification_status = 'pending'` and
 invisible to travelers until the super admin approves it.
 
-These station prices only drive **comparison and display**. The traveler's
-budget and Decision Tree estimate keep using the district-level `fuel_prices`
-table, so an LGU Admin's edits never change an itinerary's cost.
+These station prices feed the **plan itself**. The auto-itinerary and saved
+trips price fuel at the cheapest station that sits on the planned drive
+(`src/services/fuel_pricing.py`, corridor ≈ 2.5 km around the route), and
+report the choice as `fuel_price.source = 'route-station'` with the corridor
+min/max it compared. When no priced station is on the drive, the district-level
+`fuel_prices` row is used and labelled `district-price`, so an LGU Admin's
+edits change an itinerary's cost exactly where their stations actually are.
 
 ### Every write stays inside the district
 
@@ -142,9 +146,10 @@ artifact is loaded and otherwise from the labelled formula
 `distance / efficiency` — an estimate, not a measurement, and never a training
 label.
 
-When the Traveler answers the arrival prompt, `POST
-/trip-segments/{id}/fuel-confirmation` records the answer without touching the
-estimate: the app's one-tap `feedback` is `too_low`, `close` or `too_much`.
+The arrival itself saves automatically and the app does not ask the Traveler to
+rate the estimate. `POST /trip-segments/{id}/fuel-confirmation` remains
+available for a future fill-up workflow; its one-tap `feedback` is `too_low`,
+`close` or `too_much`.
 `close` accepts the estimate (`confirmed`, copied into `confirmed_fuel_l`),
 while the other two store the direction alone (`rated`, no litres label). An
 exact `corrected` figure is still accepted. The status column (`pending` /
@@ -180,7 +185,7 @@ and writes:
 Both files are gitignored and generated at runtime. The script refuses to
 overwrite an artifact when the CSV has fewer than 20 usable rows, so a bad
 export cannot take the prediction endpoint down. Override the paths with
-`SMARTOUR_FUEL_MODEL_PATH` and `SMARTOUR_FUEL_MODEL_METADATA` (used by tests).
+`ONEVENTURE_FUEL_MODEL_PATH` and `ONEVENTURE_FUEL_MODEL_METADATA` (used by tests).
 
 #### Dummy dataset (debugging only)
 
@@ -204,7 +209,7 @@ real public dataset and retrain before drawing any conclusion from the model.
 generator honest.
 
 DB-backed API tests are hermetic w.r.t. the model: an autouse fixture points
-`SMARTOUR_FUEL_MODEL_PATH` at a path that never exists, so the formula
+`ONEVENTURE_FUEL_MODEL_PATH` at a path that never exists, so the formula
 contract assertions hold whether or not an artifact is trained. The tree
 itself is covered by `tests/test_ml_prediction.py` with temporary artifacts.
 
@@ -281,7 +286,7 @@ Seeds:
 
 `trip_records` starts **empty** — real recorded trips (distance + actual fuel)
 are the Decision Tree's real-world labels. Database checks are opt-in:
-`SMARTOUR_DB_TESTS=1 .venv/bin/python -m pytest tests/test_db.py -q`.
+`ONEVENTURE_DB_TESTS=1 .venv/bin/python -m pytest tests/test_db.py -q`.
 
 ## Reference data pipeline
 

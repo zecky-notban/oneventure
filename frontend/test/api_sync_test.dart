@@ -3,10 +3,10 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:smartour/data/api_client.dart';
-import 'package:smartour/data/app_store.dart';
-import 'package:smartour/data/auth_service.dart';
-import 'package:smartour/data/models.dart';
+import 'package:oneventure/data/api_client.dart';
+import 'package:oneventure/data/app_store.dart';
+import 'package:oneventure/data/auth_service.dart';
+import 'package:oneventure/data/models.dart';
 
 import 'fake_backend.dart';
 import 'fake_fixtures.dart';
@@ -19,7 +19,7 @@ void main() {
     // Fresh in-memory storage per test: no session, no cached rows.
     SharedPreferences.setMockInitialValues(<String, Object>{});
     ApiClient.debugInstance = ApiClient.forTest(
-      httpClient: FakeSmarTourBackend(),
+      httpClient: FakeOneVentureBackend(),
     );
     AuthService.instance.signOut();
   });

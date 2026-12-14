@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:smartour/data/api_client.dart';
-import 'package:smartour/data/app_store.dart';
-import 'package:smartour/data/auth_service.dart';
-import 'package:smartour/data/itinerary_models.dart';
-import 'package:smartour/data/planner_models.dart';
-import 'package:smartour/data/planner_service.dart';
-import 'package:smartour/features/planner/fuel_stops_screen.dart';
-import 'package:smartour/features/planner/itinerary_screen.dart';
+import 'package:oneventure/data/api_client.dart';
+import 'package:oneventure/data/app_store.dart';
+import 'package:oneventure/data/auth_service.dart';
+import 'package:oneventure/data/itinerary_models.dart';
+import 'package:oneventure/data/planner_models.dart';
+import 'package:oneventure/data/planner_service.dart';
+import 'package:oneventure/features/planner/fuel_stops_screen.dart';
+import 'package:oneventure/features/planner/itinerary_screen.dart';
 
 import 'fake_backend.dart';
 
@@ -21,7 +21,7 @@ void main() {
   setUp(() async {
     SharedPreferences.setMockInitialValues(<String, Object>{});
     ApiClient.debugInstance = ApiClient.forTest(
-      httpClient: FakeSmarTourBackend(),
+      httpClient: FakeOneVentureBackend(),
     );
     AuthService.instance.signOut();
     await AuthService.instance.signIn(

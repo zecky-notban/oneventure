@@ -59,7 +59,7 @@ class _PlaceShellState extends State<PlaceShell> {
           child: Row(
             children: [
               Text(
-                'SmarTour',
+                'oneVenture',
                 style: AppType.title.copyWith(
                   color: AppColors.onPrimary,
                   fontSize: 20,

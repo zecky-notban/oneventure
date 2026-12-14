@@ -1,7 +1,8 @@
 """Tests for the backend auto-itinerary recommender.
 
 These exercise the pure planning logic with in-memory candidates, so they do
-not need the database or a trained model.
+not need the database. The Decision Tree tests train a tiny real artifact in a
+temporary directory; the rest stay on the labelled formula fallback.
 """
 
 from __future__ import annotations
@@ -9,9 +10,16 @@ from __future__ import annotations
 import pytest
 
 from src import categories
+from src.services import fuel_estimation
+from src.services.fuel_pricing import (
+    DISTRICT_PRICE_SOURCE,
+    ROUTE_STATION_SOURCE,
+    FuelStation,
+)
 from src.services.itinerary_recommender import (
     DEFAULT_LODGING_PER_NIGHT,
     DEFAULT_MEAL_PER_DAY_PER_TRAVELER,
+    candidate_recommendations,
     category_defaults,
     recommend_itinerary,
     stop_cost,
@@ -24,10 +32,10 @@ def _hermetic_fuel_model(tmp_path, monkeypatch):
     """Keep these tests on the labelled formula fallback so the cost
     assertions stay deterministic whether or not a model artifact exists."""
     monkeypatch.setenv(
-        "SMARTOUR_FUEL_MODEL_PATH", str(tmp_path / "no-artifact.joblib")
+        "ONEVENTURE_FUEL_MODEL_PATH", str(tmp_path / "no-artifact.joblib")
     )
     monkeypatch.setenv(
-        "SMARTOUR_FUEL_MODEL_METADATA", str(tmp_path / "no-artifact.json")
+        "ONEVENTURE_FUEL_MODEL_METADATA", str(tmp_path / "no-artifact.json")
     )
     clear_model_cache()
     yield
@@ -240,6 +248,9 @@ def test_over_budget_request_drops_stops_but_keeps_an_itinerary():
 
 
 def test_return_leg_is_counted_when_a_start_is_known():
+    # The same two picks are priced with and without a known start, so the
+    # only difference is the drive home — which must be counted.
+    picks = [1, 2]
     with_start = recommend_itinerary(
         _candidates(),
         interests=[],
@@ -251,7 +262,7 @@ def test_return_leg_is_counted_when_a_start_is_known():
         vehicle=VEHICLE,
         price_per_liter=PRICE,
         start=START,
-        max_stops=2,
+        selected_destination_ids=picks,
     )
     without_start = recommend_itinerary(
         _candidates(),
@@ -264,7 +275,7 @@ def test_return_leg_is_counted_when_a_start_is_known():
         vehicle=VEHICLE,
         price_per_liter=PRICE,
         start=None,
-        max_stops=2,
+        selected_destination_ids=picks,
     )
 
     assert with_start.distance_km > without_start.distance_km
@@ -358,3 +369,352 @@ def test_days_and_legs_include_the_return_home():
         result.distance_km, abs=0.02
     )
 
+
+
+# --- Decision-Tree-guided plan generation (compliance item 1) ---------------
+
+
+def _plan_search_candidates() -> list[dict]:
+    """A catalogue where content and fuel disagree.
+
+    The far museum has the best rating, so a content-only ranking would send
+    the traveler 110 km round trip. The near stops are plainly rated, so a
+    fuel-aware ranking can keep the trip local when the budget is tight.
+    """
+    far = _candidate(
+        22,
+        "Far Museum",
+        categories.TOURIST_ATTRACTION,
+        rating=5.0,
+        town="Paoay",
+        latitude=18.06,
+        longitude=120.52,
+    )
+    near_garden = _candidate(
+        21,
+        "Near Garden",
+        categories.PARK,
+        rating=2.0,
+        latitude=17.58,
+        longitude=120.39,
+    )
+    near_chapel = _candidate(
+        23,
+        "Near Chapel",
+        categories.RELIGIOUS_SITE,
+        rating=2.0,
+        latitude=17.581,
+        longitude=120.391,
+    )
+    near_shrine = _candidate(
+        24,
+        "Near Shrine",
+        categories.TOURIST_DESTINATION,
+        rating=2.0,
+        latitude=17.582,
+        longitude=120.392,
+    )
+    # The far stop is listed first: without the fuel term, list order would
+    # decide the content tie-break in its favour.
+    return [far, near_garden, near_chapel, near_shrine]
+
+
+def test_the_fuel_term_ranks_a_closer_stop_above_an_equally_rated_far_one():
+    """Equal content, unequal fuel: the Decision Tree's prediction decides."""
+    # Content alone (0.22 for the far 5.0-rated museum vs 0.132 for each 3.0-rated
+    # near stop) would rank the far museum first. The fuel term adds ~0.10 for a
+    # stop the tree says is cheap to reach, which flips the ranking.
+    far = _candidate(
+        22,
+        "Far Museum",
+        categories.TOURIST_ATTRACTION,
+        rating=5.0,
+        town="Paoay",
+        latitude=18.06,
+        longitude=120.52,
+    )
+    near_garden = _candidate(
+        21, "Near Garden", categories.PARK, rating=3.0,
+        latitude=17.58, longitude=120.39,
+    )
+    near_chapel = _candidate(
+        23, "Near Chapel", categories.RELIGIOUS_SITE, rating=3.0,
+        latitude=17.581, longitude=120.391,
+    )
+    result = recommend_itinerary(
+        [far, near_garden, near_chapel],
+        interests=[],
+        notes=None,
+        area=None,
+        days=1,
+        travelers=1,
+        budget_php=100000,
+        vehicle=VEHICLE,
+        price_per_liter=PRICE,
+        start=START,
+        max_stops=2,
+    )
+
+    # The far museum stays home; the two cheap-to-reach stops make the plan.
+    assert {stop["destination_id"] for stop in result.stops} == {21, 23}
+    assert result.distance_km < 10.0
+
+
+def test_tight_budget_lets_the_decision_tree_choose_a_cheaper_plan():
+    """The fuel model's pricing, not just the ranking, picks the plan."""
+    result = recommend_itinerary(
+        _plan_search_candidates(),
+        interests=[],
+        notes=None,
+        area=None,
+        days=1,
+        travelers=1,
+        budget_php=700.0,
+        vehicle=VEHICLE,
+        price_per_liter=PRICE,
+        start=START,
+    )
+
+    # Both priced options fit after trimming; the fuel model's cost per option
+    # is what separates them, so the near plan wins on value per peso.
+    assert result.total_cost_php <= result.budget_php
+    assert {stop["destination_id"] for stop in result.stops} == {21, 23, 24}
+    assert result.plan_options_evaluated == 2
+    assert "fuel" in result.plan_selected_reason.lower()
+
+
+def test_generous_budget_keeps_the_higher_content_plan():
+    """Content still leads when fuel is cheap relative to the budget."""
+    result = recommend_itinerary(
+        _plan_search_candidates(),
+        interests=[],
+        notes=None,
+        area=None,
+        days=1,
+        travelers=1,
+        budget_php=100000,
+        vehicle=VEHICLE,
+        price_per_liter=PRICE,
+        start=START,
+    )
+
+    assert {stop["destination_id"] for stop in result.stops} == {21, 22, 23}
+    assert result.plan_options_evaluated == 2
+
+
+def test_the_plan_search_reports_what_it_priced():
+    result = recommend_itinerary(
+        _plan_search_candidates(),
+        interests=[],
+        notes=None,
+        area=None,
+        days=1,
+        travelers=1,
+        budget_php=100000,
+        vehicle=VEHICLE,
+        price_per_liter=PRICE,
+        start=START,
+    )
+
+    assert result.plan_options_evaluated >= 2
+    assert result.plan_selected_reason
+    # These tests run on the labelled fallback, so the plan is honest about it.
+    assert result.plan_method == (
+        "fuel-model plan search (Decision Tree unavailable)"
+    )
+    assert result.warnings
+
+
+def test_the_decision_tree_drives_the_plan_when_the_artifact_exists(
+    tmp_path, monkeypatch
+):
+    """End-to-end at service level: a real tree trains, loads, and plans."""
+    import json
+
+    import numpy as np
+    import pandas as pd
+
+    from ml.train_fuel_model import train
+
+    rng = np.random.default_rng(7)
+    rows = 80
+    efficiency = rng.uniform(6.0, 20.0, rows)
+    displacement = rng.integers(900, 3000, rows)
+    model_year = rng.integers(2000, 2025, rows)
+    vehicle_type = rng.choice(["sedan", "suv", "van", "motorcycle"], rows)
+    fuel_type = rng.choice(["gasoline", "diesel"], rows)
+    transmission = rng.choice(["manual", "automatic", "cvt"], rows)
+    rate = (
+        100.0 / efficiency
+        + displacement / 12000.0
+        + (model_year < 2010) * 0.4
+        + rng.normal(0, 0.05, rows)
+    )
+    csv_path = tmp_path / "fuel.csv"
+    pd.DataFrame(
+        {
+            "rated_efficiency": efficiency,
+            "engine_displacement_cc": displacement,
+            "model_year": model_year,
+            "vehicle_type": vehicle_type,
+            "fuel_type": fuel_type,
+            "transmission": transmission,
+            "fuel_l_per_100km": rate,
+        }
+    ).to_csv(csv_path, index=False)
+
+    model_path = tmp_path / "tree.joblib"
+    meta_path = tmp_path / "tree.metadata.json"
+    metadata = train(csv_path, out_path=model_path, meta_path=meta_path, min_rows=20)
+
+    monkeypatch.setenv("ONEVENTURE_FUEL_MODEL_PATH", str(model_path))
+    monkeypatch.setenv("ONEVENTURE_FUEL_MODEL_METADATA", str(meta_path))
+    clear_model_cache()
+    try:
+        result = recommend_itinerary(
+            _plan_search_candidates(),
+            interests=[],
+            notes=None,
+            area=None,
+            days=1,
+            travelers=1,
+            budget_php=100000,
+            vehicle=VEHICLE,
+            price_per_liter=PRICE,
+            start=START,
+        )
+    finally:
+        clear_model_cache()
+
+    assert result.fuel.method == fuel_estimation.DECISION_TREE_METHOD_LABEL
+    assert result.fuel.fallback_reason is None
+    assert result.fuel.model_version == metadata["model_version"]
+    assert result.plan_method == "decision-tree plan search"
+    assert result.fuel_cost_php == pytest.approx(
+        result.fuel.liters * result.price_per_liter, rel=1e-9
+    )
+
+
+# --- Route-aware fuel pricing (compliance item 6) ---------------------------
+
+
+def _station(
+    destination_id: int,
+    name: str,
+    latitude: float,
+    longitude: float,
+    price_per_liter: float,
+) -> FuelStation:
+    return FuelStation(
+        destination_id=destination_id,
+        name=name,
+        town="Ilocos Sur",
+        latitude=latitude,
+        longitude=longitude,
+        fuel_type="gasoline",
+        price_per_liter=price_per_liter,
+    )
+
+
+def test_fuel_is_priced_at_the_cheapest_station_along_the_route():
+    route_stops = [
+        _candidate(31, "Highway Stop A", categories.TOURIST_ATTRACTION,
+                   latitude=17.60, longitude=120.395),
+        _candidate(32, "Highway Stop B", categories.RELIGIOUS_SITE,
+                   latitude=17.628, longitude=120.4032),
+    ]
+    stations = [
+        _station(41, "Test Cheap Station", 17.59, 120.393, 40.0),
+        _station(42, "Test Pricey Station", 17.62, 120.40, 80.0),
+        # Far cheaper, but nowhere near the drive: it must not be chosen.
+        _station(43, "Test Far Cheap Station", 17.30, 120.30, 10.0),
+    ]
+
+    result = recommend_itinerary(
+        route_stops,
+        interests=[],
+        notes=None,
+        area=None,
+        days=1,
+        travelers=1,
+        budget_php=100000,
+        vehicle=VEHICLE,
+        price_per_liter=PRICE,
+        start=START,
+        selected_destination_ids=[31, 32],
+        fuel_stations=stations,
+    )
+
+    assert result.fuel_price is not None
+    assert result.fuel_price.source == ROUTE_STATION_SOURCE
+    assert result.fuel_price.station is not None
+    assert result.fuel_price.station.name == "Test Cheap Station"
+    assert result.price_per_liter == pytest.approx(40.0)
+    assert result.fuel_price.stations_considered == 2
+    assert result.fuel_price.corridor_min_php == pytest.approx(40.0)
+    assert result.fuel_price.corridor_max_php == pytest.approx(80.0)
+    assert result.fuel_cost_php == pytest.approx(
+        result.fuel.liters * 40.0, rel=1e-9
+    )
+    # The district price is reported alongside so the saving is visible.
+    assert result.fuel_price.district_price_php == pytest.approx(PRICE)
+
+
+def test_fuel_falls_back_to_the_district_price_without_a_route_station():
+    route_stops = [
+        _candidate(31, "Highway Stop A", categories.TOURIST_ATTRACTION,
+                   latitude=17.60, longitude=120.395),
+        _candidate(32, "Highway Stop B", categories.RELIGIOUS_SITE,
+                   latitude=17.628, longitude=120.4032),
+    ]
+    stations = [_station(43, "Test Far Cheap Station", 17.30, 120.30, 10.0)]
+
+    result = recommend_itinerary(
+        route_stops,
+        interests=[],
+        notes=None,
+        area=None,
+        days=1,
+        travelers=1,
+        budget_php=100000,
+        vehicle=VEHICLE,
+        price_per_liter=PRICE,
+        start=START,
+        selected_destination_ids=[31, 32],
+        fuel_stations=stations,
+    )
+
+    assert result.fuel_price is not None
+    assert result.fuel_price.source == DISTRICT_PRICE_SOURCE
+    assert result.fuel_price.station is None
+    assert result.price_per_liter == pytest.approx(PRICE)
+    assert any("district-wide price" in warning for warning in result.warnings)
+
+
+def test_candidate_rows_carry_their_route_fuel_price():
+    rows = candidate_recommendations(
+        _candidates(),
+        interests=["historical"],
+        notes=None,
+        area=None,
+        travelers=2,
+        vehicle=VEHICLE,
+        price_per_liter=PRICE,
+        start=START,
+        fuel_stations=[
+            _station(41, "Test Cheap Station", 17.585, 120.392, 40.0),
+        ],
+    )
+
+    assert rows
+    for row in rows:
+        assert row["fuel_price"]["source"] in (ROUTE_STATION_SOURCE, DISTRICT_PRICE_SOURCE)
+        assert row["fuel_cost_php"] >= 0
+        assert row["estimated_trip_cost_php"] == pytest.approx(
+            row["fuel_cost_php"] + row["entrance_total_php"] + row["meal_total_php"]
+        )
+    # The near historical stop drives past the cheap station; the far one does
+    # not, so their round-trip fuel prices can differ even at the same litres.
+    near = next(row for row in rows if row["destination_id"] == 1)
+    assert near["fuel_price"]["station"]["name"] == "Test Cheap Station"
+    assert near["price_per_liter"] == pytest.approx(40.0)

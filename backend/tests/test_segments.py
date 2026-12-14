@@ -23,10 +23,10 @@ def _hermetic_fuel_model(tmp_path, monkeypatch):
     The Decision Tree path is covered by ``tests/test_ml_prediction.py``.
     """
     monkeypatch.setenv(
-        "SMARTOUR_FUEL_MODEL_PATH", str(tmp_path / "no-artifact.joblib")
+        "ONEVENTURE_FUEL_MODEL_PATH", str(tmp_path / "no-artifact.joblib")
     )
     monkeypatch.setenv(
-        "SMARTOUR_FUEL_MODEL_METADATA", str(tmp_path / "no-artifact.json")
+        "ONEVENTURE_FUEL_MODEL_METADATA", str(tmp_path / "no-artifact.json")
     )
     clear_model_cache()
     yield

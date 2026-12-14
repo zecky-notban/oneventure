@@ -5,13 +5,13 @@ import 'package:http/testing.dart';
 
 import 'dart:convert';
 
-import 'package:smartour/core/map/smartour_map.dart';
-import 'package:smartour/data/gps_service.dart';
-import 'package:smartour/data/models.dart';
-import 'package:smartour/data/route_service.dart';
-import 'package:smartour/data/smartour_api.dart';
-import 'package:smartour/core/utils/route_following.dart';
-import 'package:smartour/features/track/route_map_card.dart';
+import 'package:oneventure/core/map/oneventure_map.dart';
+import 'package:oneventure/data/gps_service.dart';
+import 'package:oneventure/data/models.dart';
+import 'package:oneventure/data/route_service.dart';
+import 'package:oneventure/data/oneventure_api.dart';
+import 'package:oneventure/core/utils/route_following.dart';
+import 'package:oneventure/features/track/route_map_card.dart';
 
 /// The Track screen's map has to stay pannable.
 ///
@@ -20,22 +20,22 @@ import 'package:smartour/features/track/route_map_card.dart';
 /// can stop touches reaching the view at all, and the ancestor ListView's
 /// vertical drag competes with the map's own pan in the gesture arena.
 ///
-/// These use [SmartourMap.debugSurfaceBuilder] — the native map cannot be built
+/// These use [OneVentureMap.debugSurfaceBuilder] — the native map cannot be built
 /// in a widget test — so they assert on the surrounding widget structure, which
 /// is where the clipping regression would show up.
 void main() {
-  late SmartourApi api;
+  late OneVentureApi api;
 
   setUp(() {
-    SmartourMap.debugSurfaceBuilder = (context) =>
+    OneVentureMap.debugSurfaceBuilder = (context) =>
         const ColoredBox(color: Color(0xFFFDF1F5));
-    api = SmartourApi(
+    api = OneVentureApi(
       baseUrl: 'http://unit.test',
       client: MockClient((_) async => http.Response('[]', 200)),
     );
   });
 
-  tearDown(() => SmartourMap.debugSurfaceBuilder = null);
+  tearDown(() => OneVentureMap.debugSurfaceBuilder = null);
 
   Future<void> pumpCard(
     WidgetTester tester, {
@@ -115,7 +115,7 @@ void main() {
       ],
     );
 
-    final map = tester.widget<SmartourMap>(find.byType(SmartourMap));
+    final map = tester.widget<OneVentureMap>(find.byType(OneVentureMap));
     expect(map.lines, isEmpty);
   });
 
@@ -151,7 +151,7 @@ void main() {
       ],
     );
 
-    final map = tester.widget<SmartourMap>(find.byType(SmartourMap));
+    final map = tester.widget<OneVentureMap>(find.byType(OneVentureMap));
     final line = map.lines.single;
     expect(line.points.first.latitude, closeTo(gps.latitude, 1e-9));
     expect(line.points.first.longitude, closeTo(gps.longitude, 1e-9));
@@ -189,7 +189,7 @@ void main() {
     );
     await tester.pump();
 
-    final map = tester.widget<SmartourMap>(find.byType(SmartourMap));
+    final map = tester.widget<OneVentureMap>(find.byType(OneVentureMap));
     final fuelMarkers = map.markers
         .where((marker) => marker.id.startsWith('fuel-'))
         .toList();
@@ -235,7 +235,7 @@ void main() {
       ],
     );
 
-    final map = tester.widget<SmartourMap>(find.byType(SmartourMap));
+    final map = tester.widget<OneVentureMap>(find.byType(OneVentureMap));
     expect(map.lines, isNotEmpty);
     // The request carried both stops, so the whole plan is visible before the
     // first GPS fix arrives.
@@ -261,7 +261,7 @@ void main() {
       ],
     );
 
-    final map = tester.widget<SmartourMap>(find.byType(SmartourMap));
+    final map = tester.widget<OneVentureMap>(find.byType(OneVentureMap));
     final line = map.lines.single;
     expect(line.points.first.latitude, closeTo(gps.latitude, 1e-9));
     expect(line.points.last.latitude, closeTo(17.5754, 1e-6));

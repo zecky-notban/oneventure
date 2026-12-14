@@ -4,7 +4,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
-import '../core/map/smartour_map.dart';
+import '../core/map/oneventure_map.dart';
 import 'api_config.dart';
 
 /// Typed HTTP client for the curated map places.
@@ -13,26 +13,26 @@ import 'api_config.dart';
 /// not data: the destinations the app renders come from the backend through
 /// `ApiClient`, and a device that cannot reach the backend still gets a working
 /// map of the district — just without the curated labels on it.
-class SmartourApi {
+class OneVentureApi {
   static const Duration timeout = Duration(seconds: 12);
 
   /// Base URL used by the app. See [ApiConfig] for the override switch.
   static String get defaultBaseUrl => ApiConfig.baseUrl;
 
   /// Shared client, so every screen uses one connection pool.
-  static SmartourApi? _instance;
+  static OneVentureApi? _instance;
 
-  static SmartourApi get instance =>
-      _instance ??= SmartourApi(baseUrl: defaultBaseUrl);
+  static OneVentureApi get instance =>
+      _instance ??= OneVentureApi(baseUrl: defaultBaseUrl);
 
   /// Test seam: swap in a client backed by a mock transport.
   @visibleForTesting
-  static set debugInstance(SmartourApi? api) => _instance = api;
+  static set debugInstance(OneVentureApi? api) => _instance = api;
 
   final String baseUrl;
   final http.Client _client;
 
-  SmartourApi({required this.baseUrl, http.Client? client})
+  OneVentureApi({required this.baseUrl, http.Client? client})
       : _client = client ?? http.Client();
 
   /// GET /places — the team's curated map places.

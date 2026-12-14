@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart' show kIsWeb;
 
-/// Single source of truth for the SmarTour backend address.
+/// Single source of truth for the oneVenture backend address.
 ///
 /// The value comes from the build environment rather than from source, so each
 /// machine (or CI job) points at its own server without a code edit. Copy
@@ -28,7 +28,7 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 /// * Web: nothing — the address is derived from the page, see [baseUrl].
 abstract final class ApiConfig {
   /// The build-time override, empty when `.env` does not set one.
-  static const String _override = String.fromEnvironment('SMARTOUR_API_BASE');
+  static const String _override = String.fromEnvironment('ONEVENTURE_API_BASE');
 
   /// The dev machine, used by a compiled phone app when nothing overrides it.
   /// A built app has no way to discover the server, so it needs a constant.

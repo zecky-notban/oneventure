@@ -196,7 +196,7 @@ def signup(body: SignupRequest, conn=Depends(get_conn)) -> dict:
     if account_type == "lgu_admin":
         raise HTTPException(
             status.HTTP_403_FORBIDDEN,
-            "LGU Admin accounts are made by the SmarTour Admin. Ask your "
+            "LGU Admin accounts are made by the oneVenture Admin. Ask your "
             "municipal office for an account.",
         )
     role = _SIGNUP_ROLES.get(account_type)

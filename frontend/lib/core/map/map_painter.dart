@@ -6,7 +6,7 @@ import 'map_style.dart';
 
 /// An optional marker drawn on top of the base cartography.
 ///
-/// This is how SmarTour's own tourist spots appear on the map: they arrive from
+/// This is how oneVenture's own tourist spots appear on the map: they arrive from
 /// the backend at runtime and are **not** baked into the `.stmp` blob, so the
 /// team can add places without regenerating the asset.
 @immutable

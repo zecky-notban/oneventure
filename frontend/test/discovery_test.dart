@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:smartour/data/api_client.dart';
-import 'package:smartour/data/auth_service.dart';
-import 'package:smartour/data/models.dart';
-import 'package:smartour/data/poi_categories.dart';
+import 'package:oneventure/data/api_client.dart';
+import 'package:oneventure/data/auth_service.dart';
+import 'package:oneventure/data/models.dart';
+import 'package:oneventure/data/poi_categories.dart';
 
 import 'fake_backend.dart';
 
@@ -10,7 +10,7 @@ void main() {
   setUp(() {
     AuthService.instance.signOut();
     ApiClient.debugInstance = ApiClient.forTest(
-      httpClient: FakeSmarTourBackend(),
+      httpClient: FakeOneVentureBackend(),
     );
   });
 

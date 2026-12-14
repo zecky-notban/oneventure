@@ -8,7 +8,7 @@ import 'package:maplibre_gl/maplibre_gl.dart';
 import '../theme/app_colors.dart';
 import 'district_bounds.dart';
 
-/// SmarTour's map: OpenFreeMap vector tiles through MapLibre, locked to the
+/// oneVenture's map: OpenFreeMap vector tiles through MapLibre, locked to the
 /// district, with the team's curated places drawn as annotations.
 ///
 /// What changed and why it is faster than the renderer this replaced:
@@ -23,7 +23,7 @@ import 'district_bounds.dart';
 ///    scrolling, because each frame has to cross the platform-view boundary.
 ///
 /// The camera cannot leave [DistrictBounds], so there is no void to pan into.
-class SmartourMap extends StatefulWidget {
+class OneVentureMap extends StatefulWidget {
   /// Curated places, from `GET /places`.
   final List<MapPlace> places;
 
@@ -64,7 +64,7 @@ class SmartourMap extends StatefulWidget {
   /// instead of every test that happens to touch a map failing.
   static WidgetBuilder? debugSurfaceBuilder;
 
-  const SmartourMap({
+  const OneVentureMap({
     super.key,
     this.places = const [],
     this.markers = const [],
@@ -79,11 +79,11 @@ class SmartourMap extends StatefulWidget {
   });
 
   @override
-  State<SmartourMap> createState() => SmartourMapState();
+  State<OneVentureMap> createState() => OneVentureMapState();
 }
 
-class SmartourMapState extends State<SmartourMap> {
-  static const String _styleAsset = 'assets/map/style/smartour_light.json';
+class OneVentureMapState extends State<OneVentureMap> {
+  static const String _styleAsset = 'assets/map/style/oneventure_light.json';
 
   /// Halo behind curated labels, so a name stays readable over a pale road or
   /// a busy photograph. Warm paper rather than a dark outline.
@@ -109,7 +109,7 @@ class SmartourMapState extends State<SmartourMap> {
   }
 
   @override
-  void didUpdateWidget(SmartourMap oldWidget) {
+  void didUpdateWidget(OneVentureMap oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (!_samePlaces(oldWidget.places, widget.places)) {
       unawaited(_syncPlaces());
@@ -145,7 +145,7 @@ class SmartourMapState extends State<SmartourMap> {
   ///
   /// The native map is a platform view that cannot be constructed under the
   /// test binding (tests stub it with [debugSurfaceBuilder]), so a test cannot
-  /// tap the real surface. This calls [SmartourMap.onMapTap] directly, which is
+  /// tap the real surface. This calls [OneVentureMap.onMapTap] directly, which is
   /// everything the picker needs from a tap.
   @visibleForTesting
   void debugTapAt(double latitude, double longitude) {
@@ -344,7 +344,7 @@ class SmartourMapState extends State<SmartourMap> {
     }
 
     final initial = widget.initialCamera;
-    final surface = SmartourMap.debugSurfaceBuilder;
+    final surface = OneVentureMap.debugSurfaceBuilder;
     return Stack(
       fit: StackFit.expand,
       children: [

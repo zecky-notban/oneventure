@@ -4,9 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:smartour/core/map/district_bounds.dart';
-import 'package:smartour/core/map/smartour_map.dart';
-import 'package:smartour/data/smartour_api.dart';
+import 'package:oneventure/core/map/district_bounds.dart';
+import 'package:oneventure/core/map/oneventure_map.dart';
+import 'package:oneventure/data/oneventure_api.dart';
 
 /// The curated-places layer: the piece the team owns.
 ///
@@ -25,7 +25,7 @@ const _seedJson = '''
 ]
 ''';
 
-SmartourApi apiReturning(http.Response response) => SmartourApi(
+OneVentureApi apiReturning(http.Response response) => OneVentureApi(
       baseUrl: 'http://unit.test',
       client: MockClient((_) async => response),
     );
@@ -105,7 +105,7 @@ void main() {
     });
   });
 
-  group('SmartourApi.places', () {
+  group('OneVentureApi.places', () {
     test('parses the curated list', () async {
       final api = apiReturning(http.Response(_seedJson, 200));
       final places = await api.places();
@@ -120,14 +120,14 @@ void main() {
       // An error screen where a map should be is strictly worse.
       expect(await apiReturning(http.Response('boom', 500)).places(), isEmpty);
       expect(
-        await SmartourApi(
+        await OneVentureApi(
           baseUrl: 'http://unit.test',
           client: MockClient((_) async => http.Response('down', 200)),
         ).places(),
         isEmpty,
       );
       expect(
-        await SmartourApi(
+        await OneVentureApi(
           baseUrl: 'http://unit.test',
           client: MockClient((_) => throw http.ClientException('refused')),
         ).places(),

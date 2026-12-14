@@ -23,7 +23,7 @@ def get_pool() -> ConnectionPool:
             min_size=1,
             max_size=5,
             open=True,
-            name="smartour-api",
+            name="oneventure-api",
         )
     return _pool
 

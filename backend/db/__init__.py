@@ -1,1 +1,1 @@
-"""Database access for SmarTour (Supabase PostgreSQL)."""
+"""Database access for oneVenture (Supabase PostgreSQL)."""

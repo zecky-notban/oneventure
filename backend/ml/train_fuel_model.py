@@ -1,4 +1,4 @@
-"""Train the SmarTour Decision Tree fuel model.
+"""Train the oneVenture Decision Tree fuel model.
 
 The model predicts a fuel *rate* (litres per 100 km) from vehicle efficiency and
 specifications.  Route distance is applied later by the API, so a tree never has

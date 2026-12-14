@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:smartour/data/gps_service.dart';
-import 'package:smartour/data/trip_session.dart';
+import 'package:oneventure/data/gps_service.dart';
+import 'package:oneventure/data/trip_session.dart';
 
 GpsFix _fix(double lat, double lon, {double accuracy = 10, double speed = 0}) =>
     GpsFix(

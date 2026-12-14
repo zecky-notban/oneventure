@@ -49,7 +49,12 @@ class _StaysScreenState extends State<StaysScreen> {
             return aRate.compareTo(bRate);
           });
         final itinerary = _store.itinerary;
-        final overnightDays = itinerary == null
+        final trip = _store.selectedPlan;
+        final tripStays = [
+          for (final destination in trip?.destinations ?? const <Destination>[])
+            if (_isLodging(destination)) destination,
+        ];
+        final overnightDays = itinerary == null || trip != null
             ? const <String>[]
             : [
                 for (final day in itinerary.days)
@@ -60,8 +65,10 @@ class _StaysScreenState extends State<StaysScreen> {
 
         return PlannerScaffold(
           title: 'Where to stay',
-          subtitle: '${prefs.travelers} travelers · '
-              '${prefs.nights} ${prefs.nights == 1 ? 'night' : 'nights'}',
+          subtitle: trip != null
+              ? 'Rates for ${trip.name}'
+              : '${prefs.travelers} travelers · '
+                  '${prefs.nights} ${prefs.nights == 1 ? 'night' : 'nights'}',
           children: [
             AppCard(
               child: Row(
@@ -106,6 +113,25 @@ class _StaysScreenState extends State<StaysScreen> {
                           ),
                         ),
                       ),
+                  ],
+                ),
+              ),
+            ],
+            if (tripStays.isNotEmpty) ...[
+              const SizedBox(height: AppSpacing.lg),
+              PlannerSection(
+                title: 'Lodging in the selected trip',
+                caption: 'Stops saved with the trip in the Planner.',
+                child: Column(
+                  children: [
+                    for (final stay in tripStays) ...[
+                      _StayCard(
+                        stay: stay,
+                        nights: nights,
+                        fallback: fallback,
+                      ),
+                      const SizedBox(height: AppSpacing.md),
+                    ],
                   ],
                 ),
               ),

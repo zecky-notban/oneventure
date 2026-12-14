@@ -1,4 +1,4 @@
-# SmarTour Map Editor
+# oneVenture Map Editor
 
 A standalone, offline tool for curating the map blob the Flutter app loads.
 Completely separate from `frontend/` and `backend/` — it shares nothing with
@@ -121,7 +121,7 @@ Useful flags:
 
 ### Why `--bounds` is not optional
 
-The extract's declared `<bounds>` run about 10 km further south than SmarTour
+The extract's declared `<bounds>` run about 10 km further south than oneVenture
 covers, putting Santa Maria and Ilocos Sur South in the asset. The shipped box,
 `120.340,17.495,120.528,17.890`, covers the eleven municipalities the app is
 about — Vigan, Bantay, Caoayan, San Vicente, San Ildefonso, Santo Domingo,

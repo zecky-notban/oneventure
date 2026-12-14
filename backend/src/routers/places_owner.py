@@ -373,7 +373,7 @@ def review_claim(
                 message=(
                     f'Your claim for "{claim["place_name"]}" was accepted by the '
                     f"{municipality} LGU office on {stamp(datetime.now())}. It now "
-                    "waits for the final SmarTour Admin approval."
+                    "waits for the final oneVenture Admin approval."
                 ),
                 notification_type="claim_lgu_approved",
                 related_entity_id=claim["destination_id"],

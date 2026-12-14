@@ -6,8 +6,8 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:smartour/data/api_client.dart';
-import 'package:smartour/data/route_service.dart';
+import 'package:oneventure/data/api_client.dart';
+import 'package:oneventure/data/route_service.dart';
 import 'fake_backend.dart';
 
 /// Global test bootstrap, run once before every test file.
@@ -25,7 +25,7 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   SharedPreferences.setMockInitialValues(<String, Object>{});
   _mockGeolocator();
   ApiClient.debugInstance = ApiClient.forTest(
-    httpClient: FakeSmarTourBackend(),
+    httpClient: FakeOneVentureBackend(),
   );
   // No road routing under test: answer 404 so the map draws no line
   // deterministically, with no socket and no pending timeout timer.

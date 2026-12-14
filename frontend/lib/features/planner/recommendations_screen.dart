@@ -7,6 +7,7 @@ import '../../core/widgets/app_badge.dart';
 import '../../core/widgets/app_button.dart';
 import '../../core/widgets/app_card.dart';
 import '../../data/itinerary_models.dart';
+import '../../data/models.dart';
 import '../../data/planner_service.dart';
 import 'itinerary_screen.dart';
 import 'planner_ui.dart';
@@ -99,6 +100,11 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
     return ListenableBuilder(
       listenable: _store,
       builder: (context, _) {
+        final trip = _store.selectedPlan;
+        // The Hub tool follows the selected trip: its stops, not the draft.
+        if (widget.pickedOnly && trip != null) {
+          return _savedTripView(trip);
+        }
         final recommendations = _store.recommendations;
         return PlannerScaffold(
           title: widget.pickedOnly
@@ -182,7 +188,7 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Destinations are ranked by the SmarTour server using '
+                      'Destinations are ranked by the oneVenture server using '
                       'your interests, notes, and distance from '
                       '${prefs.startFromCurrentLocation ? 'where you are now' : prefs.startName}.',
                       style: AppType.label,
@@ -254,6 +260,91 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
           ],
         );
       },
+    );
+  }
+
+  /// The stops of the trip the Planner follows.
+  Widget _savedTripView(Trip trip) {
+    return PlannerScaffold(
+      title: 'Your destinations',
+      subtitle: '${trip.name} · ${trip.stops.length} stops',
+      children: [
+        PlannerSection(
+          title: 'Stops in the selected trip',
+          caption: 'The same stops and order saved with this trip.',
+          child: trip.destinations.isEmpty
+              ? const PlannerEmpty(
+                  icon: Icons.place_rounded,
+                  title: 'No stops saved',
+                  message: 'Plan a new trip to add stops to this trip.',
+                )
+              : Column(
+                  children: [
+                    for (var i = 0; i < trip.destinations.length; i++) ...[
+                      _SavedStopCard(
+                        destination: trip.destinations[i],
+                        index: i + 1,
+                      ),
+                      const SizedBox(height: AppSpacing.md),
+                    ],
+                  ],
+                ),
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        const PlannerDemoNote(),
+      ],
+    );
+  }
+}
+
+/// One stop of the trip the Planner follows.
+class _SavedStopCard extends StatelessWidget {
+  final Destination destination;
+  final int index;
+
+  const _SavedStopCard({required this.destination, required this.index});
+
+  @override
+  Widget build(BuildContext context) {
+    return AppCard(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 36,
+            height: 36,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: AppColors.surfaceAlt,
+              borderRadius: AppRadius.allMd,
+            ),
+            child: Text('$index', style: AppType.caption),
+          ),
+          const SizedBox(width: AppSpacing.md),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  destination.name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppType.bodyStrong,
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  '${destination.category} · ${destination.town} · '
+                  '${destination.rating.toStringAsFixed(1)} ★',
+                  maxLines: 2,
+                  style: AppType.caption,
+                ),
+              ],
+            ),
+          ),
+          if ((destination.entranceFeePhp ?? 0) > 0)
+            Text(peso(destination.entranceFeePhp!), style: AppType.caption),
+        ],
+      ),
     );
   }
 }

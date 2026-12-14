@@ -1,4 +1,4 @@
-"""Password hashing (bcrypt) and bearer tokens (JWT) for SmarTour accounts."""
+"""Password hashing (bcrypt) and bearer tokens (JWT) for oneVenture accounts."""
 
 from __future__ import annotations
 

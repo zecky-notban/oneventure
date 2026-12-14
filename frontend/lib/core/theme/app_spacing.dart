@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 
-/// SmarTour spacing, radius, and motion tokens.
+/// oneVenture spacing, radius, and motion tokens.
 ///
 /// Every layout gap should come from here so screens line up on one rhythm.
 abstract final class AppSpacing {

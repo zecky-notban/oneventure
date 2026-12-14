@@ -41,43 +41,45 @@ class _LguShellState extends State<LguShell> {
         backgroundColor: AppColors.primary,
         foregroundColor: AppColors.onPrimary,
         titleSpacing: AppSpacing.screenH,
-        title: Row(
-          children: [
-            Text(
-              'SmarTour',
-              style: AppType.title.copyWith(
-                color: AppColors.onPrimary,
-                fontSize: 20,
-              ),
-            ),
-            const SizedBox(width: AppSpacing.sm),
-            Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.sm,
-                vertical: 3,
-              ),
-              decoration: BoxDecoration(
-                color: AppColors.onPrimary.withValues(alpha: 0.16),
-                borderRadius: AppRadius.allPill,
-              ),
-              child: Text(
-                'LGU',
-                style: AppType.overline.copyWith(
+        title: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.centerLeft,
+          child: Row(
+            children: [
+              Text(
+                'oneVenture',
+                style: AppType.title.copyWith(
                   color: AppColors.onPrimary,
-                  fontSize: 10,
+                  fontSize: 20,
                 ),
               ),
-            ),
-          ],
+              const SizedBox(width: AppSpacing.sm),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.sm,
+                  vertical: 3,
+                ),
+                decoration: BoxDecoration(
+                  color: AppColors.onPrimary.withValues(alpha: 0.16),
+                  borderRadius: AppRadius.allPill,
+                ),
+                child: Text(
+                  'LGU',
+                  style: AppType.overline.copyWith(
+                    color: AppColors.onPrimary,
+                    fontSize: 10,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
         actions: [
           IconButton(
             tooltip: 'Profile',
             icon: const Icon(Icons.person_outline_rounded),
             onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => const ProfileScreen(),
-              ),
+              MaterialPageRoute<void>(builder: (_) => const ProfileScreen()),
             ),
           ),
           IconButton(

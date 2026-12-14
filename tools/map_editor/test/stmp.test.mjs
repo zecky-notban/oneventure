@@ -76,7 +76,7 @@ test('the asset only carries registered buildings', () => {
 
 test('bounds match the municipalities the app is about', () => {
   // The raw extract spans the whole Philippines; the shipped box clips it to
-  // the eleven municipalities SmarTour covers. Exact values, because a widened
+  // the eleven municipalities oneVenture covers. Exact values, because a widened
   // box is exactly the regression this guard exists to catch — a loose
   // tolerance would wave it through.
   const b = doc.bounds;

@@ -44,7 +44,7 @@ class MapLayer {
 
 /// A tagged standalone point — a place, amenity, shop, peak, and so on.
 ///
-/// SmarTour's own tourist spots are **not** in this file; they come from the
+/// oneVenture's own tourist spots are **not** in this file; they come from the
 /// backend at runtime and are drawn as a separate overlay.
 class MapPoi {
   final int pointIndex;
@@ -207,7 +207,7 @@ class MapData {
   ///
   /// This is the "registered" predicate. The extract holds ~90k building
   /// footprints but only a handful have a name, and an unnamed footprint has
-  /// nothing to show or say — so SmarTour neither draws it nor lets the user
+  /// nothing to show or say — so oneVenture neither draws it nor lets the user
   /// select it.
   bool featureIsRegistered(int i) =>
       featureHasLabel(i) && featureLabelText(i) != null;

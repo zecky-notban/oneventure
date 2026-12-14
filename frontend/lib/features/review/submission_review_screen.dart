@@ -75,7 +75,7 @@ class _SubmissionReviewScreenState extends State<SubmissionReviewScreen> {
       context,
       title: 'Approve this submission?',
       message: widget.stage == ReviewStage.lgu
-          ? '“${widget.listingName}” will go to the SmarTour Admin for final '
+          ? '“${widget.listingName}” will go to the oneVenture Admin for final '
               'approval. The owner is notified.'
           : '“${widget.listingName}” will become visible to travelers. The '
               'owner is notified.',

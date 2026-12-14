@@ -8,6 +8,7 @@ from pydantic import BaseModel, Field
 from src.database import get_conn
 from src.routers.prediction import _current_price, _vehicle
 from src.services.destination_view import DESTINATION_COLS, destination_dict
+from src.services.fuel_pricing import load_fuel_stations
 from src.services.itinerary_recommender import (
     candidate_recommendations,
     category_defaults,
@@ -78,6 +79,7 @@ def itinerary_candidates(body: ItineraryRequest, conn=Depends(get_conn)) -> dict
     if vehicle is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Vehicle not found.")
     price = _current_price(cur, vehicle["fuel_type"])
+    stations = load_fuel_stations(cur, vehicle["fuel_type"])
     candidates = _approved_destinations(cur, body.area)
     if len(candidates) < 2:
         raise HTTPException(
@@ -94,6 +96,7 @@ def itinerary_candidates(body: ItineraryRequest, conn=Depends(get_conn)) -> dict
         vehicle=vehicle,
         price_per_liter=price,
         start=_start(body),
+        fuel_stations=stations,
     )
     if body.max_stops is not None:
         items = items[: body.max_stops]
@@ -110,6 +113,7 @@ def recommend(body: ItineraryRequest, conn=Depends(get_conn)) -> dict:
     if vehicle is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Vehicle not found.")
     price = _current_price(cur, vehicle["fuel_type"])
+    stations = load_fuel_stations(cur, vehicle["fuel_type"])
 
     candidates = _approved_destinations(cur, body.area)
     if len(candidates) < 2:
@@ -133,6 +137,7 @@ def recommend(body: ItineraryRequest, conn=Depends(get_conn)) -> dict:
             max_stops=body.max_stops,
             lodging_per_night_php=body.lodging_per_night_php,
             selected_destination_ids=body.destination_ids,
+            fuel_stations=stations,
         )
     except ValueError as error:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, str(error)) from error

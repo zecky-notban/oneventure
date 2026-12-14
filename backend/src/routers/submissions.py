@@ -178,7 +178,7 @@ def review_lgu_submission(
         message = (
             f'Your listing "{place["name"]}" was accepted by the {municipality} '
             f"LGU office on {stamp(datetime.now())}. It now waits for the final "
-            "SmarTour Admin approval."
+            "oneVenture Admin approval."
         )
         notification_type = "lgu_approved"
         title = "LGU approved your listing"
@@ -283,7 +283,7 @@ def review_submission(
     else:
         title = "Submission rejected"
         message = (
-            f'Your listing "{place["name"]}" was rejected by the SmarTour Admin '
+            f'Your listing "{place["name"]}" was rejected by the oneVenture Admin '
             f"on {stamp(datetime.now())}. Remarks: {remarks}"
         )
         notification_type = "admin_rejected"

@@ -74,6 +74,9 @@ class PlannerStore extends ChangeNotifier {
   TripPreferences _prefs;
   final Set<int> _selected = {};
 
+  /// Id of the saved trip the Planner and the Track tab follow.
+  String? _selectedPlanId;
+
   List<ItineraryCandidate> _recommendations = const [];
   ItineraryPlan? _itinerary;
   BudgetBreakdown _budget = BudgetBreakdown.empty;
@@ -116,6 +119,28 @@ class PlannerStore extends ChangeNotifier {
   Trip? get upcomingPlan {
     final active = AppStore.instance.activeTrips;
     return active.isEmpty ? null : active.first;
+  }
+
+  /// The saved trip the Planner and the Track tab both follow.
+  ///
+  /// The Planner sets it when a trip is selected. Until then, or when that
+  /// trip is gone, the newest saved trip is used so both tabs always agree.
+  Trip? get selectedPlan {
+    final plans = savedPlans;
+    if (plans.isEmpty) return null;
+    final id = _selectedPlanId;
+    if (id != null) {
+      for (final plan in plans) {
+        if (plan.id == id) return plan;
+      }
+    }
+    return plans.first;
+  }
+
+  /// Makes [plan] the trip the Planner and the Track tab follow.
+  void selectPlan(Trip? plan) {
+    _selectedPlanId = plan?.id;
+    notifyListeners();
   }
 
   /// Resolves a destination slug or backend id to its primary key.
@@ -290,6 +315,9 @@ class PlannerStore extends ChangeNotifier {
       start: start,
     );
     await app.saveTrip(trip);
+    // A saved trip becomes the one both tabs follow. The newest trip sits
+    // first in the list, so clearing the id is enough after the server sync.
+    _selectedPlanId = null;
     notifyListeners();
     return app.tripById(trip.id) ?? trip;
   }

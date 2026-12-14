@@ -1,5 +1,5 @@
 /*
- * stmp.js — reader/writer for the SmarTour `.stmp` map blob.
+ * stmp.js — reader/writer for the oneVenture `.stmp` map blob.
  *
  * Shared by the browser map editor (index.html) and by the Node tests. No
  * dependencies and no build step: works as a plain <script> tag, an ES module

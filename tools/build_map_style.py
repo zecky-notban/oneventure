@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Fork the OpenFreeMap `dark` style and retune it to the SmarTour palette.
+"""Fork the OpenFreeMap `dark` style and retune it to the oneVenture palette.
 
 Run this to refresh the bundled style after an upstream change::
 
     python tools/build_map_style.py
 
-Writes ``frontend/assets/map/style/smartour_dark.json``.
+Writes ``frontend/assets/map/style/oneventure_dark.json``.
 
 The upstream style is a neutral grey basemap. It looks good but reads as a
 pasted-in foreign object next to the app's navy palette, so the layer paints
@@ -28,7 +28,7 @@ from pathlib import Path
 
 SOURCE = "https://tiles.openfreemap.org/styles/dark"
 REPO = Path(__file__).resolve().parent.parent
-OUTPUT = REPO / "frontend" / "assets" / "map" / "style" / "smartour_dark.json"
+OUTPUT = REPO / "frontend" / "assets" / "map" / "style" / "oneventure_dark.json"
 
 # Palette, mirroring core/theme/app_colors.dart and the old map road ramp.
 BACKDROP = "rgb(13,19,29)"          # AppColors.background   #0D131D
@@ -127,7 +127,7 @@ OVERRIDES: dict[str, dict[str, str]] = {
 
 def main() -> int:
     print(f"fetching {SOURCE}", flush=True)
-    req = urllib.request.Request(SOURCE, headers={"User-Agent": "SmarTour/1.0"})
+    req = urllib.request.Request(SOURCE, headers={"User-Agent": "oneVenture/1.0"})
     with urllib.request.urlopen(req, timeout=60) as resp:
         style = json.loads(resp.read().decode("utf-8"))
 

@@ -1,9 +1,9 @@
 """Opt-in database checks (run against the dev Supabase project).
 
-Skipped unless SMARTOUR_DB_TESTS=1 is set, so the normal test run never needs
+Skipped unless ONEVENTURE_DB_TESTS=1 is set, so the normal test run never needs
 the network. Enable with::
 
-    SMARTOUR_DB_TESTS=1 python -m pytest tests/test_db.py -q
+    ONEVENTURE_DB_TESTS=1 python -m pytest tests/test_db.py -q
 """
 
 import os
@@ -14,8 +14,8 @@ import pytest
 from db.connection import connect
 
 pytestmark = pytest.mark.skipif(
-    os.environ.get("SMARTOUR_DB_TESTS") != "1",
-    reason="set SMARTOUR_DB_TESTS=1 to run database checks",
+    os.environ.get("ONEVENTURE_DB_TESTS") != "1",
+    reason="set ONEVENTURE_DB_TESTS=1 to run database checks",
 )
 
 TABLES = [

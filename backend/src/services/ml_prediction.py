@@ -59,11 +59,11 @@ class LoadedModel:
 
 
 def model_path() -> Path:
-    return Path(os.environ.get("SMARTOUR_FUEL_MODEL_PATH", DEFAULT_MODEL_PATH))
+    return Path(os.environ.get("ONEVENTURE_FUEL_MODEL_PATH", DEFAULT_MODEL_PATH))
 
 
 def metadata_path() -> Path:
-    return Path(os.environ.get("SMARTOUR_FUEL_MODEL_METADATA", DEFAULT_METADATA_PATH))
+    return Path(os.environ.get("ONEVENTURE_FUEL_MODEL_METADATA", DEFAULT_METADATA_PATH))
 
 
 @lru_cache(maxsize=1)
@@ -110,7 +110,7 @@ def _require_decision_tree(pipeline: Any, path: Path) -> None:
     """Refuse to serve an artifact that is not a Decision Tree.
 
     The metadata only *labels* the model; it cannot prove what the joblib file
-    actually contains. The Decision Tree is the core feature of SmarTour, so an
+    actually contains. The Decision Tree is the core feature of oneVenture, so an
     accidentally retrained or swapped linear model must fail loudly instead of
     being reported as a tree.
     """

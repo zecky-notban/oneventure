@@ -1,12 +1,13 @@
 import 'local_cache.dart';
 
-/// A destination the Traveler has reached but not yet vouched for.
+/// A destination the Traveler reached while its segment save was still owed.
 ///
-/// Written to the device as soon as an arrival is detected and kept until the
-/// fuel figure is confirmed, so closing or restarting the app cannot lose the
-/// completed segment. It carries everything needed to finish the segment on the
-/// server again (the client id makes the replay idempotent) and then record the
-/// confirmation.
+/// Written to the device as soon as an arrival is detected, so closing or
+/// restarting the app cannot lose the completed segment. A normal arrival is
+/// saved and advanced immediately; this store is only replayed when that save
+/// failed or the app stopped before the next leg began. It carries everything
+/// needed to finish the segment again (the client id makes the replay
+/// idempotent).
 class PendingFuelConfirmation {
   /// Idempotency key of the segment, reused when a lost start response has to
   /// be replayed.

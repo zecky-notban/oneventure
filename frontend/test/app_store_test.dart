@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:smartour/core/utils/trip_estimator.dart';
-import 'package:smartour/data/api_client.dart';
-import 'package:smartour/data/app_store.dart';
-import 'package:smartour/data/auth_service.dart';
-import 'package:smartour/data/gps_service.dart';
-import 'package:smartour/data/models.dart';
+import 'package:oneventure/core/utils/trip_estimator.dart';
+import 'package:oneventure/data/api_client.dart';
+import 'package:oneventure/data/app_store.dart';
+import 'package:oneventure/data/auth_service.dart';
+import 'package:oneventure/data/gps_service.dart';
+import 'package:oneventure/data/models.dart';
 
 import 'fake_backend.dart';
 
@@ -18,7 +18,7 @@ void main() {
   setUp(() async {
     SharedPreferences.setMockInitialValues(<String, Object>{});
     ApiClient.debugInstance = ApiClient.forTest(
-      httpClient: FakeSmarTourBackend(),
+      httpClient: FakeOneVentureBackend(),
     );
     AuthService.instance.signOut();
     await AuthService.instance.signIn(

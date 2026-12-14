@@ -1,7 +1,7 @@
 """Browse/Search/View Destinations for travelers, Manage Destinations for Admin.
 
 ``GET /places`` keeps the shape the Flutter map already consumes
-(``SmartourApi.places()`` -> ``MapPlace.fromJson``): a JSON list with string
+(``OneVentureApi.places()`` -> ``MapPlace.fromJson``): a JSON list with string
 ``id``, ``name``/``label``, coordinates, ``kind``, and ``town``.
 
 The same table now also holds OpenStreetMap POIs imported by an Admin. They are

@@ -24,7 +24,6 @@ import '../../data/pending_arrival.dart';
 import '../../data/planner_service.dart';
 import '../../data/route_service.dart';
 import '../../data/trip_session.dart';
-import 'fuel_confirm_dialog.dart';
 import '../../core/utils/route_following.dart';
 import 'route_map_card.dart';
 
@@ -59,7 +58,7 @@ class TrackScreen extends StatefulWidget {
 
 class _TrackScreenState extends State<TrackScreen> {
   String? _destinationId;
-  String? _selectedPlanId;
+  String? _trackedPlanId;
   final GpsService _gps = GpsService();
   StreamSubscription<GpsFix>? _gpsSub;
 
@@ -104,8 +103,6 @@ class _TrackScreenState extends State<TrackScreen> {
   bool _recording = false;
   bool _paused = false;
   bool _busy = false;
-  bool _confirming = false;
-  bool _dialogOpen = false;
 
   /// A simulated session has no server row to write to. Arrivals stay local so
   /// the demo never depends on the backend being up.
@@ -116,7 +113,9 @@ class _TrackScreenState extends State<TrackScreen> {
   bool _awaitingDeparture = false;
   GpsFix? _departureFix;
 
-  /// Arrival waiting for the fuel answer. Survives a restart.
+  /// Arrival whose segment save is still owed. Survives a restart; a normal
+  /// arrival saves and advances immediately, then offers the rating as an
+  /// optional action.
   PendingFuelConfirmation? _pending;
 
   int? _segmentId;
@@ -145,14 +144,10 @@ class _TrackScreenState extends State<TrackScreen> {
     super.initState();
     _destinationId = widget.initialDestinationId;
     if (_destinationId != null) _captureOrigin();
-    // With nothing picked, follow the next saved planner trip so Track always
-    // has a route to show; the picker can still switch to current picks.
-    final planner = PlannerStore.instance;
-    if (widget.initialDestinationId == null &&
-        planner.selectedCount == 0 &&
-        planner.savedPlans.isNotEmpty) {
-      _selectedPlanId = planner.savedPlans.first.id;
-    }
+    // Track follows the trip selected in the Planner; there is no selector
+    // here. A selection made while this tab is open resets the route.
+    _trackedPlanId = PlannerStore.instance.selectedPlan?.id;
+    PlannerStore.instance.addListener(_onPlanChanged);
     AppNav.instance.addListener(_onNavChanged);
     unawaited(_restorePending());
     _dwellTimer = Timer.periodic(
@@ -164,6 +159,7 @@ class _TrackScreenState extends State<TrackScreen> {
 
   @override
   void dispose() {
+    PlannerStore.instance.removeListener(_onPlanChanged);
     AppNav.instance.removeListener(_onNavChanged);
     _dwellTimer?.cancel();
     _simTimer?.cancel();
@@ -186,6 +182,25 @@ class _TrackScreenState extends State<TrackScreen> {
       _captureOrigin();
     });
     AppNav.instance.clearTrackDestination();
+  }
+
+  /// Follows the trip selected in the Planner.
+  ///
+  /// A running session keeps its own route; a new selection only resets the
+  /// stop position when nothing is being recorded.
+  void _onPlanChanged() {
+    final id = PlannerStore.instance.selectedPlan?.id;
+    if (id == _trackedPlanId) return;
+    _trackedPlanId = id;
+    if (!mounted || _recording || _simulating) return;
+    setState(() {
+      _stopIndex = 0;
+      _sequence = 0;
+      _savedSegments = 0;
+      _awaitingContinue = false;
+      _awaitingDeparture = false;
+      _departureFix = null;
+    });
   }
 
   Future<void> _startGps() async {
@@ -512,19 +527,12 @@ class _TrackScreenState extends State<TrackScreen> {
 
   // --- Session ---------------------------------------------------------------
 
-  Trip? get _selectedPlan {
-    final id = _selectedPlanId;
-    if (id == null) return null;
-    for (final plan in PlannerStore.instance.savedPlans) {
-      if (plan.id == id) return plan;
-    }
-    return null;
-  }
+  Trip? get _selectedPlan => PlannerStore.instance.selectedPlan;
 
   /// Stops to track, in planner order.
   ///
-  /// A saved trip wins when the Traveler chose one; otherwise the generated
-  /// draft is used, and finally the places currently picked in the planner.
+  /// The trip selected in the Planner wins; otherwise the generated itinerary
+  /// is used, and finally the places currently picked.
   List<Destination> get _planAttractions {
     final plan = _selectedPlan;
     if (plan != null && plan.stops.isNotEmpty) {
@@ -661,7 +669,7 @@ class _TrackScreenState extends State<TrackScreen> {
     if (vehicleId == null && !_simulating) {
       showAppSnack(
         context,
-        'This vehicle is not in the SmarTour catalog yet. Pick another '
+        'This vehicle is not in the oneVenture catalog yet. Pick another '
         'vehicle in the Planner.',
       );
       return;
@@ -716,7 +724,7 @@ class _TrackScreenState extends State<TrackScreen> {
       if (!_simulating) {
         showAppSnack(
           context,
-          'This vehicle is not in the SmarTour catalog yet. Pick another '
+          'This vehicle is not in the oneVenture catalog yet. Pick another '
           'vehicle in the Planner.',
         );
       }
@@ -771,7 +779,8 @@ class _TrackScreenState extends State<TrackScreen> {
     }
   }
 
-  /// Closes the segment and asks the Traveler about the fuel figure.
+  /// Saves the reached segment and advances the route without interrupting the
+  /// Traveler.
   Future<void> _onArrived(SessionStop stop, GpsFix fix) async {
     if (_busy || _pending != null) return;
     setState(() {
@@ -814,20 +823,27 @@ class _TrackScreenState extends State<TrackScreen> {
     }
 
     setState(() {
-      _pending = pending;
       _awaitingContinue = false;
       _awaitingDeparture = false;
     });
+    // Written before the network call so a crash cannot lose the arrival. It
+    // is not shown as a card unless the save actually fails.
     await _pendingStore.save(pending);
 
     final error = await _ensureSaved(pending);
     if (!mounted) return;
     setState(() => _busy = false);
-    if (error == null) {
-      await _showConfirmDialog();
-    } else {
+    if (error != null) {
+      // The segment is not saved yet, so keep the pending card for an explicit
+      // retry rather than dropping the arrival.
+      setState(() => _pending = pending);
       showAppSnack(context, 'Reached ${stop.name}. Save queued: $error');
+      return;
     }
+    // Saved automatically: advance the trip without asking for anything.
+    final completed = _pending;
+    if (completed == null) return;
+    _finishStop(completed, const {});
   }
 
   /// Ensures the segment row is closed on the server, replaying the start with
@@ -873,49 +889,12 @@ class _TrackScreenState extends State<TrackScreen> {
     }
   }
 
-  Future<void> _showConfirmDialog() async {
-    final pending = _pending;
-    if (pending == null || _dialogOpen || !mounted) return;
-    _dialogOpen = true;
-    await showDialog<bool>(
-      context: context,
-      builder: (_) =>
-          FuelConfirmDialog(pending: pending, onSubmit: _submitFuel),
-    );
-    _dialogOpen = false;
-  }
-
-  Future<String?> _submitFuel(String feedback) async {
-    if (_confirming) return 'Saving…';
-    final pending = _pending;
-    if (pending == null) return 'Nothing to confirm.';
-    _confirming = true;
-    try {
-      if (!pending.saved || pending.segmentId == null) {
-        final error = await _ensureSaved(pending);
-        if (error != null) return error;
-      }
-      final current = _pending;
-      final id = current?.segmentId;
-      if (current == null || id == null) {
-        return 'This segment is not saved yet.';
-      }
-      final row = await ApiClient.instance.confirmSegmentFuel(
-        id,
-        feedback: feedback,
-      );
-      if (!mounted) return null;
-      _finishStop(current, row);
-      return null;
-    } on ApiException catch (error) {
-      return error.message;
-    } finally {
-      _confirming = false;
-    }
-  }
-
-  void _finishStop(PendingFuelConfirmation pending, Map<String, dynamic> row) {
-    final liters = (row['confirmed_fuel_l'] as num?)?.toDouble();
+  void _finishStop(
+    PendingFuelConfirmation pending,
+    Map<String, dynamic> row,
+  ) {
+    final confirmed = (row['confirmed_fuel_l'] as num?)?.toDouble();
+    final liters = confirmed ?? pending.estimatedFuelL;
     final nextIndex = pending.stopIndex + 1;
     final more = nextIndex < _sessionStops.length;
     final fix = _usableFix(_gpsFix);
@@ -947,13 +926,30 @@ class _TrackScreenState extends State<TrackScreen> {
       AppStore.instance.setTripStatus(tripId, TripStatus.completed);
     }
 
-    final saved = liters == null ? '' : ' · ${TripEstimator.litres(liters)}';
-    showAppSnack(
-      context,
-      more
-          ? '${pending.stopName} saved$saved. Next: ${_currentStop?.name}.'
-          : '${pending.stopName} saved$saved. Trip finished.',
-    );
+    final saved =
+        ' · ${confirmed == null ? 'estimated ' : ''}${TripEstimator.litres(liters)}';
+    final message = more
+        ? '${pending.stopName} saved$saved. Next: ${_currentStop?.name}.'
+        : '${pending.stopName} saved$saved. Trip finished.';
+    showAppSnack(context, message);
+  }
+
+  /// Retries a save that failed earlier, then advances. Used by the pending
+  /// card when an arrival was not finished.
+  Future<void> _finishPending() async {
+    final pending = _pending;
+    if (pending == null || _busy) return;
+    setState(() => _busy = true);
+    final error = await _ensureSaved(pending);
+    if (!mounted) return;
+    setState(() => _busy = false);
+    if (error != null) {
+      showAppSnack(context, 'Still not saved: $error');
+      return;
+    }
+    final completed = _pending;
+    if (completed == null) return;
+    _finishStop(completed, const {});
   }
 
   Future<void> _restorePending() async {
@@ -1181,13 +1177,13 @@ class _TrackScreenState extends State<TrackScreen> {
     final itinerary = PlannerStore.instance.itinerary;
     if (itinerary != null && itinerary.stops.isNotEmpty) {
       return '${itinerary.stops.length} stops · '
-          '${TripEstimator.distance(itinerary.distanceKm)} · current draft';
+          '${TripEstimator.distance(itinerary.distanceKm)} · current plan';
     }
     final picks = PlannerStore.instance.selectedCount;
     return picks == 0
-        ? 'Pick destinations in the Planner to start tracking.'
+        ? 'Select a trip in the Planner to start tracking.'
         : '$picks ${picks == 1 ? 'place' : 'places'} picked · '
-              'SmarTour will route them';
+              'oneVenture will route them';
   }
 
   double? get _remainingKm {
@@ -1334,7 +1330,7 @@ class _TrackScreenState extends State<TrackScreen> {
                           const SizedBox(width: AppSpacing.sm),
                           Expanded(
                             child: Text(
-                              _selectedPlan?.name ?? 'Current planner picks',
+                                                                _selectedPlan?.name ?? 'No trip selected',
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: AppType.bodyStrong,
@@ -1353,36 +1349,6 @@ class _TrackScreenState extends State<TrackScreen> {
                           ),
                         ],
                       ),
-                      if (PlannerStore.instance.savedPlans.isNotEmpty) ...[
-                        const SizedBox(height: AppSpacing.xs),
-                        DropdownButton<String?>(
-                          value: _selectedPlanId,
-                          isExpanded: true,
-                          underline: const SizedBox.shrink(),
-                          items: [
-                            DropdownMenuItem<String?>(
-                              value: null,
-                              child: Text(
-                                'Current picks '
-                                '(${PlannerStore.instance.selectedCount})',
-                              ),
-                            ),
-                            for (final plan in PlannerStore.instance.savedPlans)
-                              DropdownMenuItem<String?>(
-                                value: plan.id,
-                                child: Text(
-                                  plan.name,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ),
-                          ],
-                          onChanged: (value) => setState(() {
-                            _selectedPlanId = value;
-                            _stopIndex = 0;
-                          }),
-                        ),
-                      ],
                       const SizedBox(height: AppSpacing.xs),
                       Text(_planSummary, style: AppType.captionMuted),
                     ],
@@ -1393,8 +1359,8 @@ class _TrackScreenState extends State<TrackScreen> {
               if (_pending != null) ...[
                 _PendingFuelCard(
                   pending: _pending!,
-                  busy: _confirming,
-                  onConfirm: _showConfirmDialog,
+                  busy: _busy,
+                  onRetry: _finishPending,
                 ),
                 const SizedBox(height: AppSpacing.md),
               ] else
@@ -1705,16 +1671,16 @@ class _SessionCard extends StatelessWidget {
   }
 }
 
-/// The arrival still waiting for a fuel answer.
+/// An arrival whose segment save/retry is still owed.
 class _PendingFuelCard extends StatelessWidget {
   final PendingFuelConfirmation pending;
   final bool busy;
-  final VoidCallback onConfirm;
+  final VoidCallback onRetry;
 
   const _PendingFuelCard({
     required this.pending,
     required this.busy,
-    required this.onConfirm,
+    required this.onRetry,
   });
 
   @override
@@ -1731,7 +1697,7 @@ class _PendingFuelCard extends StatelessWidget {
               const SizedBox(width: AppSpacing.sm),
               Expanded(
                 child: Text(
-                  'Fuel confirmation pending',
+                  'Arrival not finished yet',
                   style: AppType.bodyStrong,
                 ),
               ),
@@ -1743,20 +1709,20 @@ class _PendingFuelCard extends StatelessWidget {
             '${TripEstimator.litres(pending.estimatedFuelL)} estimated',
             style: AppType.caption,
           ),
-          if (!pending.saved) ...[
-            const SizedBox(height: AppSpacing.xs),
-            Text(
-              'Not saved yet. Confirming retries the save.',
-              style: AppType.captionMuted,
-            ),
-          ],
+          const SizedBox(height: AppSpacing.xs),
+          Text(
+            pending.saved
+                ? 'The stop was not advanced after the save. Continue when ready.'
+                : 'The save did not complete. Retry it before the next leg.',
+            style: AppType.captionMuted,
+          ),
           const SizedBox(height: AppSpacing.sm),
           AppButton(
-            label: 'Rate fuel',
-            icon: Icons.local_gas_station_rounded,
+            label: 'Retry save',
+            icon: Icons.refresh_rounded,
             busy: busy,
             minHeight: 44,
-            onTap: onConfirm,
+            onTap: onRetry,
           ),
         ],
       ),

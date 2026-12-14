@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/map/curated_map_panel.dart';
 import '../../core/map/district_bounds.dart';
-import '../../core/map/smartour_map.dart';
+import '../../core/map/oneventure_map.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_type.dart';
@@ -16,7 +16,7 @@ import '../../data/api_client.dart';
 import '../../data/app_store.dart';
 import '../../data/models.dart';
 import '../../data/poi_categories.dart';
-import '../../data/smartour_api.dart';
+import '../../data/oneventure_api.dart';
 
 /// Explore's map: OpenFreeMap tiles with the team's curated places as labels,
 /// plus a marker per listed spot that has coordinates.
@@ -29,7 +29,7 @@ class ExploreMap extends StatefulWidget {
   final List<Destination> spots;
   final String? selectedId;
   final ValueChanged<String?> onSelect;
-  final SmartourApi api;
+  final OneVentureApi api;
 
   /// Load approved POIs for the visible viewport. Off for the small locator
   /// map on the destination detail screen, which should show only that place.
@@ -48,12 +48,12 @@ class ExploreMap extends StatefulWidget {
     required this.spots,
     required this.selectedId,
     required this.onSelect,
-    SmartourApi? api,
+    OneVentureApi? api,
     this.discover = false,
     this.search,
     this.category,
     this.onOpenDetails,
-  }) : api = api ?? SmartourApi.instance;
+  }) : api = api ?? OneVentureApi.instance;
 
   @override
   State<ExploreMap> createState() => _ExploreMapState();

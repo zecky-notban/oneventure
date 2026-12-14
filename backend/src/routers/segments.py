@@ -385,11 +385,13 @@ def confirm_fuel(
     user: dict = Depends(get_current_user),
     conn=Depends(get_conn),
 ) -> dict:
-    """Record the Traveler's rating of a completed segment's fuel estimate.
+    """Record the Traveler's optional rating of a completed segment.
 
-    The estimate is never overwritten: `close` copies it into `confirmed_fuel_l`
-    as an accepted figure, while `too_low` / `too_much` store the direction
-    alone (`rated`, no label). An exact `corrected` figure is still accepted.
+    The segment is already saved and the trip has advanced; this only adds the
+    rating. The estimate is never overwritten: `close` copies it into
+    `confirmed_fuel_l` as an accepted figure, while `too_low` / `too_much`
+    store the direction alone (`rated`, no label). An exact `corrected` figure
+    is still accepted.
     Replaying the same answer is idempotent; a different one is refused so a
     stored answer cannot be silently rewritten.
     """

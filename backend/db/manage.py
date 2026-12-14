@@ -1,4 +1,4 @@
-"""Database management commands for SmarTour.
+"""Database management commands for oneVenture.
 
 Run from ``backend/``::
 
@@ -43,7 +43,7 @@ DEMO_USERS = [
         "role": "Traveler",
     },
     {
-        "name": "SmarTour Admin",
+        "name": "oneVenture Admin",
         "email": "admin@smartour.ph",
         "password": "admin123",
         "role": "Admin",

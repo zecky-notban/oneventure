@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:smartour/data/pending_arrival.dart';
+import 'package:oneventure/data/pending_arrival.dart';
 
 PendingFuelConfirmation _pending({bool saved = false}) => PendingFuelConfirmation(
       clientSegmentId: '2a5c9c1e-0000-4000-8000-000000000001',

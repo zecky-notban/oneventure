@@ -80,7 +80,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                     icon: Icons.notifications_none_rounded,
                     title: 'No notifications yet',
                     message:
-                        'When an LGU or the SmarTour Admin reviews a listing '
+                        'When an LGU or the oneVenture Admin reviews a listing '
                         'or claim, the decision appears here.',
                   ),
                 ],

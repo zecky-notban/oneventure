@@ -1,1 +1,1 @@
-"""SmarTour API implementation modules."""
+"""oneVenture API implementation modules."""

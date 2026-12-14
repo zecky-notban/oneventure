@@ -4,19 +4,19 @@ import 'dart:math';
 
 import 'package:http/http.dart' as http;
 
-import 'package:smartour/data/models.dart';
-import 'package:smartour/data/poi_categories.dart';
+import 'package:oneventure/data/models.dart';
+import 'package:oneventure/data/poi_categories.dart';
 
 import 'fake_fixtures.dart';
 
-/// An in-memory implementation of the SmarTour FastAPI contract, used by the
+/// An in-memory implementation of the oneVenture FastAPI contract, used by the
 /// test suite so the app's real HTTP client, parsing, and store logic are
 /// exercised without a network.
 ///
 /// The seed data mirrors `data/seed/*.csv` on the backend: 16 destinations
 /// plus two dummy gas stations,
 /// 5 vehicles, gasoline/diesel prices, and the two demo accounts.
-class FakeSmarTourBackend extends http.BaseClient {
+class FakeOneVentureBackend extends http.BaseClient {
   final Map<int, Map<String, dynamic>> _users = {};
   final Map<int, Map<String, dynamic>> _destinations = {};
   final Map<int, Map<int, int>> _ratings = {}; // userId -> {destId: stars}
@@ -36,10 +36,10 @@ class FakeSmarTourBackend extends http.BaseClient {
   /// Ownership requests waiting for (or past) Admin review.
   final List<Map<String, dynamic>> _placeClaims = [];
 
-  FakeSmarTourBackend() {
+  FakeOneVentureBackend() {
     for (final user in const [
       ('Juan Dela Cruz', 'juan@smartour.ph', 'bagnet123', 'Traveler'),
-      ('SmarTour Admin', 'admin@smartour.ph', 'admin123', 'Admin'),
+      ('oneVenture Admin', 'admin@smartour.ph', 'admin123', 'Admin'),
     ]) {
       _users[_userId] = {
         'user_id': _userId,
@@ -282,7 +282,7 @@ class FakeSmarTourBackend extends http.BaseClient {
           return (
             status: 403,
             body: {
-              'detail': 'LGU Admin accounts are made by the SmarTour Admin.',
+              'detail': 'LGU Admin accounts are made by the oneVenture Admin.',
             },
           );
         }

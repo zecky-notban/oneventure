@@ -2,7 +2,7 @@ import 'app_store.dart';
 import 'itinerary_models.dart';
 import 'models.dart';
 
-/// What the Traveler tells SmarTour before planning.
+/// What the Traveler tells oneVenture before planning.
 ///
 /// This is input only. Every decision — ranking, routing, fuel, and budget —
 /// is made by the backend; the screens send these fields and render the
@@ -193,11 +193,18 @@ class BudgetBreakdown {
     required int travelers,
     required int days,
   }) {
+    final price = plan.fuelPrice;
+    final priceNote = price == null
+        ? 'for the whole route'
+        : price.usedStation
+            ? 'at ₱${price.pricePerLitre.toStringAsFixed(2)}/L · '
+                '${price.stationName ?? 'a station on the route'}'
+            : 'at ₱${price.pricePerLitre.toStringAsFixed(2)}/L · district price';
     final lines = <BudgetLine>[
       BudgetLine(
         label: 'Fuel',
         amount: plan.fuelCost,
-        note: '${plan.fuelLitres.toStringAsFixed(2)} L for the whole route',
+        note: '${plan.fuelLitres.toStringAsFixed(2)} L $priceNote',
       ),
       if (plan.entranceCost > 0)
         BudgetLine(

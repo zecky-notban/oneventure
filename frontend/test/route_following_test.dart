@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:smartour/data/models.dart';
-import 'package:smartour/core/utils/route_following.dart';
+import 'package:oneventure/data/models.dart';
+import 'package:oneventure/core/utils/route_following.dart';
 
 void main() {
   group('SimPath', () {

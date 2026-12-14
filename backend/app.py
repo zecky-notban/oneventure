@@ -1,4 +1,4 @@
-"""SmarTour API — travel planning and fuel estimation for the First
+"""oneVenture API — travel planning and fuel estimation for the First
 Congressional District of Ilocos Sur.
 
 Run from ``backend/``::
@@ -39,7 +39,7 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(
-    title="SmarTour API",
+    title="oneVenture API",
     description=(
         "Travel planning, auto-itinerary recommendation and Decision Tree "
         "fuel estimation for the First Congressional District of Ilocos Sur. "
@@ -86,7 +86,7 @@ def health() -> dict:
 
     return {
         "status": "ok",
-        "service": "smartour-api",
+        "service": "oneventure-api",
         "fuel_model": "decision-tree regressor with labelled formula fallback",
         "model": model_info(),
     }

@@ -1,4 +1,4 @@
--- SmarTour initial schema — thesis Tables 7-20 (Users, Destinations, Vehicles,
+-- oneVenture initial schema — thesis Tables 7-20 (Users, Destinations, Vehicles,
 -- Fuel Prices, Trips, Trip Destinations, Trip Records) plus the app's extra
 -- nullable columns. Idempotent: safe to re-run on an empty or seeded database.
 

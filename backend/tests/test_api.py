@@ -1,4 +1,4 @@
-"""API tests for the SmarTour backend.
+"""API tests for the oneVenture backend.
 
 Runs against the real (dev) database but every test's writes are rolled back,
 so the database stays exactly as the seeder left it. Requires the schema +
@@ -82,10 +82,10 @@ def _hermetic_fuel_model(tmp_path, monkeypatch):
     temporary artifact.
     """
     monkeypatch.setenv(
-        "SMARTOUR_FUEL_MODEL_PATH", str(tmp_path / "no-artifact.joblib")
+        "ONEVENTURE_FUEL_MODEL_PATH", str(tmp_path / "no-artifact.joblib")
     )
     monkeypatch.setenv(
-        "SMARTOUR_FUEL_MODEL_METADATA", str(tmp_path / "no-artifact.json")
+        "ONEVENTURE_FUEL_MODEL_METADATA", str(tmp_path / "no-artifact.json")
     )
     clear_model_cache()
     yield
@@ -183,6 +183,59 @@ def _pin_fuel_prices(conn, gasoline: float = 62.50, diesel: float = 58.20) -> No
     cur.execute("UPDATE fuel_prices SET price_per_liter = %s WHERE fuel_type = 'diesel'", (diesel,))
 
 
+def _pin_station_prices(conn, price: float = 62.50) -> None:
+    """Pin every non-test gas station's gasoline price.
+
+    Itineraries and trips price fuel at the cheapest station on the route, so a
+    test that expects the district price must not have a cheaper OSM-imported
+    station (the dev database has one at ₱23/L) sitting on its corridor. The
+    fixture rolls the write back.
+    """
+    cur = conn.cursor()
+    cur.execute(
+        """
+        UPDATE station_fuel_prices AS p
+        SET price_per_liter = %s
+        FROM destinations d
+        WHERE p.destination_id = d.destination_id
+          AND p.fuel_type = 'gasoline'
+          AND d.name NOT LIKE %s
+        """,
+        (price, "Test %"),
+    )
+
+
+def _make_station(
+    conn,
+    name: str,
+    *,
+    latitude: float,
+    longitude: float,
+    prices: dict[str, float],
+    town: str = "Vigan City",
+) -> int:
+    """Insert an approved gas station with per-product pump prices."""
+    destination_id = _make_destination(
+        conn,
+        name,
+        latitude=latitude,
+        longitude=longitude,
+        town=town,
+        category="Gas Station",
+    )
+    cur = conn.cursor()
+    for fuel_type, price in prices.items():
+        cur.execute(
+            """
+            INSERT INTO station_fuel_prices
+                (destination_id, fuel_type, price_per_liter)
+            VALUES (%s, %s, %s)
+            """,
+            (destination_id, fuel_type, price),
+        )
+    return destination_id
+
+
 # --- Health, reference data -------------------------------------------------
 
 
@@ -270,8 +323,8 @@ def test_predict_uses_the_shipped_decision_tree(client, db_conn, monkeypatch):
         pytest.skip("No trained artifact in this checkout.")
 
     # Undo this module's hermetic fallback pinning for this one test.
-    monkeypatch.delenv("SMARTOUR_FUEL_MODEL_PATH", raising=False)
-    monkeypatch.delenv("SMARTOUR_FUEL_MODEL_METADATA", raising=False)
+    monkeypatch.delenv("ONEVENTURE_FUEL_MODEL_PATH", raising=False)
+    monkeypatch.delenv("ONEVENTURE_FUEL_MODEL_METADATA", raising=False)
     clear_model_cache()
     _pin_fuel_prices(db_conn)
     vehicle_id, _ = _sedan(db_conn)
@@ -403,6 +456,11 @@ def test_itinerary_candidates_rank_approved_destinations(client, db_conn):
         } <= set(item)
         assert item["distance_km"] >= 0
         assert item["estimated_trip_cost_php"] >= item["fuel_cost_php"]
+        # Every round trip says where its per-litre price came from.
+        assert item["fuel_price"]["source"] in {"route-station", "district-price"}
+        assert item["fuel_price"]["price_per_liter"] == pytest.approx(
+            item["price_per_liter"]
+        )
 
     scores = [item["score"] for item in items]
     assert scores == sorted(scores, reverse=True)
@@ -460,6 +518,24 @@ def test_itinerary_recommend_auto_fits_budget_and_returns_days(client, db_conn):
     assert body["request"]["travelers"] == 2
     assert body["defaults"]["meal_per_day_per_traveler_php"] > 0
 
+    # The plan itself is generated through the fuel model: the response says
+    # how many options the Decision Tree priced and why this one won.
+    assert body["plan_method"]
+    assert body["plan_options_evaluated"] >= 1
+    assert body["plan_selected_reason"]
+
+    # Fuel is priced from location data, not just the district table.
+    fuel_price = body["fuel_price"]
+    assert fuel_price["source"] in {"route-station", "district-price"}
+    assert fuel_price["price_per_liter"] == pytest.approx(body["price_per_liter"])
+    assert body["fuel_cost_php"] == pytest.approx(
+        body["predicted_fuel_l"] * body["price_per_liter"], rel=1e-3
+    )
+    if fuel_price["source"] == "route-station":
+        assert fuel_price["station"]["name"]
+        assert fuel_price["stations_considered"] >= 1
+        assert fuel_price["corridor_min_php"] <= fuel_price["corridor_max_php"]
+
 
 def test_itinerary_recommend_manual_picks_are_never_trimmed(client, db_conn):
     """An over-budget manual selection is returned with a warning, not cut."""
@@ -505,6 +581,103 @@ def test_itinerary_recommend_manual_picks_are_never_trimmed(client, db_conn):
     assert body["request"]["destination_ids"] == ids
 
 
+def test_itinerary_prices_fuel_at_the_cheapest_station_on_the_route(
+    client, db_conn
+):
+    """Compliance item 6: pump prices vary by location and the plan uses them.
+
+    Two stops sit along the national highway. A cheap station and a pricey
+    station both sit on that drive; a far cheaper station sits well off it. The
+    itinerary must price its fuel at the cheap on-route station, not the
+    district table and not the off-route bargain.
+    """
+    _pin_fuel_prices(db_conn)
+    vehicle_id, _efficiency = _sedan(db_conn)
+    stop_a = _make_destination(
+        db_conn,
+        "Test Route Priced A",
+        latitude=17.60,
+        longitude=120.395,
+        category="Tourist Attraction",
+    )
+    stop_b = _make_destination(
+        db_conn,
+        "Test Route Priced B",
+        latitude=17.628,
+        longitude=120.4032,
+        category="Church / Religious Site",
+    )
+    _make_station(
+        db_conn,
+        "Test Cheap Route Station",
+        latitude=17.59,
+        longitude=120.393,
+        prices={"gasoline": 40.0, "diesel": 38.0},
+    )
+    _make_station(
+        db_conn,
+        "Test Pricey Route Station",
+        latitude=17.62,
+        longitude=120.40,
+        prices={"gasoline": 80.0},
+    )
+    _make_station(
+        db_conn,
+        "Test Off Route Cheap Station",
+        latitude=17.30,
+        longitude=120.30,
+        prices={"gasoline": 10.0},
+        town="San Vicente",
+    )
+    # The dev database may carry OSM-imported stations with their own prices
+    # (one sits at ₱23/L in Vigan). Pin every non-test station to a known
+    # price so this test owns its corridor; the fixture rolls the write back.
+    cur = db_conn.cursor()
+    cur.execute(
+        """
+        UPDATE station_fuel_prices AS p
+        SET price_per_liter = 70.0
+        FROM destinations d
+        WHERE p.destination_id = d.destination_id
+          AND p.fuel_type = 'gasoline'
+          AND d.name NOT LIKE %s
+        """,
+        ("Test %",),
+    )
+
+    response = client.post(
+        "/itinerary/recommend",
+        json={
+            "vehicle_id": vehicle_id,
+            "budget_php": 100000,
+            "travelers": 1,
+            "days": 1,
+            "destination_ids": [stop_a, stop_b],
+            "start_lat": 17.5747,
+            "start_lon": 120.3869,
+            "start_name": "Vigan City Plaza",
+        },
+    )
+    assert response.status_code == 200, response.text
+    body = response.json()
+
+    fuel_price = body["fuel_price"]
+    assert fuel_price["source"] == "route-station"
+    assert fuel_price["station"]["name"] == "Test Cheap Route Station"
+    assert fuel_price["price_per_liter"] == pytest.approx(40.0)
+    assert body["price_per_liter"] == pytest.approx(40.0)
+    # The off-route bargain and the pricey on-route station were both seen
+    # (seeded highway stations join them in the corridor).
+    assert fuel_price["stations_considered"] >= 2
+    assert fuel_price["corridor_min_php"] == pytest.approx(40.0)
+    assert fuel_price["corridor_max_php"] == pytest.approx(80.0)
+    # The whole fuel line is priced at that station's pump price.
+    assert body["fuel_cost_php"] == pytest.approx(
+        body["predicted_fuel_l"] * 40.0, rel=1e-3
+    )
+    assert fuel_price["district_price_php"] == pytest.approx(62.50)
+
+
 def test_trip_create_is_idempotent_on_client_id(client, db_conn):
     """A retried create must return the original trip, never a duplicate.
 
@@ -548,6 +721,7 @@ def test_trip_list_includes_fuel_snapshot_and_start(client, db_conn):
     as soon as a traveler had a saved trip.
     """
     _pin_fuel_prices(db_conn)
+    _pin_station_prices(db_conn)
     _make_user(db_conn, "Traveler", "listshape@test.ph", "secret1", "Traveler")
     headers = _headers(_login(client, "listshape@test.ph", "secret1")["access_token"])
     vehicle_id, _efficiency = _sedan(db_conn)
@@ -1033,6 +1207,52 @@ def test_trip_requires_login(client):
     assert client.get("/trips").status_code == 401
 
 
+def test_saved_trip_prices_fuel_at_the_station_on_its_route(client, db_conn):
+    """A saved plan keeps the route-station price the plan was built with.
+
+    The itinerary and the trip snapshot must never disagree: both price the
+    drive at the cheapest station published along it, falling back to the
+    district row when no station is on the corridor.
+    """
+    _pin_fuel_prices(db_conn)
+    # Every other station is expensive; the test station undercuts them.
+    _pin_station_prices(db_conn, price=70.0)
+    _make_user(db_conn, "Traveler", "routetrip@test.ph", "secret1", "Traveler")
+    headers = _headers(_login(client, "routetrip@test.ph", "secret1")["access_token"])
+    vehicle_id, _efficiency = _sedan(db_conn)
+    _make_station(
+        db_conn,
+        "Test Cheap Trip Station",
+        latitude=17.59,
+        longitude=120.393,
+        prices={"gasoline": 40.0},
+    )
+    ids = [
+        _make_destination(db_conn, "Test Trip Stop A", latitude=17.60, longitude=120.395),
+        _make_destination(db_conn, "Test Trip Stop B", latitude=17.628, longitude=120.4032,
+                          category="Church / Religious Site"),
+    ]
+
+    created = client.post(
+        "/trips",
+        headers=headers,
+        json={
+            "vehicle_id": vehicle_id,
+            "destination_ids": ids,
+            "start_lat": 17.5747,
+            "start_lon": 120.3869,
+            "start_name": "Vigan City Plaza",
+        },
+    )
+    assert created.status_code == 201, created.text
+    trip = created.json()
+
+    assert trip["fuel_price_per_litre"] == pytest.approx(40.0)
+    assert trip["trip_expense"] == pytest.approx(
+        trip["predicted_fuel_l"] * 40.0, rel=1e-6
+    )
+
+
 def test_admin_overview_counts(client, db_conn):
     # The dashboard is admin-only: anonymous callers and travelers are out.
     assert client.get("/admin/overview").status_code == 401
@@ -1063,6 +1283,7 @@ def test_admin_overview_counts(client, db_conn):
 
 def test_trip_lifecycle_with_snapshots(client, db_conn):
     _pin_fuel_prices(db_conn)
+    _pin_station_prices(db_conn)
     _make_user(db_conn, "Traveler", "trip@test.ph", "secret1", "Traveler")
     headers = _headers(_login(client, "trip@test.ph", "secret1")["access_token"])
     vehicle_id, efficiency = _sedan(db_conn)
@@ -1374,7 +1595,7 @@ def test_public_signup_cannot_make_an_lgu_admin(client):
         },
     )
     assert response.status_code == 403
-    assert "SmarTour Admin" in response.json()["detail"]
+    assert "oneVenture Admin" in response.json()["detail"]
 
 
 def test_signup_rejects_unknown_account_type(client):

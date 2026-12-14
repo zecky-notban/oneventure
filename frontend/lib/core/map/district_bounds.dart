@@ -1,6 +1,6 @@
 import 'package:maplibre_gl/maplibre_gl.dart';
 
-/// The area SmarTour covers: the 1st District of Ilocos Sur, north to Sinait
+/// The area oneVenture covers: the 1st District of Ilocos Sur, north to Sinait
 /// and south to the Caoayan boundary.
 ///
 /// Two things about these numbers.

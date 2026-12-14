@@ -79,7 +79,7 @@ class _ClaimReviewScreenState extends State<ClaimReviewScreen> {
       title: _isLgu ? 'Accept this claim?' : 'Approve this claim?',
       message: _isLgu
           ? 'The proof from ${_claim?.requesterName ?? 'the claimant'} looks '
-              'valid. The claim moves to the SmarTour Admin for the final '
+              'valid. The claim moves to the oneVenture Admin for the final '
               'approval; ownership changes only then.'
           : '“${widget.placeName}” will move to '
               '${_claim?.requesterName ?? 'the claimant'}\'s account. The '
@@ -236,7 +236,7 @@ class _ClaimReviewScreenState extends State<ClaimReviewScreen> {
                                 Text(
                                   _isLgu
                                       ? 'Accepting sends this claim to the '
-                                          'SmarTour Admin for the final '
+                                          'oneVenture Admin for the final '
                                           'approval. Ownership is not '
                                           'transferred yet.'
                                       : 'Approving transfers the place to the '

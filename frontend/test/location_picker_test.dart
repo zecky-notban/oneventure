@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:smartour/core/map/location_picker_screen.dart';
-import 'package:smartour/core/map/smartour_map.dart';
-import 'package:smartour/core/widgets/app_button.dart';
+import 'package:oneventure/core/map/location_picker_screen.dart';
+import 'package:oneventure/core/map/oneventure_map.dart';
+import 'package:oneventure/core/widgets/app_button.dart';
 
 void main() {
   // The native MapLibre surface is a platform view that cannot be built under
   // the test binding, so every picker test stubs it and drives map taps
-  // through SmartourMapState.debugTapAt instead of real gestures.
+  // through OneVentureMapState.debugTapAt instead of real gestures.
   setUp(() {
-    SmartourMap.debugSurfaceBuilder = (context) => const SizedBox.expand();
+    OneVentureMap.debugSurfaceBuilder = (context) => const SizedBox.expand();
   });
-  tearDown(() => SmartourMap.debugSurfaceBuilder = null);
+  tearDown(() => OneVentureMap.debugSurfaceBuilder = null);
 
   testWidgets('confirm stays disabled and out-of-district taps are refused',
       (tester) async {
@@ -26,7 +26,7 @@ void main() {
 
     // A tap in the ocean off Africa is refused with a hint, not silently.
     tester
-        .state<SmartourMapState>(find.byType(SmartourMap))
+        .state<OneVentureMapState>(find.byType(OneVentureMap))
         .debugTapAt(0.5, 0.5);
     await tester.pump();
 
@@ -55,7 +55,7 @@ void main() {
     await tester.pumpAndSettle();
 
     tester
-        .state<SmartourMapState>(find.byType(SmartourMap))
+        .state<OneVentureMapState>(find.byType(OneVentureMap))
         .debugTapAt(17.5811, 120.3895);
     await tester.pump();
 
@@ -162,7 +162,7 @@ void main() {
 
     // Drop a pin, then leave through the app bar instead of confirming.
     tester
-        .state<SmartourMapState>(find.byType(SmartourMap))
+        .state<OneVentureMapState>(find.byType(OneVentureMap))
         .debugTapAt(17.5811, 120.3895);
     await tester.pump();
     await tester.pageBack();

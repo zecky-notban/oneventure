@@ -1,4 +1,4 @@
-"""SmarTour backend configuration.
+"""oneVenture backend configuration.
 
 Reads environment variables from ``backend/.env`` (gitignored). Never hardcode
 secrets here — the database URL and token secret live only in that file.

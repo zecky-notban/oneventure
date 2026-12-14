@@ -1,11 +1,11 @@
 {
-    "name": "SmarTour",
-    "short_name": "SmarTour",
+    "name": "oneVenture",
+    "short_name": "oneVenture",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#FDF1F5",
     "theme_color": "#C42A61",
-    "description": "SmarTour — plan multi-day trips around the 1st District of Ilocos Sur: itineraries, stays, food, fuel and the full trip budget.",
+    "description": "oneVenture — plan multi-day trips around the 1st District of Ilocos Sur: itineraries, stays, food, fuel and the full trip budget.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

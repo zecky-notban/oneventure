@@ -30,7 +30,7 @@ class UploadFileData {
   const UploadFileData({required this.name, required this.bytes});
 }
 
-/// Typed HTTP client for the SmarTour FastAPI backend.
+/// Typed HTTP client for the oneVenture FastAPI backend.
 ///
 /// Every backend endpoint the app uses has a method here. The bearer token is
 /// held in memory — [AuthService] loads it from [LocalCache] at startup and
@@ -131,12 +131,12 @@ class ApiClient {
       );
     } on http.ClientException {
       throw ApiException(
-        'Cannot reach the SmarTour server. Check your connection.',
+        'Cannot reach the oneVenture server. Check your connection.',
         isNetworkError: true,
       );
     } on FormatException {
       throw ApiException(
-        'The SmarTour server sent an unexpected response.',
+        'The oneVenture server sent an unexpected response.',
         isNetworkError: true,
       );
     }
@@ -169,17 +169,17 @@ class ApiClient {
       );
     } on TimeoutException {
       throw ApiException(
-        'The SmarTour server is not responding. Check your connection.',
+        'The oneVenture server is not responding. Check your connection.',
         isNetworkError: true,
       );
     } on http.ClientException {
       throw ApiException(
-        'Cannot reach the SmarTour server. Check your connection.',
+        'Cannot reach the oneVenture server. Check your connection.',
         isNetworkError: true,
       );
     } on FormatException {
       throw ApiException(
-        'The SmarTour server sent an unexpected response.',
+        'The oneVenture server sent an unexpected response.',
         isNetworkError: true,
       );
     }
@@ -741,7 +741,7 @@ class ApiClient {
   /// a dozen round-trips), so they get a generous timeout instead of
   /// [ApiClient.timeout]'s 6 seconds. A 6s budget made the app give up while
   /// the server was still writing — the trip saved even though the app said
-  /// it could not reach SmarTour.
+  /// it could not reach oneVenture.
   static const Duration _tripTimeout = Duration(seconds: 60);
 
   Future<List<dynamic>> getTrips({String? status}) async {
@@ -830,20 +830,6 @@ class ApiClient {
     if (points.isNotEmpty) body['points'] = points;
     return await _send('POST', '/trip-segments/$segmentId/finish', body: body)
         as Map<String, dynamic>;
-  }
-
-  /// `POST /trip-segments/{id}/fuel-confirmation` — rates the formula estimate
-  /// as `too_low`, `close` or `too_much`. `close` accepts the estimate; the
-  /// other two keep the direction only. Idempotent for the same answer.
-  Future<Map<String, dynamic>> confirmSegmentFuel(
-    int segmentId, {
-    required String feedback,
-  }) async {
-    return await _send(
-      'POST',
-      '/trip-segments/$segmentId/fuel-confirmation',
-      body: {'feedback': feedback},
-    ) as Map<String, dynamic>;
   }
 
 }

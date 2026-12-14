@@ -1,4 +1,4 @@
-"""The geographic scope of SmarTour.
+"""The geographic scope of oneVenture.
 
 The First Congressional District of Ilocos Sur: north to Sinait, south to the
 Caoayan boundary, and west to the coastal strip. These numbers match the Flutter

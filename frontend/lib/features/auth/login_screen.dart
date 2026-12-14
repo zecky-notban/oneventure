@@ -216,7 +216,7 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 }
 
-/// SmarTour wordmark, used by both auth screens.
+/// oneVenture wordmark, used by both auth screens.
 class _Brand extends StatelessWidget {
   const _Brand();
 
@@ -239,7 +239,7 @@ class _Brand extends StatelessWidget {
           ),
         ),
         const SizedBox(height: AppSpacing.lg),
-        const Text('SmarTour', style: AppType.display),
+        const Text('oneVenture', style: AppType.display),
       ],
     );
   }

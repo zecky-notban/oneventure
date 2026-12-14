@@ -1,4 +1,4 @@
-"""Convert SmarTour's raw vehicle data into thesis-ready CSVs.
+"""Convert oneVenture's raw vehicle data into thesis-ready CSVs.
 
 The thesis needs four things per vehicle: name, fuel type, vehicle type, and
 consumption (km/L). One row per model in ``data/processed/vehicles.csv``, and
@@ -315,7 +315,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     raw, out = args.raw_dir, args.out_dir
-    print("== SmarTour raw-data conversion ==")
+    print("== oneVenture raw-data conversion ==")
 
     epa_rows = load_epa_vehicles(raw / "all_alpha_27.xlsx")
     vehicles, skipped = vehicle_rows(epa_rows)

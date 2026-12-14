@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
 
-import '../../data/smartour_api.dart';
+import '../../data/oneventure_api.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_type.dart';
-import 'smartour_map.dart';
+import 'oneventure_map.dart';
 
-/// Loads the team's curated places and hands them to [SmartourMap].
+/// Loads the team's curated places and hands them to [OneVentureMap].
 ///
 /// Split from the map itself so the fetch, the empty state and the offline
 /// fallback live in one place. A device that cannot reach the backend still
 /// gets a working map of the district — it just has no curated labels on it,
 /// which is a far better failure than an error screen where a map should be.
 class CuratedMapPanel extends StatefulWidget {
-  final SmartourApi api;
+  final OneVentureApi api;
   final List<MapMarkerOverlay> markers;
   final List<MapLineOverlay> lines;
   final ValueChanged<MapPlace>? onPlaceTap;
@@ -60,7 +60,7 @@ class _CuratedMapPanelState extends State<CuratedMapPanel> {
         // and filling the labels in when they land is the whole point of tiles:
         // the base map is never blocked on an API round trip.
         final places = snapshot.data ?? const <MapPlace>[];
-        return SmartourMap(
+        return OneVentureMap(
           places: places,
           markers: widget.markers,
           lines: widget.lines,

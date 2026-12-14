@@ -5,14 +5,14 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:smartour/core/map/district_bounds.dart';
-import 'package:smartour/core/map/map_camera.dart';
-import 'package:smartour/core/map/map_data.dart';
-import 'package:smartour/core/map/map_painter.dart';
-import 'package:smartour/core/map/map_style.dart';
-import 'package:smartour/core/map/smart_map.dart';
+import 'package:oneventure/core/map/district_bounds.dart';
+import 'package:oneventure/core/map/map_camera.dart';
+import 'package:oneventure/core/map/map_data.dart';
+import 'package:oneventure/core/map/map_painter.dart';
+import 'package:oneventure/core/map/map_style.dart';
+import 'package:oneventure/core/map/smart_map.dart';
 import 'fake_fixtures.dart';
-import 'package:smartour/features/track/route_map_card.dart';
+import 'package:oneventure/features/track/route_map_card.dart';
 
 /// Exercises the real generated blob rather than a synthetic fixture, so a
 /// regression in `tools/build_map.py` shows up here.
@@ -49,7 +49,7 @@ void main() {
 
     test('covers exactly the municipalities the app is about', () {
       // The raw extract spans the whole Philippines and its declared <bounds>
-      // reach ~10 km further south than SmarTour needs, into Santa Maria and
+      // reach ~10 km further south than oneVenture needs, into Santa Maria and
       // Ilocos Sur South. The asset is built with an explicit clip box so that
       // area costs nothing. These are the numbers that box must produce.
       expect(map.minLon, closeTo(120.340, 0.0005));

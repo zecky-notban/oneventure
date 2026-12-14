@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:smartour/core/map/smartour_map.dart';
-import 'package:smartour/data/api_client.dart';
-import 'package:smartour/data/app_store.dart';
-import 'package:smartour/data/auth_service.dart';
-import 'package:smartour/data/smartour_api.dart';
-import 'package:smartour/features/explore/explore_map.dart';
+import 'package:oneventure/core/map/oneventure_map.dart';
+import 'package:oneventure/data/api_client.dart';
+import 'package:oneventure/data/app_store.dart';
+import 'package:oneventure/data/auth_service.dart';
+import 'package:oneventure/data/oneventure_api.dart';
+import 'package:oneventure/features/explore/explore_map.dart';
 
 import 'fake_backend.dart';
 
@@ -16,16 +16,16 @@ void main() {
   setUp(() {
     AuthService.instance.signOut();
     ApiClient.debugInstance = ApiClient.forTest(
-      httpClient: FakeSmarTourBackend(),
+      httpClient: FakeOneVentureBackend(),
     );
-    SmartourMap.debugSurfaceBuilder = (context) => const ColoredBox(
+    OneVentureMap.debugSurfaceBuilder = (context) => const ColoredBox(
           color: Color(0xFFFDF1F5),
           child: Center(child: Text('map')),
         );
   });
 
   tearDown(() {
-    SmartourMap.debugSurfaceBuilder = null;
+    OneVentureMap.debugSurfaceBuilder = null;
   });
 
   Future<void> pumpMap(
@@ -41,7 +41,7 @@ void main() {
             selectedId: selectedId,
             onSelect: onSelect,
             discover: true,
-            api: SmartourApi(baseUrl: 'http://fake.invalid'),
+            api: OneVentureApi(baseUrl: 'http://fake.invalid'),
           ),
         ),
       ),
@@ -75,7 +75,7 @@ void main() {
             onSelect: (id) => selected = id,
             discover: true,
             onOpenDetails: (_) {},
-            api: SmartourApi(baseUrl: 'http://fake.invalid'),
+            api: OneVentureApi(baseUrl: 'http://fake.invalid'),
           ),
         ),
       ),
@@ -111,7 +111,7 @@ void main() {
               selectedId: null,
               onSelect: (_) {},
               // discover defaults to false.
-              api: SmartourApi(baseUrl: 'http://fake.invalid'),
+              api: OneVentureApi(baseUrl: 'http://fake.invalid'),
             ),
           ),
         ),

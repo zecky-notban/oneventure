@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:smartour/features/auth/otp_dialog.dart';
+import 'package:oneventure/features/auth/otp_dialog.dart';
 
 void main() {
   /// Opens the dialog over a bare screen so the notice/error text can be

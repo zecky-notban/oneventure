@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:smartour/data/models.dart';
+import 'package:oneventure/data/models.dart';
 
 /// Test fixtures: the demo content the seeded backend serves.
 ///

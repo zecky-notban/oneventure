@@ -23,7 +23,7 @@ import 'package:http/http.dart' as http;
 /// because anything compiled into the app can be extracted from it.
 abstract final class RoutingConfig {
   static const String baseUrl = String.fromEnvironment(
-    'SMARTOUR_ROUTE_BASE',
+    'ONEVENTURE_ROUTE_BASE',
     defaultValue: 'https://router.project-osrm.org',
   );
 

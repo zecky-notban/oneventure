@@ -21,8 +21,7 @@ import 'settings_screen.dart';
 import 'stays_screen.dart';
 import 'trip_setup_screen.dart';
 
-/// The planner tab: one draft, the backend's saved trips, and every planning
-/// surface.
+/// The planner tab: one selected trip, and every planning tool for it.
 class PlannerHubScreen extends StatefulWidget {
   const PlannerHubScreen({super.key});
 
@@ -32,7 +31,6 @@ class PlannerHubScreen extends StatefulWidget {
 
 class _PlannerHubScreenState extends State<PlannerHubScreen> {
   final PlannerStore _store = PlannerStore.instance;
-  int _savedIndex = 0;
 
   void _open(Widget screen) {
     Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => screen));
@@ -49,10 +47,7 @@ class _PlannerHubScreenState extends State<PlannerHubScreen> {
       listenable: _store,
       builder: (context, _) {
         final saved = _store.savedPlans;
-        if (saved.isNotEmpty && _savedIndex >= saved.length) {
-          _savedIndex = saved.length - 1;
-        }
-        final plan = saved.isEmpty ? null : saved[_savedIndex];
+        final selected = _store.selectedPlan;
         return SafeArea(
           bottom: false,
           child: ListView(
@@ -76,11 +71,6 @@ class _PlannerHubScreenState extends State<PlannerHubScreen> {
               ),
               const SizedBox(height: AppSpacing.lg),
               if (_store.hasPlan) ...[
-                _DraftCard(
-                  onItinerary: () => _open(const ItineraryScreen()),
-                  onBudget: () => _open(const BudgetScreen()),
-                ),
-                const SizedBox(height: AppSpacing.sm),
                 AppButton(
                   label: 'Start a new plan',
                   icon: Icons.add_rounded,
@@ -94,46 +84,90 @@ class _PlannerHubScreenState extends State<PlannerHubScreen> {
                   onTap: _newPlan,
                 ),
               const SizedBox(height: AppSpacing.lg),
-              if (plan != null) ...[
-                PlannerSection(
-                  title: 'Upcoming trip',
-                  actionLabel: 'History',
-                  onAction: () => _open(const TripHistoryScreen()),
+              if (saved.isNotEmpty) ...[
+                AppCard(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      if (saved.length > 1)
-                        Row(
-                          children: [
-                            IconButton(
-                              icon: const Icon(Icons.chevron_left_rounded),
-                              onPressed: _savedIndex > 0
-                                  ? () => setState(() => _savedIndex--)
-                                  : null,
-                            ),
-                            Expanded(
-                              child: Text(
-                                'Plan ${_savedIndex + 1} of ${saved.length}',
-                                textAlign: TextAlign.center,
-                                style: AppType.caption,
-                              ),
-                            ),
-                            IconButton(
-                              icon: const Icon(Icons.chevron_right_rounded),
-                              onPressed: _savedIndex < saved.length - 1
-                                  ? () => setState(() => _savedIndex++)
-                                  : null,
-                            ),
-                          ],
+                      Text('SELECTED TRIP', style: AppType.overline),
+                      const SizedBox(height: AppSpacing.xs),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AppSpacing.md,
                         ),
-                      _SavedTripCard(trip: plan),
+                        decoration: BoxDecoration(
+                          color: AppColors.surfaceAlt.withValues(alpha: 0.55),
+                          borderRadius: AppRadius.allMd,
+                          border: Border.all(color: AppColors.cardBorder),
+                        ),
+                        child: DropdownButtonHideUnderline(
+                          child: DropdownButton<String>(
+                            value: selected?.id,
+                            isExpanded: true,
+                            borderRadius: AppRadius.allMd,
+                            icon: const Icon(Icons.expand_more_rounded),
+                            items: [
+                              for (final trip in saved)
+                                DropdownMenuItem<String>(
+                                  value: trip.id,
+                                  child: Text(
+                                    '${trip.name} · ${trip.status.label}',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                            ],
+                            onChanged: (id) {
+                              if (id == null) return;
+                              for (final trip in saved) {
+                                if (trip.id == id) {
+                                  _store.selectPlan(trip);
+                                  return;
+                                }
+                              }
+                            },
+                          ),
+                        ),
+                      ),
+                      if (selected != null) ...[
+                        const SizedBox(height: AppSpacing.md),
+                        _TripSummary(trip: selected),
+                      ],
                     ],
                   ),
                 ),
+                const SizedBox(height: AppSpacing.sm),
+                if (selected != null) ...[
+                  Row(
+                    children: [
+                      Expanded(
+                        child: AppButton(
+                          label: 'Mark as done',
+                          icon: Icons.check_circle_outline_rounded,
+                          variant: ButtonVariant.secondary,
+                          onTap: () => markTripDone(context, selected),
+                        ),
+                      ),
+                      const SizedBox(width: AppSpacing.sm),
+                      Expanded(
+                        child: AppButton(
+                          label: 'Delete',
+                          icon: Icons.delete_outline_rounded,
+                          variant: ButtonVariant.secondary,
+                          onTap: () => deleteSavedTrip(context, selected),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: AppSpacing.sm),
+                ],
                 const SizedBox(height: AppSpacing.lg),
               ],
               PlannerSection(
                 title: 'Planning tools',
+                caption: selected == null
+                    ? 'Plan a trip, then use these tools.'
+                    : 'For ${selected.name}.',
                 child: Column(
                   children: [
                     Row(
@@ -142,7 +176,9 @@ class _PlannerHubScreenState extends State<PlannerHubScreen> {
                           child: _HubTile(
                             icon: Icons.travel_explore_rounded,
                             title: 'Destinations',
-                            subtitle: 'Your picks',
+                            subtitle: selected == null
+                                ? 'Your picks'
+                                : 'Stops in the trip',
                             onTap: () => _open(
                               const RecommendationsScreen(pickedOnly: true),
                             ),
@@ -153,8 +189,10 @@ class _PlannerHubScreenState extends State<PlannerHubScreen> {
                           child: _HubTile(
                             icon: Icons.route_rounded,
                             title: 'Itinerary',
-                            subtitle: 'Day by day',
-                            onTap: () => _open(const ItineraryScreen()),
+                            subtitle: 'Stops in order',
+                            onTap: () => _open(
+                              ItineraryScreen(showSavedTrip: selected != null),
+                            ),
                           ),
                         ),
                       ],
@@ -166,8 +204,10 @@ class _PlannerHubScreenState extends State<PlannerHubScreen> {
                           child: _HubTile(
                             icon: Icons.payments_rounded,
                             title: 'Budget',
-                            subtitle: 'Full breakdown',
-                            onTap: () => _open(const BudgetScreen()),
+                            subtitle: 'Trip cost',
+                            onTap: () => _open(
+                              BudgetScreen(showSavedTrip: selected != null),
+                            ),
                           ),
                         ),
                         const SizedBox(width: AppSpacing.md),
@@ -238,122 +278,44 @@ class _PlannerHubScreenState extends State<PlannerHubScreen> {
   }
 }
 
-class _DraftCard extends StatelessWidget {
-  final VoidCallback onItinerary;
-  final VoidCallback onBudget;
-
-  const _DraftCard({required this.onItinerary, required this.onBudget});
-
-  @override
-  Widget build(BuildContext context) {
-    final store = PlannerStore.instance;
-    final itinerary = store.itinerary!;
-    final prefs = store.preferences;
-    final over = store.budget.overBudget;
-    final ceiling = prefs.hasBudgetRange
-        ? '${peso(prefs.budgetMin)}–${peso(prefs.budget)}'
-        : peso(prefs.budget);
-    return AppCard(
-      borderColor: AppColors.primary,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              const AppBadge(label: 'Draft', tone: BadgeTone.accent),
-              const Spacer(),
-              Text(
-                planDate(prefs.startDate),
-                style: AppType.caption,
-              ),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          Text(
-            '${itinerary.days.length}-day plan · '
-            '${itinerary.stops.length} destinations',
-            style: AppType.bodyStrong,
-          ),
-          const SizedBox(height: AppSpacing.xs),
-          Text(
-            '${km(itinerary.distanceKm)} · '
-            '${minutes(itinerary.travelTimeMin)} · '
-            '${litres(itinerary.fuelLitres)} fuel',
-            style: AppType.caption,
-          ),
-          const SizedBox(height: AppSpacing.md),
-          PlannerProgress(
-            value: store.budget.utilisation,
-            color: over ? AppColors.coral : AppColors.primary,
-          ),
-          const SizedBox(height: AppSpacing.xs),
-          Text(
-            '${peso(store.budget.total)} of $ceiling · '
-            '${over ? 'over budget' : 'within budget'}',
-            style: AppType.caption,
-          ),
-          const SizedBox(height: AppSpacing.md),
-          Row(
-            children: [
-              Expanded(
-                child: AppButton(
-                  label: 'Itinerary',
-                  icon: Icons.route_rounded,
-                  onTap: onItinerary,
-                ),
-              ),
-              const SizedBox(width: AppSpacing.sm),
-              Expanded(
-                child: AppButton(
-                  label: 'Budget',
-                  icon: Icons.payments_rounded,
-                  variant: ButtonVariant.secondary,
-                  onTap: onBudget,
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _SavedTripCard extends StatelessWidget {
+/// Facts of the trip the dropdown selected.
+class _TripSummary extends StatelessWidget {
   final Trip trip;
 
-  const _SavedTripCard({required this.trip});
+  const _TripSummary({required this.trip});
 
   @override
   Widget build(BuildContext context) {
-    return AppCard(
-      onTap: () => Navigator.of(context).push(
-        MaterialPageRoute<void>(builder: (_) => const ItineraryScreen()),
+    return Container(
+      padding: const EdgeInsets.all(AppSpacing.md),
+      decoration: BoxDecoration(
+        color: AppColors.surfaceAlt.withValues(alpha: 0.55),
+        borderRadius: AppRadius.allMd,
+        border: Border.all(color: AppColors.cardBorder),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Expanded(
-                child: Text(trip.name, style: AppType.bodyStrong),
-              ),
               AppBadge(
                 label: trip.status.label,
                 tone: trip.status == TripStatus.completed
                     ? BadgeTone.success
                     : BadgeTone.accent,
               ),
+              const Spacer(),
+              Text(planDate(trip.createdAt), style: AppType.caption),
             ],
           ),
-          const SizedBox(height: 2),
+          const SizedBox(height: AppSpacing.xs),
           Text(
-            '${planDate(trip.createdAt)} · '
             '${trip.stops.length} destinations · '
-            '${km(trip.totalDistanceKm)}',
-            style: AppType.caption,
+            '${km(trip.totalDistanceKm)} · '
+            '${minutes(trip.travelTimeMin)}',
+            style: AppType.body,
           ),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: AppSpacing.xs),
           Row(
             children: [
               Text('Fuel cost', style: AppType.captionMuted),

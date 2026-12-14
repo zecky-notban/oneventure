@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// SmarTour design-system palette — light pink travel field guide.
+/// oneVenture design-system palette — light pink travel field guide.
 ///
 /// Soft rose-paper surfaces, a deep pink as the single interactive colour, and
 /// a warm coral-orange reserved for live GPS and destructive confirmation.

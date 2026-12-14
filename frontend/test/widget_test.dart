@@ -2,27 +2,27 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:smartour/core/app_nav.dart';
-import 'package:smartour/core/widgets/app_chip.dart';
-import 'package:smartour/core/map/smartour_map.dart';
-import 'package:smartour/core/utils/trip_estimator.dart';
-import 'package:smartour/data/api_client.dart';
-import 'package:smartour/data/app_store.dart';
-import 'package:smartour/data/auth_service.dart';
-import 'package:smartour/data/models.dart';
-import 'package:smartour/data/route_service.dart';
+import 'package:oneventure/core/app_nav.dart';
+import 'package:oneventure/core/widgets/app_chip.dart';
+import 'package:oneventure/core/map/oneventure_map.dart';
+import 'package:oneventure/core/utils/trip_estimator.dart';
+import 'package:oneventure/data/api_client.dart';
+import 'package:oneventure/data/app_store.dart';
+import 'package:oneventure/data/auth_service.dart';
+import 'package:oneventure/data/models.dart';
+import 'package:oneventure/data/route_service.dart';
 
 import 'fake_fixtures.dart';
 
 import 'fake_backend.dart';
 
-import 'package:smartour/features/auth/profile_screen.dart';
-import 'package:smartour/features/auth/signup_screen.dart';
-import 'package:smartour/features/admin/admin_shell.dart';
-import 'package:smartour/features/explore/explore_screen.dart';
-import 'package:smartour/features/home/home_screen.dart';
-import 'package:smartour/features/track/track_screen.dart';
-import 'package:smartour/main.dart';
+import 'package:oneventure/features/auth/profile_screen.dart';
+import 'package:oneventure/features/auth/signup_screen.dart';
+import 'package:oneventure/features/admin/admin_shell.dart';
+import 'package:oneventure/features/explore/explore_screen.dart';
+import 'package:oneventure/features/home/home_screen.dart';
+import 'package:oneventure/features/track/track_screen.dart';
+import 'package:oneventure/main.dart';
 
 void main() {
   group('TripEstimator', () {
@@ -120,12 +120,12 @@ void main() {
     // Fresh in-memory backend per test: no trips or accounts leak between
     // tests through background syncs.
     ApiClient.debugInstance = ApiClient.forTest(
-      httpClient: FakeSmarTourBackend(),
+      httpClient: FakeOneVentureBackend(),
     );
     // MapLibre is a platform view and cannot be built in a widget test. Swap
     // the native surface for a painted placeholder so every test that reaches a
     // map still exercises the surrounding screen instead of throwing on dispose.
-    SmartourMap.debugSurfaceBuilder = (context) => const ColoredBox(
+    OneVentureMap.debugSurfaceBuilder = (context) => const ColoredBox(
       color: Color(0xFFFDF1F5),
       child: Center(
         child: Text('map', style: TextStyle(color: Color(0xFF5E6D68))),
@@ -139,7 +139,7 @@ void main() {
   });
 
   tearDown(() {
-    SmartourMap.debugSurfaceBuilder = null;
+    OneVentureMap.debugSurfaceBuilder = null;
     RouteService.debugInstance = null;
   });
 
@@ -172,7 +172,7 @@ void main() {
       password: AuthService.demoPassword,
       delay: Duration.zero,
     );
-    await tester.pumpWidget(const SmartourApp());
+    await tester.pumpWidget(const OneVentureApp());
     await pumpUntilReady(tester);
   }
 
@@ -185,7 +185,7 @@ void main() {
       password: AuthService.demoAdminPassword,
       delay: Duration.zero,
     );
-    await tester.pumpWidget(const SmartourApp());
+    await tester.pumpWidget(const OneVentureApp());
     await pumpUntilReady(tester);
   }
 
@@ -197,7 +197,7 @@ void main() {
     // Signing in is mandatory, so the signed-out state must not depend on
     // whatever a previous test in this file left behind.
     AuthService.instance.signOut();
-    await tester.pumpWidget(const SmartourApp());
+    await tester.pumpWidget(const OneVentureApp());
     await pumpUntilReady(tester);
   }
 
@@ -206,7 +206,7 @@ void main() {
     await pumpGuest(tester);
   }
 
-  group('SmarTour traveler UI', () {
+  group('oneVenture traveler UI', () {
     testWidgets('home dashboard shows the hero, status and sections', (
       tester,
     ) async {
@@ -721,7 +721,7 @@ void main() {
 
       expect(find.text('Create your account'), findsOneWidget);
       expect(find.text('Place owner'), findsOneWidget);
-      // LGU Admin accounts are made by the SmarTour Admin, not at sign-up.
+      // LGU Admin accounts are made by the oneVenture Admin, not at sign-up.
       expect(find.text('LGU admin'), findsNothing);
     });
 

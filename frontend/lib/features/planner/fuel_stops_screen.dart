@@ -25,9 +25,19 @@ class FuelStopsScreen extends StatelessWidget {
     return ListenableBuilder(
       listenable: Listenable.merge([PlannerStore.instance, AppStore.instance]),
       builder: (context, _) {
+        final trip = PlannerStore.instance.selectedPlan;
         final itinerary = PlannerStore.instance.itinerary;
-        final hasPlan = itinerary != null && itinerary.stops.isNotEmpty;
-        final alongRoute = hasPlan ? routeFuelStops(itinerary) : const [];
+        final hasDraft = itinerary != null && itinerary.stops.isNotEmpty;
+        final hasPlan = trip != null || hasDraft;
+        final alongRoute = trip != null
+            ? tripRouteFuelStops(trip)
+            : hasDraft
+                ? routeFuelStops(itinerary)
+                : const [];
+        final routeKm = trip?.totalDistanceKm ?? itinerary?.distanceKm ?? 0;
+        final startName = trip?.start?.name ??
+            itinerary?.startName ??
+            PlannerStore.instance.preferences.startName;
         final alongIds = {
           for (final stop in alongRoute) stop.station.id,
         };
@@ -41,7 +51,7 @@ class FuelStopsScreen extends StatelessWidget {
           subtitle: hasPlan
               ? '${alongRoute.length} '
                   '${alongRoute.length == 1 ? 'station' : 'stations'} along '
-                  'the ${km(itinerary.distanceKm)} route'
+                  'the ${km(routeKm)} route'
               : 'Gas stations in the catalog',
           actions: [
             IconButton(
@@ -69,8 +79,7 @@ class FuelStopsScreen extends StatelessWidget {
                 PlannerSection(
                   title: 'Along the planned route',
                   caption:
-                      'In driving order from '
-                      '${itinerary.startName ?? PlannerStore.instance.preferences.startName}. '
+                      'In driving order from $startName. '
                       'The backend keeps stations out of the stop list — '
                       'these are refuelling options, not destinations.',
                   child: Column(

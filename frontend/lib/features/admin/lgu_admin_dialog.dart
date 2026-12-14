@@ -199,7 +199,7 @@ class _AddLguAdminDialogState extends State<_AddLguAdminDialog> {
           variant: ButtonVariant.secondary,
           onTap: () => Clipboard.setData(
             ClipboardData(
-              text: 'SmarTour LGU Admin\n'
+              text: 'oneVenture LGU Admin\n'
                   'Email: ${user['email'] ?? ''}\n'
                   'Temporary password: $password',
             ),

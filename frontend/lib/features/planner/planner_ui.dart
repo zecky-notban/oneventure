@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
@@ -8,9 +10,11 @@ import '../../core/utils/route_following.dart';
 import '../../core/utils/trip_estimator.dart';
 import '../../core/widgets/app_button.dart';
 import '../../core/widgets/app_card.dart';
+import '../../core/widgets/app_snack_bar.dart';
 import '../../core/widgets/app_empty_state.dart';
 import '../../data/app_store.dart';
 import '../../data/itinerary_models.dart';
+import '../../data/models.dart';
 import '../../data/planner_models.dart';
 
 /// Currency, distance, and duration strings shared by the planner screens.
@@ -47,6 +51,128 @@ List<RouteFuelStop> routeFuelStops(ItineraryPlan itinerary) {
   return fuelStopsNearRoute(path: path, stations: stations);
 }
 
+/// Every gas station within a short detour of a saved trip's start-and-stops
+/// path, in driving order.
+List<RouteFuelStop> tripRouteFuelStops(Trip trip) {
+  final stations = [
+    for (final destination in AppStore.instance.destinations)
+      if (destination.isGasStation) destination,
+  ];
+  if (stations.isEmpty) return const [];
+
+  final path = <({double latitude, double longitude})>[];
+  final start = trip.start;
+  if (start != null) {
+    path.add((latitude: start.latitude, longitude: start.longitude));
+  }
+  for (final destination in trip.destinations) {
+    path.add((
+      latitude: destination.latitude,
+      longitude: destination.longitude,
+    ));
+  }
+  if (path.length < 2) return const [];
+  return fuelStopsNearRoute(path: path, stations: stations);
+}
+
+/// The number of days a saved trip covers.
+///
+/// A saved trip keeps its stops but not its day split. The trip name carries
+/// the count ("2-day trip"); [fallbackDays] stands in when the name has none.
+int savedTripDays(Trip trip, {required int fallbackDays}) {
+  final named = RegExp(r'^(\d+)-day').firstMatch(trip.name.trim());
+  return int.tryParse(named?.group(1) ?? '') ?? fallbackDays;
+}
+
+/// Default meal cost per traveler per day, matching the backend allowance.
+const double defaultMealPerDayPerTraveler = 250;
+
+/// Default nightly lodging allowance, matching the backend.
+const double defaultLodgingPerNight = 1200;
+
+/// The estimated food and transient cost of a saved trip.
+class SavedTripCost {
+  final int travelers;
+  final int days;
+  final int nights;
+
+  /// Meals for the whole trip, estimated from the food stops and the daily
+  /// allowance.
+  final double food;
+
+  /// Lodging for the trip's nights, estimated from the catalog nightly rates.
+  final double transient;
+
+  /// The nightly rate behind [transient].
+  final double nightly;
+
+  /// True when no catalog rate priced the nights and the default rate did.
+  final bool usesDefaultRate;
+
+  const SavedTripCost({
+    required this.travelers,
+    required this.days,
+    required this.nights,
+    required this.food,
+    required this.transient,
+    required this.nightly,
+    required this.usesDefaultRate,
+  });
+
+  double get total => food + transient;
+}
+
+/// Estimates the food and transient cost of [trip].
+///
+/// A saved trip keeps its fuel cost, but not its meal, room, or traveler
+/// figures. The estimate follows the backend's rule so it matches a fresh plan
+/// of the same stops: a food stop prices one meal per traveler, the trip never
+/// pays less than the labelled daily meal allowance, and a trip of N days pays
+/// N - 1 nights at the cheapest known nightly rate.
+SavedTripCost estimateSavedTripCost(
+  Trip trip, {
+  required int travelers,
+  required int fallbackDays,
+}) {
+  final days = savedTripDays(trip, fallbackDays: fallbackDays);
+  final party = math.max(1, travelers);
+
+  var meals = 0.0;
+  var nightly = double.infinity;
+  for (final destination in trip.destinations) {
+    if (destination.isRestaurant) {
+      final category = destination.category.toLowerCase();
+      meals +=
+          destination.avgMealCostPhp ?? (category.contains('cafe') ? 180 : 250);
+    }
+    final rate = destination.lodgingCostPerNightPhp;
+    if (rate != null && rate > 0) nightly = math.min(nightly, rate);
+    for (final option in destination.rates) {
+      if (option.pricePerNightPhp > 0) {
+        nightly = math.min(nightly, option.pricePerNightPhp);
+      }
+    }
+  }
+
+  final food = math.max(
+    meals * party,
+    days * party * defaultMealPerDayPerTraveler,
+  );
+  final nights = days <= 1 ? 0 : days - 1;
+  final usesDefaultRate = !nightly.isFinite;
+  final rate = usesDefaultRate ? defaultLodgingPerNight : nightly;
+
+  return SavedTripCost(
+    travelers: party,
+    days: days,
+    nights: nights,
+    food: food,
+    transient: rate * nights,
+    nightly: rate,
+    usesDefaultRate: usesDefaultRate,
+  );
+}
+
 /// Slider bounds and step for the whole-trip budget range, in pesos.
 const double budgetSliderMin = 2000;
 const double budgetSliderMax = 50000;
@@ -57,8 +183,9 @@ const double budgetSliderStep = 500;
 /// The ceiling is [TripPreferences.budget]; the floor is the bottom of the
 /// range when one is set, otherwise the ceiling itself.
 RangeValues budgetRangeFor(TripPreferences prefs) {
-  final ceiling =
-      prefs.budget.clamp(budgetSliderMin, budgetSliderMax).toDouble();
+  final ceiling = prefs.budget
+      .clamp(budgetSliderMin, budgetSliderMax)
+      .toDouble();
   final floor = (prefs.hasBudgetRange ? prefs.budgetMin : ceiling)
       .clamp(budgetSliderMin, ceiling)
       .toDouble();
@@ -119,8 +246,7 @@ class PlannerScaffold extends StatelessWidget {
             AppSpacing.screenH,
             AppSpacing.md,
             AppSpacing.screenH,
-            (bottomBar == null ? AppSpacing.xl : AppSpacing.lg) +
-                bottomInset,
+            (bottomBar == null ? AppSpacing.xl : AppSpacing.lg) + bottomInset,
           ),
           children: children,
         ),
@@ -213,11 +339,7 @@ class PlannerLoading extends StatelessWidget {
 class PlannerError extends StatelessWidget {
   final String message;
   final VoidCallback onRetry;
-  const PlannerError({
-    super.key,
-    required this.message,
-    required this.onRetry,
-  });
+  const PlannerError({super.key, required this.message, required this.onRetry});
 
   @override
   Widget build(BuildContext context) {
@@ -286,7 +408,7 @@ class PlannerDemoNote extends StatelessWidget {
     super.key,
     this.label =
         'Estimates use the latest Admin costs and the fuel model on the '
-        'SmarTour server.',
+        'oneVenture server.',
   });
 
   @override
@@ -348,7 +470,11 @@ class PlannerStat extends StatelessWidget {
 class PlannerProgress extends StatelessWidget {
   final double value;
   final Color color;
-  const PlannerProgress({super.key, required this.value, this.color = AppColors.primary});
+  const PlannerProgress({
+    super.key,
+    required this.value,
+    this.color = AppColors.primary,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -368,7 +494,11 @@ class PlannerProgress extends StatelessWidget {
 class PlannerStepDots extends StatelessWidget {
   final int count;
   final int current;
-  const PlannerStepDots({super.key, required this.count, required this.current});
+  const PlannerStepDots({
+    super.key,
+    required this.count,
+    required this.current,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -419,8 +549,7 @@ class PlannerCounter extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(label, style: AppType.bodyStrong),
-              if (helper.isNotEmpty)
-                Text(helper, style: AppType.captionMuted),
+              if (helper.isNotEmpty) Text(helper, style: AppType.captionMuted),
             ],
           ),
         ),
@@ -446,6 +575,73 @@ class PlannerCounter extends StatelessWidget {
         ),
       ],
     );
+  }
+}
+
+/// Confirms, deletes, and reports. The Planner then follows the next saved
+/// trip, so every planning tool switches at once.
+///
+/// Returns true when the trip is gone.
+Future<bool> deleteSavedTrip(BuildContext context, Trip trip) async {
+  final confirmed = await showDialog<bool>(
+    context: context,
+    builder: (dialogContext) => AlertDialog(
+      title: const Text('Delete this trip?'),
+      content: Text(
+        '"${trip.name}" and its stops are removed from the server. '
+        'This cannot be undone.',
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(dialogContext).pop(false),
+          child: const Text('Keep trip'),
+        ),
+        TextButton(
+          style: TextButton.styleFrom(foregroundColor: AppColors.coral),
+          onPressed: () => Navigator.of(dialogContext).pop(true),
+          child: const Text('Delete'),
+        ),
+      ],
+    ),
+  );
+  if (confirmed != true) return false;
+  AppStore.instance.deleteTrip(trip.id);
+  if (context.mounted) showAppSnack(context, 'Deleted "${trip.name}".');
+  return true;
+}
+
+/// Marks a saved trip done after a confirmation.
+///
+/// A done trip moves to History and keeps its saved figures. The Planner and
+/// the Track tab still follow it until another trip is selected.
+Future<void> markTripDone(BuildContext context, Trip trip) async {
+  if (trip.status == TripStatus.completed) {
+    showAppSnack(context, '"${trip.name}" is already done.');
+    return;
+  }
+  final confirmed = await showDialog<bool>(
+    context: context,
+    builder: (dialogContext) => AlertDialog(
+      title: const Text('Mark this trip as done?'),
+      content: Text(
+        '"${trip.name}" moves to History and keeps its saved figures.',
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(dialogContext).pop(false),
+          child: const Text('Cancel'),
+        ),
+        TextButton(
+          onPressed: () => Navigator.of(dialogContext).pop(true),
+          child: const Text('Mark as done'),
+        ),
+      ],
+    ),
+  );
+  if (confirmed != true) return;
+  AppStore.instance.setTripStatus(trip.id, TripStatus.completed);
+  if (context.mounted) {
+    showAppSnack(context, 'Marked "${trip.name}" as done. It is in History.');
   }
 }
 

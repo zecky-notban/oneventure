@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/map/curated_map_panel.dart';
 import '../../core/map/district_bounds.dart';
-import '../../core/map/smartour_map.dart';
+import '../../core/map/oneventure_map.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_type.dart';
@@ -12,7 +12,7 @@ import '../../data/app_store.dart';
 import '../../data/gps_service.dart';
 import '../../data/models.dart';
 import '../../data/route_service.dart';
-import '../../data/smartour_api.dart';
+import '../../data/oneventure_api.dart';
 import '../../core/utils/route_following.dart';
 
 /// The route map used by Track: real OpenFreeMap tiles of the district
@@ -28,7 +28,7 @@ import '../../core/utils/route_following.dart';
 /// so the route never silently disappears; Track leaves it off for the live leg
 /// unless it explicitly wants an approximate line.
 class RouteMapCard extends StatefulWidget {
-  final SmartourApi api;
+  final OneVentureApi api;
 
   /// Live GPS position when tracking is active, otherwise null.
   final GpsFix? gpsFix;
@@ -64,7 +64,7 @@ class RouteMapCard extends StatefulWidget {
 
   RouteMapCard({
     super.key,
-    SmartourApi? api,
+    OneVentureApi? api,
     this.gpsFix,
     this.stops = const [],
     this.destination,
@@ -75,7 +75,7 @@ class RouteMapCard extends StatefulWidget {
     this.onRefreshLocation,
     this.locating = false,
     this.locationError,
-  }) : api = api ?? SmartourApi.instance;
+  }) : api = api ?? OneVentureApi.instance;
 
   /// Frames the points the trip actually visits inside the district.
   @visibleForTesting

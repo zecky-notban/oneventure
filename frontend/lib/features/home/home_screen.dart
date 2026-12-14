@@ -18,8 +18,6 @@ import '../../data/models.dart';
 import '../../data/planner_service.dart';
 import '../auth/auth_prompt.dart';
 import '../auth/profile_screen.dart';
-import '../planner/budget_screen.dart';
-import '../planner/itinerary_screen.dart';
 import '../planner/planner_ui.dart';
 import '../planner/recommendations_screen.dart';
 import '../planner/trip_setup_screen.dart';
@@ -41,9 +39,7 @@ class HomeScreen extends StatelessWidget {
       builder: (context, _) {
         final signedIn = AuthService.instance.signedIn;
         final planner = PlannerStore.instance;
-        final savedPlan = planner.savedPlans.isEmpty
-            ? null
-            : planner.savedPlans.first;
+        final savedPlan = planner.selectedPlan;
         final recommendations = planner.recommendations;
         return SafeArea(
           bottom: false,
@@ -60,15 +56,9 @@ class HomeScreen extends StatelessWidget {
                 name: AuthService.instance.current?.name,
               ),
               const SizedBox(height: AppSpacing.lg),
-              // The planner is the one place a trip lives now: show the draft
-              // if the Traveler is building one, otherwise the next saved plan.
-              if (planner.hasPlan) ...[
-                _DraftPlanCard(
-                  onItinerary: () => _open(context, const ItineraryScreen()),
-                  onBudget: () => _open(context, const BudgetScreen()),
-                ),
-                const SizedBox(height: AppSpacing.lg),
-              ] else if (savedPlan != null) ...[
+              // The trip selected in the Planner is the one both this screen
+              // and the Track tab follow.
+              if (savedPlan != null) ...[
                 _SavedPlanCard(plan: savedPlan),
                 const SizedBox(height: AppSpacing.lg),
               ] else ...[
@@ -104,7 +94,7 @@ class HomeScreen extends StatelessWidget {
                   icon: Icons.cloud_off_rounded,
                   title: "Destinations aren't loaded yet",
                   message:
-                      'Connect to the internet once and SmarTour will load the'
+                      'Connect to the internet once and oneVenture will load the'
                       'destination for offline use.',
                 )
               else
@@ -584,85 +574,6 @@ class _FoodRow extends StatelessWidget {
   }
 }
 
-/// The plan currently being built, with shortcuts into its itinerary and
-/// budget. Mirrors the draft card on the Planner tab.
-class _DraftPlanCard extends StatelessWidget {
-  final VoidCallback onItinerary;
-  final VoidCallback onBudget;
-
-  const _DraftPlanCard({required this.onItinerary, required this.onBudget});
-
-  @override
-  Widget build(BuildContext context) {
-    final store = PlannerStore.instance;
-    final itinerary = store.itinerary;
-    if (itinerary == null) return const SizedBox.shrink();
-    final prefs = store.preferences;
-    final over = store.budget.overBudget;
-    final ceiling = prefs.hasBudgetRange
-        ? '${peso(prefs.budgetMin)}–${peso(prefs.budget)}'
-        : peso(prefs.budget);
-    return AppCard(
-      borderColor: AppColors.primary,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              const AppBadge(label: 'Draft', tone: BadgeTone.accent),
-              const Spacer(),
-              Text(planDate(prefs.startDate), style: AppType.caption),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          Text(
-            '${itinerary.days.length}-day plan · ${itinerary.stops.length} stops',
-            style: AppType.bodyStrong,
-          ),
-          const SizedBox(height: AppSpacing.xs),
-          Text(
-            '${km(itinerary.distanceKm)} · ${minutes(itinerary.travelTimeMin)} · '
-            '${litres(itinerary.fuelLitres)} fuel',
-            style: AppType.caption,
-          ),
-          const SizedBox(height: AppSpacing.md),
-          PlannerProgress(
-            value: store.budget.utilisation,
-            color: over ? AppColors.coral : AppColors.primary,
-          ),
-          const SizedBox(height: AppSpacing.xs),
-          Text(
-            '${peso(store.budget.total)} of $ceiling · '
-            '${over ? 'over budget' : 'within budget'}',
-            style: AppType.caption,
-          ),
-          const SizedBox(height: AppSpacing.md),
-          Row(
-            children: [
-              Expanded(
-                child: AppButton(
-                  label: 'Itinerary',
-                  icon: Icons.route_rounded,
-                  onTap: onItinerary,
-                ),
-              ),
-              const SizedBox(width: AppSpacing.sm),
-              Expanded(
-                child: AppButton(
-                  label: 'Budget',
-                  icon: Icons.payments_rounded,
-                  variant: ButtonVariant.secondary,
-                  onTap: onBudget,
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 /// A saved planner trip, shown on Home so it is easy to find after a restart.
 class _SavedPlanCard extends StatelessWidget {
   final Trip plan;
@@ -736,7 +647,7 @@ class _StartPlanCard extends StatelessWidget {
           Text('No trip planned yet', style: AppType.title),
           const SizedBox(height: 2),
           Text(
-            'Tell SmarTour your budget, party, and interests. It recommends '
+            'Tell oneVenture your budget, party, and interests. It recommends '
             'destinations and builds the whole trip — fuel, meals, rooms, and '
             'the return home.',
             style: AppType.caption,
@@ -786,7 +697,7 @@ class _RecommendationPrompt extends StatelessWidget {
                 Text('Not sure where to go?', style: AppType.bodyStrong),
                 const SizedBox(height: 2),
                 Text(
-                  'SmarTour scores destinations against your budget, party, '
+                  'oneVenture scores destinations against your budget, party, '
                   'and interests, then explains why each one fits.',
                   style: AppType.caption,
                 ),

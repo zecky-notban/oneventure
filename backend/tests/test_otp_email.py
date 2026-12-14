@@ -48,7 +48,7 @@ def _clean(monkeypatch):
     monkeypatch.setattr(settings, "smtp_port", 587)
     monkeypatch.setattr(settings, "smtp_user", "mailer@test.ph")
     monkeypatch.setattr(settings, "smtp_password", "app-password")
-    monkeypatch.setattr(settings, "smtp_from", "SmarTour <no-reply@test.ph>")
+    monkeypatch.setattr(settings, "smtp_from", "oneVenture <no-reply@test.ph>")
     monkeypatch.setattr(settings, "smtp_starttls", True)
     monkeypatch.setattr(settings, "otp_dev_console", False)
 
@@ -62,7 +62,7 @@ def test_smtp_sends_the_code(monkeypatch):
     assert server.started_tls is True
     assert server.credentials == ("mailer@test.ph", "app-password")
     assert server.message["To"] == "traveler@test.ph"
-    assert server.message["From"] == "SmarTour <no-reply@test.ph>"
+    assert server.message["From"] == "oneVenture <no-reply@test.ph>"
     assert "123456" in server.message.get_content()
     assert "10 minutes" in server.message.get_content()
 
