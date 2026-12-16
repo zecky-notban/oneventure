@@ -63,7 +63,7 @@ class _HistoryCard extends StatelessWidget {
                 child: Text(
                   plan.name,
                   maxLines: 2,
-                  style: AppType.bodyStrong,
+                  style: context.text.bodyStrong,
                 ),
               ),
               const SizedBox(width: AppSpacing.sm),
@@ -82,19 +82,19 @@ class _HistoryCard extends StatelessWidget {
             '${planDate(plan.createdAt)} · '
             '${plan.stops.length} destinations · '
             '${km(plan.totalDistanceKm)}',
-            style: AppType.captionMuted,
+            style: context.text.captionMuted,
           ),
           const SizedBox(height: AppSpacing.sm),
           Row(
             children: [
-              Text(minutes(plan.travelTimeMin), style: AppType.caption),
+              Text(minutes(plan.travelTimeMin), style: context.text.caption),
               const SizedBox(width: AppSpacing.md),
-              Text(litres(plan.predictedFuelL), style: AppType.caption),
+              Text(litres(plan.predictedFuelL), style: context.text.caption),
               const Spacer(),
               Text(
                 peso(plan.expense),
-                style: AppType.bodyStrong.copyWith(
-                  color: AppColors.primary,
+                style: context.text.bodyStrong.copyWith(
+                  color: context.appColors.primary,
                 ),
               ),
             ],
@@ -103,7 +103,7 @@ class _HistoryCard extends StatelessWidget {
           Text(
             'Fuel cost snapshot for ${plan.vehicle.type} · '
             '${plan.fuelType.label}',
-            style: AppType.captionMuted,
+            style: context.text.captionMuted,
           ),
         ],
       ),

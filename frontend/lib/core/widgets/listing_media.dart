@@ -80,7 +80,7 @@ Future<PendingDocument?> pickSupportingDocument(BuildContext context) async {
           Text(
             'What is this document? Examples: business permit, BIR '
             'registration, mayor\'s permit, proof of ownership.',
-            style: AppType.caption,
+            style: context.text.caption,
           ),
           const SizedBox(height: AppSpacing.md),
           TextField(
@@ -153,14 +153,14 @@ class ListingImagesEditor extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(
+              Icon(
                 Icons.photo_library_outlined,
                 size: 18,
-                color: AppColors.primary,
+                color: context.appColors.primary,
               ),
               const SizedBox(width: AppSpacing.sm),
               Expanded(
-                child: Text('Photos (optional)', style: AppType.bodyStrong),
+                child: Text('Photos (optional)', style: context.text.bodyStrong),
               ),
               AppBadge(
                 label: total == 0 ? 'None yet' : '$total photo${total == 1 ? '' : 's'}',
@@ -172,7 +172,7 @@ class ListingImagesEditor extends StatelessWidget {
           Text(
             'Add several clear photos. JPG, PNG, or WebP, up to 5 MB each. '
             'The first photo is the cover travelers see.',
-            style: AppType.captionMuted,
+            style: context.text.captionMuted,
           ),
           const SizedBox(height: AppSpacing.md),
           Wrap(
@@ -239,16 +239,16 @@ class ListingDocumentsEditor extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(
+              Icon(
                 Icons.verified_user_outlined,
                 size: 18,
-                color: AppColors.amber,
+                color: context.appColors.amber,
               ),
               const SizedBox(width: AppSpacing.sm),
               Expanded(
                 child: Text(
                   'Supporting documents (required)',
-                  style: AppType.bodyStrong,
+                  style: context.text.bodyStrong,
                 ),
               ),
               AppBadge(
@@ -262,7 +262,7 @@ class ListingDocumentsEditor extends StatelessWidget {
             'Attach at least one: business permit, BIR registration, mayor\'s '
             'permit, DTI or SEC registration, or another government-issued '
             'document. These stay private and are shown only to the reviewers.',
-            style: AppType.captionMuted,
+            style: context.text.captionMuted,
           ),
           const SizedBox(height: AppSpacing.md),
           for (final document in existing)
@@ -288,15 +288,15 @@ class ListingDocumentsEditor extends StatelessWidget {
               width: double.infinity,
               padding: const EdgeInsets.all(AppSpacing.md),
               decoration: BoxDecoration(
-                color: AppColors.amber.withValues(alpha: 0.08),
+                color: context.appColors.amber.withValues(alpha: 0.08),
                 borderRadius: AppRadius.allMd,
                 border: Border.all(
-                  color: AppColors.amber.withValues(alpha: 0.35),
+                  color: context.appColors.amber.withValues(alpha: 0.35),
                 ),
               ),
               child: Text(
                 'A place cannot be submitted without at least one document.',
-                style: AppType.captionIn(AppColors.amber),
+                style: context.text.captionIn(context.appColors.amber),
               ),
             ),
           const SizedBox(height: AppSpacing.md),
@@ -344,17 +344,17 @@ class _MediaTile extends StatelessWidget {
                 top: 4,
                 right: 4,
                 child: Material(
-                  color: AppColors.background.withValues(alpha: 0.9),
+                  color: context.appColors.background.withValues(alpha: 0.9),
                   shape: const CircleBorder(),
                   child: InkWell(
                     customBorder: const CircleBorder(),
                     onTap: onRemove,
-                    child: const Padding(
+                    child: Padding(
                       padding: EdgeInsets.all(5),
                       child: Icon(
                         Icons.close_rounded,
                         size: 15,
-                        color: AppColors.coral,
+                        color: context.appColors.coral,
                       ),
                     ),
                   ),
@@ -364,7 +364,7 @@ class _MediaTile extends StatelessWidget {
           ),
           if (label != null) ...[
             const SizedBox(height: 3),
-            Text(label!, style: AppType.captionMuted),
+            Text(label!, style: context.text.captionMuted),
           ],
         ],
       ),
@@ -392,19 +392,19 @@ class _AddTile extends StatelessWidget {
         width: 132,
         height: 100,
         decoration: BoxDecoration(
-          color: AppColors.surfaceAlt.withValues(alpha: 0.6),
+          color: context.appColors.surfaceAlt.withValues(alpha: 0.6),
           borderRadius: AppRadius.allMd,
-          border: Border.all(color: AppColors.cardBorder),
+          border: Border.all(color: context.appColors.cardBorder),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(icon, color: AppColors.primary, size: 24),
+            Icon(icon, color: context.appColors.primary, size: 24),
             const SizedBox(height: 4),
             Text(
               label,
               textAlign: TextAlign.center,
-              style: AppType.caption.copyWith(color: AppColors.primary),
+              style: context.text.caption.copyWith(color: context.appColors.primary),
             ),
           ],
         ),
@@ -432,40 +432,40 @@ class _DocumentRow extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: AppSpacing.sm),
       padding: const EdgeInsets.all(AppSpacing.sm),
       decoration: BoxDecoration(
-        color: AppColors.surfaceAlt.withValues(alpha: 0.55),
+        color: context.appColors.surfaceAlt.withValues(alpha: 0.55),
         borderRadius: AppRadius.allMd,
-        border: Border.all(color: AppColors.cardBorder),
+        border: Border.all(color: context.appColors.cardBorder),
       ),
       child: Row(
         children: [
-          const Icon(
+          Icon(
             Icons.description_outlined,
             size: 20,
-            color: AppColors.primary,
+            color: context.appColors.primary,
           ),
           const SizedBox(width: AppSpacing.sm),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(category, style: AppType.bodyStrong),
+                Text(category, style: context.text.bodyStrong),
                 Text(
                   fileName,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: AppType.captionMuted,
+                  style: context.text.captionMuted,
                 ),
-                Text(meta, style: AppType.captionMuted),
+                Text(meta, style: context.text.captionMuted),
               ],
             ),
           ),
           IconButton(
             tooltip: 'Remove document',
             onPressed: onRemove,
-            icon: const Icon(
+            icon: Icon(
               Icons.close_rounded,
               size: 18,
-              color: AppColors.coral,
+              color: context.appColors.coral,
             ),
           ),
         ],
@@ -544,7 +544,7 @@ Future<void> openImagePreview(
     context: context,
     builder: (dialogContext) => Dialog(
       insetPadding: const EdgeInsets.all(AppSpacing.md),
-      backgroundColor: AppColors.background,
+      backgroundColor: context.appColors.background,
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 1100, maxHeight: 820),
         child: Column(
@@ -564,7 +564,7 @@ Future<void> openImagePreview(
                       caption == null || caption.isEmpty
                           ? 'Listing photo'
                           : caption,
-                      style: AppType.bodyStrong,
+                      style: context.text.bodyStrong,
                     ),
                   ),
                   IconButton(
@@ -606,9 +606,9 @@ class SecureDocumentTile extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: AppSpacing.sm),
       padding: const EdgeInsets.all(AppSpacing.sm),
       decoration: BoxDecoration(
-        color: AppColors.surfaceAlt.withValues(alpha: 0.55),
+        color: context.appColors.surfaceAlt.withValues(alpha: 0.55),
         borderRadius: AppRadius.allMd,
-        border: Border.all(color: AppColors.cardBorder),
+        border: Border.all(color: context.appColors.cardBorder),
       ),
       child: Row(
         children: [
@@ -616,14 +616,14 @@ class SecureDocumentTile extends StatelessWidget {
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              color: AppColors.amber.withValues(alpha: 0.12),
+              color: context.appColors.amber.withValues(alpha: 0.12),
               borderRadius: AppRadius.allSm,
             ),
             child: Icon(
               document.isPdf
                   ? Icons.picture_as_pdf_outlined
                   : Icons.image_outlined,
-              color: AppColors.amber,
+              color: context.appColors.amber,
               size: 22,
             ),
           ),
@@ -632,12 +632,12 @@ class SecureDocumentTile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(document.documentType, style: AppType.bodyStrong),
+                Text(document.documentType, style: context.text.bodyStrong),
                 Text(
                   document.fileName,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: AppType.captionMuted,
+                  style: context.text.captionMuted,
                 ),
                 Text(
                   [
@@ -645,7 +645,7 @@ class SecureDocumentTile extends StatelessWidget {
                       formatDateTime(document.uploadedAt!),
                     _fileSize(document.sizeBytes),
                   ].join(' · '),
-                  style: AppType.captionMuted,
+                  style: context.text.captionMuted,
                 ),
               ],
             ),

@@ -80,6 +80,10 @@ class MapPainter extends CustomPainter {
   /// briefly softer.
   final bool fast;
 
+  /// Cartography colours for this painter, chosen by the theme the map lives
+  /// in (see [MapPalette.of]).
+  final MapPalette palette;
+
   /// Reports per-frame counters. Set by tests and the debug overlay.
   final void Function(MapPaintStats stats)? onStats;
 
@@ -89,21 +93,33 @@ class MapPainter extends CustomPainter {
     this.markers = const [],
     this.showLabels = true,
     this.fast = false,
+    this.palette = MapPalette.light,
     this.onStats,
-  });
+  })  : // Cached paints: building these per frame allocated dozens of objects
+        // and showed up in profile traces. Everything here is immutable per
+        // style, so building them once per painter instance is safe to share
+        // across frames.
+        _backdropPaint = Paint()..color = palette.backdrop,
+        _landusePaint = _fillPaint(palette.landuseFill),
+        _greenPaint = _fillPaint(palette.greenFill),
+        _waterPaint = _fillPaint(palette.waterFill),
+        _buildingFillPaint = _fillPaint(palette.buildingFill) {
+    _buildingStrokePaint = Paint()
+      ..color = palette.buildingStroke
+      ..style = PaintingStyle.stroke
+      ..strokeJoin = StrokeJoin.round
+      ..isAntiAlias = true;
+  }
 
   // Reused across frames so panning does not re-allocate the whole label set.
   static final Map<String, TextPainter> _textCache = {};
 
-  // Cached paints: building these per frame allocated dozens of objects and
-  // showed up in profile traces. Everything here is immutable per style so a
-  // single instance per colour is safe to share.
-  static final Paint _backdropPaint = Paint()..color = MapStyle.backdrop;
-  static final Paint _landusePaint = _fillPaint(MapStyle.landuseFill);
-  static final Paint _greenPaint = _fillPaint(MapStyle.greenFill);
-  static final Paint _waterPaint = _fillPaint(MapStyle.waterFill);
-  static final Paint _buildingFillPaint = _fillPaint(MapStyle.buildingFill);
-  static Paint? _buildingStrokePaint;
+  final Paint _backdropPaint;
+  final Paint _landusePaint;
+  final Paint _greenPaint;
+  final Paint _waterPaint;
+  final Paint _buildingFillPaint;
+  late final Paint _buildingStrokePaint;
 
   static Paint _fillPaint(Color color) => Paint()
     ..color = color
@@ -277,13 +293,8 @@ class MapPainter extends CustomPainter {
 
     if (!fast && zoom >= MapStyle.buildingStrokeZoom) {
       final strokeWidth = 0.7 / camera.scale;
-      final strokePaint = _buildingStrokePaint ??= Paint()
-        ..color = MapStyle.buildingStroke
-        ..style = PaintingStyle.stroke
-        ..strokeJoin = StrokeJoin.round
-        ..isAntiAlias = true;
-      strokePaint.strokeWidth = strokeWidth;
-      canvas.drawPath(strokePath, strokePaint);
+      _buildingStrokePaint.strokeWidth = strokeWidth;
+      canvas.drawPath(strokePath, _buildingStrokePaint);
       _drawCalls++;
     }
   }
@@ -310,7 +321,7 @@ class MapPainter extends CustomPainter {
       canvas.drawPath(
         entry.value,
         _strokePaint(
-          MapStyle.waterwayColors[entry.key % MapStyle.waterwayColors.length],
+          palette.waterwayColors[entry.key % palette.waterwayColors.length],
           MapStyle.waterwayWidth / camera.scale,
           antialias: !fast,
         ),
@@ -351,7 +362,7 @@ class MapPainter extends CustomPainter {
       canvas.drawPath(
         byClass[roadClass]!,
         _strokePaint(
-          MapStyle.roadCasing(roadClass),
+          MapStyle.roadCasing(palette, roadClass),
           MapStyle.roadCasingWidth(roadClass, zoom) / camera.scale,
           antialias: !fast,
         ),
@@ -363,7 +374,7 @@ class MapPainter extends CustomPainter {
       canvas.drawPath(
         byClass[roadClass]!,
         _strokePaint(
-          MapStyle.roadColors[roadClass % MapStyle.roadColors.length],
+          palette.roadColors[roadClass % palette.roadColors.length],
           MapStyle.roadWidth(roadClass, zoom) / camera.scale,
           antialias: !fast,
         ),
@@ -423,7 +434,7 @@ class MapPainter extends CustomPainter {
         label,
         x,
         y,
-        MapStyle.poiColor(poi.kind),
+        palette.poiColor(poi.kind),
         poi.kind == 'place' ? 12 : 10,
         poi.kind == 'place' ? FontWeight.w600 : FontWeight.w500,
         occupied: placed,
@@ -451,7 +462,7 @@ class MapPainter extends CustomPainter {
       final y = data.ny[mid];
       if (x < visible.left || x > visible.right) continue;
       if (y < visible.top || y > visible.bottom) continue;
-      final rect = _drawLabel(canvas, size, label, x, y, MapStyle.labelFill, 9.5,
+      final rect = _drawLabel(canvas, size, label, x, y, palette.labelFill, 9.5,
           FontWeight.w500, occupied: placed);
       if (rect == null) continue;
       placed.add(rect);
@@ -499,7 +510,7 @@ class MapPainter extends CustomPainter {
         painter.width + 3,
         painter.height + 2,
       ),
-      Paint()..color = MapStyle.labelHalo,
+      Paint()..color = palette.labelHalo,
     );
     painter.paint(canvas, offset);
     return box;
@@ -559,7 +570,7 @@ class MapPainter extends CustomPainter {
         screen,
         pinRadius,
         Paint()
-          ..color = MapStyle.backdrop
+          ..color = palette.backdrop
           ..style = PaintingStyle.stroke
           ..strokeWidth = 2,
       );
@@ -583,6 +594,7 @@ class MapPainter extends CustomPainter {
     return oldDelegate.camera != camera ||
         oldDelegate.showLabels != showLabels ||
         oldDelegate.fast != fast ||
+        oldDelegate.palette != palette ||
         oldDelegate.markers.length != markers.length ||
         !_sameMarkers(oldDelegate.markers, markers);
   }

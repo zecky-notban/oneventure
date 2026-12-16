@@ -87,14 +87,14 @@ class MapAttribution extends StatelessWidget {
   Widget build(BuildContext context) {
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: AppColors.background.withValues(alpha: 0.72),
+        color: context.appColors.background.withValues(alpha: 0.72),
         borderRadius: AppRadius.allPill,
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
         child: Text(
           'OpenFreeMap © OpenMapTiles · Data from © OpenStreetMap contributors',
-          style: AppType.captionMuted.copyWith(fontSize: 9),
+          style: context.text.captionMuted.copyWith(fontSize: 9),
         ),
       ),
     );

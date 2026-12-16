@@ -30,7 +30,7 @@ class AppDropdown<T> extends StatelessWidget {
       key: ValueKey<T?>(value),
       initialValue: value,
       isExpanded: isExpanded,
-      style: AppType.body,
+      style: context.text.body,
       icon: const Icon(Icons.expand_more_rounded),
       decoration: InputDecoration(
         labelText: label,

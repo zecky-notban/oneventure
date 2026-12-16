@@ -12,25 +12,27 @@ import 'app_card.dart';
 class AppInfoNote extends StatelessWidget {
   final IconData icon;
   final String message;
-  final Color color;
+
+  /// Accent for the icon; defaults to the theme's primary when null.
+  final Color? color;
 
   const AppInfoNote({
     super.key,
     required this.message,
     this.icon = Icons.info_outline_rounded,
-    this.color = AppColors.primary,
+    this.color,
   });
 
   @override
   Widget build(BuildContext context) {
     return AppCard(
-      color: AppColors.surfaceAlt.withValues(alpha: 0.55),
+      color: context.appColors.surfaceAlt.withValues(alpha: 0.55),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, size: 18, color: color),
+          Icon(icon, size: 18, color: color ?? context.appColors.primary),
           const SizedBox(width: AppSpacing.sm),
-          Expanded(child: Text(message, style: AppType.caption)),
+          Expanded(child: Text(message, style: context.text.caption)),
         ],
       ),
     );

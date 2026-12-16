@@ -3,16 +3,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../theme/app_colors.dart';
 import '../theme/app_type.dart';
-
-/// oneVenture brand colours.
-abstract final class _Brand {
-  static const navy = Color(0xFF1E3A8A);
-  static const blue = Color(0xFF2563EB);
-  static const hand = Color(0xFF2F66E8);
-  static const sky = Color(0xFF0EA5E9);
-  static const wordLight = Color(0xFF0E7FC0);
-}
 
 /// Branded startup screen shown while the session and data are restored.
 ///
@@ -78,9 +70,9 @@ class _LoadingScreenState extends State<LoadingScreen>
     final logoW = (shortest * 0.6).clamp(180.0, 360.0).toDouble();
     final logoH = logoW * LogoPainter.designH / LogoPainter.designW;
     final reduceMotion = MediaQuery.of(context).disableAnimations;
+    final palette = context.appColors;
 
     return Scaffold(
-      backgroundColor: Colors.white,
       body: SafeArea(
         child: Center(
           child: Column(
@@ -101,6 +93,7 @@ class _LoadingScreenState extends State<LoadingScreen>
                             swoosh: 1,
                             swooshOpacity: 1,
                             bob: 0,
+                            palette: palette,
                           ),
                         );
                       }
@@ -125,6 +118,7 @@ class _LoadingScreenState extends State<LoadingScreen>
                           swoosh: draw,
                           swooshOpacity: opacity.clamp(0.0, 1.0).toDouble(),
                           bob: bob,
+                          palette: palette,
                         ),
                       );
                     },
@@ -140,25 +134,25 @@ class _LoadingScreenState extends State<LoadingScreen>
                       ? const AlwaysStoppedAnimation(Offset.zero)
                       : _textSlide,
                   child: Text.rich(
-                    const TextSpan(
+                    TextSpan(
                       children: [
                         TextSpan(
                           text: 'one',
                           style: TextStyle(
-                            color: _Brand.navy,
+                            color: palette.textPrimary,
                             fontWeight: FontWeight.w800,
                           ),
                         ),
                         TextSpan(
                           text: 'Venture',
                           style: TextStyle(
-                            color: _Brand.wordLight,
+                            color: palette.primary,
                             fontWeight: FontWeight.w400,
                           ),
                         ),
                       ],
                     ),
-                    style: AppType.display.copyWith(
+                    style: context.text.display.copyWith(
                       fontSize: (logoW * 0.19).clamp(34.0, 64.0).toDouble(),
                       letterSpacing: -0.5,
                     ),
@@ -181,6 +175,7 @@ class LogoPainter extends CustomPainter {
     required this.swoosh,
     required this.swooshOpacity,
     required this.bob,
+    this.palette = const AppColors.light(),
   });
 
   /// 0..1 entrance progress for the fist and finger.
@@ -195,6 +190,10 @@ class LogoPainter extends CustomPainter {
   /// Vertical finger offset in design units.
   final double bob;
 
+  /// Brand colours for the fist, swoosh and arrowhead; theme-aware so the
+  /// splash matches the active edition.
+  final AppColors palette;
+
   static const designW = 240.0;
   static const designH = 250.0;
 
@@ -204,7 +203,7 @@ class LogoPainter extends CustomPainter {
     canvas.scale(size.width / designW, size.height / designH);
 
     final fill = Paint()
-      ..color = _Brand.hand
+      ..color = palette.primary
       ..style = PaintingStyle.fill
       ..isAntiAlias = true;
 
@@ -249,7 +248,7 @@ class LogoPainter extends CustomPainter {
     );
 
     final line = Paint()
-      ..color = Colors.white
+      ..color = palette.onPrimary
       ..style = PaintingStyle.stroke
       ..strokeWidth = 2.5
       ..strokeCap = StrokeCap.round
@@ -298,7 +297,7 @@ class LogoPainter extends CustomPainter {
       canvas.drawPath(
         partial,
         Paint()
-          ..color = Colors.white
+          ..color = palette.onPrimary
           ..style = PaintingStyle.stroke
           ..strokeWidth = 16
           ..strokeCap = StrokeCap.round,
@@ -306,8 +305,12 @@ class LogoPainter extends CustomPainter {
       canvas.drawPath(
         partial,
         Paint()
-          ..shader = const LinearGradient(
-            colors: [_Brand.navy, _Brand.blue, _Brand.sky],
+          ..shader = LinearGradient(
+            colors: [
+              palette.primaryDeep,
+              palette.primary,
+              palette.primarySoft,
+            ],
           ).createShader(const Rect.fromLTWH(20, 110, 190, 140))
           ..style = PaintingStyle.stroke
           ..strokeWidth = 9
@@ -331,7 +334,7 @@ class LogoPainter extends CustomPainter {
         canvas.drawPath(
           head,
           Paint()
-            ..color = Colors.white
+            ..color = palette.onPrimary
             ..style = PaintingStyle.stroke
             ..strokeWidth = 7
             ..strokeJoin = StrokeJoin.round,
@@ -339,7 +342,7 @@ class LogoPainter extends CustomPainter {
         canvas.drawPath(
           head,
           Paint()
-            ..color = _Brand.blue
+            ..color = palette.primary
             ..style = PaintingStyle.fill
             ..isAntiAlias = true,
         );
@@ -356,5 +359,6 @@ class LogoPainter extends CustomPainter {
       old.hand != hand ||
       old.swoosh != swoosh ||
       old.swooshOpacity != swooshOpacity ||
-      old.bob != bob;
+      old.bob != bob ||
+      old.palette != palette;
 }

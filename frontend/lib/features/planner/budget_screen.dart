@@ -109,7 +109,7 @@ class _BudgetScreenState extends State<BudgetScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('TOTAL PLANNED COST', style: AppType.overline),
+                  Text('TOTAL PLANNED COST', style: context.text.overline),
                   const SizedBox(height: AppSpacing.xs),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.end,
@@ -117,8 +117,8 @@ class _BudgetScreenState extends State<BudgetScreen> {
                       Expanded(
                         child: Text(
                           peso(budget.total),
-                          style: AppType.numeric.copyWith(
-                            color: over ? AppColors.coral : AppColors.primary,
+                          style: context.text.numeric.copyWith(
+                            color: over ? context.appColors.coral : context.appColors.primary,
                           ),
                         ),
                       ),
@@ -127,14 +127,14 @@ class _BudgetScreenState extends State<BudgetScreen> {
                             ? 'of ${peso(prefs.budgetMin)}–'
                                   '${peso(budget.budget)}'
                             : 'of ${peso(budget.budget)}',
-                        style: AppType.label,
+                        style: context.text.label,
                       ),
                     ],
                   ),
                   const SizedBox(height: AppSpacing.md),
                   PlannerProgress(
                     value: budget.utilisation,
-                    color: over ? AppColors.coral : AppColors.primary,
+                    color: over ? context.appColors.coral : context.appColors.primary,
                   ),
                   const SizedBox(height: AppSpacing.sm),
                   Row(
@@ -145,14 +145,14 @@ class _BudgetScreenState extends State<BudgetScreen> {
                               ? '${peso(budget.remaining.abs())} over budget'
                               : '${peso(budget.remaining)} left in the '
                                     'budget',
-                          style: AppType.bodyStrong.copyWith(
-                            color: over ? AppColors.coral : AppColors.green,
+                          style: context.text.bodyStrong.copyWith(
+                            color: over ? context.appColors.coral : context.appColors.green,
                           ),
                         ),
                       ),
                       Text(
                         '${(budget.utilisation * 100).round()}% used',
-                        style: AppType.caption,
+                        style: context.text.caption,
                       ),
                     ],
                   ),
@@ -212,18 +212,18 @@ class _BudgetScreenState extends State<BudgetScreen> {
                       Padding(
                         padding: const EdgeInsets.only(bottom: AppSpacing.sm),
                         child: AppCard(
-                          color: AppColors.surfaceAlt,
+                          color: context.appColors.surfaceAlt,
                           child: Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Icon(
+                              Icon(
                                 Icons.info_outline_rounded,
                                 size: 18,
-                                color: AppColors.amber,
+                                color: context.appColors.amber,
                               ),
                               const SizedBox(width: AppSpacing.sm),
                               Expanded(
-                                child: Text(warning, style: AppType.caption),
+                                child: Text(warning, style: context.text.caption),
                               ),
                             ],
                           ),
@@ -261,7 +261,7 @@ class _BudgetScreenState extends State<BudgetScreen> {
             ),
             if (itinerary.planSelectedReason.isNotEmpty) ...[
               const SizedBox(height: AppSpacing.sm),
-              Text(itinerary.planSelectedReason, style: AppType.captionMuted),
+              Text(itinerary.planSelectedReason, style: context.text.captionMuted),
             ],
             const SizedBox(height: AppSpacing.lg),
             AppButton(
@@ -332,17 +332,17 @@ class _BudgetScreenState extends State<BudgetScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('ESTIMATED TRIP COST', style: AppType.overline),
+              Text('ESTIMATED TRIP COST', style: context.text.overline),
               const SizedBox(height: AppSpacing.xs),
               Text(
                 peso(total),
-                style: AppType.numeric.copyWith(color: AppColors.primary),
+                style: context.text.numeric.copyWith(color: context.appColors.primary),
               ),
               const SizedBox(height: AppSpacing.xs),
               Text(
                 'Fuel is the saved cost. Food and transient are estimates from '
                 'the catalog rates.',
-                style: AppType.caption,
+                style: context.text.caption,
               ),
               const SizedBox(height: AppSpacing.md),
               Row(
@@ -406,14 +406,14 @@ class _BudgetScreenState extends State<BudgetScreen> {
         ),
         const SizedBox(height: AppSpacing.lg),
         AppCard(
-          color: AppColors.surfaceAlt,
+          color: context.appColors.surfaceAlt,
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Icon(
+              Icon(
                 Icons.info_outline_rounded,
                 size: 18,
-                color: AppColors.amber,
+                color: context.appColors.amber,
               ),
               const SizedBox(width: AppSpacing.sm),
               Expanded(
@@ -423,7 +423,7 @@ class _BudgetScreenState extends State<BudgetScreen> {
                   'The transient cost uses the cheapest nightly rate of its '
                   'lodging stops, or the default nightly rate. Both estimates '
                   'use the traveler count in the Planner settings.',
-                  style: AppType.caption,
+                  style: context.text.caption,
                 ),
               ),
             ],
@@ -447,13 +447,13 @@ class _SavedFact extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Expanded(child: Text(label, style: AppType.captionMuted)),
+        Expanded(child: Text(label, style: context.text.captionMuted)),
         const SizedBox(width: AppSpacing.sm),
         Flexible(
           child: Text(
             value,
             textAlign: TextAlign.end,
-            style: AppType.bodyStrong,
+            style: context.text.bodyStrong,
           ),
         ),
       ],
@@ -475,13 +475,13 @@ class _LineRow extends StatelessWidget {
       children: [
         Row(
           children: [
-            Expanded(child: Text(line.label, style: AppType.bodyStrong)),
-            Text(peso(line.amount), style: AppType.bodyStrong),
+            Expanded(child: Text(line.label, style: context.text.bodyStrong)),
+            Text(peso(line.amount), style: context.text.bodyStrong),
           ],
         ),
         if (line.note != null) ...[
           const SizedBox(height: 2),
-          Text(line.note!, style: AppType.captionMuted),
+          Text(line.note!, style: context.text.captionMuted),
         ],
         const SizedBox(height: AppSpacing.sm),
         Row(
@@ -493,7 +493,7 @@ class _LineRow extends StatelessWidget {
               child: Text(
                 '${(share * 100).round()}%',
                 textAlign: TextAlign.end,
-                style: AppType.caption,
+                style: context.text.caption,
               ),
             ),
           ],
@@ -524,7 +524,7 @@ class _FuelPriceCard extends StatelessWidget {
                 width: 34,
                 height: 34,
                 decoration: BoxDecoration(
-                  color: AppColors.surfaceAlt,
+                  color: context.appColors.surfaceAlt,
                   borderRadius: AppRadius.allMd,
                 ),
                 child: Icon(
@@ -532,7 +532,7 @@ class _FuelPriceCard extends StatelessWidget {
                       ? Icons.local_gas_station_rounded
                       : Icons.public_rounded,
                   size: 18,
-                  color: AppColors.primary,
+                  color: context.appColors.primary,
                 ),
               ),
               const SizedBox(width: AppSpacing.md),
@@ -546,7 +546,7 @@ class _FuelPriceCard extends StatelessWidget {
                           : 'District-wide price',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: AppType.bodyStrong,
+                      style: context.text.bodyStrong,
                     ),
                     const SizedBox(height: 1),
                     Text(
@@ -555,7 +555,7 @@ class _FuelPriceCard extends StatelessWidget {
                                 ' · ₱${price.pricePerLitre.toStringAsFixed(2)}/L'
                           : 'No priced station sits on this drive · '
                                 '₱${price.pricePerLitre.toStringAsFixed(2)}/L',
-                      style: AppType.captionMuted,
+                      style: context.text.captionMuted,
                     ),
                   ],
                 ),
@@ -573,7 +573,7 @@ class _FuelPriceCard extends StatelessWidget {
               '₱${price.corridorMin?.toStringAsFixed(2) ?? '—'}–'
               '₱${price.corridorMax?.toStringAsFixed(2) ?? '—'}/L'
               '${price.corridorAverage == null ? '' : ', averaging ₱${price.corridorAverage!.toStringAsFixed(2)}/L'}.',
-              style: AppType.captionMuted,
+              style: context.text.captionMuted,
             ),
           ],
           if (station && price.districtPrice > 0) ...[
@@ -582,7 +582,7 @@ class _FuelPriceCard extends StatelessWidget {
               'The district table lists '
               '₱${price.districtPrice.toStringAsFixed(2)}/L; this plan uses the '
               'station instead.',
-              style: AppType.captionMuted,
+              style: context.text.captionMuted,
             ),
           ],
         ],

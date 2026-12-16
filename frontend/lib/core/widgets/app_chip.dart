@@ -21,7 +21,7 @@ class AppSegment extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = active ? AppColors.onPrimary : AppColors.textSecondary;
+    final color = active ? context.appColors.onPrimary : context.appColors.textSecondary;
     return Expanded(
       child: Material(
         color: Colors.transparent,
@@ -36,7 +36,7 @@ class AppSegment extends StatelessWidget {
             constraints: const BoxConstraints(minHeight: kMinTouchTarget - 8),
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
             decoration: BoxDecoration(
-              color: active ? AppColors.primary : Colors.transparent,
+              color: active ? context.appColors.primary : Colors.transparent,
               borderRadius: AppRadius.allPill,
             ),
             child: Row(
@@ -51,7 +51,7 @@ class AppSegment extends StatelessWidget {
                     label,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: AppType.caption.copyWith(
+                    style: context.text.caption.copyWith(
                       color: color,
                       fontWeight: active ? FontWeight.w600 : FontWeight.w500,
                     ),
@@ -77,9 +77,9 @@ class AppSegmented extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(AppSpacing.xs),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: context.appColors.surface,
         borderRadius: AppRadius.allPill,
-        border: Border.all(color: AppColors.cardBorder),
+        border: Border.all(color: context.appColors.cardBorder),
       ),
       child: Row(children: segments),
     );
@@ -110,13 +110,13 @@ class AppFilterChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final enabled = onTap != null;
     final fg = !enabled
-        ? AppColors.textFaint
+        ? context.appColors.textFaint
         : selected
-            ? AppColors.onPrimary
-            : AppColors.textSecondary;
+            ? context.appColors.onPrimary
+            : context.appColors.textSecondary;
 
     final chip = Material(
-      color: selected ? AppColors.primary : AppColors.surface,
+      color: selected ? context.appColors.primary : context.appColors.surface,
       borderRadius: AppRadius.allPill,
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -125,7 +125,7 @@ class AppFilterChip extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: AppRadius.allPill,
             border: Border.all(
-              color: selected ? AppColors.primary : AppColors.cardBorder,
+              color: selected ? context.appColors.primary : context.appColors.cardBorder,
             ),
           ),
           padding: const EdgeInsets.symmetric(
@@ -147,7 +147,7 @@ class AppFilterChip extends StatelessWidget {
                   label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: AppType.caption.copyWith(
+                  style: context.text.caption.copyWith(
                     color: fg,
                     fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
                   ),

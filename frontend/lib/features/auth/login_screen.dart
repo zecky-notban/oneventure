@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../core/responsive.dart';
+
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_type.dart';
@@ -102,9 +104,9 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.appColors.background,
       appBar: AppBar(
-        backgroundColor: AppColors.background,
+        backgroundColor: context.appColors.background,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         // The login wall is the app's entry screen: there is nothing behind
@@ -114,7 +116,9 @@ class _LoginScreenState extends State<LoginScreen> {
       ),
       body: SafeArea(
         child: Center(
-          child: SingleChildScrollView(
+          child: ContentClamp(
+            maxWidth: ContentWidth.form,
+            child: SingleChildScrollView(
             padding: const EdgeInsets.symmetric(
               horizontal: AppSpacing.xl,
               vertical: AppSpacing.xxl,
@@ -126,7 +130,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 children: [
                   const _Brand(),
                   const SizedBox(height: AppSpacing.xxl),
-                  const Text('Welcome back', style: AppType.display),
+                  Text('Welcome back', style: context.text.display),
                   const SizedBox(height: AppSpacing.md),
                   if (widget.prompt != null) ...[
                     const SizedBox(height: AppSpacing.md),
@@ -172,7 +176,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     const SizedBox(height: AppSpacing.md),
                     Text(
                       _error!,
-                      style: AppType.captionIn(AppColors.coral),
+                      style: context.text.captionIn(context.appColors.coral),
                     ),
                   ],
                   const SizedBox(height: AppSpacing.xl),
@@ -190,7 +194,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           "Don't have an account? ",
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: AppType.label,
+                          style: context.text.label,
                         ),
                       ),
                       GestureDetector(
@@ -199,7 +203,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           button: true,
                           child: Text(
                             'Sign Up',
-                            style: AppType.labelIn(AppColors.primary)
+                            style: context.text.labelIn(context.appColors.primary)
                                 .copyWith(fontWeight: FontWeight.w600),
                           ),
                         ),
@@ -209,6 +213,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 ],
               ),
             ),
+          ),
           ),
         ),
       ),
@@ -228,18 +233,18 @@ class _Brand extends StatelessWidget {
           width: 68,
           height: 68,
           decoration: BoxDecoration(
-            gradient: AppColors.primaryGradient,
+            gradient: context.appColors.primaryGradient,
             borderRadius: AppRadius.allLg,
-            boxShadow: AppColors.accentGlow,
+            boxShadow: context.appColors.accentGlow,
           ),
-          child: const Icon(
+          child: Icon(
             Icons.travel_explore_rounded,
-            color: AppColors.onPrimary,
+            color: context.appColors.onPrimary,
             size: 34,
           ),
         ),
         const SizedBox(height: AppSpacing.lg),
-        const Text('oneVenture', style: AppType.display),
+        Text('oneVenture', style: context.text.display),
       ],
     );
   }
@@ -255,17 +260,17 @@ class _PromptBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     return AppCard(
       padding: const EdgeInsets.all(AppSpacing.md),
-      color: AppColors.primary.withValues(alpha: 0.07),
-      borderColor: AppColors.primary.withValues(alpha: 0.25),
+      color: context.appColors.primary.withValues(alpha: 0.07),
+      borderColor: context.appColors.primary.withValues(alpha: 0.25),
       child: Row(
         children: [
-          const Icon(
+          Icon(
             Icons.lock_outline_rounded,
             size: 18,
-            color: AppColors.primary,
+            color: context.appColors.primary,
           ),
           const SizedBox(width: AppSpacing.sm),
-          Expanded(child: Text(message, style: AppType.caption)),
+          Expanded(child: Text(message, style: context.text.caption)),
         ],
       ),
     );

@@ -575,6 +575,7 @@ class SmartTourMapState extends State<SmartTourMap>
                         markers: widget.markers,
                         showLabels: widget.showLabels && !_gesturing,
                         fast: _gesturing,
+                        palette: MapPalette.of(Theme.of(context).brightness),
                       ),
                     ),
                   ),
@@ -655,7 +656,7 @@ class SmartTourMapState extends State<SmartTourMap>
         ),
         child: AppCard(
         padding: const EdgeInsets.all(AppSpacing.md),
-        boxShadow: AppColors.shadowHigh,
+        boxShadow: context.appColors.shadowHigh,
         child: Row(
           children: [
             Container(
@@ -663,13 +664,13 @@ class SmartTourMapState extends State<SmartTourMap>
               height: 36,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: AppColors.cyan.withValues(alpha: 0.14),
+                color: context.appColors.primary.withValues(alpha: 0.14),
                 borderRadius: AppRadius.allSm,
               ),
               child: Icon(
                 _iconFor(sel.layerName),
                 size: 18,
-                color: AppColors.cyan,
+                color: context.appColors.primary,
               ),
             ),
             const SizedBox(width: AppSpacing.md),
@@ -682,11 +683,11 @@ class SmartTourMapState extends State<SmartTourMap>
                     sel.name ?? sel.kind,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: AppType.bodyStrong,
+                    style: context.text.bodyStrong,
                   ),
                   Text(
                     sel.kind,
-                    style: AppType.captionMuted,
+                    style: context.text.captionMuted,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -731,7 +732,7 @@ class _MapControl extends StatelessWidget {
     return Tooltip(
       message: tooltip,
       child: Material(
-        color: AppColors.surface,
+        color: context.appColors.surface,
         borderRadius: AppRadius.allSm,
         clipBehavior: Clip.antiAlias,
         child: InkWell(
@@ -741,9 +742,9 @@ class _MapControl extends StatelessWidget {
             alignment: Alignment.center,
             decoration: BoxDecoration(
               borderRadius: AppRadius.allSm,
-              border: Border.all(color: AppColors.cardBorder),
+              border: Border.all(color: context.appColors.cardBorder),
             ),
-            child: Icon(icon, size: 20, color: AppColors.textPrimary),
+            child: Icon(icon, size: 20, color: context.appColors.textPrimary),
           ),
         ),
       ),

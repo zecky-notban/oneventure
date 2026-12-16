@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../core/app_nav.dart';
+import '../../core/responsive.dart';
 import '../../core/map/district_bounds.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
@@ -1232,14 +1233,10 @@ class _TrackScreenState extends State<TrackScreen> {
                 )
               : null;
 
-          return ListView(
-            padding: EdgeInsets.fromLTRB(
-              AppSpacing.screenH,
-              AppSpacing.lg,
-              AppSpacing.screenH,
-              widget.showBack ? AppSpacing.xxl : AppSpacing.bottomNavClearance,
-            ),
-            children: [
+          // Phone: one scrolling column. Desktop: a split workspace — the
+          // live map and route facts stay on one side while the plan and
+          // session controls scroll on the other.
+          final sections = <Widget>[
               if (widget.showBack) ...[
                 Align(
                   alignment: Alignment.centerLeft,
@@ -1283,16 +1280,16 @@ class _TrackScreenState extends State<TrackScreen> {
                     children: [
                       Row(
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.route_rounded,
                             size: 19,
-                            color: AppColors.primary,
+                            color: context.appColors.primary,
                           ),
                           const SizedBox(width: AppSpacing.sm),
                           Expanded(
                             child: Text(
                               'No trip to track yet',
-                              style: AppType.bodyStrong,
+                              style: context.text.bodyStrong,
                             ),
                           ),
                         ],
@@ -1301,7 +1298,7 @@ class _TrackScreenState extends State<TrackScreen> {
                       Text(
                         'Choose destinations and build a trip in the Planner, '
                         'then come back here to follow the route.',
-                        style: AppType.caption,
+                        style: context.text.caption,
                       ),
                       const SizedBox(height: AppSpacing.md),
                       AppButton(
@@ -1322,10 +1319,10 @@ class _TrackScreenState extends State<TrackScreen> {
                     children: [
                       Row(
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.bookmark_rounded,
                             size: 18,
-                            color: AppColors.primary,
+                            color: context.appColors.primary,
                           ),
                           const SizedBox(width: AppSpacing.sm),
                           Expanded(
@@ -1333,7 +1330,7 @@ class _TrackScreenState extends State<TrackScreen> {
                                                                 _selectedPlan?.name ?? 'No trip selected',
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: AppType.bodyStrong,
+                              style: context.text.bodyStrong,
                             ),
                           ),
                           TextButton(
@@ -1350,7 +1347,7 @@ class _TrackScreenState extends State<TrackScreen> {
                         ],
                       ),
                       const SizedBox(height: AppSpacing.xs),
-                      Text(_planSummary, style: AppType.captionMuted),
+                      Text(_planSummary, style: context.text.captionMuted),
                     ],
                   ),
                 ),
@@ -1404,7 +1401,7 @@ class _TrackScreenState extends State<TrackScreen> {
                           ? '—'
                           : TripEstimator.distance(remaining),
                       icon: Icons.route_rounded,
-                      valueColor: AppColors.coral,
+                      valueColor: context.appColors.coral,
                     ),
                     TripMetric(
                       label: 'ETA',
@@ -1412,7 +1409,7 @@ class _TrackScreenState extends State<TrackScreen> {
                           ? '—'
                           : TripEstimator.duration(etaMin),
                       icon: Icons.schedule_rounded,
-                      valueColor: AppColors.primary,
+                      valueColor: context.appColors.primary,
                     ),
                     if (fuel != null)
                       TripMetric.fuel(
@@ -1447,15 +1444,79 @@ class _TrackScreenState extends State<TrackScreen> {
                   actionLabel: 'Refresh',
                   onAction: _startGps,
                 ),
-              const SizedBox(height: AppSpacing.md),
-            ],
-          );
+            ];
+
+          final compact = !context.isExpanded;
+          final Widget body;
+          if (compact) {
+            body = ListView(
+              padding: EdgeInsets.fromLTRB(
+                AppSpacing.screenH,
+                AppSpacing.lg,
+                AppSpacing.screenH,
+                widget.showBack
+                    ? AppSpacing.xxl
+                    : AppSpacing.bottomNavClearance,
+              ),
+              children: sections,
+            );
+          } else {
+            // The map workspace begins at the RouteMapCard; everything up to
+            // it (and the GPS notices after the metrics) is plan/session
+            // content.
+            var mapStart = sections.indexWhere((w) => w is RouteMapCard);
+            if (mapStart < 0) mapStart = sections.length;
+            var metricsEnd = sections.length;
+            for (var i = mapStart; i < sections.length; i++) {
+              if (sections[i] is _GpsNotice) {
+                metricsEnd = i;
+                break;
+              }
+            }
+            body = ContentClamp(
+              maxWidth: ContentWidth.wide,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    flex: 3,
+                    child: ListView(
+                      padding: const EdgeInsets.fromLTRB(
+                        AppSpacing.screenH,
+                        AppSpacing.lg,
+                        AppSpacing.md,
+                        AppSpacing.xxl,
+                      ),
+                      children: sections.sublist(mapStart, metricsEnd),
+                    ),
+                  ),
+                  Expanded(
+                    flex: 2,
+                    child: ListView(
+                      padding: const EdgeInsets.fromLTRB(
+                        AppSpacing.md,
+                        AppSpacing.lg,
+                        AppSpacing.screenH,
+                        AppSpacing.xxl,
+                      ),
+                      children: [
+                        ...sections.sublist(0, mapStart),
+                        ...sections.sublist(metricsEnd),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            );
+          }
+
+          return body;
         },
       ),
     );
 
     if (!widget.showBack) return content;
-    return Scaffold(backgroundColor: AppColors.background, body: content);
+    return Scaffold(backgroundColor: context.appColors.background, body: content);
   }
 }
 
@@ -1511,10 +1572,10 @@ class _SessionCard extends StatelessWidget {
                       : Icons.route_rounded,
                   size: 16,
                   color: finished
-                      ? AppColors.green
+                      ? context.appColors.green
                       : simulating
-                      ? AppColors.primary
-                      : AppColors.textSecondary,
+                      ? context.appColors.primary
+                      : context.appColors.textSecondary,
                 ),
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
@@ -1524,10 +1585,10 @@ class _SessionCard extends StatelessWidget {
                         : simulating
                         ? 'Simulation running'
                         : 'Tracking is off',
-                    style: AppType.body,
+                    style: context.text.body,
                   ),
                 ),
-                if (finished) Text('$saved saved', style: AppType.caption),
+                if (finished) Text('$saved saved', style: context.text.caption),
               ],
             ),
             const SizedBox(height: AppSpacing.sm),
@@ -1564,7 +1625,7 @@ class _SessionCard extends StatelessWidget {
               Text(
                 'Simulation moves a demo position along the route, so tracking '
                 'still works without driving or a location signal.',
-                style: AppType.captionMuted,
+                style: context.text.captionMuted,
               ),
             ],
           ],
@@ -1597,15 +1658,15 @@ class _SessionCard extends StatelessWidget {
                     : Icons.fiber_manual_record_rounded,
                 size: 16,
                 color: awaitingContinue
-                    ? AppColors.green
+                    ? context.appColors.green
                     : paused
-                    ? AppColors.amber
+                    ? context.appColors.amber
                     : simulating
-                    ? AppColors.primary
-                    : AppColors.coral,
+                    ? context.appColors.primary
+                    : context.appColors.coral,
               ),
               const SizedBox(width: AppSpacing.sm),
-              Expanded(child: Text(status, style: AppType.body)),
+              Expanded(child: Text(status, style: context.text.body)),
               if (simulating) ...[
                 const AppBadge(
                   label: 'Demo',
@@ -1614,7 +1675,7 @@ class _SessionCard extends StatelessWidget {
                 ),
                 const SizedBox(width: AppSpacing.sm),
               ],
-              Text('$saved saved', style: AppType.caption),
+              Text('$saved saved', style: context.text.caption),
             ],
           ),
           const SizedBox(height: AppSpacing.sm),
@@ -1686,19 +1747,19 @@ class _PendingFuelCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppCard(
-      color: AppColors.amber.withValues(alpha: 0.08),
-      borderColor: AppColors.amber.withValues(alpha: 0.3),
+      color: context.appColors.amber.withValues(alpha: 0.08),
+      borderColor: context.appColors.amber.withValues(alpha: 0.3),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              const Icon(Icons.flag_rounded, size: 18, color: AppColors.amber),
+              Icon(Icons.flag_rounded, size: 18, color: context.appColors.amber),
               const SizedBox(width: AppSpacing.sm),
               Expanded(
                 child: Text(
                   'Arrival not finished yet',
-                  style: AppType.bodyStrong,
+                  style: context.text.bodyStrong,
                 ),
               ),
             ],
@@ -1707,14 +1768,14 @@ class _PendingFuelCard extends StatelessWidget {
           Text(
             '${pending.stopName} · '
             '${TripEstimator.litres(pending.estimatedFuelL)} estimated',
-            style: AppType.caption,
+            style: context.text.caption,
           ),
           const SizedBox(height: AppSpacing.xs),
           Text(
             pending.saved
                 ? 'The stop was not advanced after the save. Continue when ready.'
                 : 'The save did not complete. Retry it before the next leg.',
-            style: AppType.captionMuted,
+            style: context.text.captionMuted,
           ),
           const SizedBox(height: AppSpacing.sm),
           AppButton(
@@ -1782,20 +1843,20 @@ class _GpsNotice extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppCard(
-      color: AppColors.amber.withValues(alpha: 0.08),
-      borderColor: AppColors.amber.withValues(alpha: 0.3),
+      color: context.appColors.amber.withValues(alpha: 0.08),
+      borderColor: context.appColors.amber.withValues(alpha: 0.3),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              const Icon(
+              Icon(
                 Icons.location_off_outlined,
                 size: 18,
-                color: AppColors.amber,
+                color: context.appColors.amber,
               ),
               const SizedBox(width: AppSpacing.sm),
-              Expanded(child: Text(message, style: AppType.caption)),
+              Expanded(child: Text(message, style: context.text.caption)),
             ],
           ),
           const SizedBox(height: AppSpacing.sm),
@@ -1835,13 +1896,13 @@ class _FuelStopsCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(
+              Icon(
                 Icons.local_gas_station_rounded,
                 size: 16,
-                color: AppColors.primary,
+                color: context.appColors.primary,
               ),
               const SizedBox(width: AppSpacing.sm),
-              Expanded(child: Text('Fuel along the route', style: AppType.label)),
+              Expanded(child: Text('Fuel along the route', style: context.text.label)),
             ],
           ),
           const SizedBox(height: AppSpacing.sm),
@@ -1856,13 +1917,13 @@ class _FuelStopsCard extends StatelessWidget {
                       'Next · ${first.station.name}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: AppType.bodyStrong,
+                      style: context.text.bodyStrong,
                     ),
                     const SizedBox(height: 2),
                     Text(
                       '${first.station.town.isEmpty ? 'On the route' : first.station.town}'
                       ' · ${TripEstimator.distance(first.alongMeters / 1000)} ahead',
-                      style: AppType.captionMuted,
+                      style: context.text.captionMuted,
                     ),
                   ],
                 ),
@@ -1871,8 +1932,8 @@ class _FuelStopsCard extends StatelessWidget {
                 const SizedBox(width: AppSpacing.sm),
                 Text(
                   '₱${price.toStringAsFixed(2)} / L',
-                  style: AppType.bodyStrong.copyWith(
-                    color: AppColors.primary,
+                  style: context.text.bodyStrong.copyWith(
+                    color: context.appColors.primary,
                   ),
                 ),
               ],
@@ -1886,7 +1947,7 @@ class _FuelStopsCard extends StatelessWidget {
             const SizedBox(height: AppSpacing.xs),
             Text(
               '+${stops.length - 3} more along the route',
-              style: AppType.captionMuted,
+              style: context.text.captionMuted,
             ),
           ],
         ],
@@ -1913,11 +1974,11 @@ class _NextStationComparison extends StatelessWidget {
     final cheaper = (leadingPrice ?? 0) < (followingPrice ?? 0);
     return Text(
       text,
-      style: AppType.caption.copyWith(
+      style: context.text.caption.copyWith(
         color: leadingPrice != null &&
                 followingPrice != null &&
                 cheaper
-            ? AppColors.green
+            ? context.appColors.green
             : null,
       ),
     );

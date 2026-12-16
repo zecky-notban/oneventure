@@ -101,9 +101,9 @@ class _ClaimReviewScreenState extends State<ClaimReviewScreen> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
+              Text(
                 'The claimant receives your reason.',
-                style: AppType.caption,
+                style: context.text.caption,
               ),
               const SizedBox(height: AppSpacing.md),
               TextField(
@@ -137,7 +137,7 @@ class _ClaimReviewScreenState extends State<ClaimReviewScreen> {
               },
               child: Text(
                 'Reject',
-                style: AppType.bodyStrong.copyWith(color: AppColors.coral),
+                style: context.text.bodyStrong.copyWith(color: context.appColors.coral),
               ),
             ),
           ],
@@ -180,11 +180,11 @@ class _ClaimReviewScreenState extends State<ClaimReviewScreen> {
   Widget build(BuildContext context) {
     final claim = _claim;
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.appColors.background,
       appBar: AppBar(
-        backgroundColor: AppColors.background,
+        backgroundColor: context.appColors.background,
         surfaceTintColor: Colors.transparent,
-        title: Text('Claim details', style: AppType.heading),
+        title: Text('Claim details', style: context.text.heading),
       ),
       body: _loading
           ? const AppLoading(label: 'Loading claim…')
@@ -241,7 +241,7 @@ class _ClaimReviewScreenState extends State<ClaimReviewScreen> {
                                           'transferred yet.'
                                       : 'Approving transfers the place to the '
                                           'claimant.',
-                                  style: AppType.captionMuted,
+                                  style: context.text.captionMuted,
                                 ),
                                 const SizedBox(height: AppSpacing.sm),
                                 Row(
@@ -285,7 +285,7 @@ class _ClaimReviewScreenState extends State<ClaimReviewScreen> {
                                                 'final approval.'
                                             : 'Waiting for the LGU office to '
                                                 'accept this claim first.',
-                                style: AppType.captionMuted,
+                                style: context.text.captionMuted,
                               ),
                             ),
                         ],
@@ -333,41 +333,41 @@ class _ClaimReviewScreenState extends State<ClaimReviewScreen> {
             ],
           ),
           const SizedBox(height: AppSpacing.md),
-          Text(claim.placeName, style: AppType.title),
+          Text(claim.placeName, style: context.text.title),
           Text(
             claim.town.isEmpty ? claim.category : claim.town,
-            style: AppType.captionMuted,
+            style: context.text.captionMuted,
           ),
           const Divider(height: AppSpacing.xl),
-          Text('Claimant', style: AppType.bodyStrong),
+          Text('Claimant', style: context.text.bodyStrong),
           const SizedBox(height: AppSpacing.xs),
-          Text(claim.requesterName ?? 'Place Owner', style: AppType.body),
+          Text(claim.requesterName ?? 'Place Owner', style: context.text.body),
           if (claim.requesterEmail != null)
-            Text(claim.requesterEmail!, style: AppType.caption),
+            Text(claim.requesterEmail!, style: context.text.caption),
           if (claim.message?.trim().isNotEmpty == true) ...[
             const Divider(height: AppSpacing.xl),
-            Text('Message', style: AppType.bodyStrong),
-            Text(claim.message!, style: AppType.body),
+            Text('Message', style: context.text.bodyStrong),
+            Text(claim.message!, style: context.text.body),
           ],
           if (claim.lguReviewed) ...[
             const Divider(height: AppSpacing.xl),
-            Text('Municipal LGU stage', style: AppType.bodyStrong),
+            Text('Municipal LGU stage', style: context.text.bodyStrong),
             const SizedBox(height: AppSpacing.xs),
             Text(
               claim.lguStatus == 'approved'
                   ? 'Accepted by the LGU office'
                   : 'Rejected by the LGU office',
-              style: AppType.body,
+              style: context.text.body,
             ),
             if (claim.lguReviewedAt != null)
               Text(
                 formatDateTime(claim.lguReviewedAt!),
-                style: AppType.captionMuted,
+                style: context.text.captionMuted,
               ),
             if (claim.lguRemarks?.trim().isNotEmpty == true)
               Text(
                 'Remarks: ${claim.lguRemarks}',
-                style: AppType.captionIn(AppColors.amber),
+                style: context.text.captionIn(context.appColors.amber),
               ),
           ],
           const SizedBox(height: AppSpacing.md),
@@ -375,13 +375,13 @@ class _ClaimReviewScreenState extends State<ClaimReviewScreen> {
             claim.createdAt == null
                 ? 'Submitted'
                 : 'Submitted ${formatDateTime(claim.createdAt!)}',
-            style: AppType.captionMuted,
+            style: context.text.captionMuted,
           ),
           if (claim.reviewRemarks?.trim().isNotEmpty == true) ...[
             const SizedBox(height: AppSpacing.sm),
             Text(
               'Remarks: ${claim.reviewRemarks}',
-              style: AppType.captionIn(AppColors.coral),
+              style: context.text.captionIn(context.appColors.coral),
             ),
           ],
         ],
@@ -396,14 +396,14 @@ class _ClaimReviewScreenState extends State<ClaimReviewScreen> {
         children: [
           Row(
             children: [
-              const Icon(
+              Icon(
                 Icons.lock_outline_rounded,
                 size: 17,
-                color: AppColors.amber,
+                color: context.appColors.amber,
               ),
               const SizedBox(width: AppSpacing.xs),
               Expanded(
-                child: Text('Supporting documents', style: AppType.bodyStrong),
+                child: Text('Supporting documents', style: context.text.bodyStrong),
               ),
               AppBadge(
                 label: '${claim.documents.length}',
@@ -417,13 +417,13 @@ class _ClaimReviewScreenState extends State<ClaimReviewScreen> {
           Text(
             'Proof of ownership or authorization. Private to the claimant and '
             'authorized reviewers.',
-            style: AppType.captionMuted,
+            style: context.text.captionMuted,
           ),
           const SizedBox(height: AppSpacing.sm),
           if (claim.documents.isEmpty)
             Text(
               'No document attached.',
-              style: AppType.captionIn(AppColors.coral),
+              style: context.text.captionIn(context.appColors.coral),
             )
           else
             for (final document in claim.documents)

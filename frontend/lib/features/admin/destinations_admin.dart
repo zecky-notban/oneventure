@@ -207,7 +207,7 @@ class _DestinationRow extends StatelessWidget {
                         destination.name,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: AppType.bodyStrong,
+                        style: context.text.bodyStrong,
                       ),
                     ),
                     const SizedBox(width: AppSpacing.sm),
@@ -228,7 +228,7 @@ class _DestinationRow extends StatelessWidget {
                   '${destination.longitude.toStringAsFixed(4)}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: AppType.captionMuted,
+                  style: context.text.captionMuted,
                 ),
               ],
             ),
@@ -241,10 +241,10 @@ class _DestinationRow extends StatelessWidget {
           ),
           IconButton(
             tooltip: 'Remove ${destination.name}',
-            icon: const Icon(
+            icon: Icon(
               Icons.delete_outline_rounded,
               size: 19,
-              color: AppColors.coral,
+              color: context.appColors.coral,
             ),
             onPressed: onDelete,
           ),
@@ -413,7 +413,7 @@ class _DestinationFormSheetState extends State<DestinationFormSheet> {
                     width: 40,
                     height: 4,
                     decoration: BoxDecoration(
-                      color: AppColors.surfaceBorder,
+                      color: context.appColors.surfaceBorder,
                       borderRadius: AppRadius.allPill,
                     ),
                   ),
@@ -421,7 +421,7 @@ class _DestinationFormSheetState extends State<DestinationFormSheet> {
                 const SizedBox(height: AppSpacing.lg),
                 Text(
                   _editing ? 'Edit destination' : 'New destination',
-                  style: AppType.title,
+                  style: context.text.title,
                 ),
                 const SizedBox(height: AppSpacing.lg),
                 AppTextField(
@@ -500,12 +500,12 @@ class _DestinationFormSheetState extends State<DestinationFormSheet> {
                   keyboardType: TextInputType.phone,
                 ),
                 const SizedBox(height: AppSpacing.lg),
-                Text('Itinerary estimates (optional)', style: AppType.label),
+                Text('Itinerary estimates (optional)', style: context.text.label),
                 const SizedBox(height: 4),
                 Text(
                   'Leave blank to use the labelled category default. These '
                   'values price the auto-itinerary budget.',
-                  style: AppType.captionMuted,
+                  style: context.text.captionMuted,
                 ),
                 const SizedBox(height: AppSpacing.md),
                 Row(
@@ -597,7 +597,7 @@ class _DestinationFormSheetState extends State<DestinationFormSheet> {
                 Text(
                   'Shown on Track so the Traveler can compare stations along '
                   'the route. Leave empty for other categories.',
-                  style: AppType.captionMuted,
+                  style: context.text.captionMuted,
                 ),
                 const SizedBox(height: AppSpacing.xl),
                 AppButton(

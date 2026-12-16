@@ -163,13 +163,13 @@ class _CatalogStationCard extends StatelessWidget {
             width: 34,
             height: 34,
             decoration: BoxDecoration(
-              color: AppColors.surfaceAlt,
+              color: context.appColors.surfaceAlt,
               borderRadius: AppRadius.allMd,
             ),
-            child: const Icon(
+            child: Icon(
               Icons.local_gas_station_rounded,
               size: 18,
-              color: AppColors.textSecondary,
+              color: context.appColors.textSecondary,
             ),
           ),
           const SizedBox(width: AppSpacing.md),
@@ -181,12 +181,12 @@ class _CatalogStationCard extends StatelessWidget {
                   station.name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: AppType.bodyStrong,
+                  style: context.text.bodyStrong,
                 ),
                 const SizedBox(height: 1),
                 Text(
                   station.town.isEmpty ? 'District' : station.town,
-                  style: AppType.captionMuted,
+                  style: context.text.captionMuted,
                 ),
               ],
             ),

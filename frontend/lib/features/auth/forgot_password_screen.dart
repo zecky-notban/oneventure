@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../core/responsive.dart';
+
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_type.dart';
@@ -85,20 +87,23 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.appColors.background,
       appBar: AppBar(title: const Text('Forgot password')),
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.screenH,
-            AppSpacing.lg,
-            AppSpacing.screenH,
-            AppSpacing.xxl,
-          ),
-          child: Column(
+        child: Center(
+          child: ContentClamp(
+            maxWidth: ContentWidth.form,
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.screenH,
+                AppSpacing.lg,
+                AppSpacing.screenH,
+                AppSpacing.xxl,
+              ),
+              child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Text('Reset your password', style: AppType.display),
+              Text('Reset your password', style: context.text.display),
               const SizedBox(height: AppSpacing.sm),
               Text(
                 _codeSent
@@ -106,7 +111,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                         'password.'
                     : 'Enter the email on your account. We will send a '
                         '6-digit code.',
-                style: AppType.captionMuted,
+                style: context.text.captionMuted,
               ),
               const SizedBox(height: AppSpacing.xl),
               AppCard(
@@ -182,14 +187,14 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               ),
               if (_error != null) ...[
                 const SizedBox(height: AppSpacing.md),
-                Text(_error!, style: AppType.captionIn(AppColors.coral)),
+                Text(_error!, style: context.text.captionIn(context.appColors.coral)),
               ],
               if (_devMode) ...[
                 const SizedBox(height: AppSpacing.md),
                 Text(
                   'Dev mode: the code is printed in the backend log, not '
                   'emailed.',
-                  style: AppType.captionMuted,
+                  style: context.text.captionMuted,
                 ),
               ],
               const SizedBox(height: AppSpacing.lg),
@@ -219,6 +224,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               ],
             ],
           ),
+          ),
+        ),
         ),
       ),
     );

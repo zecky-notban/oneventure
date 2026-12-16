@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../core/theme/app_colors.dart';
 import 'models.dart';
 
 /// POI categories shared by the traveler UI and the Admin review screen.
@@ -86,8 +85,4 @@ abstract final class PoiCategories {
         gasStation => Icons.local_gas_station_rounded,
         _ => Icons.place_rounded,
       };
-
-  /// Marker colour. Food stays coral, everything else uses the app's primary.
-  static Color markerColorFor(Destination destination) =>
-      isFoodDestination(destination) ? AppColors.coral : AppColors.primary;
 }

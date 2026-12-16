@@ -78,27 +78,27 @@ class AppButton extends StatelessWidget {
 
     final (Color bg, Color fg, Color? border, List<BoxShadow> shadow) = switch (variant) {
       ButtonVariant.primary => (
-          enabled ? AppColors.primary : AppColors.surfaceAlt,
-          enabled ? AppColors.onPrimary : AppColors.textFaint,
+          enabled ? context.appColors.primary : context.appColors.surfaceAlt,
+          enabled ? context.appColors.onPrimary : context.appColors.textFaint,
           null,
-          enabled ? AppColors.accentGlow : const [],
+          enabled ? context.appColors.accentGlow : const [],
         ),
       ButtonVariant.secondary => (
           Colors.transparent,
-          enabled ? AppColors.primary : AppColors.textFaint,
-          enabled ? AppColors.primary : AppColors.surfaceBorder,
+          enabled ? context.appColors.primary : context.appColors.textFaint,
+          enabled ? context.appColors.primary : context.appColors.surfaceBorder,
           const [],
         ),
       ButtonVariant.ghost => (
           Colors.transparent,
-          enabled ? AppColors.textSecondary : AppColors.textFaint,
+          enabled ? context.appColors.textSecondary : context.appColors.textFaint,
           null,
           const [],
         ),
       ButtonVariant.destructive => (
-          AppColors.coral.withValues(alpha: 0.10),
-          enabled ? AppColors.coral : AppColors.textFaint,
-          AppColors.coral.withValues(alpha: enabled ? 0.45 : 0.2),
+          context.appColors.coral.withValues(alpha: 0.10),
+          enabled ? context.appColors.coral : context.appColors.textFaint,
+          context.appColors.coral.withValues(alpha: enabled ? 0.45 : 0.2),
           const [],
         ),
     };
@@ -129,7 +129,7 @@ class AppButton extends StatelessWidget {
               label,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: AppType.bodyStrong.copyWith(color: fg, fontSize: 14.5),
+              style: context.text.bodyStrong.copyWith(color: fg, fontSize: 14.5),
             ),
           ),
       ],

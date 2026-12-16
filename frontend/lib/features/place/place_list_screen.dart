@@ -255,13 +255,13 @@ class _PlaceCard extends StatelessWidget {
                 width: 38,
                 height: 38,
                 decoration: BoxDecoration(
-                  color: AppColors.primary.withValues(alpha: 0.10),
+                  color: context.appColors.primary.withValues(alpha: 0.10),
                   borderRadius: AppRadius.allSm,
                 ),
                 child: Icon(
                   PoiCategories.iconFor(place.category),
                   size: 19,
-                  color: AppColors.primary,
+                  color: context.appColors.primary,
                 ),
               ),
               const SizedBox(width: AppSpacing.md),
@@ -273,7 +273,7 @@ class _PlaceCard extends StatelessWidget {
                       place.name,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: AppType.bodyStrong,
+                      style: context.text.bodyStrong,
                     ),
                     const SizedBox(height: 3),
                     Wrap(
@@ -293,7 +293,7 @@ class _PlaceCard extends StatelessWidget {
                             location,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: AppType.captionMuted,
+                            style: context.text.captionMuted,
                           ),
                       ],
                     ),
@@ -308,10 +308,10 @@ class _PlaceCard extends StatelessWidget {
               IconButton(
                 tooltip: 'Remove place',
                 onPressed: onDelete,
-                icon: const Icon(
+                icon: Icon(
                   Icons.delete_outline_rounded,
                   size: 20,
-                  color: AppColors.coral,
+                  color: context.appColors.coral,
                 ),
               ),
             ],
@@ -323,8 +323,8 @@ class _PlaceCard extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: place.isRestaurant && place.menu.isEmpty ||
                     place.isTransient && place.rates.isEmpty
-                ? AppType.captionIn(AppColors.amber)
-                : AppType.caption,
+                ? context.text.captionIn(context.appColors.amber)
+                : context.text.caption,
           ),
         ],
       ),

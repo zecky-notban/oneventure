@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/app_nav.dart';
+import '../../core/responsive.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_type.dart';
@@ -44,11 +45,13 @@ class HomeScreen extends StatelessWidget {
         return SafeArea(
           bottom: false,
           child: ListView(
-            padding: const EdgeInsets.fromLTRB(
+            padding: EdgeInsets.fromLTRB(
               AppSpacing.screenH,
               AppSpacing.md,
               AppSpacing.screenH,
-              AppSpacing.bottomNavClearance,
+              context.isCompact
+                  ? AppSpacing.bottomNavClearance
+                  : AppSpacing.xxl,
             ),
             children: [
               _HeroBanner(
@@ -157,19 +160,20 @@ class _HeroBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final wide = !context.isCompact;
     return ClipRRect(
       borderRadius: AppRadius.allLg,
       child: SizedBox(
-        height: 232,
+        height: wide ? 292 : 232,
         child: Stack(
           fit: StackFit.expand,
           children: [
-            const DecoratedBox(
+            DecoratedBox(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
-                  colors: [AppColors.surfaceAlt, AppColors.background],
+                  colors: [context.appColors.surfaceAlt, context.appColors.background],
                 ),
               ),
             ),
@@ -185,8 +189,8 @@ class _HeroBanner extends StatelessWidget {
                           _greeting(name),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: AppType.overline.copyWith(
-                            color: AppColors.primary,
+                          style: context.text.overline.copyWith(
+                            color: context.appColors.primary,
                           ),
                         ),
                       ),
@@ -195,29 +199,29 @@ class _HeroBanner extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: AppSpacing.md),
-                  const Text(
+                  Text(
                     'Where will your next\nadventure take you?',
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontFamily: AppType.displayFamily,
-                      fontSize: 30,
+                      fontSize: wide ? 38 : 30,
                       height: 1.08,
                       fontWeight: FontWeight.w600,
                       letterSpacing: -0.6,
-                      color: AppColors.textPrimary,
+                      color: context.appColors.textPrimary,
                     ),
                   ),
                   const Spacer(),
                   Row(
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.place_rounded,
-                        color: AppColors.primary,
+                        color: context.appColors.primary,
                         size: 15,
                       ),
                       const SizedBox(width: AppSpacing.xs + 1),
-                      const Expanded(
+                      Expanded(
                         child: Text(
                           'Travel. Explore. Discover.',
                           maxLines: 1,
@@ -226,7 +230,7 @@ class _HeroBanner extends StatelessWidget {
                             fontFamily: AppType.bodyFamily,
                             fontSize: 12,
                             fontWeight: FontWeight.w500,
-                            color: AppColors.textSecondary,
+                            color: context.appColors.textSecondary,
                           ),
                         ),
                       ),
@@ -269,7 +273,7 @@ class _ProfileButton extends StatelessWidget {
     return Tooltip(
       message: signedIn ? 'Manage profile' : 'Log in',
       child: Material(
-        color: AppColors.surface,
+        color: context.appColors.surface,
         borderRadius: AppRadius.allPill,
         clipBehavior: Clip.antiAlias,
         child: InkWell(
@@ -287,7 +291,7 @@ class _ProfileButton extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: AppRadius.allPill,
               border: Border.all(
-                color: AppColors.primary.withValues(alpha: 0.30),
+                color: context.appColors.primary.withValues(alpha: 0.30),
               ),
             ),
             child: Row(
@@ -297,14 +301,14 @@ class _ProfileButton extends StatelessWidget {
                   width: 30,
                   height: 30,
                   alignment: Alignment.center,
-                  decoration: const BoxDecoration(
-                    color: AppColors.primary,
+                  decoration: BoxDecoration(
+                    color: context.appColors.primary,
                     shape: BoxShape.circle,
                   ),
                   child: Text(
                     initial,
-                    style: AppType.caption.copyWith(
-                      color: AppColors.onPrimary,
+                    style: context.text.caption.copyWith(
+                      color: context.appColors.onPrimary,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -312,8 +316,8 @@ class _ProfileButton extends StatelessWidget {
                 const SizedBox(width: AppSpacing.sm),
                 Text(
                   signedIn ? 'Profile' : 'Log in',
-                  style: AppType.caption.copyWith(
-                    color: AppColors.primary,
+                  style: context.text.caption.copyWith(
+                    color: context.appColors.primary,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -360,29 +364,36 @@ class _QuickActions extends StatelessWidget {
       ),
     ];
 
-    return GridView.count(
-      crossAxisCount: 2,
+    // Four shortcuts read as a 2x2 grid on a phone; wider windows add
+    // columns only while a cell keeps the ~240 px the icon-plus-caption
+    // card needs. (Home's body is clamped to the reading width, so this
+    // tops out at three.)
+    return LayoutBuilder(builder: (context, constraints) {
+      final columns =
+          (constraints.maxWidth / 240).floor().clamp(2, 4).toInt();
+      return GridView.count(
+      crossAxisCount: columns,
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       mainAxisSpacing: AppSpacing.sm,
       crossAxisSpacing: AppSpacing.sm,
-      childAspectRatio: 2.25,
+      childAspectRatio: columns == 2 ? 2.25 : 2.6,
       children: [
         for (final action in actions)
           AppCard(
             onTap: action.onTap,
             padding: const EdgeInsets.all(AppSpacing.md),
-            color: AppColors.surface,
+            color: context.appColors.surface,
             child: Row(
               children: [
                 Container(
                   width: 38,
                   height: 38,
                   decoration: BoxDecoration(
-                    color: AppColors.primary.withValues(alpha: 0.10),
+                    color: context.appColors.primary.withValues(alpha: 0.10),
                     borderRadius: AppRadius.allSm,
                   ),
-                  child: Icon(action.icon, size: 19, color: AppColors.primary),
+                  child: Icon(action.icon, size: 19, color: context.appColors.primary),
                 ),
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
@@ -394,8 +405,8 @@ class _QuickActions extends StatelessWidget {
                         action.label,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: AppType.caption.copyWith(
-                          color: AppColors.textPrimary,
+                        style: context.text.caption.copyWith(
+                          color: context.appColors.textPrimary,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -403,7 +414,7 @@ class _QuickActions extends StatelessWidget {
                         action.caption,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: AppType.captionMuted,
+                        style: context.text.captionMuted,
                       ),
                     ],
                   ),
@@ -412,7 +423,8 @@ class _QuickActions extends StatelessWidget {
             ),
           ),
       ],
-    );
+      );
+    });
   }
 }
 
@@ -423,8 +435,9 @@ class _DestinationRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final wide = !context.isCompact;
     return SizedBox(
-      height: 232,
+      height: wide ? 252 : 232,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: destinations.length,
@@ -442,8 +455,9 @@ class _DestinationCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final wide = !context.isCompact;
     return SizedBox(
-      width: 224,
+      width: wide ? 256 : 224,
       child: AppCard(
         padding: EdgeInsets.zero,
         clip: true,
@@ -479,15 +493,15 @@ class _DestinationCard extends StatelessWidget {
                     destination.name,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: AppType.bodyStrong,
+                    style: context.text.bodyStrong,
                   ),
                   const SizedBox(height: 2),
                   Row(
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.place_outlined,
                         size: 13,
-                        color: AppColors.textFaint,
+                        color: context.appColors.textFaint,
                       ),
                       const SizedBox(width: 3),
                       Expanded(
@@ -495,7 +509,7 @@ class _DestinationCard extends StatelessWidget {
                           destination.town,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: AppType.captionMuted,
+                          style: context.text.captionMuted,
                         ),
                       ),
                     ],
@@ -523,8 +537,9 @@ class _FoodRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final wide = !context.isCompact;
     return SizedBox(
-      height: 164,
+      height: wide ? 180 : 164,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: restaurants.length,
@@ -532,7 +547,7 @@ class _FoodRow extends StatelessWidget {
         itemBuilder: (context, i) {
           final spot = restaurants[i];
           return SizedBox(
-            width: 132,
+            width: wide ? 150 : 132,
             child: AppCard(
               padding: const EdgeInsets.all(AppSpacing.sm),
               onTap: () => AppNav.instance.go(AppNav.explore),
@@ -553,8 +568,8 @@ class _FoodRow extends StatelessWidget {
                     spot.name,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: AppType.caption.copyWith(
-                      color: AppColors.textPrimary,
+                    style: context.text.caption.copyWith(
+                      color: context.appColors.textPrimary,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -562,7 +577,7 @@ class _FoodRow extends StatelessWidget {
                     spot.town,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: AppType.captionMuted,
+                    style: context.text.captionMuted,
                   ),
                 ],
               ),
@@ -591,7 +606,7 @@ class _SavedPlanCard extends StatelessWidget {
             children: [
               Text(
                 'SAVED TRIP',
-                style: AppType.overline.copyWith(color: AppColors.primary),
+                style: context.text.overline.copyWith(color: context.appColors.primary),
               ),
               const Spacer(),
               AppBadge(label: plan.status.label, tone: BadgeTone.success),
@@ -602,7 +617,7 @@ class _SavedPlanCard extends StatelessWidget {
             plan.name,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: AppType.title,
+            style: context.text.title,
           ),
           const SizedBox(height: 2),
           Text(
@@ -611,7 +626,7 @@ class _SavedPlanCard extends StatelessWidget {
             '${TripEstimator.peso(plan.expense)} fuel',
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: AppType.caption,
+            style: context.text.caption,
           ),
           const SizedBox(height: AppSpacing.lg),
           AppButton(
@@ -634,7 +649,7 @@ class _StartPlanCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppCard(
-      borderColor: AppColors.primary,
+      borderColor: context.appColors.primary,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -644,13 +659,13 @@ class _StartPlanCard extends StatelessWidget {
             icon: Icons.auto_awesome_rounded,
           ),
           const SizedBox(height: AppSpacing.sm),
-          Text('No trip planned yet', style: AppType.title),
+          Text('No trip planned yet', style: context.text.title),
           const SizedBox(height: 2),
           Text(
             'Tell oneVenture your budget, party, and interests. It recommends '
             'destinations and builds the whole trip — fuel, meals, rooms, and '
             'the return home.',
-            style: AppType.caption,
+            style: context.text.caption,
           ),
           const SizedBox(height: AppSpacing.md),
           AppButton(
@@ -672,7 +687,7 @@ class _RecommendationPrompt extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppCard(
-      color: AppColors.surfaceAlt,
+      color: context.appColors.surfaceAlt,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -680,13 +695,13 @@ class _RecommendationPrompt extends StatelessWidget {
             width: 38,
             height: 38,
             decoration: BoxDecoration(
-              color: AppColors.primary.withValues(alpha: 0.10),
+              color: context.appColors.primary.withValues(alpha: 0.10),
               borderRadius: AppRadius.allSm,
             ),
-            child: const Icon(
+            child: Icon(
               Icons.auto_awesome_rounded,
               size: 19,
-              color: AppColors.primary,
+              color: context.appColors.primary,
             ),
           ),
           const SizedBox(width: AppSpacing.md),
@@ -694,12 +709,12 @@ class _RecommendationPrompt extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Not sure where to go?', style: AppType.bodyStrong),
+                Text('Not sure where to go?', style: context.text.bodyStrong),
                 const SizedBox(height: 2),
                 Text(
                   'oneVenture scores destinations against your budget, party, '
                   'and interests, then explains why each one fits.',
-                  style: AppType.caption,
+                  style: context.text.caption,
                 ),
                 const SizedBox(height: AppSpacing.sm),
                 AppButton(
@@ -729,8 +744,9 @@ class _RecommendationRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final wide = !context.isCompact;
     return SizedBox(
-      height: 178,
+      height: wide ? 192 : 178,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: recommendations.length,
@@ -755,8 +771,9 @@ class _RecommendationCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final wide = !context.isCompact;
     return SizedBox(
-      width: 232,
+      width: wide ? 262 : 232,
       child: AppCard(
         padding: const EdgeInsets.all(AppSpacing.md),
         onTap: onTap,
@@ -765,10 +782,10 @@ class _RecommendationCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                const Icon(
+                Icon(
                   Icons.auto_awesome_rounded,
                   size: 16,
-                  color: AppColors.primary,
+                  color: context.appColors.primary,
                 ),
                 const Spacer(),
                 Flexible(
@@ -784,7 +801,7 @@ class _RecommendationCard extends StatelessWidget {
               recommendation.name,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: AppType.bodyStrong,
+              style: context.text.bodyStrong,
             ),
             const SizedBox(height: 2),
             Text(
@@ -792,7 +809,7 @@ class _RecommendationCard extends StatelessWidget {
               '${recommendation.rating.toStringAsFixed(1)} ★',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: AppType.captionMuted,
+              style: context.text.captionMuted,
             ),
             const SizedBox(height: AppSpacing.xs),
             Expanded(
@@ -800,13 +817,13 @@ class _RecommendationCard extends StatelessWidget {
                 recommendation.reason,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: AppType.caption,
+                style: context.text.caption,
               ),
             ),
             const SizedBox(height: AppSpacing.xs),
             Text(
               '${recommendation.distanceKm.toStringAsFixed(1)} km away',
-              style: AppType.captionMuted,
+              style: context.text.captionMuted,
             ),
           ],
         ),

@@ -159,7 +159,7 @@ class _MapMessage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ColoredBox(
-      color: MapStyle.backdrop,
+      color: MapPalette.of(Theme.of(context).brightness).backdrop,
       child: Center(
         child: Padding(
           padding: const EdgeInsets.all(AppSpacing.xl),
@@ -167,20 +167,20 @@ class _MapMessage extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               if (showSpinner)
-                const SizedBox(
+                SizedBox(
                   width: 22,
                   height: 22,
                   child: CircularProgressIndicator(
                     strokeWidth: 2,
-                    color: AppColors.cyan,
+                    color: context.appColors.primary,
                   ),
                 )
               else
-                Icon(icon, size: 26, color: AppColors.textFaint),
+                Icon(icon, size: 26, color: context.appColors.textFaint),
               const SizedBox(height: AppSpacing.md),
-              Text(title, style: AppType.bodyStrong),
+              Text(title, style: context.text.bodyStrong),
               const SizedBox(height: AppSpacing.xs),
-              Text(body, textAlign: TextAlign.center, style: AppType.caption),
+              Text(body, textAlign: TextAlign.center, style: context.text.caption),
               if (actionLabel != null && onAction != null) ...[
                 const SizedBox(height: AppSpacing.lg),
                 SizedBox(
@@ -201,19 +201,22 @@ class _MapMessage extends StatelessWidget {
 }
 
 /// Builds a marker overlay for anything with coordinates.
+///
+/// [color] defaults to the palette's primary resolved by the caller; a null
+/// here falls back to the brand rose so the marker stays visible anywhere.
 MapMarkerOverlay markerFor(
   MapData data,
   double? latitude,
   double? longitude,
   String label, {
-  Color color = AppColors.cyan,
+  Color? color,
   bool selected = false,
 }) {
   return MapMarkerOverlay(
     x: data.nxForLon(longitude ?? 0),
     y: data.nyForLat(latitude ?? 0),
     label: label,
-    color: color,
+    color: color ?? const Color(0xFFC42A61),
     selected: selected,
   );
 }

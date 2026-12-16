@@ -34,10 +34,10 @@ class AppCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final shape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(radius),
-      side: BorderSide(color: borderColor ?? AppColors.cardBorder),
+      side: BorderSide(color: borderColor ?? context.appColors.cardBorder),
     );
     final decoration = BoxDecoration(
-      color: color ?? AppColors.surface,
+      color: color ?? context.appColors.surface,
       borderRadius: BorderRadius.circular(radius),
       border: Border.fromBorderSide(shape.side),
       boxShadow: boxShadow,
@@ -86,7 +86,7 @@ class AppSectionHeader extends StatelessWidget {
         Expanded(
           child: Text(
             title,
-            style: AppType.title,
+            style: context.text.title,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
@@ -101,7 +101,7 @@ class AppSectionHeader extends StatelessWidget {
             ),
             child: Text(
               actionLabel!,
-              style: AppType.labelIn(AppColors.primary)
+              style: context.text.labelIn(context.appColors.primary)
                   .copyWith(fontWeight: FontWeight.w600),
             ),
           ),

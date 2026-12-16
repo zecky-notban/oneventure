@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../core/responsive.dart';
+
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_type.dart';
@@ -48,11 +50,11 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.appColors.background,
       appBar: AppBar(
-        backgroundColor: AppColors.background,
+        backgroundColor: context.appColors.background,
         surfaceTintColor: Colors.transparent,
-        title: Text('Notifications', style: AppType.heading),
+        title: Text('Notifications', style: context.text.heading),
         actions: [
           if (_store.unread > 0)
             TextButton(
@@ -89,15 +91,17 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           }
           return RefreshIndicator(
             onRefresh: _store.refresh,
-            child: ListView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.screenH,
-                AppSpacing.md,
-                AppSpacing.screenH,
-                AppSpacing.xxl,
-              ),
-              children: [
+            child: ContentClamp(
+              maxWidth: ContentWidth.reading,
+              child: ListView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.screenH,
+                  AppSpacing.md,
+                  AppSpacing.screenH,
+                  AppSpacing.xxl,
+                ),
+                children: [
                 AppPageHeader(
                   title: 'Review updates',
                   subtitle: _store.unread == 0
@@ -106,15 +110,16 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                           '${_store.unread == 1 ? 'notification' : 'notifications'}.',
                 ),
                 const SizedBox(height: AppSpacing.lg),
-                for (final item in items)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: AppSpacing.md),
-                    child: _NotificationCard(
-                      item: item,
-                      onTap: () => _open(item),
+                  for (final item in items)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: AppSpacing.md),
+                      child: _NotificationCard(
+                        item: item,
+                        onTap: () => _open(item),
+                      ),
                     ),
-                  ),
-              ],
+                ],
+              ),
             ),
           );
         },
@@ -148,7 +153,7 @@ class _NotificationCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return AppCard(
       onTap: onTap,
-      borderColor: item.isRead ? null : AppColors.primary,
+      borderColor: item.isRead ? null : context.appColors.primary,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -156,7 +161,7 @@ class _NotificationCard extends StatelessWidget {
             width: 38,
             height: 38,
             decoration: BoxDecoration(
-              color: (item.isRead ? AppColors.surfaceAlt : AppColors.primary)
+              color: (item.isRead ? context.appColors.surfaceAlt : context.appColors.primary)
                   .withValues(alpha: 0.12),
               borderRadius: AppRadius.allSm,
             ),
@@ -166,8 +171,8 @@ class _NotificationCard extends StatelessWidget {
                   : Icons.check_circle_outline_rounded,
               size: 19,
               color: item.notificationType.contains('rejected')
-                  ? AppColors.coral
-                  : AppColors.primary,
+                  ? context.appColors.coral
+                  : context.appColors.primary,
             ),
           ),
           const SizedBox(width: AppSpacing.md),
@@ -178,7 +183,7 @@ class _NotificationCard extends StatelessWidget {
                 Row(
                   children: [
                     Expanded(
-                      child: Text(item.title, style: AppType.bodyStrong),
+                      child: Text(item.title, style: context.text.bodyStrong),
                     ),
                     AppBadge(label: _typeLabel, tone: _tone),
                   ],
@@ -186,10 +191,10 @@ class _NotificationCard extends StatelessWidget {
                 if (item.listingName != null &&
                     item.listingName!.trim().isNotEmpty) ...[
                   const SizedBox(height: 2),
-                  Text(item.listingName!, style: AppType.label),
+                  Text(item.listingName!, style: context.text.label),
                 ],
                 const SizedBox(height: AppSpacing.xs),
-                Text(item.message, style: AppType.caption),
+                Text(item.message, style: context.text.caption),
                 const SizedBox(height: AppSpacing.xs),
                 Row(
                   children: [
@@ -197,14 +202,14 @@ class _NotificationCard extends StatelessWidget {
                       Expanded(
                         child: Text(
                           formatDateTime(item.createdAt!),
-                          style: AppType.captionMuted,
+                          style: context.text.captionMuted,
                         ),
                       ),
                     if (item.destinationId != null)
                       Text(
                         'View listing',
-                        style: AppType.caption.copyWith(
-                          color: AppColors.primary,
+                        style: context.text.caption.copyWith(
+                          color: context.appColors.primary,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -213,8 +218,8 @@ class _NotificationCard extends StatelessWidget {
                         margin: const EdgeInsets.only(left: AppSpacing.sm),
                         width: 8,
                         height: 8,
-                        decoration: const BoxDecoration(
-                          color: AppColors.primary,
+                        decoration: BoxDecoration(
+                          color: context.appColors.primary,
                           shape: BoxShape.circle,
                         ),
                       ),

@@ -13,7 +13,6 @@ import '../theme/app_spacing.dart';
 class SmartImage extends StatelessWidget {
   final String? url;
   final BoxFit fit;
-  final Color baseColor;
   final IconData fallbackIcon;
   final Map<String, String>? headers;
 
@@ -21,11 +20,14 @@ class SmartImage extends StatelessWidget {
   /// requested file, and is ignored when null.
   final int? cacheWidth;
 
+  /// Placeholder tint; resolved from the theme when null.
+  final Color? baseColor;
+
   const SmartImage({
     super.key,
     this.url,
     this.fit = BoxFit.cover,
-    this.baseColor = AppColors.surfaceAlt,
+    this.baseColor,
     this.fallbackIcon = Icons.landscape_rounded,
     this.headers,
     this.cacheWidth,
@@ -34,7 +36,7 @@ class SmartImage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final link = ApiClient.resolveMediaUrl(url);
-    if (link.isEmpty) return _fallback(null);
+    if (link.isEmpty) return _fallback(context, null);
 
     return Image.network(
       link,
@@ -48,13 +50,14 @@ class SmartImage extends StatelessWidget {
               duration: AppDuration.med,
               child: child,
             ),
-      errorBuilder: (_, _, _) => _fallback(null),
+      errorBuilder: (_, _, _) => _fallback(context, null),
       loadingBuilder: (context, child, progress) =>
-          progress == null ? child : _fallback(child),
+          progress == null ? child : _fallback(context, child),
     );
   }
 
-  Widget _fallback(Widget? child) {
+  Widget _fallback(BuildContext context, Widget? child) {
+    final baseColor = this.baseColor ?? context.appColors.surfaceAlt;
     final stack = DecoratedBox(
       decoration: BoxDecoration(
         gradient: LinearGradient(
@@ -63,14 +66,14 @@ class SmartImage extends StatelessWidget {
           colors: [
             baseColor,
             baseColor.withValues(alpha: 0.7),
-            AppColors.background,
+            context.appColors.background,
           ],
         ),
       ),
       child: Center(
         child: Icon(
           fallbackIcon,
-          color: AppColors.textFaint.withValues(alpha: 0.45),
+          color: context.appColors.textFaint.withValues(alpha: 0.45),
           size: 34,
         ),
       ),

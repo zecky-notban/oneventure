@@ -13,6 +13,8 @@ import '../../data/gps_service.dart';
 import '../../data/models.dart';
 import '../../data/planner_models.dart';
 import '../../data/planner_service.dart';
+import '../../data/vehicle_body_types.dart';
+import '../../core/widgets/app_search_field.dart';
 import 'planner_ui.dart';
 import 'recommendations_screen.dart';
 
@@ -55,6 +57,7 @@ class _TripSetupScreenState extends State<TripSetupScreen> {
   final PlannerStore _store = PlannerStore.instance;
   final GpsService _gps = GpsService();
   final TextEditingController _notes = TextEditingController();
+  final TextEditingController _vehicleSearchCtrl = TextEditingController();
 
   late TripPreferences _draft;
   late Set<String> _interests;
@@ -65,6 +68,11 @@ class _TripSetupScreenState extends State<TripSetupScreen> {
   GpsFix? _fix;
   bool _locating = false;
   bool _startFromHere = false;
+
+  /// Vehicle catalog narrowing on the picker step, mirroring the Admin's
+  /// vehicle manager: body-type chips plus a keyword search.
+  String _vehicleQuery = '';
+  String _vehicleBodyType = 'All';
 
   static const _steps = [
     'Your trip',
@@ -99,6 +107,7 @@ class _TripSetupScreenState extends State<TripSetupScreen> {
   @override
   void dispose() {
     _notes.dispose();
+    _vehicleSearchCtrl.dispose();
     _gps.dispose();
     super.dispose();
   }
@@ -290,7 +299,7 @@ class _TripSetupScreenState extends State<TripSetupScreen> {
                 '${_draft.travelers == 1 ? 'traveler' : 'travelers'} · '
                 '${_draft.days} days · at most '
                 '${peso(_budget.end / _draft.travelers)} per traveler',
-                style: AppType.captionMuted,
+                style: context.text.captionMuted,
               ),
               const SizedBox(height: AppSpacing.sm),
               Wrap(
@@ -361,22 +370,22 @@ class _TripSetupScreenState extends State<TripSetupScreen> {
             children: [
               AppCard(
                 onTap: _locating ? null : _locate,
-                borderColor: _startFromHere ? AppColors.primary : null,
+                borderColor: _startFromHere ? context.appColors.primary : null,
                 child: Row(
                   children: [
                     Icon(
                       Icons.my_location_rounded,
                       color: _startFromHere
-                          ? AppColors.primary
-                          : AppColors.textSecondary,
+                          ? context.appColors.primary
+                          : context.appColors.textSecondary,
                     ),
                     const SizedBox(width: AppSpacing.md),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('Where I am now', style: AppType.bodyStrong),
-                          Text(_locationDetail, style: AppType.captionMuted),
+                          Text('Where I am now', style: context.text.bodyStrong),
+                          Text(_locationDetail, style: context.text.captionMuted),
                         ],
                       ),
                     ),
@@ -393,14 +402,14 @@ class _TripSetupScreenState extends State<TripSetupScreen> {
                             ? Icons.check_circle_rounded
                             : Icons.radio_button_unchecked_rounded,
                         color: _startFromHere
-                            ? AppColors.primary
-                            : AppColors.textFaint,
+                            ? context.appColors.primary
+                            : context.appColors.textFaint,
                       ),
                   ],
                 ),
               ),
               const SizedBox(height: AppSpacing.md),
-              Text('Or start from a known place', style: AppType.captionMuted),
+              Text('Or start from a known place', style: context.text.captionMuted),
               const SizedBox(height: AppSpacing.xs),
               Wrap(
                 spacing: AppSpacing.sm,
@@ -422,33 +431,108 @@ class _TripSetupScreenState extends State<TripSetupScreen> {
           ),
         ),
         const SizedBox(height: AppSpacing.lg),
-        PlannerSection(
-          title: 'Vehicle',
-          caption: 'The rated efficiency and engine details feed the server\'s '
-              'fuel prediction.',
-          child: vehicles.isEmpty
-              ? AppCard(
-                  child: Text(
-                    'No vehicles are in the catalog yet. Add one in Admin, then '
-                    'reload the app.',
-                    style: AppType.caption,
-                  ),
-                )
-              : Column(
-                  children: [
-                    for (final vehicle in vehicles) ...[
-                      _VehicleCard(
-                        vehicle: vehicle,
-                        selected: _draft.vehicleId == vehicle.id,
-                        onTap: () => setState(
-                          () => _draft = _draft.copyWith(vehicleId: vehicle.id),
+        Builder(builder: (context) {
+          // Narrow the catalog the same way the Admin's vehicle manager does:
+          // body-type chips first, then a keyword search across the model,
+          // fuel type, and body type. The picked vehicle stays picked even
+          // when filters hide its row; the review step still shows it.
+          final slug = VehicleBodyTypes.slugFor(_vehicleBodyType);
+          final filtered = vehicles
+              .where((vehicle) => VehicleBodyTypes.matches(vehicle, slug))
+              .where(
+                (vehicle) => VehicleBodyTypes.matchesQuery(
+                  vehicle,
+                  _vehicleQuery,
+                ),
+              )
+              .toList(growable: false);
+          final filtering =
+              _vehicleQuery.trim().isNotEmpty || _vehicleBodyType != 'All';
+          return PlannerSection(
+            title: 'Vehicle',
+            caption: filtering
+                ? '${filtered.length} of ${vehicles.length} vehicles match'
+                : 'The rated efficiency and engine details feed the server\'s '
+                    'fuel prediction.',
+            child: vehicles.isEmpty
+                ? AppCard(
+                    child: Text(
+                      'No vehicles are in the catalog yet. Add one in Admin, '
+                      'then reload the app.',
+                      style: context.text.caption,
+                    ),
+                  )
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      AppSearchField(
+                        controller: _vehicleSearchCtrl,
+                        hintText: 'Search model or fuel type',
+                        onChanged: (value) =>
+                            setState(() => _vehicleQuery = value),
+                      ),
+                      const SizedBox(height: AppSpacing.md),
+                      SizedBox(
+                        height: kMinTouchTarget,
+                        child: ListView(
+                          scrollDirection: Axis.horizontal,
+                          children: [
+                            for (final bodyType in VehicleBodyTypes.entries) ...[
+                              AppFilterChip(
+                                label: bodyType.$1,
+                                selected: _vehicleBodyType == bodyType.$1,
+                                onTap: () => setState(
+                                  () => _vehicleBodyType = bodyType.$1,
+                                ),
+                              ),
+                              const SizedBox(width: AppSpacing.sm),
+                            ],
+                          ],
                         ),
                       ),
-                      const SizedBox(height: AppSpacing.sm),
+                      const SizedBox(height: AppSpacing.md),
+                      if (filtered.isEmpty)
+                        AppCard(
+                          child: Column(
+                            children: [
+                              Icon(
+                                Icons.directions_car_outlined,
+                                size: 24,
+                                color: context.appColors.textFaint,
+                              ),
+                              const SizedBox(height: AppSpacing.sm),
+                              Text(
+                                'No vehicles match',
+                                style: context.text.bodyStrong,
+                              ),
+                              const SizedBox(height: AppSpacing.xs),
+                              Text(
+                                'Try another type, model, or fuel.',
+                                style: context.text.captionMuted,
+                              ),
+                            ],
+                          ),
+                        )
+                      else
+                        Column(
+                          children: [
+                            for (final vehicle in filtered) ...[
+                              _VehicleCard(
+                                vehicle: vehicle,
+                                selected: _draft.vehicleId == vehicle.id,
+                                onTap: () => setState(
+                                  () => _draft =
+                                      _draft.copyWith(vehicleId: vehicle.id),
+                                ),
+                              ),
+                              const SizedBox(height: AppSpacing.sm),
+                            ],
+                          ],
+                        ),
                     ],
-                  ],
-                ),
-        ),
+                  ),
+          );
+        }),
       ],
     );
   }
@@ -508,19 +592,19 @@ class _TripSetupScreenState extends State<TripSetupScreen> {
         ),
         const SizedBox(height: AppSpacing.md),
         AppCard(
-          color: AppColors.surfaceAlt,
+          color: context.appColors.surfaceAlt,
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Icon(Icons.auto_awesome_rounded,
-                  size: 18, color: AppColors.primary),
+              Icon(Icons.auto_awesome_rounded,
+                  size: 18, color: context.appColors.primary),
               const SizedBox(width: AppSpacing.sm),
               Expanded(
                 child: Text(
                   'Next, the oneVenture server ranks destinations for your trip. '
                   'Nothing is added to the plan until you select it, and every '
                   'stop stays replaceable.',
-                  style: AppType.caption,
+                  style: context.text.caption,
                 ),
               ),
             ],
@@ -553,20 +637,20 @@ class _VehicleCard extends StatelessWidget {
     ].join(' · ');
     return AppCard(
       onTap: onTap,
-      borderColor: selected ? AppColors.primary : null,
+      borderColor: selected ? context.appColors.primary : null,
       child: Row(
         children: [
           Icon(
             vehicle.icon,
-            color: selected ? AppColors.primary : AppColors.textSecondary,
+            color: selected ? context.appColors.primary : context.appColors.textSecondary,
           ),
           const SizedBox(width: AppSpacing.md),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(vehicle.type, style: AppType.bodyStrong),
-                Text(detail, style: AppType.captionMuted),
+                Text(vehicle.type, style: context.text.bodyStrong),
+                Text(detail, style: context.text.captionMuted),
               ],
             ),
           ),
@@ -574,7 +658,7 @@ class _VehicleCard extends StatelessWidget {
             selected
                 ? Icons.check_circle_rounded
                 : Icons.radio_button_unchecked_rounded,
-            color: selected ? AppColors.primary : AppColors.textFaint,
+            color: selected ? context.appColors.primary : context.appColors.textFaint,
           ),
         ],
       ),

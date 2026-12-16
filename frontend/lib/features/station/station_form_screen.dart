@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../core/responsive.dart';
+
 import '../../core/map/location_field.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
@@ -24,12 +26,6 @@ class StationFormScreen extends StatefulWidget {
 
   @override
   State<StationFormScreen> createState() => _StationFormScreenState();
-}
-
-/// Centres the form at a readable 880 px on wide screens.
-double _contentSide(BuildContext context) {
-  final width = MediaQuery.sizeOf(context).width;
-  return width > 880 ? (width - 880) / 2 : AppSpacing.screenH;
 }
 
 class _StationFormScreenState extends State<StationFormScreen> {
@@ -167,19 +163,19 @@ class _StationFormScreenState extends State<StationFormScreen> {
   Widget build(BuildContext context) {
     final bottomInset = MediaQuery.paddingOf(context).bottom;
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.appColors.background,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
         title: Text(
           _editing ? 'Edit station' : 'Add station',
-          style: AppType.heading,
+          style: context.text.heading,
         ),
       ),
       bottomNavigationBar: SafeArea(
         top: false,
         child: ColoredBox(
-          color: AppColors.background,
+          color: context.appColors.background,
           child: Padding(
             padding: const EdgeInsets.fromLTRB(
               AppSpacing.screenH,
@@ -210,9 +206,9 @@ class _StationFormScreenState extends State<StationFormScreen> {
           key: _formKey,
           child: ListView(
             padding: EdgeInsets.fromLTRB(
-              _contentSide(context),
+              centeredGutter(context),
               AppSpacing.md,
-              _contentSide(context),
+              centeredGutter(context),
               AppSpacing.xl + bottomInset,
             ),
             children: [
@@ -220,7 +216,7 @@ class _StationFormScreenState extends State<StationFormScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Station details', style: AppType.bodyStrong),
+                    Text('Station details', style: context.text.bodyStrong),
                     const SizedBox(height: AppSpacing.md),
                     AppTextField(
                       key: const Key('station-name'),
@@ -307,20 +303,20 @@ class _StationFormScreenState extends State<StationFormScreen> {
                   children: [
                     Row(
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.local_gas_station_rounded,
                           size: 18,
-                          color: AppColors.amber,
+                          color: context.appColors.amber,
                         ),
                         const SizedBox(width: AppSpacing.sm),
-                        Text('Fuel prices', style: AppType.bodyStrong),
+                        Text('Fuel prices', style: context.text.bodyStrong),
                       ],
                     ),
                     const SizedBox(height: AppSpacing.xs),
                     Text(
                       'Enter the price per litre for every product you sell. '
                       'Leave a product blank if the station does not carry it.',
-                      style: AppType.captionMuted,
+                      style: context.text.captionMuted,
                     ),
                     const SizedBox(height: AppSpacing.md),
                     for (final fuelType in StationFuelTypes.all) ...[
@@ -345,7 +341,7 @@ class _StationFormScreenState extends State<StationFormScreen> {
                 const SizedBox(height: AppSpacing.md),
                 Text(
                   _error!,
-                  style: AppType.captionIn(AppColors.coral),
+                  style: context.text.captionIn(context.appColors.coral),
                 ),
               ],
                 const SizedBox(height: AppSpacing.lg),

@@ -27,7 +27,7 @@ Future<bool> showConfirmDialog(
           : Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(icon, size: 20, color: AppColors.primary),
+                Icon(icon, size: 20, color: context.appColors.primary),
                 const SizedBox(width: AppSpacing.md),
                 Expanded(child: Text(message)),
               ],
@@ -42,7 +42,7 @@ Future<bool> showConfirmDialog(
           child: Text(
             confirmLabel,
             style: destructive
-                ? AppType.bodyStrong.copyWith(color: AppColors.coral)
+                ? context.text.bodyStrong.copyWith(color: context.appColors.coral)
                 : null,
           ),
         ),

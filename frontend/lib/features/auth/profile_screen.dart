@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/responsive.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_type.dart';
@@ -9,6 +10,7 @@ import '../../core/widgets/app_card.dart';
 import '../../core/widgets/app_page_header.dart';
 import '../../core/widgets/app_snack_bar.dart';
 import '../../core/widgets/app_text_field.dart';
+import '../../core/widgets/app_theme_selector.dart';
 import '../../data/auth_service.dart';
 import '../../data/models.dart';
 import 'otp_dialog.dart';
@@ -136,13 +138,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return Scaffold(
       appBar: AppBar(title: const Text('Profile')),
       body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.screenH,
-            AppSpacing.sm,
-            AppSpacing.screenH,
-            AppSpacing.xxl,
-          ),
+        child: ContentClamp(
+          maxWidth: ContentWidth.form,
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.screenH,
+              AppSpacing.sm,
+              AppSpacing.screenH,
+              AppSpacing.xxl,
+            ),
           children: [
             Row(
               children: [
@@ -150,13 +154,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   width: 58,
                   height: 58,
                   alignment: Alignment.center,
-                  decoration: const BoxDecoration(
-                    gradient: AppColors.primaryGradient,
+                  decoration: BoxDecoration(
+                    gradient: context.appColors.primaryGradient,
                     shape: BoxShape.circle,
                   ),
                   child: Text(
                     initial,
-                    style: AppType.title.copyWith(color: AppColors.onPrimary),
+                    style: context.text.title.copyWith(color: context.appColors.onPrimary),
                   ),
                 ),
                 const SizedBox(width: AppSpacing.md),
@@ -168,14 +172,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         user?.name ?? 'Traveler',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: AppType.title,
+                        style: context.text.title,
                       ),
                       const SizedBox(height: 2),
                       Text(
                         user?.email ?? '',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: AppType.captionMuted,
+                        style: context.text.captionMuted,
                       ),
                     ],
                   ),
@@ -227,7 +231,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         alignment: Alignment.centerLeft,
                         child: Text(
                           _profileError!,
-                          style: AppType.captionIn(AppColors.coral),
+                          style: context.text.captionIn(context.appColors.coral),
                         ),
                       ),
                     ],
@@ -290,7 +294,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         alignment: Alignment.centerLeft,
                         child: Text(
                           _passwordError!,
-                          style: AppType.captionIn(AppColors.coral),
+                          style: context.text.captionIn(context.appColors.coral),
                         ),
                       ),
                     ],
@@ -305,6 +309,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
             ),
             const SizedBox(height: AppSpacing.xl),
+            const AppThemeSelector(),
+            const SizedBox(height: AppSpacing.xl),
             AppButton(
               label: 'Log out',
               icon: Icons.logout_rounded,
@@ -312,6 +318,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               onTap: AuthService.instance.signOut,
             ),
           ],
+          ),
         ),
       ),
     );

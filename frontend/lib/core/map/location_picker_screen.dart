@@ -123,11 +123,11 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.appColors.background,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
-        title: Text(widget.title, style: AppType.heading),
+        title: Text(widget.title, style: context.text.heading),
       ),
       body: OneVentureMap(
         key: _mapKey,
@@ -138,7 +138,7 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
                   latitude: _latitude!,
                   longitude: _longitude!,
                   label: 'Chosen location',
-                  color: AppColors.primary,
+                  color: context.appColors.primary,
                   selected: true,
                 ),
               ]
@@ -176,9 +176,9 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
     return Container(
       padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: context.appColors.surface,
         borderRadius: AppRadius.allLg,
-        border: Border.all(color: AppColors.cardBorder),
+        border: Border.all(color: context.appColors.cardBorder),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -186,10 +186,10 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
         children: [
           Row(
             children: [
-              const Icon(
+              Icon(
                 Icons.location_on_rounded,
                 size: 18,
-                color: AppColors.primary,
+                color: context.appColors.primary,
               ),
               const SizedBox(width: AppSpacing.sm),
               Expanded(
@@ -198,14 +198,14 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
                       ? '${_latitude!.toStringAsFixed(5)}, '
                           '${_longitude!.toStringAsFixed(5)}'
                       : 'Tap the map to drop the pin',
-                  style: _hasPin ? AppType.numeric : AppType.captionMuted,
+                  style: _hasPin ? context.text.numeric : context.text.captionMuted,
                 ),
               ),
             ],
           ),
           if (_hint != null) ...[
             const SizedBox(height: AppSpacing.xs),
-            Text(_hint!, style: AppType.captionIn(AppColors.coral)),
+            Text(_hint!, style: context.text.captionIn(context.appColors.coral)),
           ],
           const SizedBox(height: AppSpacing.md),
           Row(

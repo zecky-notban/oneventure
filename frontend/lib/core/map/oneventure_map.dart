@@ -235,6 +235,10 @@ class OneVentureMapState extends State<OneVentureMap> {
     final controller = _controller;
     if (controller == null) return;
 
+    // Resolved before the first await so no context is used across an async
+    // gap while the symbol batch is being pushed to the platform view.
+    final townColor = context.appColors.textPrimary.toHexStringRGB();
+
     await controller.removeSymbols(_placeSymbols);
     _placeSymbols.clear();
 
@@ -244,8 +248,7 @@ class OneVentureMapState extends State<OneVentureMap> {
           geometry: LatLng(place.latitude, place.longitude),
           textField: place.label,
           textSize: place.isTown ? 13 : 11,
-          textColor:
-              (place.isTown ? AppColors.textPrimary : place.color).toHexStringRGB(),
+          textColor: place.isTown ? townColor : place.color.toHexStringRGB(),
           textHaloColor: _labelHalo.toHexStringRGB(),
           textHaloWidth: 1.4,
           textHaloBlur: 0.4,
@@ -268,6 +271,9 @@ class OneVentureMapState extends State<OneVentureMap> {
     final controller = _controller;
     if (controller == null) return;
 
+    // Captured before the awaits, like _syncPlaces above.
+    final markerStroke = context.appColors.background.toHexStringRGB();
+
     await controller.removeCircles(_markerCircles);
     _markerCircles.clear();
 
@@ -278,7 +284,7 @@ class OneVentureMapState extends State<OneVentureMap> {
           circleRadius: marker.selected ? 9 : 7,
           circleColor: marker.color.toHexStringRGB(),
           circleStrokeWidth: marker.selected ? 2.5 : 0,
-          circleStrokeColor: AppColors.background.toHexStringRGB(),
+          circleStrokeColor: markerStroke,
         ),
         {'markerId': marker.id},
       );
@@ -340,7 +346,7 @@ class OneVentureMapState extends State<OneVentureMap> {
     if (!_ready) {
       // One frame before the platform view exists. Painting the backdrop avoids
       // a white flash on cold start, which reads as a broken screen.
-      return const ColoredBox(color: AppColors.background);
+      return ColoredBox(color: context.appColors.background);
     }
 
     final initial = widget.initialCamera;

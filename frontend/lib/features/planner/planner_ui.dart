@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../core/responsive.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_type.dart';
@@ -214,7 +215,7 @@ class PlannerScaffold extends StatelessWidget {
   Widget build(BuildContext context) {
     final bottomInset = MediaQuery.paddingOf(context).bottom;
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.appColors.background,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
@@ -226,14 +227,14 @@ class PlannerScaffold extends StatelessWidget {
               title,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: AppType.heading,
+              style: context.text.heading,
             ),
             if (subtitle != null)
               Text(
                 subtitle!,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: AppType.caption,
+                style: context.text.caption,
               ),
           ],
         ),
@@ -241,20 +242,25 @@ class PlannerScaffold extends StatelessWidget {
       ),
       body: SafeArea(
         bottom: false,
-        child: ListView(
-          padding: EdgeInsets.fromLTRB(
-            AppSpacing.screenH,
-            AppSpacing.md,
-            AppSpacing.screenH,
-            (bottomBar == null ? AppSpacing.xl : AppSpacing.lg) + bottomInset,
+        // Planner screens are reading-first; on a wide window the column
+        // centres instead of stretching cards edge to edge.
+        child: ContentClamp(
+          maxWidth: ContentWidth.reading,
+          child: ListView(
+            padding: EdgeInsets.fromLTRB(
+              AppSpacing.screenH,
+              AppSpacing.md,
+              AppSpacing.screenH,
+              (bottomBar == null ? AppSpacing.xl : AppSpacing.lg) + bottomInset,
+            ),
+            children: children,
           ),
-          children: children,
         ),
       ),
       bottomNavigationBar: bottomBar == null
           ? null
           : Container(
-              color: AppColors.background,
+              color: context.appColors.background,
               padding: EdgeInsets.fromLTRB(
                 AppSpacing.screenH,
                 AppSpacing.sm,
@@ -303,7 +309,7 @@ class PlannerSection extends StatelessWidget {
         ),
         if (caption != null) ...[
           const SizedBox(height: AppSpacing.xs),
-          Text(caption!, style: AppType.caption),
+          Text(caption!, style: context.text.caption),
         ],
         const SizedBox(height: AppSpacing.md),
         child,
@@ -328,7 +334,7 @@ class PlannerLoading extends StatelessWidget {
             child: CircularProgressIndicator(strokeWidth: 2),
           ),
           const SizedBox(width: AppSpacing.md),
-          Expanded(child: Text(message, style: AppType.label)),
+          Expanded(child: Text(message, style: context.text.label)),
         ],
       ),
     );
@@ -349,13 +355,13 @@ class PlannerError extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(
+              Icon(
                 Icons.error_outline_rounded,
                 size: 20,
-                color: AppColors.coral,
+                color: context.appColors.coral,
               ),
               const SizedBox(width: AppSpacing.sm),
-              Expanded(child: Text(message, style: AppType.bodyStrong)),
+              Expanded(child: Text(message, style: context.text.bodyStrong)),
             ],
           ),
           const SizedBox(height: AppSpacing.md),
@@ -416,13 +422,13 @@ class PlannerDemoNote extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Icon(
+        Icon(
           Icons.info_outline_rounded,
           size: 15,
-          color: AppColors.textFaint,
+          color: context.appColors.textFaint,
         ),
         const SizedBox(width: AppSpacing.sm),
-        Expanded(child: Text(label, style: AppType.captionMuted)),
+        Expanded(child: Text(label, style: context.text.captionMuted)),
       ],
     );
   }
@@ -449,17 +455,17 @@ class PlannerStat extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(label.toUpperCase(), style: AppType.overline),
+        Text(label.toUpperCase(), style: context.text.overline),
         const SizedBox(height: AppSpacing.xs),
         Text(
           value,
-          style: AppType.heading.copyWith(color: valueColor),
+          style: context.text.heading.copyWith(color: valueColor),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
         if (note != null) ...[
           const SizedBox(height: 2),
-          Text(note!, style: AppType.captionMuted, maxLines: 2),
+          Text(note!, style: context.text.captionMuted, maxLines: 2),
         ],
       ],
     );
@@ -469,11 +475,13 @@ class PlannerStat extends StatelessWidget {
 /// A horizontal progress bar for the budget utilisation.
 class PlannerProgress extends StatelessWidget {
   final double value;
-  final Color color;
+
+  /// Bar colour; defaults to the theme's primary when null.
+  final Color? color;
   const PlannerProgress({
     super.key,
     required this.value,
-    this.color = AppColors.primary,
+    this.color,
   });
 
   @override
@@ -483,8 +491,8 @@ class PlannerProgress extends StatelessWidget {
       child: LinearProgressIndicator(
         minHeight: 8,
         value: value.clamp(0, 1),
-        backgroundColor: AppColors.surfaceAlt,
-        valueColor: AlwaysStoppedAnimation(color),
+        backgroundColor: context.appColors.surfaceAlt,
+        valueColor: AlwaysStoppedAnimation(color ?? context.appColors.primary),
       ),
     );
   }
@@ -509,7 +517,7 @@ class PlannerStepDots extends StatelessWidget {
             child: Container(
               height: 4,
               decoration: BoxDecoration(
-                color: i <= current ? AppColors.primary : AppColors.surfaceAlt,
+                color: i <= current ? context.appColors.primary : context.appColors.surfaceAlt,
                 borderRadius: AppRadius.allPill,
               ),
             ),
@@ -548,8 +556,8 @@ class PlannerCounter extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(label, style: AppType.bodyStrong),
-              if (helper.isNotEmpty) Text(helper, style: AppType.captionMuted),
+              Text(label, style: context.text.bodyStrong),
+              if (helper.isNotEmpty) Text(helper, style: context.text.captionMuted),
             ],
           ),
         ),
@@ -564,7 +572,7 @@ class PlannerCounter extends StatelessWidget {
           child: Text(
             '$value',
             textAlign: TextAlign.center,
-            style: AppType.heading,
+            style: context.text.heading,
           ),
         ),
         AppButton.icon(
@@ -597,7 +605,7 @@ Future<bool> deleteSavedTrip(BuildContext context, Trip trip) async {
           child: const Text('Keep trip'),
         ),
         TextButton(
-          style: TextButton.styleFrom(foregroundColor: AppColors.coral),
+          style: TextButton.styleFrom(foregroundColor: context.appColors.coral),
           onPressed: () => Navigator.of(dialogContext).pop(true),
           child: const Text('Delete'),
         ),
@@ -664,13 +672,13 @@ class FuelStopCard extends StatelessWidget {
             width: 34,
             height: 34,
             decoration: BoxDecoration(
-              color: AppColors.surfaceAlt,
+              color: context.appColors.surfaceAlt,
               borderRadius: AppRadius.allMd,
             ),
-            child: const Icon(
+            child: Icon(
               Icons.local_gas_station_rounded,
               size: 18,
-              color: AppColors.primary,
+              color: context.appColors.primary,
             ),
           ),
           const SizedBox(width: AppSpacing.md),
@@ -682,13 +690,13 @@ class FuelStopCard extends StatelessWidget {
                   station.name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: AppType.bodyStrong,
+                  style: context.text.bodyStrong,
                 ),
                 const SizedBox(height: 1),
                 Text(
                   '${station.town.isEmpty ? 'On the route' : station.town} · '
                   '${km(fuelStop.alongMeters / 1000)} from the start',
-                  style: AppType.captionMuted,
+                  style: context.text.captionMuted,
                 ),
               ],
             ),
@@ -697,7 +705,7 @@ class FuelStopCard extends StatelessWidget {
             const SizedBox(width: AppSpacing.sm),
             Text(
               '₱${price.toStringAsFixed(2)}/L',
-              style: AppType.bodyStrong.copyWith(color: AppColors.primary),
+              style: context.text.bodyStrong.copyWith(color: context.appColors.primary),
             ),
           ],
         ],

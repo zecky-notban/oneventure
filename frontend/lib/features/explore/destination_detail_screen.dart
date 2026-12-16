@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/responsive.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_type.dart';
@@ -45,8 +46,8 @@ class DestinationDetailScreen extends StatelessWidget {
               SliverAppBar(
                 expandedHeight: 280,
                 pinned: true,
-                backgroundColor: AppColors.background,
-                foregroundColor: AppColors.textPrimary,
+                backgroundColor: context.appColors.background,
+                foregroundColor: context.appColors.textPrimary,
                 leading: const BackButton(),
                 flexibleSpace: FlexibleSpaceBar(
                   background: SmartImage(
@@ -63,126 +64,23 @@ class DestinationDetailScreen extends StatelessWidget {
                     AppSpacing.screenH,
                     AppSpacing.xxl,
                   ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      AppBadge(
-                        label: destination.category,
-                        tone: destination.isRestaurant
-                            ? BadgeTone.food
-                            : BadgeTone.warning,
-                      ),
-                      const SizedBox(height: AppSpacing.md),
-                      Text(destination.name, style: AppType.display),
-                      const SizedBox(height: AppSpacing.xs),
-                      Row(
-                        children: [
-                          const Icon(
-                            Icons.place_outlined,
-                            size: 16,
-                            color: AppColors.primary,
-                          ),
-                          const SizedBox(width: 4),
-                          Expanded(
-                            child: Text(
-                              destination.address ?? destination.town,
-                              style: AppType.label,
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: AppSpacing.sm),
-                      AppStarRating(
-                        rating: store.ratingFor(destination),
-                        count: store.ratingCountFor(destination),
-                        size: 18,
-                      ),
-                      if (destination.images.isNotEmpty) ...[
-                        const SizedBox(height: AppSpacing.lg),
-                        ListingGallery(
-                          images: destination.images,
-                          fallbackIcon: PoiCategories.iconFor(
-                            destination.category,
-                          ),
-                        ),
-                      ],
-                      const SizedBox(height: AppSpacing.lg),
-                      Text(destination.description, style: AppType.body),
-                      if (destination.isGasStation &&
-                          (destination.stationPrices.isNotEmpty ||
-                              destination.fuelPricePhp != null)) ...[
-                        const SizedBox(height: AppSpacing.lg),
-                        _StationPricesCard(destination: destination),
-                      ],
-                      if (destination.isRestaurant &&
-                          destination.menu.isNotEmpty) ...[
-                        const SizedBox(height: AppSpacing.lg),
-                        _MenuCard(destination: destination),
-                      ],
-                      if (destination.isTransient &&
-                          destination.rates.isNotEmpty) ...[
-                        const SizedBox(height: AppSpacing.lg),
-                        _RatesCard(destination: destination),
-                      ],
-                      const SizedBox(height: AppSpacing.lg),
-                      _OpeningHoursCard(destination: destination),
-                      if (destination.website != null ||
-                          destination.phone != null) ...[
-                        const SizedBox(height: AppSpacing.md),
-                        _ContactCard(destination: destination),
-                      ],
-                      const SizedBox(height: AppSpacing.md),
-                      _RateCard(
-                        destination: destination,
-                        myRating: store.myRatingFor(destination.id),
-                        onRate: (stars) async {
-                          final allowed = await confirmLogin(
-                            context,
-                            message:
-                                'You need to log in first to rate this '
-                                'place.',
-                          );
-                          if (!allowed || !context.mounted) return;
-                          store.rateDestination(destination.id, stars);
-                          if (!context.mounted) return;
-                          showAppSnack(
-                            context,
-                            'Thanks! You rated ${destination.name} '
-                            '$stars star${stars == 1 ? '' : 's'}.',
-                          );
-                        },
-                      ),
-                      const SizedBox(height: AppSpacing.xl),
-                      SizedBox(
-                        height: 220,
-                        child: ClipRRect(
-                          borderRadius: AppRadius.allLg,
-                          child: ExploreMap(
-                            spots: [destination],
-                            selectedId: destination.id,
-                            onSelect: (_) {},
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: AppSpacing.xl),
-                      AppButton(
-                        label: 'Navigate here',
-                        icon: Icons.near_me_rounded,
-                        onTap: () => Navigator.of(context).push(
-                          MaterialPageRoute(
-                            builder: (_) => TrackScreen(
-                              initialDestinationId: destination.id,
-                              showBack: true,
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: AppSpacing.xl),
-                      AppInfoNote(
-                        message: 'The map uses OpenStreetMap data. Location '
-                            'details are maintained by the oneVenture team.',
-                      ),
-                    ],
+                  child: _DetailBody(
+                    destination: destination,
+                    myRating: store.myRatingFor(destination.id),
+                    onRate: (stars) async {
+                      final allowed = await confirmLogin(
+                        context,
+                        message: 'You need to log in first to rate this place.',
+                      );
+                      if (!allowed || !context.mounted) return;
+                      store.rateDestination(destination.id, stars);
+                      if (!context.mounted) return;
+                      showAppSnack(
+                        context,
+                        'Thanks! You rated ${destination.name} '
+                        '$stars star${stars == 1 ? '' : 's'}.',
+                      );
+                    },
                   ),
                 ),
               ),
@@ -190,6 +88,200 @@ class DestinationDetailScreen extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+}
+
+/// The detail body: one reading column on phones, a two-column workspace on
+/// desktop — story and menu/rates on the left, logistics and the locator map
+/// on the right so both stay visible while reading.
+class _DetailBody extends StatelessWidget {
+  final Destination destination;
+  final int? myRating;
+  final ValueChanged<int> onRate;
+
+  const _DetailBody({
+    required this.destination,
+    required this.myRating,
+    required this.onRate,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final store = AppStore.instance;
+    final compact = context.isCompact;
+
+    final intro = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        AppBadge(
+          label: destination.category,
+          tone:
+              destination.isRestaurant ? BadgeTone.food : BadgeTone.warning,
+        ),
+        const SizedBox(height: AppSpacing.md),
+        Text(destination.name, style: context.text.display),
+        const SizedBox(height: AppSpacing.xs),
+        Row(
+          children: [
+            Icon(
+              Icons.place_outlined,
+              size: 16,
+              color: context.appColors.primary,
+            ),
+            const SizedBox(width: 4),
+            Expanded(
+              child: Text(
+                destination.address ?? destination.town,
+                style: context.text.label,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        AppStarRating(
+          rating: store.ratingFor(destination),
+          count: store.ratingCountFor(destination),
+          size: 18,
+        ),
+        if (destination.images.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.lg),
+          ListingGallery(
+            images: destination.images,
+            fallbackIcon: PoiCategories.iconFor(destination.category),
+          ),
+        ],
+        const SizedBox(height: AppSpacing.lg),
+        Text(destination.description, style: context.text.body),
+      ],
+    );
+
+    final offers = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (destination.isGasStation &&
+            (destination.stationPrices.isNotEmpty ||
+                destination.fuelPricePhp != null)) ...[
+          _StationPricesCard(destination: destination),
+          const SizedBox(height: AppSpacing.lg),
+        ],
+        if (destination.isRestaurant && destination.menu.isNotEmpty) ...[
+          _MenuCard(destination: destination),
+          const SizedBox(height: AppSpacing.lg),
+        ],
+        if (destination.isTransient && destination.rates.isNotEmpty) ...[
+          _RatesCard(destination: destination),
+          const SizedBox(height: AppSpacing.lg),
+        ],
+      ],
+    );
+
+    final mapStrip = SizedBox(
+      height: compact ? 220 : 260,
+      child: ClipRRect(
+        borderRadius: AppRadius.allLg,
+        child: ExploreMap(
+          spots: [destination],
+          selectedId: destination.id,
+          onSelect: (_) {},
+        ),
+      ),
+    );
+
+    final navigateButton = AppButton(
+      label: 'Navigate here',
+      icon: Icons.near_me_rounded,
+      onTap: () => Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (_) => TrackScreen(
+            initialDestinationId: destination.id,
+            showBack: true,
+          ),
+        ),
+      ),
+    );
+
+    if (compact) {
+      // Phone: everything in one scroll column, in reading order.
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          intro,
+          const SizedBox(height: AppSpacing.lg),
+          offers,
+          _OpeningHoursCard(destination: destination),
+          if (destination.website != null || destination.phone != null) ...[
+            const SizedBox(height: AppSpacing.md),
+            _ContactCard(destination: destination),
+          ],
+          const SizedBox(height: AppSpacing.md),
+          _RateCard(
+            destination: destination,
+            myRating: myRating,
+            onRate: onRate,
+          ),
+          const SizedBox(height: AppSpacing.xl),
+          mapStrip,
+          const SizedBox(height: AppSpacing.xl),
+          navigateButton,
+          const SizedBox(height: AppSpacing.xl),
+          const AppInfoNote(
+            message: 'The map uses OpenStreetMap data. Location details are '
+                'maintained by the oneVenture team.',
+          ),
+        ],
+      );
+    }
+
+    // Desktop/tablet: content left, logistics + map right.
+    return ContentClamp(
+      maxWidth: ContentWidth.workspace,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            flex: 3,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                intro,
+                const SizedBox(height: AppSpacing.lg),
+                offers,
+                const SizedBox(height: AppSpacing.xl),
+                navigateButton,
+              ],
+            ),
+          ),
+          const SizedBox(width: AppSpacing.xl),
+          Expanded(
+            flex: 2,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _OpeningHoursCard(destination: destination),
+                if (destination.website != null ||
+                    destination.phone != null) ...[
+                  const SizedBox(height: AppSpacing.md),
+                  _ContactCard(destination: destination),
+                ],
+                const SizedBox(height: AppSpacing.md),
+                _RateCard(
+                  destination: destination,
+                  myRating: myRating,
+                  onRate: onRate,
+                ),
+                const SizedBox(height: AppSpacing.md),
+                mapStrip,
+                const SizedBox(height: AppSpacing.md),
+                const AppInfoNote(
+                  message: 'The map uses OpenStreetMap data. Location '
+                      'details are maintained by the oneVenture team.',
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -225,17 +317,17 @@ class _StationPricesCard extends StatelessWidget {
                 width: 36,
                 height: 36,
                 decoration: BoxDecoration(
-                  color: AppColors.amber.withValues(alpha: 0.12),
+                  color: context.appColors.amber.withValues(alpha: 0.12),
                   borderRadius: AppRadius.allSm,
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.local_gas_station_rounded,
                   size: 18,
-                  color: AppColors.amber,
+                  color: context.appColors.amber,
                 ),
               ),
               const SizedBox(width: AppSpacing.md),
-              Text('Fuel prices', style: AppType.bodyStrong),
+              Text('Fuel prices', style: context.text.bodyStrong),
             ],
           ),
           const SizedBox(height: AppSpacing.md),
@@ -244,11 +336,11 @@ class _StationPricesCard extends StatelessWidget {
               padding: const EdgeInsets.only(bottom: AppSpacing.xs),
               child: Row(
                 children: [
-                  Expanded(child: Text(entry.label, style: AppType.label)),
+                  Expanded(child: Text(entry.label, style: context.text.label)),
                   Text(
                     '₱${entry.price.toStringAsFixed(2)} / L',
-                    style: AppType.bodyStrong.copyWith(
-                      color: AppColors.primary,
+                    style: context.text.bodyStrong.copyWith(
+                      color: context.appColors.primary,
                     ),
                   ),
                 ],
@@ -279,13 +371,13 @@ class _MenuCard extends StatelessWidget {
                 width: 36,
                 height: 36,
                 decoration: BoxDecoration(
-                  color: AppColors.coral.withValues(alpha: 0.12),
+                  color: context.appColors.coral.withValues(alpha: 0.12),
                   borderRadius: AppRadius.allSm,
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.restaurant_menu_rounded,
                   size: 18,
-                  color: AppColors.coral,
+                  color: context.appColors.coral,
                 ),
               ),
               const SizedBox(width: AppSpacing.md),
@@ -293,11 +385,11 @@ class _MenuCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Menu', style: AppType.bodyStrong),
+                    Text('Menu', style: context.text.bodyStrong),
                     Text(
                       '${destination.menu.length} '
                       '${destination.menu.length == 1 ? 'item' : 'items'}',
-                      style: AppType.captionMuted,
+                      style: context.text.captionMuted,
                     ),
                   ],
                 ),
@@ -335,7 +427,7 @@ class _MenuRow extends StatelessWidget {
                   Flexible(
                     child: Text(
                       item.name,
-                      style: AppType.bodyStrong,
+                      style: context.text.bodyStrong,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -353,7 +445,7 @@ class _MenuRow extends StatelessWidget {
                   description,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: AppType.captionMuted,
+                  style: context.text.captionMuted,
                 ),
               ],
             ],
@@ -362,7 +454,7 @@ class _MenuRow extends StatelessWidget {
         const SizedBox(width: AppSpacing.md),
         Text(
           '₱${item.pricePhp.toStringAsFixed(2)}',
-          style: AppType.bodyStrong.copyWith(color: AppColors.primary),
+          style: context.text.bodyStrong.copyWith(color: context.appColors.primary),
         ),
       ],
     );
@@ -388,13 +480,13 @@ class _RatesCard extends StatelessWidget {
                 width: 36,
                 height: 36,
                 decoration: BoxDecoration(
-                  color: AppColors.primary.withValues(alpha: 0.10),
+                  color: context.appColors.primary.withValues(alpha: 0.10),
                   borderRadius: AppRadius.allSm,
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.bedroom_parent_rounded,
                   size: 18,
-                  color: AppColors.primary,
+                  color: context.appColors.primary,
                 ),
               ),
               const SizedBox(width: AppSpacing.md),
@@ -402,11 +494,11 @@ class _RatesCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Room & rates', style: AppType.bodyStrong),
+                    Text('Room & rates', style: context.text.bodyStrong),
                     Text(
                       '${destination.rates.length} '
                       '${destination.rates.length == 1 ? 'option' : 'options'}',
-                      style: AppType.captionMuted,
+                      style: context.text.captionMuted,
                     ),
                   ],
                 ),
@@ -439,12 +531,12 @@ class _RateRow extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(rate.label, style: AppType.bodyStrong),
+              Text(rate.label, style: context.text.bodyStrong),
               const SizedBox(height: 2),
               Text(
                 'Good for ${rate.capacity} '
                 '${rate.capacity == 1 ? 'guest' : 'guests'}',
-                style: AppType.captionMuted,
+                style: context.text.captionMuted,
               ),
               if (description != null && description.isNotEmpty) ...[
                 const SizedBox(height: 2),
@@ -452,7 +544,7 @@ class _RateRow extends StatelessWidget {
                   description,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: AppType.captionMuted,
+                  style: context.text.captionMuted,
                 ),
               ],
             ],
@@ -464,13 +556,13 @@ class _RateRow extends StatelessWidget {
           children: [
             Text(
               '₱${rate.pricePerNightPhp.toStringAsFixed(2)}',
-              style: AppType.bodyStrong.copyWith(color: AppColors.primary),
+              style: context.text.bodyStrong.copyWith(color: context.appColors.primary),
             ),
-            Text('per night', style: AppType.captionMuted),
+            Text('per night', style: context.text.captionMuted),
             if (rate.pricePerPersonPhp != null)
               Text(
                 '₱${rate.pricePerPersonPhp!.toStringAsFixed(2)} / person',
-                style: AppType.captionMuted,
+                style: context.text.captionMuted,
               ),
           ],
         ),
@@ -498,13 +590,13 @@ class _OpeningHoursCard extends StatelessWidget {
             width: 36,
             height: 36,
             decoration: BoxDecoration(
-              color: AppColors.primary.withValues(alpha: 0.10),
+              color: context.appColors.primary.withValues(alpha: 0.10),
               borderRadius: AppRadius.allSm,
             ),
-            child: const Icon(
+            child: Icon(
               Icons.schedule_rounded,
               size: 18,
-              color: AppColors.primary,
+              color: context.appColors.primary,
             ),
           ),
           const SizedBox(width: AppSpacing.md),
@@ -512,15 +604,15 @@ class _OpeningHoursCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Opening hours', style: AppType.bodyStrong),
+                Text('Opening hours', style: context.text.bodyStrong),
                 const SizedBox(height: 2),
                 Text(
                   hours == null || hours.isEmpty ? 'Hours not listed' : hours,
-                  style: AppType.label,
+                  style: context.text.label,
                 ),
                 if (closed != null && closed.isNotEmpty) ...[
                   const SizedBox(height: 2),
-                  Text(closed, style: AppType.captionIn(AppColors.coral)),
+                  Text(closed, style: context.text.captionIn(context.appColors.coral)),
                 ],
               ],
             ),
@@ -546,7 +638,7 @@ class _ContactCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Contact', style: AppType.bodyStrong),
+          Text('Contact', style: context.text.bodyStrong),
           if (website != null && website.isNotEmpty) ...[
             const SizedBox(height: AppSpacing.sm),
             _ContactRow(icon: Icons.public_rounded, value: website),
@@ -571,14 +663,14 @@ class _ContactRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Icon(icon, size: 15, color: AppColors.primary),
+        Icon(icon, size: 15, color: context.appColors.primary),
         const SizedBox(width: AppSpacing.sm),
         Expanded(
           child: Text(
             value,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: AppType.label,
+            style: context.text.label,
           ),
         ),
       ],
@@ -606,14 +698,14 @@ class _RateCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(
+              Icon(
                 Icons.rate_review_outlined,
                 size: 18,
-                color: AppColors.primary,
+                color: context.appColors.primary,
               ),
               const SizedBox(width: AppSpacing.sm),
               Expanded(
-                child: Text('Rate this place', style: AppType.bodyStrong),
+                child: Text('Rate this place', style: context.text.bodyStrong),
               ),
               if (myRating != null)
                 AppBadge(label: 'You: $myRating★', tone: BadgeTone.warning),
@@ -624,7 +716,7 @@ class _RateCard extends StatelessWidget {
             myRating == null
                 ? 'Been here? Tap a star to add your rating.'
                 : 'Tap another star to change your rating.',
-            style: AppType.caption,
+            style: context.text.caption,
           ),
           const SizedBox(height: AppSpacing.sm),
           AppStarInput(value: myRating ?? 0, onChanged: onRate),

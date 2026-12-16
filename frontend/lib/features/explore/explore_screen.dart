@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../core/responsive.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_type.dart';
@@ -196,6 +197,21 @@ class _ExploreScreenState extends State<ExploreScreen> {
   @override
   Widget build(BuildContext context) {
     final items = _items;
+    final wide = !context.isCompact;
+    final map = ExploreMap(
+      key: const ValueKey('map'),
+      spots: items,
+      selectedId: _selectedId,
+      onSelect: (id) => setState(() => _selectedId = id),
+      discover: true,
+      search: _query,
+      category: _category,
+      onOpenDetails: _open,
+    );
+    final list = RefreshIndicator(
+      onRefresh: () => _loadFirst(refresh: true),
+      child: _buildList(items),
+    );
     return SafeArea(
       bottom: false,
       child: Column(
@@ -207,83 +223,124 @@ class _ExploreScreenState extends State<ExploreScreen> {
               AppSpacing.screenH,
               AppSpacing.md,
             ),
-            child: Column(
-              children: [
-                AppPageHeader(
-                  title: 'Discover',
-                  trailing: IconButton(
-                    tooltip: 'Trip planner',
-                    onPressed: _openPlanner,
-                    icon: const Icon(Icons.travel_explore_rounded),
+            child: ContentClamp(
+              maxWidth: ContentWidth.wide,
+              child: Column(
+                children: [
+                  AppPageHeader(
+                    title: 'Discover',
+                    trailing: IconButton(
+                      tooltip: 'Trip planner',
+                      onPressed: _openPlanner,
+                      icon: const Icon(Icons.travel_explore_rounded),
+                    ),
                   ),
-                ),
-                const SizedBox(height: AppSpacing.lg),
-                AppSearchField(
-                  controller: _searchCtrl,
-                  hintText: 'Search a place, town, or category',
-                  onChanged: _onSearchChanged,
-                ),
-                const SizedBox(height: AppSpacing.md),
-                AppDropdown<String>(
-                  label: 'Category filter',
-                  value: _category,
-                  prefixIcon: Icons.category_outlined,
-                  items: [
-                    for (final category in PoiCategories.filterValues)
-                      DropdownMenuItem(
-                        value: category,
-                        child: Text(category),
-                      ),
-                  ],
-                  onChanged: (v) => _onCategoryChanged(v ?? 'All'),
-                ),
-                const SizedBox(height: AppSpacing.md),
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        _showMap ? 'Map view ' : 'List View',
-                        style: AppType.label,
-                      ),
+                  const SizedBox(height: AppSpacing.lg),
+                  // Wide windows: one toolbar row instead of a stacked column,
+                  // so the browse area keeps the vertical space.
+                  if (wide)
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: AppSearchField(
+                            controller: _searchCtrl,
+                            hintText: 'Search a place, town, or category',
+                            onChanged: _onSearchChanged,
+                          ),
+                        ),
+                        const SizedBox(width: AppSpacing.md),
+                        SizedBox(
+                          width: 240,
+                          child: AppDropdown<String>(
+                            label: 'Category filter',
+                            value: _category,
+                            prefixIcon: Icons.category_outlined,
+                            items: [
+                              for (final category in PoiCategories.filterValues)
+                                DropdownMenuItem(
+                                  value: category,
+                                  child: Text(category),
+                                ),
+                            ],
+                            onChanged: (v) => _onCategoryChanged(v ?? 'All'),
+                          ),
+                        ),
+                        const SizedBox(width: AppSpacing.lg),
+                        Padding(
+                          padding: const EdgeInsets.only(top: AppSpacing.sm),
+                          child: _MapToggle(
+                            value: _showMap,
+                            onChanged: (v) => setState(() {
+                              _showMap = v;
+                              _selectedId = null;
+                            }),
+                          ),
+                        ),
+                      ],
+                    )
+                  else ...[
+                    AppSearchField(
+                      controller: _searchCtrl,
+                      hintText: 'Search a place, town, or category',
+                      onChanged: _onSearchChanged,
                     ),
-                    Semantics(
-                      label: 'Toggle map view',
-                      toggled: _showMap,
-                      child: Switch(
-                        value: _showMap,
-                        activeThumbColor: AppColors.onPrimary,
-                        activeTrackColor: AppColors.primary,
-                        inactiveThumbColor: AppColors.textFaint,
-                        inactiveTrackColor: AppColors.surfaceAlt,
-                        onChanged: (v) => setState(() {
-                          _showMap = v;
-                          _selectedId = null;
-                        }),
-                      ),
+                    const SizedBox(height: AppSpacing.md),
+                    AppDropdown<String>(
+                      label: 'Category filter',
+                      value: _category,
+                      prefixIcon: Icons.category_outlined,
+                      items: [
+                        for (final category in PoiCategories.filterValues)
+                          DropdownMenuItem(
+                            value: category,
+                            child: Text(category),
+                          ),
+                      ],
+                      onChanged: (v) => _onCategoryChanged(v ?? 'All'),
+                    ),
+                    const SizedBox(height: AppSpacing.md),
+                    _MapToggle(
+                      value: _showMap,
+                      onChanged: (v) => setState(() {
+                        _showMap = v;
+                        _selectedId = null;
+                      }),
                     ),
                   ],
-                ),
-              ],
+                ],
+              ),
             ),
           ),
           Expanded(
             child: AnimatedSwitcher(
               duration: AppDuration.med,
-              child: _showMap
-                  ? ExploreMap(
-                      key: const ValueKey('map'),
-                      spots: items,
-                      selectedId: _selectedId,
-                      onSelect: (id) => setState(() => _selectedId = id),
-                      discover: true,
-                      search: _query,
-                      category: _category,
-                      onOpenDetails: _open,
-                    )
-                  : RefreshIndicator(
-                      onRefresh: () => _loadFirst(refresh: true),
-                      child: _buildList(items),
-                    ),
+              // Wide windows show the browse list and the map side by side —
+              // the phone's either/or toggle only collapses the map panel.
+              child: wide
+                  ? (_showMap
+                      ? Row(
+                          key: const ValueKey('split'),
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Expanded(
+                              flex: 2,
+                              child: list,
+                            ),
+                            const VerticalDivider(),
+                            Expanded(
+                              flex: 3,
+                              child: map,
+                            ),
+                          ],
+                        )
+                      : ContentClamp(
+                          maxWidth: ContentWidth.wide,
+                          child: list,
+                        ))
+                  : (_showMap
+                      ? map
+                      : list),
             ),
           ),
         ],
@@ -308,7 +365,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
           Center(
             child: Column(
               children: [
-                Text(_error!, style: AppType.caption),
+                Text(_error!, style: context.text.caption),
                 const SizedBox(height: AppSpacing.md),
                 TextButton(onPressed: _loadFirst, child: const Text('Retry')),
               ],
@@ -340,11 +397,13 @@ class _ExploreScreenState extends State<ExploreScreen> {
             key: const ValueKey('list'),
             controller: _scrollCtrl,
             physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.fromLTRB(
+            padding: EdgeInsets.fromLTRB(
               AppSpacing.screenH,
               0,
               AppSpacing.screenH,
-              AppSpacing.bottomNavClearance,
+              context.isCompact
+                  ? AppSpacing.bottomNavClearance
+                  : AppSpacing.xxl,
             ),
             itemCount: items.length + (_loadingMore ? 1 : 0),
             separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.md),
@@ -376,7 +435,9 @@ class _ExploreScreenState extends State<ExploreScreen> {
             side,
             0,
             side,
-            AppSpacing.bottomNavClearance,
+            context.isCompact
+                ? AppSpacing.bottomNavClearance
+                : AppSpacing.xxl,
           ),
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: columns,
@@ -449,15 +510,15 @@ class _ExploreCard extends StatelessWidget {
                   destination.name,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: AppType.bodyStrong,
+                  style: context.text.bodyStrong,
                 ),
                 const SizedBox(height: 2),
                 Row(
                   children: [
-                    const Icon(
+                    Icon(
                       Icons.place_outlined,
                       size: 13,
-                      color: AppColors.textFaint,
+                      color: context.appColors.textFaint,
                     ),
                     const SizedBox(width: 3),
                     Expanded(
@@ -465,7 +526,7 @@ class _ExploreCard extends StatelessWidget {
                         destination.town,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: AppType.captionMuted,
+                        style: context.text.captionMuted,
                       ),
                     ),
                   ],
@@ -481,7 +542,7 @@ class _ExploreCard extends StatelessWidget {
                   destination.description,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: AppType.caption,
+                  style: context.text.caption,
                 ),
               ],
             ),
@@ -489,6 +550,40 @@ class _ExploreCard extends StatelessWidget {
           const SizedBox(width: AppSpacing.xs),
         ],
       ),
+    );
+  }
+}
+
+/// The map/list switch row.
+class _MapToggle extends StatelessWidget {
+  final bool value;
+  final ValueChanged<bool> onChanged;
+
+  const _MapToggle({required this.value, required this.onChanged});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          value ? 'Map view' : 'List view',
+          style: context.text.label,
+        ),
+        const SizedBox(width: AppSpacing.sm),
+        Semantics(
+          label: 'Toggle map view',
+          toggled: value,
+          child: Switch(
+            value: value,
+            activeThumbColor: context.appColors.onPrimary,
+            activeTrackColor: context.appColors.primary,
+            inactiveThumbColor: context.appColors.textFaint,
+            inactiveTrackColor: context.appColors.surfaceAlt,
+            onChanged: onChanged,
+          ),
+        ),
+      ],
     );
   }
 }

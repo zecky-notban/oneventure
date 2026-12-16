@@ -168,15 +168,15 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(attraction.name, style: AppType.bodyStrong),
+                        Text(attraction.name, style: context.text.bodyStrong),
                         const SizedBox(height: 2),
                         Text(
                           '${attraction.category} · '
                           '${attraction.rating.toStringAsFixed(1)} ★',
-                          style: AppType.caption,
+                          style: context.text.caption,
                         ),
                         const SizedBox(height: AppSpacing.xs),
-                        Text(attraction.description, style: AppType.caption),
+                        Text(attraction.description, style: context.text.caption),
                       ],
                     ),
                   ),
@@ -191,7 +191,7 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
                       'Destinations are ranked by the oneVenture server using '
                       'your interests, notes, and distance from '
                       '${prefs.startFromCurrentLocation ? 'where you are now' : prefs.startName}.',
-                      style: AppType.label,
+                      style: context.text.label,
                     ),
                     const SizedBox(height: AppSpacing.md),
                     Row(
@@ -205,7 +205,7 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
                         Flexible(
                           child: Text(
                             '${recommendations.length} suggestions',
-                            style: AppType.caption,
+                            style: context.text.caption,
                           ),
                         ),
                       ],
@@ -315,10 +315,10 @@ class _SavedStopCard extends StatelessWidget {
             height: 36,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: AppColors.surfaceAlt,
+              color: context.appColors.surfaceAlt,
               borderRadius: AppRadius.allMd,
             ),
-            child: Text('$index', style: AppType.caption),
+            child: Text('$index', style: context.text.caption),
           ),
           const SizedBox(width: AppSpacing.md),
           Expanded(
@@ -329,20 +329,20 @@ class _SavedStopCard extends StatelessWidget {
                   destination.name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: AppType.bodyStrong,
+                  style: context.text.bodyStrong,
                 ),
                 const SizedBox(height: 2),
                 Text(
                   '${destination.category} · ${destination.town} · '
                   '${destination.rating.toStringAsFixed(1)} ★',
                   maxLines: 2,
-                  style: AppType.caption,
+                  style: context.text.caption,
                 ),
               ],
             ),
           ),
           if ((destination.entranceFeePhp ?? 0) > 0)
-            Text(peso(destination.entranceFeePhp!), style: AppType.caption),
+            Text(peso(destination.entranceFeePhp!), style: context.text.caption),
         ],
       ),
     );
@@ -364,7 +364,7 @@ class _RecommendationCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final candidate = recommendation;
     return AppCard(
-      borderColor: selected ? AppColors.primary : null,
+      borderColor: selected ? context.appColors.primary : null,
       onTap: onTap,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -376,14 +376,14 @@ class _RecommendationCard extends StatelessWidget {
                 width: 40,
                 height: 40,
                 decoration: BoxDecoration(
-                  color: AppColors.surfaceAlt,
+                  color: context.appColors.surfaceAlt,
                   borderRadius: AppRadius.allMd,
                 ),
                 child: Icon(
                   selected ? Icons.check_rounded : Icons.place_rounded,
                   size: 20,
                   color:
-                      selected ? AppColors.primary : AppColors.textSecondary,
+                      selected ? context.appColors.primary : context.appColors.textSecondary,
                 ),
               ),
               const SizedBox(width: AppSpacing.md),
@@ -395,13 +395,13 @@ class _RecommendationCard extends StatelessWidget {
                       candidate.name,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: AppType.bodyStrong,
+                      style: context.text.bodyStrong,
                     ),
                     const SizedBox(height: 2),
                     Text(
                       candidate.reason,
                       maxLines: 2,
-                      style: AppType.caption,
+                      style: context.text.caption,
                     ),
                   ],
                 ),
@@ -411,7 +411,7 @@ class _RecommendationCard extends StatelessWidget {
                 selected
                     ? Icons.check_circle_rounded
                     : Icons.radio_button_unchecked_rounded,
-                color: selected ? AppColors.primary : AppColors.textFaint,
+                color: selected ? context.appColors.primary : context.appColors.textFaint,
               ),
             ],
           ),
@@ -439,7 +439,7 @@ class _RecommendationCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.sm),
-          Text(candidate.description, style: AppType.caption),
+          Text(candidate.description, style: context.text.caption),
         ],
       ),
     );

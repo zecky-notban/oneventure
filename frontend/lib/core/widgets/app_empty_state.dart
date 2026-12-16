@@ -40,15 +40,15 @@ class AppEmptyState extends StatelessWidget {
     final content = Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: compact ? 24 : 36, color: AppColors.textFaint),
+        Icon(icon, size: compact ? 24 : 36, color: context.appColors.textFaint),
         SizedBox(height: compact ? AppSpacing.sm : AppSpacing.md),
         Text(
           title,
           textAlign: TextAlign.center,
-          style: compact ? AppType.bodyStrong : AppType.heading,
+          style: compact ? context.text.bodyStrong : context.text.heading,
         ),
         const SizedBox(height: AppSpacing.xs),
-        Text(message, textAlign: TextAlign.center, style: AppType.caption),
+        Text(message, textAlign: TextAlign.center, style: context.text.caption),
         if (action != null) ...[const SizedBox(height: AppSpacing.lg), action!],
       ],
     );

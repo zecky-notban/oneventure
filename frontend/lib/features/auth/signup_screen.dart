@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../core/responsive.dart';
+
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_type.dart';
@@ -88,11 +90,13 @@ class _SignUpScreenState extends State<SignUpScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.appColors.background,
       appBar: AppBar(leading: const BackButton()),
       body: SafeArea(
         child: Center(
-          child: SingleChildScrollView(
+          child: ContentClamp(
+            maxWidth: ContentWidth.form,
+            child: SingleChildScrollView(
             padding: const EdgeInsets.symmetric(
               horizontal: AppSpacing.xl,
               vertical: AppSpacing.lg,
@@ -102,9 +106,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Text('Create your account', style: AppType.display),
+                  Text('Create your account', style: context.text.display),
                   const SizedBox(height: AppSpacing.lg),
-                  Text('I am a', style: AppType.overline),
+                  Text('I am a', style: context.text.overline),
                   const SizedBox(height: AppSpacing.sm),
                   Row(
                     children: [
@@ -193,7 +197,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   ),
                   if (_error != null) ...[
                     const SizedBox(height: AppSpacing.md),
-                    Text(_error!, style: AppType.captionIn(AppColors.coral)),
+                    Text(_error!, style: context.text.captionIn(context.appColors.coral)),
                   ],
                   const SizedBox(height: AppSpacing.xl),
                   AppButton(
@@ -210,7 +214,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           'Already have an account? ',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: AppType.label,
+                          style: context.text.label,
                         ),
                       ),
                       GestureDetector(
@@ -220,7 +224,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           button: true,
                           child: Text(
                             'Login',
-                            style: AppType.labelIn(AppColors.primary)
+                            style: context.text.labelIn(context.appColors.primary)
                                 .copyWith(fontWeight: FontWeight.w600),
                           ),
                         ),
@@ -230,6 +234,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 ],
               ),
             ),
+          ),
           ),
         ),
       ),
@@ -257,16 +262,16 @@ class _PasswordStrength extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const labels = ['Too short', 'Weak', 'Fair', 'Good', 'Strong'];
-    const colors = [
-      AppColors.textFaint,
-      AppColors.coral,
-      AppColors.amber,
-      AppColors.primary,
-      AppColors.green,
+    final colors = [
+      context.appColors.textFaint,
+      context.appColors.coral,
+      context.appColors.amber,
+      context.appColors.primary,
+      context.appColors.green,
     ];
     final score = _score;
     final empty = password.isEmpty;
-    final color = empty ? AppColors.textFaint : colors[score];
+    final color = empty ? context.appColors.textFaint : colors[score];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -280,7 +285,7 @@ class _PasswordStrength extends StatelessWidget {
                   height: 4,
                   decoration: BoxDecoration(
                     color: empty || i >= score
-                        ? AppColors.surfaceAlt
+                        ? context.appColors.surfaceAlt
                         : colors[score],
                     borderRadius: AppRadius.allPill,
                   ),
@@ -292,7 +297,7 @@ class _PasswordStrength extends StatelessWidget {
         const SizedBox(height: AppSpacing.xs),
         Text(
           empty ? 'Password strength' : labels[score],
-          style: AppType.caption.copyWith(color: color),
+          style: context.text.caption.copyWith(color: color),
         ),
       ],
     );
@@ -331,11 +336,11 @@ class _AccountTypeOption extends StatelessWidget {
             padding: const EdgeInsets.all(AppSpacing.md),
             decoration: BoxDecoration(
               color: selected
-                  ? AppColors.primary.withValues(alpha: 0.07)
-                  : AppColors.surface,
+                  ? context.appColors.primary.withValues(alpha: 0.07)
+                  : context.appColors.surface,
               borderRadius: AppRadius.allMd,
               border: Border.all(
-                color: selected ? AppColors.primary : AppColors.cardBorder,
+                color: selected ? context.appColors.primary : context.appColors.cardBorder,
                 width: selected ? 1.5 : 1,
               ),
             ),
@@ -345,12 +350,12 @@ class _AccountTypeOption extends StatelessWidget {
                 Icon(
                   icon,
                   size: 20,
-                  color: selected ? AppColors.primary : AppColors.textFaint,
+                  color: selected ? context.appColors.primary : context.appColors.textFaint,
                 ),
                 const SizedBox(height: AppSpacing.sm),
-                Text(title, style: AppType.bodyStrong),
+                Text(title, style: context.text.bodyStrong),
                 const SizedBox(height: 2),
-                Text(subtitle, style: AppType.captionMuted),
+                Text(subtitle, style: context.text.captionMuted),
               ],
             ),
           ),

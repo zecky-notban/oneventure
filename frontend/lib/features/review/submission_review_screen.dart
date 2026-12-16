@@ -106,7 +106,7 @@ class _SubmissionReviewScreenState extends State<SubmissionReviewScreen> {
               Text(
                 'The owner receives your reason. Be specific so the listing '
                 'can be corrected and submitted again.',
-                style: AppType.caption,
+                style: context.text.caption,
               ),
               const SizedBox(height: AppSpacing.md),
               TextField(
@@ -140,7 +140,7 @@ class _SubmissionReviewScreenState extends State<SubmissionReviewScreen> {
               },
               child: Text(
                 'Reject',
-                style: AppType.bodyStrong.copyWith(color: AppColors.coral),
+                style: context.text.bodyStrong.copyWith(color: context.appColors.coral),
               ),
             ),
           ],
@@ -187,11 +187,11 @@ class _SubmissionReviewScreenState extends State<SubmissionReviewScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.appColors.background,
       appBar: AppBar(
-        backgroundColor: AppColors.background,
+        backgroundColor: context.appColors.background,
         surfaceTintColor: Colors.transparent,
-        title: Text('Submission details', style: AppType.heading),
+        title: Text('Submission details', style: context.text.heading),
       ),
       body: _loading
           ? const AppLoading(label: 'Loading submission…')
@@ -277,7 +277,7 @@ class _SubmissionReviewScreenState extends State<SubmissionReviewScreen> {
                   child: Text(
                     'This submission has already been reviewed. The owner can '
                     'see the current status and any remarks in their account.',
-                    style: AppType.captionMuted,
+                    style: context.text.captionMuted,
                   ),
                 ),
             ],
@@ -332,7 +332,7 @@ class _SubmissionReviewScreenState extends State<SubmissionReviewScreen> {
             ],
           ),
           const SizedBox(height: AppSpacing.md),
-          Text(detail['name'] as String? ?? '', style: AppType.title),
+          Text(detail['name'] as String? ?? '', style: context.text.title),
           const SizedBox(height: AppSpacing.xs),
           _row(Icons.place_outlined, [
             detail['address'] as String?,
@@ -351,20 +351,20 @@ class _SubmissionReviewScreenState extends State<SubmissionReviewScreen> {
                 : 'Submitted ${formatDateTime(created)}',
           ),
           const Divider(height: AppSpacing.xl),
-          Text('Description', style: AppType.bodyStrong),
+          Text('Description', style: context.text.bodyStrong),
           const SizedBox(height: AppSpacing.xs),
           Text(
             (detail['description'] as String?)?.trim().isNotEmpty == true
                 ? detail['description'] as String
                 : 'No description.',
-            style: AppType.body,
+            style: context.text.body,
           ),
           const Divider(height: AppSpacing.xl),
-          Text('Owner', style: AppType.bodyStrong),
+          Text('Owner', style: context.text.bodyStrong),
           const SizedBox(height: AppSpacing.xs),
           Text(
             owner is Map ? (owner['name'] as String? ?? 'Unknown') : 'Unknown',
-            style: AppType.body,
+            style: context.text.body,
           ),
           if (owner is Map && owner['email'] != null)
             _row(Icons.email_outlined, owner['email'] as String),
@@ -376,34 +376,34 @@ class _SubmissionReviewScreenState extends State<SubmissionReviewScreen> {
             _row(Icons.public_rounded, detail['website'] as String),
           if (menu.isNotEmpty) ...[
             const Divider(height: AppSpacing.xl),
-            Text('Menu (${menu.length} items)', style: AppType.bodyStrong),
+            Text('Menu (${menu.length} items)', style: context.text.bodyStrong),
             const SizedBox(height: AppSpacing.xs),
             for (final item in menu.take(8))
               Text(
                 '• ${item['name']} — ₱${item['price_php']}',
-                style: AppType.caption,
+                style: context.text.caption,
               ),
           ],
           if (rates.isNotEmpty) ...[
             const Divider(height: AppSpacing.xl),
-            Text('Room & rates', style: AppType.bodyStrong),
+            Text('Room & rates', style: context.text.bodyStrong),
             const SizedBox(height: AppSpacing.xs),
             for (final rate in rates)
               Text(
                 '• ${rate['label']} — ₱${rate['price_per_night_php']} / night',
-                style: AppType.caption,
+                style: context.text.caption,
               ),
           ],
           if ((detail['admin_remarks'] as String?)?.trim().isNotEmpty == true ||
               (detail['lgu_remarks'] as String?)?.trim().isNotEmpty == true) ...[
             const Divider(height: AppSpacing.xl),
-            Text('Review remarks', style: AppType.bodyStrong),
+            Text('Review remarks', style: context.text.bodyStrong),
             const SizedBox(height: AppSpacing.xs),
             Text(
               (detail['admin_remarks'] as String?) ??
                   (detail['lgu_remarks'] as String?) ??
                   '',
-              style: AppType.captionIn(AppColors.coral),
+              style: context.text.captionIn(context.appColors.coral),
             ),
           ],
         ],
@@ -416,9 +416,9 @@ class _SubmissionReviewScreenState extends State<SubmissionReviewScreen> {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(icon, size: 15, color: AppColors.textFaint),
+            Icon(icon, size: 15, color: context.appColors.textFaint),
             const SizedBox(width: AppSpacing.xs),
-            Expanded(child: Text(text, style: AppType.caption)),
+            Expanded(child: Text(text, style: context.text.caption)),
           ],
         ),
       );
@@ -428,15 +428,15 @@ class _SubmissionReviewScreenState extends State<SubmissionReviewScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Listing photos', style: AppType.bodyStrong),
+          Text('Listing photos', style: context.text.bodyStrong),
           const SizedBox(height: AppSpacing.xs),
           Text(
             'Public images travelers will see.',
-            style: AppType.captionMuted,
+            style: context.text.captionMuted,
           ),
           const SizedBox(height: AppSpacing.sm),
           if (images.isEmpty)
-            Text('No photos uploaded.', style: AppType.captionMuted)
+            Text('No photos uploaded.', style: context.text.captionMuted)
           else
             Wrap(
               spacing: AppSpacing.sm,
@@ -476,16 +476,16 @@ class _SubmissionReviewScreenState extends State<SubmissionReviewScreen> {
         children: [
           Row(
             children: [
-              const Icon(
+              Icon(
                 Icons.lock_outline_rounded,
                 size: 17,
-                color: AppColors.amber,
+                color: context.appColors.amber,
               ),
               const SizedBox(width: AppSpacing.xs),
               Expanded(
                 child: Text(
                   'Confidential documents',
-                  style: AppType.bodyStrong,
+                  style: context.text.bodyStrong,
                 ),
               ),
             ],
@@ -494,13 +494,13 @@ class _SubmissionReviewScreenState extends State<SubmissionReviewScreen> {
           Text(
             'Private to the owner and authorized reviewers. These are never '
             'shown on the public listing.',
-            style: AppType.captionMuted,
+            style: context.text.captionMuted,
           ),
           const SizedBox(height: AppSpacing.sm),
           if (documents.isEmpty)
             Text(
               'No supporting document was attached.',
-              style: AppType.captionIn(AppColors.coral),
+              style: context.text.captionIn(context.appColors.coral),
             )
           else
             for (final document in documents) SecureDocumentTile(document: document),

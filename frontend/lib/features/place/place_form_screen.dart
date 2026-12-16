@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../core/responsive.dart';
+
 import '../../core/map/location_field.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
@@ -27,12 +29,6 @@ class PlaceFormScreen extends StatefulWidget {
 
   @override
   State<PlaceFormScreen> createState() => _PlaceFormScreenState();
-}
-
-/// Centres the form at a readable 880 px on wide screens.
-double _contentSide(BuildContext context) {
-  final width = MediaQuery.sizeOf(context).width;
-  return width > 880 ? (width - 880) / 2 : AppSpacing.screenH;
 }
 
 class _PlaceFormScreenState extends State<PlaceFormScreen> {
@@ -362,19 +358,19 @@ class _PlaceFormScreenState extends State<PlaceFormScreen> {
   Widget build(BuildContext context) {
     final bottomInset = MediaQuery.paddingOf(context).bottom;
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.appColors.background,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
         title: Text(
           _editing ? 'Edit place' : 'Add place',
-          style: AppType.heading,
+          style: context.text.heading,
         ),
       ),
       bottomNavigationBar: SafeArea(
         top: false,
         child: ColoredBox(
-          color: AppColors.background,
+          color: context.appColors.background,
           child: Padding(
             padding: const EdgeInsets.fromLTRB(
               AppSpacing.screenH,
@@ -405,9 +401,9 @@ class _PlaceFormScreenState extends State<PlaceFormScreen> {
           key: _formKey,
           child: ListView(
             padding: EdgeInsets.fromLTRB(
-              _contentSide(context),
+              centeredGutter(context),
               AppSpacing.md,
-              _contentSide(context),
+              centeredGutter(context),
               AppSpacing.xl + bottomInset,
             ),
             children: [
@@ -428,7 +424,7 @@ class _PlaceFormScreenState extends State<PlaceFormScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Place details', style: AppType.bodyStrong),
+                    Text('Place details', style: context.text.bodyStrong),
                     const SizedBox(height: AppSpacing.md),
                     AppTextField(
                       key: const Key('place-name'),
@@ -552,7 +548,7 @@ class _PlaceFormScreenState extends State<PlaceFormScreen> {
                 ),
               if (_error != null) ...[
                 const SizedBox(height: AppSpacing.md),
-                Text(_error!, style: AppType.captionIn(AppColors.coral)),
+                Text(_error!, style: context.text.captionIn(context.appColors.coral)),
               ],
                 const SizedBox(height: AppSpacing.lg),
             ],
@@ -569,20 +565,20 @@ class _PlaceFormScreenState extends State<PlaceFormScreen> {
         children: [
           Row(
             children: [
-              const Icon(
+              Icon(
                 Icons.restaurant_menu_rounded,
                 size: 18,
-                color: AppColors.coral,
+                color: context.appColors.coral,
               ),
               const SizedBox(width: AppSpacing.sm),
-              Text('Menu', style: AppType.bodyStrong),
+              Text('Menu', style: context.text.bodyStrong),
             ],
           ),
           const SizedBox(height: AppSpacing.xs),
           Text(
             'List the dishes and drinks travelers can order. The average price '
             'becomes the meal estimate in their trip budget.',
-            style: AppType.captionMuted,
+            style: context.text.captionMuted,
           ),
           const SizedBox(height: AppSpacing.md),
           for (var i = 0; i < _menuRows.length; i++) ...[
@@ -607,25 +603,25 @@ class _PlaceFormScreenState extends State<PlaceFormScreen> {
     return Container(
       padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
-        color: AppColors.surfaceAlt.withValues(alpha: 0.55),
+        color: context.appColors.surfaceAlt.withValues(alpha: 0.55),
         borderRadius: AppRadius.allMd,
-        border: Border.all(color: AppColors.cardBorder),
+        border: Border.all(color: context.appColors.cardBorder),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Text('Item ${index + 1}', style: AppType.captionMuted),
+              Text('Item ${index + 1}', style: context.text.captionMuted),
               const Spacer(),
               IconButton(
                 tooltip: 'Remove item',
                 visualDensity: VisualDensity.compact,
                 onPressed: () => _removeMenuRow(index),
-                icon: const Icon(
+                icon: Icon(
                   Icons.close_rounded,
                   size: 18,
-                  color: AppColors.coral,
+                  color: context.appColors.coral,
                 ),
               ),
             ],
@@ -682,13 +678,13 @@ class _PlaceFormScreenState extends State<PlaceFormScreen> {
         children: [
           Row(
             children: [
-              const Icon(
+              Icon(
                 Icons.bedroom_parent_rounded,
                 size: 18,
-                color: AppColors.primary,
+                color: context.appColors.primary,
               ),
               const SizedBox(width: AppSpacing.sm),
-              Text('Room & rates', style: AppType.bodyStrong),
+              Text('Room & rates', style: context.text.bodyStrong),
             ],
           ),
           const SizedBox(height: AppSpacing.xs),
@@ -696,7 +692,7 @@ class _PlaceFormScreenState extends State<PlaceFormScreen> {
             'Add each option a guest can book — solo, for two, family room, and '
             'so on. The cheapest nightly price becomes the lodging estimate in '
             'the trip budget.',
-            style: AppType.captionMuted,
+            style: context.text.captionMuted,
           ),
           const SizedBox(height: AppSpacing.md),
           for (var i = 0; i < _rateRows.length; i++) ...[
@@ -721,25 +717,25 @@ class _PlaceFormScreenState extends State<PlaceFormScreen> {
     return Container(
       padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
-        color: AppColors.surfaceAlt.withValues(alpha: 0.55),
+        color: context.appColors.surfaceAlt.withValues(alpha: 0.55),
         borderRadius: AppRadius.allMd,
-        border: Border.all(color: AppColors.cardBorder),
+        border: Border.all(color: context.appColors.cardBorder),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Text('Option ${index + 1}', style: AppType.captionMuted),
+              Text('Option ${index + 1}', style: context.text.captionMuted),
               const Spacer(),
               IconButton(
                 tooltip: 'Remove option',
                 visualDensity: VisualDensity.compact,
                 onPressed: () => _removeRateRow(index),
-                icon: const Icon(
+                icon: Icon(
                   Icons.close_rounded,
                   size: 18,
-                  color: AppColors.coral,
+                  color: context.appColors.coral,
                 ),
               ),
             ],

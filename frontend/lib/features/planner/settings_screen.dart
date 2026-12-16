@@ -155,7 +155,7 @@ class _PlannerSettingsScreenState extends State<PlannerSettingsScreen> {
               ? AppCard(
                   child: Text(
                     'No vehicles are in the catalog yet.',
-                    style: AppType.caption,
+                    style: context.text.caption,
                   ),
                 )
               : Column(
@@ -166,7 +166,7 @@ class _PlannerSettingsScreenState extends State<PlannerSettingsScreen> {
                         child: AppCard(
                           onTap: () => setState(() => _vehicleId = item.id),
                           borderColor: _vehicleId == item.id
-                              ? AppColors.primary
+                              ? context.appColors.primary
                               : null,
                           padding: const EdgeInsets.symmetric(
                             horizontal: AppSpacing.md,
@@ -176,11 +176,11 @@ class _PlannerSettingsScreenState extends State<PlannerSettingsScreen> {
                             children: [
                               Expanded(
                                 child: Text(item.type,
-                                    style: AppType.bodyStrong),
+                                    style: context.text.bodyStrong),
                               ),
                               Text(
                                 '${item.ratedKmPerLitre.toStringAsFixed(1)} km/L',
-                                style: AppType.caption,
+                                style: context.text.caption,
                               ),
                               const SizedBox(width: AppSpacing.md),
                               Icon(
@@ -188,8 +188,8 @@ class _PlannerSettingsScreenState extends State<PlannerSettingsScreen> {
                                     ? Icons.check_circle_rounded
                                     : Icons.radio_button_unchecked_rounded,
                                 color: _vehicleId == item.id
-                                    ? AppColors.primary
-                                    : AppColors.textFaint,
+                                    ? context.appColors.primary
+                                    : context.appColors.textFaint,
                               ),
                             ],
                           ),

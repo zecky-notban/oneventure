@@ -121,14 +121,14 @@ class _PlaceClaimScreenState extends State<PlaceClaimScreen> {
                     'Tell the reviewer how you are connected to this place and '
                     'attach proof of ownership or authorization. At least one '
                     'document is required.',
-                    style: AppType.caption,
+                    style: context.text.caption,
                   ),
                   const SizedBox(height: AppSpacing.md),
                   TextField(
                     key: const Key('place-claim-message'),
                     controller: controller,
                     maxLines: 3,
-                    style: AppType.body,
+                    style: context.text.body,
                     decoration: const InputDecoration(
                       hintText: 'e.g. I operate this restaurant',
                       labelText: 'Message (optional)',
@@ -140,16 +140,16 @@ class _PlaceClaimScreenState extends State<PlaceClaimScreen> {
                     ListTile(
                       dense: true,
                       contentPadding: EdgeInsets.zero,
-                      leading: const Icon(
+                      leading: Icon(
                         Icons.description_outlined,
-                        color: AppColors.primary,
+                        color: context.appColors.primary,
                       ),
-                      title: Text(document.documentType, style: AppType.caption),
+                      title: Text(document.documentType, style: context.text.caption),
                       subtitle: Text(
                         document.file.name,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: AppType.captionMuted,
+                        style: context.text.captionMuted,
                       ),
                       trailing: IconButton(
                         icon: const Icon(Icons.close_rounded, size: 18),
@@ -174,7 +174,7 @@ class _PlaceClaimScreenState extends State<PlaceClaimScreen> {
                     const SizedBox(height: AppSpacing.sm),
                     Text(
                       validation!,
-                      style: AppType.captionIn(AppColors.coral),
+                      style: context.text.captionIn(context.appColors.coral),
                     ),
                   ],
                 ],
@@ -309,13 +309,13 @@ class _ClaimableCard extends StatelessWidget {
                 width: 38,
                 height: 38,
                 decoration: BoxDecoration(
-                  color: AppColors.primary.withValues(alpha: 0.10),
+                  color: context.appColors.primary.withValues(alpha: 0.10),
                   borderRadius: AppRadius.allSm,
                 ),
                 child: Icon(
                   PoiCategories.iconFor(place.category),
                   size: 19,
-                  color: AppColors.primary,
+                  color: context.appColors.primary,
                 ),
               ),
               const SizedBox(width: AppSpacing.md),
@@ -327,7 +327,7 @@ class _ClaimableCard extends StatelessWidget {
                       place.name,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: AppType.bodyStrong,
+                      style: context.text.bodyStrong,
                     ),
                     const SizedBox(height: 3),
                     Wrap(
@@ -346,7 +346,7 @@ class _ClaimableCard extends StatelessWidget {
                             location,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: AppType.captionMuted,
+                            style: context.text.captionMuted,
                           ),
                       ],
                     ),
@@ -361,7 +361,7 @@ class _ClaimableCard extends StatelessWidget {
               place.description,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: AppType.caption,
+              style: context.text.caption,
             ),
           ],
           const SizedBox(height: AppSpacing.md),
@@ -377,7 +377,7 @@ class _ClaimableCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     'An Admin is reviewing your request.',
-                    style: AppType.captionMuted,
+                    style: context.text.captionMuted,
                   ),
                 ),
               ],

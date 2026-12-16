@@ -36,17 +36,17 @@ class AppBadge extends StatelessWidget {
     this.icon,
   });
 
-  Color get _color => switch (tone) {
-        BadgeTone.neutral => AppColors.textSecondary,
-        BadgeTone.accent => AppColors.primary,
-        BadgeTone.warning => AppColors.amber,
-        BadgeTone.success => AppColors.green,
-        BadgeTone.food => AppColors.coral,
+  Color _colorOf(AppColors palette) => switch (tone) {
+        BadgeTone.neutral => palette.textSecondary,
+        BadgeTone.accent => palette.primary,
+        BadgeTone.warning => palette.amber,
+        BadgeTone.success => palette.green,
+        BadgeTone.food => palette.coral,
       };
 
   @override
   Widget build(BuildContext context) {
-    final color = _color;
+    final color = _colorOf(context.appColors);
     return Container(
       padding: EdgeInsets.symmetric(
         horizontal: icon == null ? AppSpacing.sm : AppSpacing.sm - 2,
@@ -69,7 +69,7 @@ class AppBadge extends StatelessWidget {
               label,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: AppType.caption.copyWith(
+              style: context.text.caption.copyWith(
                 color: color,
                 fontWeight: FontWeight.w600,
               ),
@@ -108,8 +108,8 @@ class StatusDot extends StatelessWidget {
             label,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: AppType.caption.copyWith(
-              color: AppColors.textSecondary,
+            style: context.text.caption.copyWith(
+              color: context.appColors.textSecondary,
               fontSize: 12,
             ),
           ),

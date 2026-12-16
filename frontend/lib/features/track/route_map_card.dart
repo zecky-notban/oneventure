@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../core/map/curated_map_panel.dart';
 import '../../core/map/district_bounds.dart';
 import '../../core/map/oneventure_map.dart';
+import '../../core/responsive.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_type.dart';
@@ -171,7 +172,13 @@ class RouteMapCard extends StatefulWidget {
 }
 
 class _RouteMapCardState extends State<RouteMapCard> {
-  static const double _height = 288;
+  /// Phone cards keep the compact strip; tablets and desktops grow the map so
+  /// the route reads at a glance instead of as a letterbox.
+  static double _heightFor(WindowSize size) => switch (size) {
+        WindowSize.compact => 288,
+        WindowSize.medium => 360,
+        WindowSize.expanded => 480,
+      };
 
   /// Degrees of movement (~275 m) before a moving origin triggers a new
   /// request. Tracking delivers a fix every ~8 m; re-routing on each one would
@@ -337,7 +344,7 @@ class _RouteMapCardState extends State<RouteMapCard> {
         MapLineOverlay(
           id: 'road-route',
           points: path.points,
-          color: AppColors.coral,
+          color: context.appColors.coral,
           width: 4,
         ),
       ];
@@ -349,7 +356,7 @@ class _RouteMapCardState extends State<RouteMapCard> {
       MapLineOverlay(
         id: 'route-fallback',
         points: points,
-        color: AppColors.coral.withValues(alpha: 0.55),
+        color: context.appColors.coral.withValues(alpha: 0.55),
         width: 3,
       ),
     ];
@@ -364,10 +371,10 @@ class _RouteMapCardState extends State<RouteMapCard> {
     return Container(
       decoration: BoxDecoration(
         borderRadius: AppRadius.allLg,
-        border: Border.all(color: AppColors.cardBorder),
+        border: Border.all(color: context.appColors.cardBorder),
       ),
       child: SizedBox(
-        height: _height,
+        height: _heightFor(context.windowSize),
         child: CuratedMapPanel(
           api: widget.api,
           markers: [
@@ -376,6 +383,7 @@ class _RouteMapCardState extends State<RouteMapCard> {
               widget.gpsFix,
               widget.destination,
               widget.origin,
+              context.appColors,
             ),
             // Station markers sit under the trip markers in z-order, so the
             // route stays the loudest thing on the map.
@@ -386,7 +394,7 @@ class _RouteMapCardState extends State<RouteMapCard> {
                   latitude: stop.station.latitude,
                   longitude: stop.station.longitude,
                   label: RouteMapCard._fuelLabel(stop.station),
-                  color: AppColors.amber,
+                  color: context.appColors.amber,
                 ),
             ],
           ],
@@ -444,6 +452,7 @@ class _RouteMapCardState extends State<RouteMapCard> {
     GpsFix? gps,
     Destination? destination,
     ({double latitude, double longitude})? origin,
+    AppColors palette,
   ) {
     final markers = <MapMarkerOverlay>[];
     final hasGps =
@@ -461,8 +470,8 @@ class _RouteMapCardState extends State<RouteMapCard> {
           longitude: stop.longitude,
           label: '${i + 1}. ${stop.name}',
           color: destination?.id == stop.id
-              ? AppColors.coral
-              : AppColors.primary,
+              ? palette.coral
+              : palette.primary,
           selected: destination?.id == stop.id,
         ),
       );
@@ -476,7 +485,7 @@ class _RouteMapCardState extends State<RouteMapCard> {
             latitude: destination.latitude,
             longitude: destination.longitude,
             label: destination.name,
-            color: AppColors.coral,
+            color: palette.coral,
             selected: true,
           ),
         );
@@ -492,7 +501,7 @@ class _RouteMapCardState extends State<RouteMapCard> {
           latitude: origin.latitude,
           longitude: origin.longitude,
           label: 'Start',
-          color: AppColors.green,
+          color: palette.green,
         ),
       );
     }
@@ -504,7 +513,7 @@ class _RouteMapCardState extends State<RouteMapCard> {
           latitude: gps.latitude,
           longitude: gps.longitude,
           label: 'You are here',
-          color: AppColors.green,
+          color: palette.green,
           selected: true,
         ),
       );
@@ -523,9 +532,9 @@ class _LocateButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: AppColors.background.withValues(alpha: 0.94),
+        color: context.appColors.background.withValues(alpha: 0.94),
         borderRadius: AppRadius.allPill,
-        border: Border.all(color: AppColors.cardBorder),
+        border: Border.all(color: context.appColors.cardBorder),
       ),
       child: SizedBox(
         width: 38,
@@ -540,10 +549,10 @@ class _LocateButton extends StatelessWidget {
               : IconButton(
                   tooltip: 'Show my location',
                   visualDensity: VisualDensity.compact,
-                  icon: const Icon(
+                  icon: Icon(
                     Icons.my_location_rounded,
                     size: 18,
-                    color: AppColors.primary,
+                    color: context.appColors.primary,
                   ),
                   onPressed: onTap,
                 ),
@@ -563,9 +572,9 @@ class _LocationPill extends StatelessWidget {
   Widget build(BuildContext context) {
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: AppColors.background.withValues(alpha: 0.94),
+        color: context.appColors.background.withValues(alpha: 0.94),
         borderRadius: AppRadius.allPill,
-        border: Border.all(color: AppColors.cardBorder),
+        border: Border.all(color: context.appColors.cardBorder),
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(
@@ -575,20 +584,20 @@ class _LocationPill extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(
+            Icon(
               Icons.location_disabled_rounded,
               size: 14,
-              color: AppColors.coral,
+              color: context.appColors.coral,
             ),
             const SizedBox(width: AppSpacing.sm),
-            Text(message, style: AppType.caption),
+            Text(message, style: context.text.caption),
             const SizedBox(width: AppSpacing.sm),
             GestureDetector(
               onTap: onRetry,
               child: Text(
                 'Retry',
-                style: AppType.caption.copyWith(
-                  color: AppColors.primary,
+                style: context.text.caption.copyWith(
+                  color: context.appColors.primary,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -608,9 +617,9 @@ class _StopCountChip extends StatelessWidget {
   Widget build(BuildContext context) {
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: AppColors.surface.withValues(alpha: 0.9),
+        color: context.appColors.surface.withValues(alpha: 0.9),
         borderRadius: AppRadius.allPill,
-        border: Border.all(color: AppColors.cardBorder),
+        border: Border.all(color: context.appColors.cardBorder),
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(
@@ -619,8 +628,8 @@ class _StopCountChip extends StatelessWidget {
         ),
         child: Text(
           '$count ${count == 1 ? 'stop' : 'stops'}',
-          style: AppType.caption.copyWith(
-            color: AppColors.textPrimary,
+          style: context.text.caption.copyWith(
+            color: context.appColors.textPrimary,
             fontSize: 10,
           ),
         ),

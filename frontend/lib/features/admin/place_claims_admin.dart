@@ -256,7 +256,7 @@ class _ClaimReviewCard extends StatelessWidget {
                       claim.placeName,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: AppType.bodyStrong,
+                      style: context.text.bodyStrong,
                     ),
                     const SizedBox(height: 2),
                     Text(
@@ -265,7 +265,7 @@ class _ClaimReviewCard extends StatelessWidget {
                           : '${claim.category} · ${claim.town}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: AppType.captionMuted,
+                      style: context.text.captionMuted,
                     ),
                   ],
                 ),
@@ -279,20 +279,20 @@ class _ClaimReviewCard extends StatelessWidget {
             width: double.infinity,
             padding: const EdgeInsets.all(AppSpacing.md),
             decoration: BoxDecoration(
-              color: AppColors.surfaceAlt.withValues(alpha: 0.55),
+              color: context.appColors.surfaceAlt.withValues(alpha: 0.55),
               borderRadius: AppRadius.allMd,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(claim.requesterName ?? 'Place Owner',
-                    style: AppType.bodyStrong),
+                    style: context.text.bodyStrong),
                 if (claim.requesterEmail != null)
-                  Text(claim.requesterEmail!, style: AppType.captionMuted),
+                  Text(claim.requesterEmail!, style: context.text.captionMuted),
                 if (claim.message != null &&
                     claim.message!.trim().isNotEmpty) ...[
                   const SizedBox(height: AppSpacing.xs),
-                  Text(claim.message!, style: AppType.caption),
+                  Text(claim.message!, style: context.text.caption),
                 ],
               ],
             ),
@@ -301,7 +301,7 @@ class _ClaimReviewCard extends StatelessWidget {
             const SizedBox(height: AppSpacing.sm),
             Text(
               'LGU remarks: ${claim.lguRemarks}',
-              style: AppType.captionMuted,
+              style: context.text.captionMuted,
             ),
           ],
           const SizedBox(height: AppSpacing.sm),
@@ -312,7 +312,7 @@ class _ClaimReviewCard extends StatelessWidget {
                   createdAt == null
                       ? 'Submitted'
                       : 'Submitted ${formatDateTime(createdAt)}',
-                  style: AppType.captionMuted,
+                  style: context.text.captionMuted,
                 ),
               ),
               TextButton.icon(
@@ -351,7 +351,7 @@ class _ClaimReviewCard extends StatelessWidget {
             const SizedBox(height: AppSpacing.sm),
             Text(
               'Accepted. Waiting for the super admin.',
-              style: AppType.captionIn(AppColors.amber),
+              style: context.text.captionIn(context.appColors.amber),
             ),
           ] else if (claim.isRejected) ...[
             Padding(
@@ -360,7 +360,7 @@ class _ClaimReviewCard extends StatelessWidget {
                 claim.reviewedAt == null
                     ? 'Rejected.'
                     : 'Rejected ${formatDateTime(claim.reviewedAt!)}',
-                style: AppType.captionMuted,
+                style: context.text.captionMuted,
               ),
             ),
           ] else if (claim.isApproved && claim.reviewedAt != null) ...[
@@ -368,7 +368,7 @@ class _ClaimReviewCard extends StatelessWidget {
               padding: const EdgeInsets.only(top: AppSpacing.sm),
               child: Text(
                 'Approved ${formatDateTime(claim.reviewedAt!)}',
-                style: AppType.captionMuted,
+                style: context.text.captionMuted,
               ),
             ),
           ],

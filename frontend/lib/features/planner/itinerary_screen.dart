@@ -407,7 +407,7 @@ class _SavedDayCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Expanded(child: Text('Day ${day.day}', style: AppType.title)),
+              Expanded(child: Text('Day ${day.day}', style: context.text.title)),
               AppBadge(
                 label: day.returnsHome ? 'Last day' : 'Overnight',
                 tone: day.returnsHome ? BadgeTone.success : BadgeTone.accent,
@@ -418,7 +418,7 @@ class _SavedDayCard extends StatelessWidget {
           Text(
             '${km(day.distanceKm)} · ${day.stops.length} '
             '${day.stops.length == 1 ? 'stop' : 'stops'}',
-            style: AppType.caption,
+            style: context.text.caption,
           ),
           const SizedBox(height: AppSpacing.md),
           for (var i = 0; i < day.stops.length; i++) ...[
@@ -430,16 +430,16 @@ class _SavedDayCard extends StatelessWidget {
             const SizedBox(height: AppSpacing.sm),
             Row(
               children: [
-                const Icon(
+                Icon(
                   Icons.bed_rounded,
                   size: 15,
-                  color: AppColors.textFaint,
+                  color: context.appColors.textFaint,
                 ),
                 const SizedBox(width: AppSpacing.xs),
                 Expanded(
                   child: Text(
                     'Overnight in ${day.overnightTown}',
-                    style: AppType.captionMuted,
+                    style: context.text.captionMuted,
                   ),
                 ),
               ],
@@ -463,12 +463,12 @@ class _SavedLegRow extends StatelessWidget {
       padding: const EdgeInsets.only(left: 15, bottom: AppSpacing.xs),
       child: Row(
         children: [
-          Container(width: 1, height: 18, color: AppColors.surfaceBorder),
+          Container(width: 1, height: 18, color: context.appColors.surfaceBorder),
           const SizedBox(width: AppSpacing.md),
-          const Icon(
+          Icon(
             Icons.directions_car_rounded,
             size: 13,
-            color: AppColors.textFaint,
+            color: context.appColors.textFaint,
           ),
           const SizedBox(width: AppSpacing.xs + 2),
           Expanded(
@@ -477,7 +477,7 @@ class _SavedLegRow extends StatelessWidget {
               '${minutes(leg.minutes)}',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: AppType.captionMuted,
+              style: context.text.captionMuted,
             ),
           ),
         ],
@@ -503,27 +503,27 @@ class _SavedStopRow extends StatelessWidget {
           height: 28,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: AppColors.surfaceAlt,
+            color: context.appColors.surfaceAlt,
             borderRadius: AppRadius.allMd,
           ),
-          child: Text('$index', style: AppType.caption),
+          child: Text('$index', style: context.text.caption),
         ),
         const SizedBox(width: AppSpacing.md),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(destination.name, style: AppType.bodyStrong),
+              Text(destination.name, style: context.text.bodyStrong),
               const SizedBox(height: 1),
               Text(
                 '${destination.category} · ${destination.town}',
-                style: AppType.captionMuted,
+                style: context.text.captionMuted,
               ),
             ],
           ),
         ),
         if ((destination.entranceFeePhp ?? 0) > 0)
-          Text(peso(destination.entranceFeePhp!), style: AppType.caption),
+          Text(peso(destination.entranceFeePhp!), style: context.text.caption),
       ],
     );
   }
@@ -543,7 +543,7 @@ class _DayCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Expanded(child: Text('Day ${day.day}', style: AppType.title)),
+              Expanded(child: Text('Day ${day.day}', style: context.text.title)),
               AppBadge(
                 label: day.returnsHome ? 'Returns home' : 'Overnight',
                 tone: day.returnsHome ? BadgeTone.success : BadgeTone.accent,
@@ -554,28 +554,28 @@ class _DayCard extends StatelessWidget {
           Text(
             '${km(day.distanceKm)} · ${day.stops.length} stops'
             '${day.visitMinutes > 0 ? ' · ${minutes(day.visitMinutes)} at stops' : ''}',
-            style: AppType.caption,
+            style: context.text.caption,
           ),
           const SizedBox(height: AppSpacing.md),
           for (var i = 0; i < day.stops.length; i++) ...[
-            if (i > 0) _legBefore(day, day.stops[i]),
+            if (i > 0) _legBefore(context, day, day.stops[i]),
             _StopRow(stop: day.stops[i], travelers: travelers),
           ],
           if (!day.returnsHome && day.overnightTown != null) ...[
             const SizedBox(height: AppSpacing.sm),
             Row(
               children: [
-                const Icon(
+                Icon(
                   Icons.bed_rounded,
                   size: 15,
-                  color: AppColors.textFaint,
+                  color: context.appColors.textFaint,
                 ),
                 const SizedBox(width: AppSpacing.xs),
                 Expanded(
                   child: Text(
                     'Overnight in ${day.overnightTown} · '
                     '${peso(day.overnightCost)}',
-                    style: AppType.captionMuted,
+                    style: context.text.captionMuted,
                   ),
                 ),
               ],
@@ -587,7 +587,7 @@ class _DayCard extends StatelessWidget {
   }
 
   /// The road leg that arrives at [stop], if the day has one.
-  Widget _legBefore(ItineraryDay day, ItineraryStop stop) {
+  Widget _legBefore(BuildContext context, ItineraryDay day, ItineraryStop stop) {
     ItineraryLeg? leg;
     for (final candidate in day.legs) {
       if (candidate.to == stop.name) {
@@ -600,12 +600,12 @@ class _DayCard extends StatelessWidget {
       padding: const EdgeInsets.only(left: 15),
       child: Row(
         children: [
-          Container(width: 1, height: 18, color: AppColors.surfaceBorder),
+          Container(width: 1, height: 18, color: context.appColors.surfaceBorder),
           const SizedBox(width: AppSpacing.md),
-          const Icon(
+          Icon(
             Icons.directions_car_rounded,
             size: 13,
-            color: AppColors.textFaint,
+            color: context.appColors.textFaint,
           ),
           const SizedBox(width: AppSpacing.xs + 2),
           Expanded(
@@ -614,7 +614,7 @@ class _DayCard extends StatelessWidget {
               '${minutes(leg.minutes)}',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: AppType.captionMuted,
+              style: context.text.captionMuted,
             ),
           ),
         ],
@@ -646,23 +646,23 @@ class _StopRow extends StatelessWidget {
           width: 32,
           height: 32,
           decoration: BoxDecoration(
-            color: AppColors.surfaceAlt,
+            color: context.appColors.surfaceAlt,
             borderRadius: AppRadius.allMd,
           ),
-          child: Icon(_icon, size: 17, color: AppColors.textSecondary),
+          child: Icon(_icon, size: 17, color: context.appColors.textSecondary),
         ),
         const SizedBox(width: AppSpacing.md),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(stop.name, maxLines: 2, style: AppType.bodyStrong),
+              Text(stop.name, maxLines: 2, style: context.text.bodyStrong),
               const SizedBox(height: 1),
               Text(
                 '${stop.category} · ${stop.town} · '
                 '${minutes(stop.visitMinutes)}',
                 maxLines: 2,
-                style: AppType.captionMuted,
+                style: context.text.captionMuted,
               ),
             ],
           ),
@@ -675,9 +675,9 @@ class _StopRow extends StatelessWidget {
               children: [
                 Text(
                   peso(stop.entranceFee * travelers),
-                  style: AppType.bodyStrong,
+                  style: context.text.bodyStrong,
                 ),
-                Text('entrance', style: AppType.captionMuted),
+                Text('entrance', style: context.text.captionMuted),
               ],
             ),
           ),

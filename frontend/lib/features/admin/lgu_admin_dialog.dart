@@ -67,10 +67,10 @@ class _AddLguAdminDialogState extends State<_AddLguAdminDialog> {
   Widget build(BuildContext context) {
     final created = _created;
     return AlertDialog(
-      backgroundColor: AppColors.surface,
+      backgroundColor: context.appColors.surface,
       title: Text(
         created == null ? 'Add LGU admin' : 'LGU admin created',
-        style: AppType.title,
+        style: context.text.title,
       ),
       content: SingleChildScrollView(
         child: created == null ? _form() : _result(created),
@@ -103,10 +103,10 @@ class _AddLguAdminDialogState extends State<_AddLguAdminDialog> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
+          Text(
             'The login details are emailed to this office. Share the '
             'temporary password if the email does not arrive.',
-            style: AppType.caption,
+            style: context.text.caption,
           ),
           const SizedBox(height: AppSpacing.md),
           AppTextField(
@@ -146,7 +146,7 @@ class _AddLguAdminDialogState extends State<_AddLguAdminDialog> {
           ),
           if (_error != null) ...[
             const SizedBox(height: AppSpacing.sm),
-            Text(_error!, style: AppType.captionIn(AppColors.coral)),
+            Text(_error!, style: context.text.captionIn(context.appColors.coral)),
           ],
         ],
       ),
@@ -164,31 +164,31 @@ class _AddLguAdminDialogState extends State<_AddLguAdminDialog> {
         Text(
           '${user['name'] ?? 'LGU Admin'} can now review places in '
           '${user['municipality'] ?? 'the municipality'}.',
-          style: AppType.body,
+          style: context.text.body,
         ),
         const SizedBox(height: AppSpacing.md),
         Text(
           sent
               ? 'Login details were emailed to ${user['email']}.'
               : 'Email was not sent. Give these details to the office.',
-          style: AppType.caption,
+          style: context.text.caption,
         ),
         const SizedBox(height: AppSpacing.md),
         Container(
           width: double.infinity,
           padding: const EdgeInsets.all(AppSpacing.md),
           decoration: BoxDecoration(
-            color: AppColors.background,
+            color: context.appColors.background,
             borderRadius: AppRadius.allMd,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Email', style: AppType.overline),
-              SelectableText('${user['email'] ?? ''}', style: AppType.bodyStrong),
+              Text('Email', style: context.text.overline),
+              SelectableText('${user['email'] ?? ''}', style: context.text.bodyStrong),
               const SizedBox(height: AppSpacing.sm),
-              Text('Temporary password', style: AppType.overline),
-              SelectableText(password, style: AppType.bodyStrong),
+              Text('Temporary password', style: context.text.overline),
+              SelectableText(password, style: context.text.bodyStrong),
             ],
           ),
         ),

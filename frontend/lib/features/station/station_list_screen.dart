@@ -190,13 +190,13 @@ class _StationCard extends StatelessWidget {
                 width: 38,
                 height: 38,
                 decoration: BoxDecoration(
-                  color: AppColors.amber.withValues(alpha: 0.12),
+                  color: context.appColors.amber.withValues(alpha: 0.12),
                   borderRadius: AppRadius.allSm,
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.local_gas_station_rounded,
                   size: 19,
-                  color: AppColors.amber,
+                  color: context.appColors.amber,
                 ),
               ),
               const SizedBox(width: AppSpacing.md),
@@ -208,7 +208,7 @@ class _StationCard extends StatelessWidget {
                       station.name,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: AppType.bodyStrong,
+                      style: context.text.bodyStrong,
                     ),
                     const SizedBox(height: 3),
                     _StationStatus(station: station),
@@ -218,7 +218,7 @@ class _StationCard extends StatelessWidget {
                         location,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: AppType.captionMuted,
+                        style: context.text.captionMuted,
                       ),
                     ],
                   ],
@@ -232,10 +232,10 @@ class _StationCard extends StatelessWidget {
               IconButton(
                 tooltip: 'Remove station',
                 onPressed: onDelete,
-                icon: const Icon(
+                icon: Icon(
                   Icons.delete_outline_rounded,
                   size: 20,
-                  color: AppColors.coral,
+                  color: context.appColors.coral,
                 ),
               ),
             ],
@@ -244,7 +244,7 @@ class _StationCard extends StatelessWidget {
           if (station.stationPrices.isEmpty && station.fuelPricePhp == null)
             Text(
               'No prices published yet — tap to add them.',
-              style: AppType.captionIn(AppColors.amber),
+              style: context.text.captionIn(context.appColors.amber),
             )
           else
             Wrap(
@@ -304,12 +304,12 @@ class _PriceChip extends StatelessWidget {
         vertical: 5,
       ),
       decoration: BoxDecoration(
-        color: AppColors.surfaceAlt,
+        color: context.appColors.surfaceAlt,
         borderRadius: AppRadius.allPill,
       ),
       child: Text(
         '$label · ₱${price.toStringAsFixed(2)}',
-        style: AppType.caption.copyWith(fontSize: 11),
+        style: context.text.caption.copyWith(fontSize: 11),
       ),
     );
   }

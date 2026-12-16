@@ -128,15 +128,15 @@ class _OtpDialogState extends State<_OtpDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: Text(widget.title, style: AppType.title),
+      title: Text(widget.title, style: context.text.title),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(widget.message, style: AppType.captionMuted),
+            Text(widget.message, style: context.text.captionMuted),
             const SizedBox(height: AppSpacing.xs),
-            Text(widget.email, style: AppType.bodyStrong),
+            Text(widget.email, style: context.text.bodyStrong),
             const SizedBox(height: AppSpacing.md),
             AppTextField(
               key: const Key('otp-code'),
@@ -148,11 +148,11 @@ class _OtpDialogState extends State<_OtpDialog> {
             ),
             if (_notice != null) ...[
               const SizedBox(height: AppSpacing.sm),
-              Text(_notice!, style: AppType.captionIn(AppColors.green)),
+              Text(_notice!, style: context.text.captionIn(context.appColors.green)),
             ],
             if (_error != null) ...[
               const SizedBox(height: AppSpacing.sm),
-              Text(_error!, style: AppType.captionIn(AppColors.coral)),
+              Text(_error!, style: context.text.captionIn(context.appColors.coral)),
             ],
           ],
         ),

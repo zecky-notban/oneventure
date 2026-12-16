@@ -84,7 +84,7 @@ class _AppTextFieldState extends State<AppTextField> {
       autofillHints: widget.autofillHints,
       textCapitalization: widget.textCapitalization,
       textInputAction: widget.textInputAction,
-      style: AppType.body,
+      style: context.text.body,
       validator: widget.validator,
       onChanged: widget.onChanged,
       onFieldSubmitted: widget.onFieldSubmitted,

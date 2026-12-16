@@ -140,7 +140,7 @@ class _ClaimCard extends StatelessWidget {
                       claim.placeName,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: AppType.bodyStrong,
+                      style: context.text.bodyStrong,
                     ),
                     const SizedBox(height: 2),
                     Text(
@@ -149,7 +149,7 @@ class _ClaimCard extends StatelessWidget {
                           : '${claim.category} · ${claim.town}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: AppType.captionMuted,
+                      style: context.text.captionMuted,
                     ),
                   ],
                 ),
@@ -164,14 +164,14 @@ class _ClaimCard extends StatelessWidget {
           ),
           if (claim.message != null && claim.message!.trim().isNotEmpty) ...[
             const SizedBox(height: AppSpacing.sm),
-            Text(claim.message!, style: AppType.caption),
+            Text(claim.message!, style: context.text.caption),
           ],
           if (claim.documentCount > 0) ...[
             const SizedBox(height: AppSpacing.xs),
             Text(
               '${claim.documentCount} supporting '
               '${claim.documentCount == 1 ? 'document' : 'documents'} attached',
-              style: AppType.captionMuted,
+              style: context.text.captionMuted,
             ),
           ],
           if (claim.reviewRemarks != null &&
@@ -179,7 +179,7 @@ class _ClaimCard extends StatelessWidget {
             const SizedBox(height: AppSpacing.xs),
             Text(
               'Reviewer remarks: ${claim.reviewRemarks}',
-              style: AppType.captionIn(AppColors.coral),
+              style: context.text.captionIn(context.appColors.coral),
             ),
           ],
           const SizedBox(height: AppSpacing.sm),
@@ -187,17 +187,17 @@ class _ClaimCard extends StatelessWidget {
             createdAt == null
                 ? 'Awaiting review'
                 : 'Sent ${formatDateTime(createdAt)}',
-            style: AppType.captionMuted,
+            style: context.text.captionMuted,
           ),
           if (claim.isApproved && reviewedAt != null)
             Text(
               'Approved ${formatDateTime(reviewedAt)} — now in My places.',
-              style: AppType.captionIn(AppColors.green),
+              style: context.text.captionIn(context.appColors.green),
             )
           else if (claim.isRejected)
             Text(
               'The Admin rejected this request.',
-              style: AppType.captionIn(AppColors.coral),
+              style: context.text.captionIn(context.appColors.coral),
             ),
         ],
       ),

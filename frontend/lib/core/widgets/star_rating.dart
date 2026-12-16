@@ -36,7 +36,7 @@ class AppStarRating extends StatelessWidget {
                     ? Icons.star_half_rounded
                     : Icons.star_outline_rounded,
             size: size,
-            color: AppColors.amber,
+            color: context.appColors.amber,
           ),
         if (showCount) ...[
           const SizedBox(width: AppSpacing.xs + 1),
@@ -49,8 +49,8 @@ class AppStarRating extends StatelessWidget {
                       : 'No ratings yet',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: AppType.caption.copyWith(
-                color: AppColors.textSecondary,
+              style: context.text.caption.copyWith(
+                color: context.appColors.textSecondary,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -95,8 +95,8 @@ class AppStarInput extends StatelessWidget {
                       : Icons.star_outline_rounded,
                   size: size,
                   color: star <= value
-                      ? AppColors.amber
-                      : AppColors.surfaceBorder,
+                      ? context.appColors.amber
+                      : context.appColors.surfaceBorder,
                 ),
               ),
             ),

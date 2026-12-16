@@ -22,14 +22,14 @@ class AppLoading extends StatelessWidget {
           SizedBox(
             width: size,
             height: size,
-            child: const CircularProgressIndicator(
+            child: CircularProgressIndicator(
               strokeWidth: 2.5,
-              color: AppColors.primary,
+              color: context.appColors.primary,
             ),
           ),
           if (label != null) ...[
             const SizedBox(height: AppSpacing.md),
-            Text(label!, style: AppType.caption),
+            Text(label!, style: context.text.caption),
           ],
         ],
       ),

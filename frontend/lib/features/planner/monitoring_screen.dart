@@ -204,9 +204,9 @@ class _MonitoringScreenState extends State<MonitoringScreen> {
                 children: [
                   Row(
                     children: [
-                      const StatusDot(
+                      StatusDot(
                         label: 'Simulated GPS',
-                        color: AppColors.coral,
+                        color: context.appColors.coral,
                       ),
                       const Spacer(),
                       AppBadge(
@@ -222,13 +222,13 @@ class _MonitoringScreenState extends State<MonitoringScreen> {
                         : current == null
                             ? 'Waiting for the route'
                             : 'Heading to ${current.to}',
-                    style: AppType.title,
+                    style: context.text.title,
                   ),
                   const SizedBox(height: AppSpacing.xs),
                   Text(
                     '${km(travelled)} of ${km(totalKm)} · '
                     '${minutes(remainingMinutes)} remaining',
-                    style: AppType.caption,
+                    style: context.text.caption,
                   ),
                   const SizedBox(height: AppSpacing.md),
                   PlannerProgress(value: _progress),

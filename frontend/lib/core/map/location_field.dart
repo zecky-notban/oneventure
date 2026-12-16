@@ -81,10 +81,10 @@ class _LocationFieldState extends State<LocationField> {
     return Container(
       padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
-        color: AppColors.surfaceAlt.withValues(alpha: 0.55),
+        color: context.appColors.surfaceAlt.withValues(alpha: 0.55),
         borderRadius: AppRadius.allMd,
         border: Border.all(
-          color: error == null ? AppColors.cardBorder : AppColors.coral,
+          color: error == null ? context.appColors.cardBorder : context.appColors.coral,
         ),
       ),
       child: Column(
@@ -92,13 +92,13 @@ class _LocationFieldState extends State<LocationField> {
         children: [
           Row(
             children: [
-              const Icon(
+              Icon(
                 Icons.location_on_rounded,
                 size: 18,
-                color: AppColors.primary,
+                color: context.appColors.primary,
               ),
               const SizedBox(width: AppSpacing.sm),
-              Text('Location', style: AppType.bodyStrong),
+              Text('Location', style: context.text.bodyStrong),
               const Spacer(),
               AppButton(
                 label: '',
@@ -117,11 +117,11 @@ class _LocationFieldState extends State<LocationField> {
                 ? '${widget.latitude!.toStringAsFixed(5)}, '
                     '${widget.longitude!.toStringAsFixed(5)}'
                 : 'No pin yet — choose the exact spot on the map.',
-            style: _hasPin ? AppType.numeric : AppType.captionMuted,
+            style: _hasPin ? context.text.numeric : context.text.captionMuted,
           ),
           if (error != null) ...[
             const SizedBox(height: AppSpacing.xs),
-            Text(error, style: AppType.captionIn(AppColors.coral)),
+            Text(error, style: context.text.captionIn(context.appColors.coral)),
           ],
           const SizedBox(height: AppSpacing.md),
           AppButton(

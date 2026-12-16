@@ -74,7 +74,7 @@ class _DiningScreenState extends State<DiningScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('MEAL BUDGET', style: AppType.overline),
+                  Text('MEAL BUDGET', style: context.text.overline),
                   const SizedBox(height: AppSpacing.xs),
                   Text(
                     trip != null
@@ -82,7 +82,7 @@ class _DiningScreenState extends State<DiningScreen> {
                         : itinerary == null
                             ? 'Build an itinerary to price the trip\'s meals.'
                             : '${peso(itinerary.mealCost)} for the whole trip',
-                    style: AppType.title,
+                    style: context.text.title,
                   ),
                   const SizedBox(height: AppSpacing.xs),
                   Text(
@@ -94,7 +94,7 @@ class _DiningScreenState extends State<DiningScreen> {
                                 'allowance plus the food stops on the route.'
                             : 'At least ${peso(allowance)} per traveler per '
                                 'day, plus the food stops on the route.',
-                    style: AppType.caption,
+                    style: context.text.caption,
                   ),
                 ],
               ),
@@ -179,7 +179,7 @@ class _EateryCard extends StatelessWidget {
             width: 36,
             height: 36,
             decoration: BoxDecoration(
-              color: AppColors.surfaceAlt,
+              color: context.appColors.surfaceAlt,
               borderRadius: AppRadius.allMd,
             ),
             child: Icon(
@@ -187,7 +187,7 @@ class _EateryCard extends StatelessWidget {
                   ? Icons.local_cafe_rounded
                   : Icons.restaurant_rounded,
               size: 18,
-              color: AppColors.coral,
+              color: context.appColors.coral,
             ),
           ),
           const SizedBox(width: AppSpacing.md),
@@ -199,13 +199,13 @@ class _EateryCard extends StatelessWidget {
                   eatery.name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: AppType.bodyStrong,
+                  style: context.text.bodyStrong,
                 ),
                 Text(
                   '${eatery.category} · ${eatery.town}'
                   '${eatery.openingHours == null ? '' : ' · ${eatery.openingHours}'}',
                   maxLines: 2,
-                  style: AppType.captionMuted,
+                  style: context.text.captionMuted,
                 ),
                 const SizedBox(height: AppSpacing.sm),
                 Wrap(

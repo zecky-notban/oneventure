@@ -56,9 +56,9 @@ class TripMetric extends StatelessWidget {
           value,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: AppType.bodyStrong.copyWith(
+          style: context.text.bodyStrong.copyWith(
             fontSize: 15,
-            color: valueColor ?? AppColors.textPrimary,
+            color: valueColor ?? context.appColors.textPrimary,
           ),
         ),
         if (detail != null) ...[
@@ -67,7 +67,7 @@ class TripMetric extends StatelessWidget {
             detail!,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: AppType.captionMuted.copyWith(fontSize: 11),
+            style: context.text.captionMuted.copyWith(fontSize: 11),
           ),
         ],
         const SizedBox(height: 2),
@@ -75,7 +75,7 @@ class TripMetric extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             if (icon != null) ...[
-              Icon(icon, size: 12, color: AppColors.textFaint),
+              Icon(icon, size: 12, color: context.appColors.textFaint),
               const SizedBox(width: 3),
             ],
             Flexible(
@@ -83,7 +83,7 @@ class TripMetric extends StatelessWidget {
                 label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: AppType.captionMuted.copyWith(fontSize: 11),
+                style: context.text.captionMuted.copyWith(fontSize: 11),
               ),
             ),
           ],

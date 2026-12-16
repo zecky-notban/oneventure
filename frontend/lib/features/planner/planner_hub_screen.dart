@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/responsive.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_type.dart';
@@ -51,11 +52,13 @@ class _PlannerHubScreenState extends State<PlannerHubScreen> {
         return SafeArea(
           bottom: false,
           child: ListView(
-            padding: const EdgeInsets.fromLTRB(
+            padding: EdgeInsets.fromLTRB(
               AppSpacing.screenH,
               AppSpacing.lg,
               AppSpacing.screenH,
-              AppSpacing.bottomNavClearance,
+              context.isCompact
+                  ? AppSpacing.bottomNavClearance
+                  : AppSpacing.xxl,
             ),
             children: [
               AppPageHeader(
@@ -89,16 +92,16 @@ class _PlannerHubScreenState extends State<PlannerHubScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('SELECTED TRIP', style: AppType.overline),
+                      Text('SELECTED TRIP', style: context.text.overline),
                       const SizedBox(height: AppSpacing.xs),
                       Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: AppSpacing.md,
                         ),
                         decoration: BoxDecoration(
-                          color: AppColors.surfaceAlt.withValues(alpha: 0.55),
+                          color: context.appColors.surfaceAlt.withValues(alpha: 0.55),
                           borderRadius: AppRadius.allMd,
-                          border: Border.all(color: AppColors.cardBorder),
+                          border: Border.all(color: context.appColors.cardBorder),
                         ),
                         child: DropdownButtonHideUnderline(
                           child: DropdownButton<String>(
@@ -168,105 +171,92 @@ class _PlannerHubScreenState extends State<PlannerHubScreen> {
                 caption: selected == null
                     ? 'Plan a trip, then use these tools.'
                     : 'For ${selected.name}.',
-                child: Column(
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: _HubTile(
-                            icon: Icons.travel_explore_rounded,
-                            title: 'Destinations',
-                            subtitle: selected == null
-                                ? 'Your picks'
-                                : 'Stops in the trip',
-                            onTap: () => _open(
-                              const RecommendationsScreen(pickedOnly: true),
-                            ),
+                // Two tiles per row on a phone, four across once the window
+                // keeps them near their phone width.
+                child: LayoutBuilder(builder: (context, constraints) {
+                  final columns = constraints.maxWidth >= 720 ? 4 : 2;
+                  final tools = [
+                    (
+                      Icons.travel_explore_rounded,
+                      'Destinations',
+                      selected == null ? 'Your picks' : 'Stops in the trip',
+                      () => _open(
+                            const RecommendationsScreen(pickedOnly: true),
                           ),
-                        ),
-                        const SizedBox(width: AppSpacing.md),
-                        Expanded(
-                          child: _HubTile(
-                            icon: Icons.route_rounded,
-                            title: 'Itinerary',
-                            subtitle: 'Stops in order',
-                            onTap: () => _open(
-                              ItineraryScreen(showSavedTrip: selected != null),
-                            ),
-                          ),
-                        ),
-                      ],
                     ),
-                    const SizedBox(height: AppSpacing.md),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: _HubTile(
-                            icon: Icons.payments_rounded,
-                            title: 'Budget',
-                            subtitle: 'Trip cost',
-                            onTap: () => _open(
-                              BudgetScreen(showSavedTrip: selected != null),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: AppSpacing.md),
-                        Expanded(
-                          child: _HubTile(
-                            icon: Icons.bed_rounded,
-                            title: 'Stays',
-                            subtitle: 'Lodging costs',
-                            onTap: () => _open(const StaysScreen()),
-                          ),
-                        ),
-                      ],
+                    (
+                      Icons.route_rounded,
+                      'Itinerary',
+                      'Stops in order',
+                      () =>
+                          _open(ItineraryScreen(showSavedTrip: selected != null)),
                     ),
-                    const SizedBox(height: AppSpacing.md),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: _HubTile(
-                            icon: Icons.restaurant_rounded,
-                            title: 'Dining',
-                            subtitle: 'Meal prices',
-                            onTap: () => _open(const DiningScreen()),
-                          ),
-                        ),
-                        const SizedBox(width: AppSpacing.md),
-                        Expanded(
-                          child: _HubTile(
-                            icon: Icons.near_me_rounded,
-                            title: 'Monitoring',
-                            subtitle: 'Simulated live trip',
-                            onTap: () => _open(const MonitoringScreen()),
-                          ),
-                        ),
-                      ],
+                    (
+                      Icons.payments_rounded,
+                      'Budget',
+                      'Trip cost',
+                      () => _open(BudgetScreen(showSavedTrip: selected != null)),
                     ),
-                    const SizedBox(height: AppSpacing.md),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: _HubTile(
-                            icon: Icons.local_gas_station_rounded,
-                            title: 'Fuel stops',
-                            subtitle: 'Stations on the route',
-                            onTap: () => _open(const FuelStopsScreen()),
-                          ),
-                        ),
-                        const SizedBox(width: AppSpacing.md),
-                        Expanded(
-                          child: _HubTile(
-                            icon: Icons.history_rounded,
-                            title: 'History',
-                            subtitle: 'Past trips saved on the server',
-                            onTap: () => _open(const TripHistoryScreen()),
-                          ),
-                        ),
-                      ],
+                    (
+                      Icons.bed_rounded,
+                      'Stays',
+                      'Lodging costs',
+                      () => _open(const StaysScreen()),
                     ),
-                  ],
-                ),
+                    (
+                      Icons.restaurant_rounded,
+                      'Dining',
+                      'Meal prices',
+                      () => _open(const DiningScreen()),
+                    ),
+                    (
+                      Icons.near_me_rounded,
+                      'Monitoring',
+                      'Simulated live trip',
+                      () => _open(const MonitoringScreen()),
+                    ),
+                    (
+                      Icons.local_gas_station_rounded,
+                      'Fuel stops',
+                      'Stations on the route',
+                      () => _open(const FuelStopsScreen()),
+                    ),
+                    (
+                      Icons.history_rounded,
+                      'History',
+                      'Past trips saved on the server',
+                      () => _open(const TripHistoryScreen()),
+                    ),
+                  ];
+                  return Column(
+                    children: [
+                      for (var row = 0; row < tools.length; row += columns)
+                        Padding(
+                          padding: EdgeInsets.only(
+                            bottom:
+                                row + columns < tools.length ? AppSpacing.md : 0,
+                          ),
+                          child: Row(
+                            children: [
+                              for (var c = 0; c < columns; c++) ...[
+                                if (c > 0) const SizedBox(width: AppSpacing.md),
+                                Expanded(
+                                  child: row + c < tools.length
+                                      ? _HubTile(
+                                          icon: tools[row + c].$1,
+                                          title: tools[row + c].$2,
+                                          subtitle: tools[row + c].$3,
+                                          onTap: tools[row + c].$4,
+                                        )
+                                      : const SizedBox.shrink(),
+                                ),
+                              ],
+                            ],
+                          ),
+                        ),
+                    ],
+                  );
+                }),
               ),
               const SizedBox(height: AppSpacing.lg),
               const PlannerDemoNote(),
@@ -289,9 +279,9 @@ class _TripSummary extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
-        color: AppColors.surfaceAlt.withValues(alpha: 0.55),
+        color: context.appColors.surfaceAlt.withValues(alpha: 0.55),
         borderRadius: AppRadius.allMd,
-        border: Border.all(color: AppColors.cardBorder),
+        border: Border.all(color: context.appColors.cardBorder),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -305,7 +295,7 @@ class _TripSummary extends StatelessWidget {
                     : BadgeTone.accent,
               ),
               const Spacer(),
-              Text(planDate(trip.createdAt), style: AppType.caption),
+              Text(planDate(trip.createdAt), style: context.text.caption),
             ],
           ),
           const SizedBox(height: AppSpacing.xs),
@@ -313,17 +303,17 @@ class _TripSummary extends StatelessWidget {
             '${trip.stops.length} destinations · '
             '${km(trip.totalDistanceKm)} · '
             '${minutes(trip.travelTimeMin)}',
-            style: AppType.body,
+            style: context.text.body,
           ),
           const SizedBox(height: AppSpacing.xs),
           Row(
             children: [
-              Text('Fuel cost', style: AppType.captionMuted),
+              Text('Fuel cost', style: context.text.captionMuted),
               const Spacer(),
               Text(
                 peso(trip.expense),
-                style: AppType.bodyStrong.copyWith(
-                  color: AppColors.primary,
+                style: context.text.bodyStrong.copyWith(
+                  color: context.appColors.primary,
                 ),
               ),
             ],
@@ -355,10 +345,10 @@ class _HubTile extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, size: 20, color: AppColors.primary),
+          Icon(icon, size: 20, color: context.appColors.primary),
           const SizedBox(height: AppSpacing.sm),
-          Text(title, style: AppType.bodyStrong),
-          Text(subtitle, style: AppType.captionMuted, maxLines: 1),
+          Text(title, style: context.text.bodyStrong),
+          Text(subtitle, style: context.text.captionMuted, maxLines: 1),
         ],
       ),
     );

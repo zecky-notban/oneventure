@@ -33,7 +33,7 @@ class AppSearchField extends StatelessWidget {
         return TextField(
           controller: controller,
           onChanged: onChanged,
-          style: AppType.body,
+          style: context.text.body,
           autofocus: autofocus,
           textInputAction: textInputAction,
           decoration: InputDecoration(

@@ -1,20 +1,12 @@
 import 'package:flutter/material.dart';
 
 import '../../core/app_nav.dart';
-import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
-import '../../core/theme/app_type.dart';
+import '../../core/widgets/adaptive_shell.dart';
 import '../explore/explore_screen.dart';
 import '../home/home_screen.dart';
 import '../planner/planner_hub_screen.dart';
 import '../track/track_screen.dart';
-
-/// One bottom-nav destination with its icon and label.
-class _NavTarget {
-  final String label;
-  final IconData icon;
-  const _NavTarget(this.label, this.icon);
-}
 
 /// Tab bodies, in nav order.
 const _screens = <Widget>[
@@ -25,13 +17,15 @@ const _screens = <Widget>[
 ];
 
 const _navTargets = [
-  _NavTarget('Home', Icons.home_rounded),
-  _NavTarget('Explore', Icons.explore_rounded),
-  _NavTarget('Track', Icons.near_me_rounded),
-  _NavTarget('Planner', Icons.travel_explore_rounded),
+  AdaptiveDestination('Home', Icons.home_rounded),
+  AdaptiveDestination('Explore', Icons.explore_rounded),
+  AdaptiveDestination('Track', Icons.near_me_rounded),
+  AdaptiveDestination('Planner', Icons.travel_explore_rounded),
 ];
 
-/// Hosts the four traveler tabs and the floating nav bar.
+/// Hosts the four traveler tabs with navigation that adapts to the window:
+/// a floating bottom bar on phones, a rail on tablets, and a sidebar on
+/// desktop.
 class OneVentureShell extends StatefulWidget {
   const OneVentureShell({super.key});
 
@@ -88,8 +82,15 @@ class _OneVentureShellState extends State<OneVentureShell> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      extendBody: true,
+    return AdaptiveShell(
+      title: 'oneVenture',
+      destinations: _navTargets,
+      currentIndex: AppNav.instance.index,
+      onSelect: AppNav.instance.go,
+      showAppBar: false,
+      // Explore manages its own width for the responsive grid. The other
+      // tabs are phone-first reading columns that clamp instead of
+      // stretching their cards across a monitor.
       body: IndexedStack(
         index: AppNav.instance.index,
         children: [
@@ -97,9 +98,6 @@ class _OneVentureShellState extends State<OneVentureShell> {
             _LazyTab(
               key: ValueKey('tab-$i'),
               built: _visited.contains(i),
-              // Explore uses the full width for its responsive grid. The other
-              // phone-first tabs keep a comfortable reading column instead of
-              // stretching their cards across a monitor.
               builder: () => i == 1
                   ? _screens[i]
                   : Center(
@@ -112,96 +110,6 @@ class _OneVentureShellState extends State<OneVentureShell> {
                     ),
             ),
         ],
-      ),
-      bottomNavigationBar: _OneVentureNavBar(
-        currentIndex: AppNav.instance.index,
-        onTap: AppNav.instance.go,
-      ),
-    );
-  }
-}
-
-/// Fixed four-tab bar with a warm surface and a teal selected pill.
-class _OneVentureNavBar extends StatelessWidget {
-  final int currentIndex;
-  final ValueChanged<int> onTap;
-
-  const _OneVentureNavBar({required this.currentIndex, required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    final bottomInset = MediaQuery.paddingOf(context).bottom;
-    return Container(
-      margin: EdgeInsets.fromLTRB(
-        AppSpacing.md,
-        0,
-        AppSpacing.md,
-        AppSpacing.sm + bottomInset * 0.4,
-      ),
-      padding: const EdgeInsets.all(AppSpacing.xs),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: AppRadius.allLg,
-        border: Border.all(color: AppColors.cardBorder),
-        boxShadow: AppColors.shadowHigh,
-      ),
-      child: Row(
-        children: [
-          for (var i = 0; i < _navTargets.length; i++)
-            _NavTab(
-              target: _navTargets[i],
-              active: i == currentIndex,
-              onTap: () => onTap(i),
-            ),
-        ],
-      ),
-    );
-  }
-}
-
-class _NavTab extends StatelessWidget {
-  final _NavTarget target;
-  final bool active;
-  final VoidCallback onTap;
-
-  const _NavTab({required this.target, required this.active, required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    final color = active ? AppColors.onPrimary : AppColors.textFaint;
-    return Expanded(
-      child: Material(
-        color: Colors.transparent,
-        borderRadius: AppRadius.allMd,
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: AnimatedContainer(
-            duration: AppDuration.fast,
-            curve: Curves.easeOut,
-            padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
-            decoration: BoxDecoration(
-              color: active ? AppColors.primary : Colors.transparent,
-              borderRadius: AppRadius.allMd,
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(target.icon, size: 22, color: color),
-                const SizedBox(height: 3),
-                Text(
-                  target.label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppType.caption.copyWith(
-                    color: color,
-                    fontWeight: active ? FontWeight.w600 : FontWeight.w500,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
       ),
     );
   }

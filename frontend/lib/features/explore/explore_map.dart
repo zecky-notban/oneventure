@@ -223,6 +223,7 @@ class _ExploreMapState extends State<ExploreMap> {
 
     // With no located spots there is nothing to mark, but the map itself is
     // still worth showing — it is the district, not an error state.
+    final palette = context.appColors;
     return CuratedMapPanel(
       api: widget.api,
       markers: [
@@ -232,7 +233,10 @@ class _ExploreMapState extends State<ExploreMap> {
             latitude: spot.latitude,
             longitude: spot.longitude,
             label: spot.name,
-            color: PoiCategories.markerColorFor(spot),
+            // Food stays coral, everything else uses the app's primary.
+            color: PoiCategories.isFoodDestination(spot)
+                ? palette.coral
+                : palette.primary,
             selected: spot.id == widget.selectedId,
           ),
       ],
@@ -276,12 +280,19 @@ class _ExploreMapState extends State<ExploreMap> {
               left: AppSpacing.sm,
               right: AppSpacing.sm,
               bottom: AppSpacing.xxl,
-              child: _SelectedPoiCard(
-                destination: selected,
-                onClose: () => widget.onSelect(null),
-                onOpenDetails: widget.onOpenDetails == null
-                    ? null
-                    : () => widget.onOpenDetails!(selected),
+              // A wide map should not stretch the card into a letterbox
+              // banner; a phone-width card stays scannable.
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 480),
+                  child: _SelectedPoiCard(
+                    destination: selected,
+                    onClose: () => widget.onSelect(null),
+                    onOpenDetails: widget.onOpenDetails == null
+                        ? null
+                        : () => widget.onOpenDetails!(selected),
+                  ),
+                ),
               ),
             ),
         ],
@@ -401,7 +412,7 @@ class _MapStatusPill extends StatelessWidget {
     return _Pill(
       child: Row(
         children: [
-          const Icon(Icons.cloud_off_rounded, size: 16, color: AppColors.coral),
+          Icon(Icons.cloud_off_rounded, size: 16, color: context.appColors.coral),
           const SizedBox(width: AppSpacing.sm),
           Expanded(
             child: Text(
@@ -461,16 +472,16 @@ class _Pill extends StatelessWidget {
   Widget build(BuildContext context) {
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: AppColors.background.withValues(alpha: 0.94),
+        color: context.appColors.background.withValues(alpha: 0.94),
         borderRadius: AppRadius.allPill,
-        border: Border.all(color: AppColors.cardBorder),
+        border: Border.all(color: context.appColors.cardBorder),
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(
           horizontal: AppSpacing.md,
           vertical: AppSpacing.xs,
         ),
-        child: DefaultTextStyle.merge(style: AppType.caption, child: child),
+        child: DefaultTextStyle.merge(style: context.text.caption, child: child),
       ),
     );
   }
@@ -502,7 +513,7 @@ class _SelectedPoiCard extends StatelessWidget {
                   destination.name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: AppType.bodyStrong,
+                  style: context.text.bodyStrong,
                 ),
               ),
               IconButton(
@@ -528,7 +539,7 @@ class _SelectedPoiCard extends StatelessWidget {
                   destination.town,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: AppType.captionMuted,
+                  style: context.text.captionMuted,
                 ),
               ),
             ],
@@ -539,7 +550,7 @@ class _SelectedPoiCard extends StatelessWidget {
               destination.description,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: AppType.caption,
+              style: context.text.caption,
             ),
           ],
           const SizedBox(height: AppSpacing.md),

@@ -74,8 +74,8 @@ class _StaysScreenState extends State<StaysScreen> {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Icon(Icons.bed_rounded,
-                      size: 18, color: AppColors.primary),
+                  Icon(Icons.bed_rounded,
+                      size: 18, color: context.appColors.primary),
                   const SizedBox(width: AppSpacing.sm),
                   Expanded(
                     child: Text(
@@ -84,7 +84,7 @@ class _StaysScreenState extends State<StaysScreen> {
                               'for trips longer than one day.'
                           : 'The backend budgets ${peso(fallback)} per night '
                               'unless the Admin sets a destination rate.',
-                      style: AppType.caption,
+                      style: context.text.caption,
                     ),
                   ),
                 ],
@@ -103,11 +103,11 @@ class _StaysScreenState extends State<StaysScreen> {
                           padding: const EdgeInsets.all(AppSpacing.md),
                           child: Row(
                             children: [
-                              const Icon(Icons.nightlight_round,
-                                  size: 16, color: AppColors.primary),
+                              Icon(Icons.nightlight_round,
+                                  size: 16, color: context.appColors.primary),
                               const SizedBox(width: AppSpacing.sm),
                               Expanded(
-                                child: Text(line, style: AppType.body),
+                                child: Text(line, style: context.text.body),
                               ),
                             ],
                           ),
@@ -215,11 +215,11 @@ class _StayCard extends StatelessWidget {
                       stay.name,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: AppType.bodyStrong,
+                      style: context.text.bodyStrong,
                     ),
                     Text(
                       '${stay.category} · ${stay.town}',
-                      style: AppType.captionMuted,
+                      style: context.text.captionMuted,
                     ),
                   ],
                 ),
@@ -230,9 +230,9 @@ class _StayCard extends StatelessWidget {
                 children: [
                   Text(
                     rate == null ? '—' : peso(rate),
-                    style: AppType.heading,
+                    style: context.text.heading,
                   ),
-                  Text('per night', style: AppType.captionMuted),
+                  Text('per night', style: context.text.captionMuted),
                 ],
               ),
             ],
@@ -261,7 +261,7 @@ class _StayCard extends StatelessWidget {
             const SizedBox(height: AppSpacing.md),
             Text(
               'Estimated total: ${peso(rate * nights)}',
-              style: AppType.bodyStrong.copyWith(color: AppColors.primary),
+              style: context.text.bodyStrong.copyWith(color: context.appColors.primary),
             ),
           ],
         ],

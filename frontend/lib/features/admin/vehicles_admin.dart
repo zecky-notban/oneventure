@@ -16,6 +16,7 @@ import '../../core/widgets/app_snack_bar.dart';
 import '../../core/widgets/app_text_field.dart';
 import '../../data/app_store.dart';
 import '../../data/models.dart';
+import '../../data/vehicle_body_types.dart';
 
 /// Admin CRUD for the vehicle reference table.
 ///
@@ -30,17 +31,6 @@ class VehiclesAdmin extends StatefulWidget {
 }
 
 class _VehiclesAdminState extends State<VehiclesAdmin> {
-  /// Chip label and the thesis body-type slug it keeps.
-  static const _bodyTypes = <(String, String)>[
-    ('All', ''),
-    ('Motorcycle', 'motorcycle'),
-    ('Sedan', 'sedan'),
-    ('SUV', 'suv'),
-    ('MPV', 'mpv'),
-    ('Van', 'van'),
-    ('Pickup', 'pickup'),
-  ];
-
   final _searchCtrl = TextEditingController();
   String _query = '';
   String _bodyType = 'All';
@@ -52,30 +42,11 @@ class _VehiclesAdminState extends State<VehiclesAdmin> {
   }
 
   List<Vehicle> _items() {
-    final q = _query.trim().toLowerCase();
-    final slug = _bodyTypes.firstWhere((t) => t.$1 == _bodyType).$2;
+    final slug = VehicleBodyTypes.slugFor(_bodyType);
     return AppStore.instance.vehicles
-        .where((vehicle) => slug.isEmpty || _isBodyType(vehicle, slug))
-        .where(
-          (vehicle) =>
-              q.isEmpty ||
-              vehicle.type.toLowerCase().contains(q) ||
-              vehicle.fuelType.label.toLowerCase().contains(q) ||
-              vehicle.vehicleType.toLowerCase().contains(q),
-        )
+        .where((vehicle) => VehicleBodyTypes.matches(vehicle, slug))
+        .where((vehicle) => VehicleBodyTypes.matchesQuery(vehicle, _query))
         .toList(growable: false);
-  }
-
-  /// Matches the stored body-type slug, falling back to the display name for
-  /// rows created before `vehicleType` was filled in.
-  static bool _isBodyType(Vehicle vehicle, String slug) {
-    if (vehicle.vehicleType.isNotEmpty) return vehicle.vehicleType == slug;
-    final name = vehicle.type.toLowerCase();
-    return switch (slug) {
-      'motorcycle' => name.contains('motor'),
-      'sedan' => name.contains('sedan') || name.contains('car'),
-      _ => name.contains(slug),
-    };
   }
 
   Future<void> _openForm(
@@ -165,7 +136,7 @@ class _VehiclesAdminState extends State<VehiclesAdmin> {
                       child: ListView(
                         scrollDirection: Axis.horizontal,
                         children: [
-                          for (final bodyType in _bodyTypes) ...[
+                          for (final bodyType in VehicleBodyTypes.entries) ...[
                             AppFilterChip(
                               label: bodyType.$1,
                               selected: _bodyType == bodyType.$1,
@@ -239,21 +210,21 @@ class _VehicleRow extends StatelessWidget {
             width: 42,
             height: 42,
             decoration: BoxDecoration(
-              color: AppColors.primary.withValues(alpha: 0.10),
+              color: context.appColors.primary.withValues(alpha: 0.10),
               borderRadius: AppRadius.allSm,
             ),
-            child: Icon(vehicle.icon, size: 21, color: AppColors.primary),
+            child: Icon(vehicle.icon, size: 21, color: context.appColors.primary),
           ),
           const SizedBox(width: AppSpacing.md),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(vehicle.type, style: AppType.bodyStrong),
+                Text(vehicle.type, style: context.text.bodyStrong),
                 const SizedBox(height: 2),
                 Text(
                   '${vehicle.ratedKmPerLitre.toStringAsFixed(0)} km/L rated',
-                  style: AppType.captionMuted,
+                  style: context.text.captionMuted,
                 ),
               ],
             ),
@@ -271,10 +242,10 @@ class _VehicleRow extends StatelessWidget {
           ),
           IconButton(
             tooltip: 'Remove ${vehicle.type}',
-            icon: const Icon(
+            icon: Icon(
               Icons.delete_outline_rounded,
               size: 19,
-              color: AppColors.coral,
+              color: context.appColors.coral,
             ),
             onPressed: onDelete,
           ),
@@ -405,7 +376,7 @@ class _VehicleFormSheetState extends State<_VehicleFormSheet> {
                     width: 40,
                     height: 4,
                     decoration: BoxDecoration(
-                      color: AppColors.surfaceBorder,
+                      color: context.appColors.surfaceBorder,
                       borderRadius: AppRadius.allPill,
                     ),
                   ),
@@ -413,7 +384,7 @@ class _VehicleFormSheetState extends State<_VehicleFormSheet> {
                 const SizedBox(height: AppSpacing.lg),
                 Text(
                   _editing ? 'Edit vehicle' : 'New vehicle',
-                  style: AppType.title,
+                  style: context.text.title,
                 ),
                 const SizedBox(height: AppSpacing.lg),
                 AppTextField(
@@ -524,7 +495,7 @@ class _VehicleFormSheetState extends State<_VehicleFormSheet> {
                   onChanged: (v) => setState(() => _transmission = v ?? ''),
                 ),
                 const SizedBox(height: AppSpacing.md),
-                Text('Map icon', style: AppType.captionMuted),
+                Text('Map icon', style: context.text.captionMuted),
                 const SizedBox(height: AppSpacing.sm),
                 Wrap(
                   spacing: AppSpacing.sm,
@@ -579,8 +550,8 @@ class AppIconChoice extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: selected
-          ? AppColors.primary.withValues(alpha: 0.10)
-          : AppColors.surface,
+          ? context.appColors.primary.withValues(alpha: 0.10)
+          : context.appColors.surface,
       borderRadius: AppRadius.allMd,
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -591,7 +562,7 @@ class AppIconChoice extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: AppRadius.allMd,
             border: Border.all(
-              color: selected ? AppColors.primary : AppColors.cardBorder,
+              color: selected ? context.appColors.primary : context.appColors.cardBorder,
               width: selected ? 1.5 : 1,
             ),
           ),
@@ -600,16 +571,16 @@ class AppIconChoice extends StatelessWidget {
               Icon(
                 icon,
                 size: 22,
-                color: selected ? AppColors.primary : AppColors.textSecondary,
+                color: selected ? context.appColors.primary : context.appColors.textSecondary,
               ),
               const SizedBox(height: 4),
               Text(
                 label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: AppType.caption.copyWith(
+                style: context.text.caption.copyWith(
                   fontSize: 10,
-                  color: selected ? AppColors.primary : AppColors.textSecondary,
+                  color: selected ? context.appColors.primary : context.appColors.textSecondary,
                 ),
               ),
             ],

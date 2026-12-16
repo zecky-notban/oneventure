@@ -540,7 +540,7 @@ void main() {
       // the threshold where anti-aliasing turns a stroke into a grey smear.
       // That is what made the road network read as "no roads at all".
       final zooms = map.layerNamed('highway')!.classMinZoom;
-      for (var cls = 0; cls < MapStyle.roadColors.length; cls++) {
+      for (var cls = 0; cls < MapPalette.light.roadColors.length; cls++) {
         final minZoom = zooms[cls].toDouble();
         for (var zoom = minZoom; zoom <= MapCamera.maxZoom; zoom += 0.5) {
           expect(MapStyle.roadWidth(cls, zoom), greaterThanOrEqualTo(1.0),
@@ -551,7 +551,7 @@ void main() {
 
     test('roads widen as you zoom in, not the other way round', () {
       final zooms = map.layerNamed('highway')!.classMinZoom;
-      for (var cls = 0; cls < MapStyle.roadColors.length; cls++) {
+      for (var cls = 0; cls < MapPalette.light.roadColors.length; cls++) {
         var previous = 0.0;
         for (var zoom = zooms[cls].toDouble();
             zoom <= MapCamera.maxZoom;
@@ -566,16 +566,16 @@ void main() {
     test('the hierarchy is preserved and casings sit outside the road', () {
       for (var zoom = 9.0; zoom <= MapCamera.maxZoom; zoom += 1.0) {
         var previous = double.infinity;
-        for (var cls = 0; cls < MapStyle.roadColors.length; cls++) {
+        for (var cls = 0; cls < MapPalette.light.roadColors.length; cls++) {
           final width = MapStyle.roadWidth(cls, zoom);
           expect(width, lessThanOrEqualTo(previous), reason: 'class $cls');
           previous = width;
           expect(MapStyle.roadCasingWidth(cls, zoom), greaterThan(width));
-          final casing = MapStyle.roadCasing(cls);
+          final casing = MapStyle.roadCasing(MapPalette.light, cls);
           // Darker, but still a shade of its road rather than pure black: a
           // black casing reads as a gap in the network rather than an edge.
           expect(casing.computeLuminance(),
-              lessThan(MapStyle.roadColors[cls].computeLuminance()));
+              lessThan(MapPalette.light.roadColors[cls].computeLuminance()));
           expect(casing.computeLuminance(), greaterThan(0.0));
           expect(casing.b, greaterThan(casing.r),
               reason: 'casing of class $cls should stay cool');

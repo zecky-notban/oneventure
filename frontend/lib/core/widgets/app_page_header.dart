@@ -25,10 +25,10 @@ class AppPageHeader extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(title, style: AppType.display),
+        Text(title, style: context.text.display),
         if (subtitle != null) ...[
           const SizedBox(height: AppSpacing.xs + 2),
-          Text(subtitle!, style: AppType.label),
+          Text(subtitle!, style: context.text.label),
         ],
       ],
     );
@@ -62,10 +62,10 @@ class AppSubpageHeader extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(title, style: AppType.title),
+        Text(title, style: context.text.title),
         if (subtitle != null) ...[
           const SizedBox(height: AppSpacing.xs),
-          Text(subtitle!, style: AppType.label),
+          Text(subtitle!, style: context.text.label),
         ],
       ],
     );
@@ -93,7 +93,7 @@ class AppEyebrow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       text.toUpperCase(),
-      style: AppType.overline.copyWith(color: AppColors.primary),
+      style: context.text.overline.copyWith(color: context.appColors.primary),
     );
   }
 }
