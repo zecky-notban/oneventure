@@ -248,7 +248,7 @@ class _PlaceFormScreenState extends State<PlaceFormScreen> {
       if (row.isBlank) continue;
       final label = row.label.text.trim();
       if (label.isEmpty) {
-        _error = 'Every rate option needs a label, e.g. "Solo" or "For two".';
+        _error = 'Every rate option needs a label.';
         return null;
       }
       final capacity = int.tryParse(row.capacity.text.trim());
@@ -265,7 +265,7 @@ class _PlaceFormScreenState extends State<PlaceFormScreen> {
       final perPerson =
           perPersonText.isEmpty ? null : double.tryParse(perPersonText);
       if (perPersonText.isNotEmpty && (perPerson == null || perPerson < 0)) {
-        _error = 'Enter a valid per-person price for "$label", or leave it blank.';
+        _error = 'Enter a valid per-person price or leave it blank.';
         return null;
       }
       final description = row.description.text.trim();
@@ -412,11 +412,10 @@ class _PlaceFormScreenState extends State<PlaceFormScreen> {
                       (widget.place!.isDraft))) ...[
                 AppInfoNote(
                   message: widget.place!.isRejected
-                      ? 'This place was returned. Fix the details, then save to '
-                          'submit it again. Reviewer remarks: '
+                      ? 'Returned. Fix the details and save to resubmit. '
+                          'Remarks: '
                           '${widget.place!.adminRemarks ?? widget.place!.lguRemarks ?? 'None'}'
-                      : 'This place is a private draft. Attach at least one '
-                          'supporting document and save to send it to your LGU.',
+                      : 'Draft. Attach a supporting document and save to submit.',
                 ),
                 const SizedBox(height: AppSpacing.md),
               ],
@@ -576,8 +575,7 @@ class _PlaceFormScreenState extends State<PlaceFormScreen> {
           ),
           const SizedBox(height: AppSpacing.xs),
           Text(
-            'List the dishes and drinks travelers can order. The average price '
-            'becomes the meal estimate in their trip budget.',
+            'Average price is used for meal estimates.',
             style: context.text.captionMuted,
           ),
           const SizedBox(height: AppSpacing.md),
@@ -689,9 +687,7 @@ class _PlaceFormScreenState extends State<PlaceFormScreen> {
           ),
           const SizedBox(height: AppSpacing.xs),
           Text(
-            'Add each option a guest can book — solo, for two, family room, and '
-            'so on. The cheapest nightly price becomes the lodging estimate in '
-            'the trip budget.',
+            'Cheapest rate is used for lodging estimates.',
             style: context.text.captionMuted,
           ),
           const SizedBox(height: AppSpacing.md),

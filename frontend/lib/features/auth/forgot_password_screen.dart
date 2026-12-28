@@ -107,10 +107,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               const SizedBox(height: AppSpacing.sm),
               Text(
                 _codeSent
-                    ? 'Enter the 6-digit code we sent, then choose a new '
-                        'password.'
-                    : 'Enter the email on your account. We will send a '
-                        '6-digit code.',
+                    ? 'Enter the code and choose a new password.'
+                    : 'We will send a 6-digit code to your email.',
                 style: context.text.captionMuted,
               ),
               const SizedBox(height: AppSpacing.xl),
@@ -192,8 +190,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               if (_devMode) ...[
                 const SizedBox(height: AppSpacing.md),
                 Text(
-                  'Dev mode: the code is printed in the backend log, not '
-                  'emailed.',
+                  'Email delivery is unavailable. Ask the Admin for your code.',
                   style: context.text.captionMuted,
                 ),
               ],

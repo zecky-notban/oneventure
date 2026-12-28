@@ -174,6 +174,23 @@ SavedTripCost estimateSavedTripCost(
   );
 }
 
+/// Turns a planner warning into user-facing copy without internal details.
+String plannerWarningText(String warning) {
+  final lower = warning.toLowerCase();
+  if (lower.contains('fallback') ||
+      lower.contains('decision tree') ||
+      lower.contains('formula')) {
+    return 'Fuel use is estimated from distance and vehicle efficiency.';
+  }
+  if (lower.contains('backend') ||
+      lower.contains('server') ||
+      lower.contains('algorithm') ||
+      lower.contains('model version')) {
+    return 'Some figures are estimated.';
+  }
+  return warning;
+}
+
 /// Slider bounds and step for the whole-trip budget range, in pesos.
 const double budgetSliderMin = 2000;
 const double budgetSliderMax = 50000;
@@ -412,9 +429,7 @@ class PlannerDemoNote extends StatelessWidget {
   final String label;
   const PlannerDemoNote({
     super.key,
-    this.label =
-        'Estimates use the latest Admin costs and the fuel model on the '
-        'oneVenture server.',
+    this.label = 'Costs are estimates.',
   });
 
   @override
@@ -596,8 +611,7 @@ Future<bool> deleteSavedTrip(BuildContext context, Trip trip) async {
     builder: (dialogContext) => AlertDialog(
       title: const Text('Delete this trip?'),
       content: Text(
-        '"${trip.name}" and its stops are removed from the server. '
-        'This cannot be undone.',
+        '"${trip.name}" and its stops will be deleted. This cannot be undone.',
       ),
       actions: [
         TextButton(
@@ -631,9 +645,7 @@ Future<void> markTripDone(BuildContext context, Trip trip) async {
     context: context,
     builder: (dialogContext) => AlertDialog(
       title: const Text('Mark this trip as done?'),
-      content: Text(
-        '"${trip.name}" moves to History and keeps its saved figures.',
-      ),
+      content: Text('"${trip.name}" moves to History.'),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(dialogContext).pop(false),
@@ -649,7 +661,7 @@ Future<void> markTripDone(BuildContext context, Trip trip) async {
   if (confirmed != true) return;
   AppStore.instance.setTripStatus(trip.id, TripStatus.completed);
   if (context.mounted) {
-    showAppSnack(context, 'Marked "${trip.name}" as done. It is in History.');
+    showAppSnack(context, 'Marked "${trip.name}" as done.');
   }
 }
 

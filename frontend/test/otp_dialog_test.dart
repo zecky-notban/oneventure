@@ -45,20 +45,21 @@ void main() {
     expect(find.text('A new code was sent.'), findsOneWidget);
   });
 
-  testWidgets('dev mode points at the server log instead of email',
+  testWidgets('unavailable email points to the Admin without internals',
       (tester) async {
     await open(tester, devMode: true, onResend: () async {});
 
     expect(
-      find.textContaining('printed in the backend log'),
+      find.text('Email delivery is unavailable. Ask the Admin for your code.'),
       findsOneWidget,
     );
+    expect(find.textContaining('backend log'), findsNothing);
 
     await tester.tap(find.byKey(const Key('otp-resend')));
     await tester.pumpAndSettle();
 
     expect(
-      find.text('Dev mode: the new code is in the backend log.'),
+      find.text('A new code is ready. Ask the Admin if it does not arrive.'),
       findsOneWidget,
     );
   });

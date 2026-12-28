@@ -76,9 +76,7 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
         title: const Text('Over budget'),
         content: Text(
           'This plan costs ${peso(budget.total)}, '
-          '${peso(budget.remaining.abs())} over your $ceiling budget.\n\n'
-          'You can keep it as it is, or go back and change the budget, '
-          'vehicle, or picks.',
+          '${peso(budget.remaining.abs())} over your $ceiling budget.',
         ),
         actions: [
           TextButton(
@@ -159,8 +157,7 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
                 PlannerEmpty(
                   icon: Icons.place_rounded,
                   title: 'No destinations picked yet',
-                  message: 'Pick destinations while planning a trip to see '
-                      'them here.',
+                  message: 'Pick destinations to see them here.',
                 )
               else
                 for (final attraction in _store.selectedAttractions) ...[
@@ -188,9 +185,8 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Destinations are ranked by the oneVenture server using '
-                      'your interests, notes, and distance from '
-                      '${prefs.startFromCurrentLocation ? 'where you are now' : prefs.startName}.',
+                      'Based on your interests and distance from '
+                      '${prefs.startFromCurrentLocation ? 'your location' : prefs.startName}.',
                       style: context.text.label,
                     ),
                     const SizedBox(height: AppSpacing.md),
@@ -223,18 +219,16 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
                 ),
               ),
               if (_store.loading)
-                const PlannerLoading(message: 'Ranking destinations…')
+                const PlannerLoading(message: 'Finding destinations…')
               else if (_store.error != null && recommendations.isEmpty)
                 PlannerError(message: _store.error!, onRetry: _store.load)
               else if (recommendations.isEmpty)
                 PlannerEmpty(
                   icon: Icons.travel_explore_rounded,
                   title: 'No destinations found',
-                  message: 'The server returned no approved destinations for '
-                      'this request. Change the starting location or add '
-                      'approved places in Admin, then reload.',
+                  message: 'Try another starting point or reload.',
                   action: AppButton(
-                    label: 'Reload suggestions',
+                    label: 'Reload',
                     icon: Icons.refresh_rounded,
                     variant: ButtonVariant.secondary,
                     onTap: _store.load,
@@ -270,8 +264,7 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
       subtitle: '${trip.name} · ${trip.stops.length} stops',
       children: [
         PlannerSection(
-          title: 'Stops in the selected trip',
-          caption: 'The same stops and order saved with this trip.',
+          title: 'Stops',
           child: trip.destinations.isEmpty
               ? const PlannerEmpty(
                   icon: Icons.place_rounded,

@@ -314,8 +314,7 @@ class _StationFormScreenState extends State<StationFormScreen> {
                     ),
                     const SizedBox(height: AppSpacing.xs),
                     Text(
-                      'Enter the price per litre for every product you sell. '
-                      'Leave a product blank if the station does not carry it.',
+                      'Leave a product blank if not sold.',
                       style: context.text.captionMuted,
                     ),
                     const SizedBox(height: AppSpacing.md),

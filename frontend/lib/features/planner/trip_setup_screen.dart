@@ -136,10 +136,9 @@ class _TripSetupScreenState extends State<TripSetupScreen> {
   String get _locationDetail {
     if (_locating) return 'Finding your position…';
     final fix = _fix;
-    if (fix == null) return 'Turn on location to start from your position';
+    if (fix == null) return 'Tap to use your location';
     return '${fix.latitude.toStringAsFixed(4)}, '
-        '${fix.longitude.toStringAsFixed(4)} · every leg and the fuel '
-        'estimate start here';
+        '${fix.longitude.toStringAsFixed(4)}';
   }
 
   void _apply() {
@@ -232,7 +231,6 @@ class _TripSetupScreenState extends State<TripSetupScreen> {
             children: [
               PlannerCounter(
                 label: 'Travelers',
-                helper: 'Everyone in the vehicle',
                 value: _draft.travelers,
                 min: 1,
                 max: 12,
@@ -242,7 +240,6 @@ class _TripSetupScreenState extends State<TripSetupScreen> {
               const Divider(height: AppSpacing.xl),
               PlannerCounter(
                 label: 'Travel days',
-                helper: 'A 3-day trip sleeps two nights',
                 value: _draft.days,
                 min: 1,
                 max: 6,
@@ -262,9 +259,7 @@ class _TripSetupScreenState extends State<TripSetupScreen> {
       children: [
         PlannerSection(
           title: 'Budget range',
-          caption: 'Fuel, meals, rooms, entrance fees, and the return home '
-              'all count against the top of this range. The server only '
-              'proposes stops whose whole trip fits.',
+          caption: 'Includes fuel, meals, lodging, and fees.',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -320,7 +315,7 @@ class _TripSetupScreenState extends State<TripSetupScreen> {
         const SizedBox(height: AppSpacing.lg),
         PlannerSection(
           title: 'What do you want to see?',
-          caption: 'Leave all unselected to consider every category.',
+          caption: 'Leave blank for all categories.',
           child: Wrap(
             spacing: AppSpacing.sm,
             runSpacing: AppSpacing.xs,
@@ -342,10 +337,10 @@ class _TripSetupScreenState extends State<TripSetupScreen> {
         const SizedBox(height: AppSpacing.lg),
         PlannerSection(
           title: 'Anything else?',
-          caption: 'Optional. The server folds this into the ranking text.',
+          caption: 'Optional',
           child: AppTextField(
             controller: _notes,
-            labelText: 'Notes for the recommender',
+            labelText: 'Trip notes',
             hintText: 'e.g. quiet places, local food, no long walks',
             maxLines: 3,
             alignLabelWithHint: true,
@@ -363,8 +358,6 @@ class _TripSetupScreenState extends State<TripSetupScreen> {
       children: [
         PlannerSection(
           title: 'Starting location',
-          caption: 'Every leg, the fuel figure, and the return home count from '
-              'this point.',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -409,7 +402,7 @@ class _TripSetupScreenState extends State<TripSetupScreen> {
                 ),
               ),
               const SizedBox(height: AppSpacing.md),
-              Text('Or start from a known place', style: context.text.captionMuted),
+              Text('Or choose a starting point', style: context.text.captionMuted),
               const SizedBox(height: AppSpacing.xs),
               Wrap(
                 spacing: AppSpacing.sm,
@@ -452,13 +445,11 @@ class _TripSetupScreenState extends State<TripSetupScreen> {
             title: 'Vehicle',
             caption: filtering
                 ? '${filtered.length} of ${vehicles.length} vehicles match'
-                : 'The rated efficiency and engine details feed the server\'s '
-                    'fuel prediction.',
+                : null,
             child: vehicles.isEmpty
                 ? AppCard(
                     child: Text(
-                      'No vehicles are in the catalog yet. Add one in Admin, '
-                      'then reload the app.',
+                      'No vehicles available. Add one in Admin.',
                       style: context.text.caption,
                     ),
                   )
@@ -556,8 +547,7 @@ class _TripSetupScreenState extends State<TripSetupScreen> {
               PlannerStat(
                 label: 'Budget',
                 value: '${peso(_budget.start)}–${peso(_budget.end)}',
-                note: '${peso(_budget.end / _draft.travelers)} per traveler '
-                    'at most · entire trip',
+                note: '${peso(_budget.end / _draft.travelers)} per traveler',
               ),
               const Divider(height: AppSpacing.xl),
               PlannerStat(
@@ -575,7 +565,7 @@ class _TripSetupScreenState extends State<TripSetupScreen> {
                     ? 'Everything'
                     : '${_interests.length} categories',
                 note: _interests.isEmpty
-                    ? 'All destination categories are considered'
+                    ? null
                     : _interests
                         .map((key) => plannerInterests[key] ?? key)
                         .join(' · '),
@@ -587,26 +577,6 @@ class _TripSetupScreenState extends State<TripSetupScreen> {
                   value: _notes.text.trim(),
                 ),
               ],
-            ],
-          ),
-        ),
-        const SizedBox(height: AppSpacing.md),
-        AppCard(
-          color: context.appColors.surfaceAlt,
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Icon(Icons.auto_awesome_rounded,
-                  size: 18, color: context.appColors.primary),
-              const SizedBox(width: AppSpacing.sm),
-              Expanded(
-                child: Text(
-                  'Next, the oneVenture server ranks destinations for your trip. '
-                  'Nothing is added to the plan until you select it, and every '
-                  'stop stays replaceable.',
-                  style: context.text.caption,
-                ),
-              ),
             ],
           ),
         ),

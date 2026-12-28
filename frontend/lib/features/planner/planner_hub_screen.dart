@@ -63,9 +63,6 @@ class _PlannerHubScreenState extends State<PlannerHubScreen> {
             children: [
               AppPageHeader(
                 title: 'Trip Planner',
-                subtitle:
-                    'Recommendations, then the whole trip — fuel, '
-                    'meals, rooms, and the return home',
                 trailing: IconButton(
                   tooltip: 'Planner settings',
                   onPressed: () => _open(const PlannerSettingsScreen()),
@@ -168,9 +165,7 @@ class _PlannerHubScreenState extends State<PlannerHubScreen> {
               ],
               PlannerSection(
                 title: 'Planning tools',
-                caption: selected == null
-                    ? 'Plan a trip, then use these tools.'
-                    : 'For ${selected.name}.',
+                caption: selected?.name,
                 // Two tiles per row on a phone, four across once the window
                 // keeps them near their phone width.
                 child: LayoutBuilder(builder: (context, constraints) {
@@ -179,7 +174,7 @@ class _PlannerHubScreenState extends State<PlannerHubScreen> {
                     (
                       Icons.travel_explore_rounded,
                       'Destinations',
-                      selected == null ? 'Your picks' : 'Stops in the trip',
+                      'Your picks',
                       () => _open(
                             const RecommendationsScreen(pickedOnly: true),
                           ),
@@ -212,7 +207,7 @@ class _PlannerHubScreenState extends State<PlannerHubScreen> {
                     (
                       Icons.near_me_rounded,
                       'Monitoring',
-                      'Simulated live trip',
+                      'Simulated trip',
                       () => _open(const MonitoringScreen()),
                     ),
                     (
@@ -224,7 +219,7 @@ class _PlannerHubScreenState extends State<PlannerHubScreen> {
                     (
                       Icons.history_rounded,
                       'History',
-                      'Past trips saved on the server',
+                      'Completed trips',
                       () => _open(const TripHistoryScreen()),
                     ),
                   ];

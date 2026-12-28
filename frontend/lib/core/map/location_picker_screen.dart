@@ -79,8 +79,8 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
     if (!DistrictBounds.contains(latitude, longitude)) {
       setState(() {
         _hint =
-            'That spot is outside the First District of Ilocos Sur. '
-            'Pin a place within it.';
+            'That spot is outside the First District. '
+            'Pin within it.';
       });
       return;
     }
@@ -102,8 +102,7 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
     setState(() => _locating = false);
     if (fix == null || fix.latitude.isNaN) {
       setState(() {
-        _hint =
-            'Location unavailable. Turn on GPS and allow access, then try again.';
+        _hint = 'Location unavailable. Turn on GPS and allow access.';
       });
       return;
     }

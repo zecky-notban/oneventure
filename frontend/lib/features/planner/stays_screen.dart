@@ -70,26 +70,22 @@ class _StaysScreenState extends State<StaysScreen> {
               : '${prefs.travelers} travelers · '
                   '${prefs.nights} ${prefs.nights == 1 ? 'night' : 'nights'}',
           children: [
-            AppCard(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(Icons.bed_rounded,
-                      size: 18, color: context.appColors.primary),
-                  const SizedBox(width: AppSpacing.sm),
-                  Expanded(
-                    child: Text(
-                      fallback == null
-                          ? 'The backend budgets a nightly lodging allowance '
-                              'for trips longer than one day.'
-                          : 'The backend budgets ${peso(fallback)} per night '
-                              'unless the Admin sets a destination rate.',
-                      style: context.text.caption,
+            if (fallback != null)
+              AppCard(
+                child: Row(
+                  children: [
+                    Icon(Icons.bed_rounded,
+                        size: 18, color: context.appColors.primary),
+                    const SizedBox(width: AppSpacing.sm),
+                    Expanded(
+                      child: Text(
+                        'Default rate: ${peso(fallback)} per night',
+                        style: context.text.caption,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
             if (overnightDays.isNotEmpty) ...[
               const SizedBox(height: AppSpacing.lg),
               PlannerSection(
@@ -121,7 +117,6 @@ class _StaysScreenState extends State<StaysScreen> {
               const SizedBox(height: AppSpacing.lg),
               PlannerSection(
                 title: 'Lodging in the selected trip',
-                caption: 'Stops saved with the trip in the Planner.',
                 child: Column(
                   children: [
                     for (final stay in tripStays) ...[
@@ -139,13 +134,11 @@ class _StaysScreenState extends State<StaysScreen> {
             const SizedBox(height: AppSpacing.lg),
             PlannerSection(
               title: 'Lodging in the catalog',
-              caption: 'Rates are maintained by the Admin.',
               child: lodging.isEmpty
                   ? PlannerEmpty(
                       icon: Icons.bed_rounded,
                       title: 'No lodging listed',
-                      message: 'Add a hotel, transient, or resort in Admin and '
-                          'set its nightly rate to price a night.',
+                      message: 'Add a hotel, transient, or resort in Admin.',
                       action: AppButton(
                         label: 'Reload',
                         icon: Icons.refresh_rounded,

@@ -81,7 +81,7 @@ class _LoginScreenState extends State<LoginScreen> {
       ),
     );
     if (changed == true && mounted) {
-      showAppSnack(context, 'Password changed. Log in with it now.');
+      showAppSnack(context, 'Password changed. Log in.');
     }
   }
 

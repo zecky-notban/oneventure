@@ -104,8 +104,7 @@ class _AddLguAdminDialogState extends State<_AddLguAdminDialog> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'The login details are emailed to this office. Share the '
-            'temporary password if the email does not arrive.',
+            'Login details are emailed to this office.',
             style: context.text.caption,
           ),
           const SizedBox(height: AppSpacing.md),
@@ -162,8 +161,8 @@ class _AddLguAdminDialogState extends State<_AddLguAdminDialog> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          '${user['name'] ?? 'LGU Admin'} can now review places in '
-          '${user['municipality'] ?? 'the municipality'}.',
+          '${user['name'] ?? 'LGU Admin'} · '
+          '${user['municipality'] ?? 'the municipality'}',
           style: context.text.body,
         ),
         const SizedBox(height: AppSpacing.md),

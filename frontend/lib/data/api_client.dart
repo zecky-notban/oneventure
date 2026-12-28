@@ -122,7 +122,11 @@ class ApiClient {
       }
       final detail = decoded is Map<String, dynamic> ? decoded['detail'] : null;
       throw ApiException(
-        detail is String ? detail : 'Upload failed (${response.statusCode}).',
+        _errorMessage(
+          statusCode: response.statusCode,
+          detail: detail,
+          fallback: 'Upload failed. Try again.',
+        ),
       );
     } on TimeoutException {
       throw ApiException(
@@ -131,12 +135,12 @@ class ApiClient {
       );
     } on http.ClientException {
       throw ApiException(
-        'Cannot reach the oneVenture server. Check your connection.',
+        'Cannot connect. Check your connection.',
         isNetworkError: true,
       );
     } on FormatException {
       throw ApiException(
-        'The oneVenture server sent an unexpected response.',
+        'Something went wrong. Try again.',
         isNetworkError: true,
       );
     }
@@ -165,24 +169,39 @@ class ApiClient {
       if (response.statusCode >= 200 && response.statusCode < 300) return decoded;
       final detail = decoded is Map<String, dynamic> ? decoded['detail'] : null;
       throw ApiException(
-        detail is String ? detail : 'Request failed (${response.statusCode}).',
+        _errorMessage(
+          statusCode: response.statusCode,
+          detail: detail,
+          fallback: 'Something went wrong. Try again.',
+        ),
       );
     } on TimeoutException {
       throw ApiException(
-        'The oneVenture server is not responding. Check your connection.',
+        'The connection timed out. Check your connection and try again.',
         isNetworkError: true,
       );
     } on http.ClientException {
       throw ApiException(
-        'Cannot reach the oneVenture server. Check your connection.',
+        'Cannot connect. Check your connection.',
         isNetworkError: true,
       );
     } on FormatException {
       throw ApiException(
-        'The oneVenture server sent an unexpected response.',
+        'Something went wrong. Try again.',
         isNetworkError: true,
       );
     }
+  }
+
+  /// Keeps server error details out of the UI while preserving API validation
+  /// messages for client mistakes.
+  static String _errorMessage({
+    required int statusCode,
+    required dynamic detail,
+    required String fallback,
+  }) {
+    if (statusCode >= 500) return fallback;
+    return detail is String ? detail : fallback;
   }
 
   // --- Auth ----------------------------------------------------------------

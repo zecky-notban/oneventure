@@ -57,8 +57,7 @@ class _StationListScreenState extends State<StationListScreen> {
       builder: (context) => AlertDialog(
         title: const Text('Remove station?'),
         content: Text(
-          '"${station.name}" and its fuel prices will be removed from the '
-          'map and the traveler fuel lists.',
+          '"${station.name}" and its fuel prices will be removed.',
         ),
         actions: [
           TextButton(
@@ -103,11 +102,9 @@ class _StationListScreenState extends State<StationListScreen> {
                 AppPageHeader(
                   title: 'My stations',
                   subtitle: stations.isEmpty
-                      ? 'Add the gas stations in your municipality and the '
-                          'prices each one charges.'
+                      ? null
                       : '${stations.length} '
-                          '${stations.length == 1 ? 'station' : 'stations'} '
-                          'in your municipality.',
+                          '${stations.length == 1 ? 'station' : 'stations'}',
                   trailing: AppButton.icon(
                     icon: Icons.add_rounded,
                     tooltip: 'Add station',
@@ -136,9 +133,7 @@ class _StationListScreenState extends State<StationListScreen> {
                     icon: Icons.local_gas_station_rounded,
                     title: 'No stations yet',
                     message:
-                        'Add the first gas station in your municipality. A new '
-                        'station stays pending until the super admin approves '
-                        'it.',
+                        'Add a gas station. New stations need Admin approval.',
                     action: AppButton(
                       key: const Key('station-add-first'),
                       label: 'Add your first station',
@@ -243,7 +238,7 @@ class _StationCard extends StatelessWidget {
           const SizedBox(height: AppSpacing.md),
           if (station.stationPrices.isEmpty && station.fuelPricePhp == null)
             Text(
-              'No prices published yet — tap to add them.',
+              'No prices yet — tap to add them.',
               style: context.text.captionIn(context.appColors.amber),
             )
           else
@@ -282,7 +277,7 @@ class _StationStatus extends StatelessWidget {
         ? ('Live', BadgeTone.success)
         : station.isRejected
             ? ('Rejected', BadgeTone.warning)
-            : ('Waiting for admin', BadgeTone.warning);
+            : ('Pending review', BadgeTone.warning);
     return Align(
       alignment: Alignment.centerLeft,
       child: AppBadge(label: label, tone: tone),

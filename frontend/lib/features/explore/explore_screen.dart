@@ -117,7 +117,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
         _refreshing = false;
         _error = e is ApiException
             ? e.message
-            : 'Could not load places. Check your internet and try again.';
+            : 'Could not load places. Check your connection.';
       });
     }
   }

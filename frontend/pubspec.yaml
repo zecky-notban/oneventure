@@ -44,6 +44,8 @@ flutter:
     # loads, and the map renders as an empty surface.
     - assets/map/style/
 
+    - assets/images/logo_mark.png
+
   fonts:
     - family: Fraunces
       fonts:

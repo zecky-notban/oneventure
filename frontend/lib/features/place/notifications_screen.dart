@@ -81,9 +81,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                   AppEmptyState(
                     icon: Icons.notifications_none_rounded,
                     title: 'No notifications yet',
-                    message:
-                        'When an LGU or the oneVenture Admin reviews a listing '
-                        'or claim, the decision appears here.',
+                    message: 'Review updates appear here.',
                   ),
                 ],
               ),
@@ -105,9 +103,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 AppPageHeader(
                   title: 'Review updates',
                   subtitle: _store.unread == 0
-                      ? 'All caught up.'
-                      : '${_store.unread} unread '
-                          '${_store.unread == 1 ? 'notification' : 'notifications'}.',
+                      ? null
+                      : '${_store.unread} unread',
                 ),
                 const SizedBox(height: AppSpacing.lg),
                   for (final item in items)

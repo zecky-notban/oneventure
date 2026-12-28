@@ -60,9 +60,9 @@ class _PlaceRequestsScreenState extends State<PlaceRequestsScreen> {
                 AppPageHeader(
                   title: 'My requests',
                   subtitle: claims.isEmpty
-                      ? 'Requests to take over an existing place appear here.'
+                      ? null
                       : '${claims.length} '
-                          '${claims.length == 1 ? 'request' : 'requests'} so far.',
+                          '${claims.length == 1 ? 'request' : 'requests'}',
                 ),
                 const SizedBox(height: AppSpacing.lg),
                 if (_store.claimsLoading && claims.isEmpty)
@@ -74,9 +74,7 @@ class _PlaceRequestsScreenState extends State<PlaceRequestsScreen> {
                   AppEmptyState(
                     icon: Icons.fact_check_outlined,
                     title: 'No requests yet',
-                    message:
-                        'If a place is already on the map and has no owner, you '
-                        'can ask an Admin to transfer it to your account.',
+                    message: 'Request an unowned place to see it here.',
                     action: AppButton(
                       label: 'Find a place',
                       icon: Icons.travel_explore_rounded,
@@ -191,12 +189,12 @@ class _ClaimCard extends StatelessWidget {
           ),
           if (claim.isApproved && reviewedAt != null)
             Text(
-              'Approved ${formatDateTime(reviewedAt)} — now in My places.',
+              'Approved ${formatDateTime(reviewedAt)}',
               style: context.text.captionIn(context.appColors.green),
             )
           else if (claim.isRejected)
             Text(
-              'The Admin rejected this request.',
+              'Rejected by Admin.',
               style: context.text.captionIn(context.appColors.coral),
             ),
         ],

@@ -85,17 +85,11 @@ class _DiningScreenState extends State<DiningScreen> {
                     style: context.text.title,
                   ),
                   const SizedBox(height: AppSpacing.xs),
-                  Text(
-                    trip != null
-                        ? 'Meals are priced while you plan. The rates below '
-                            'are catalog prices, per person.'
-                        : allowance == null
-                            ? 'The backend uses a labelled per-day meal '
-                                'allowance plus the food stops on the route.'
-                            : 'At least ${peso(allowance)} per traveler per '
-                                'day, plus the food stops on the route.',
-                    style: context.text.caption,
-                  ),
+                  if (trip == null && allowance != null)
+                    Text(
+                      'At least ${peso(allowance)} per traveler per day',
+                      style: context.text.caption,
+                    ),
                 ],
               ),
             ),
@@ -103,7 +97,6 @@ class _DiningScreenState extends State<DiningScreen> {
               const SizedBox(height: AppSpacing.lg),
               PlannerSection(
                 title: 'Food stops in the selected trip',
-                caption: 'Stops saved with the trip in the Planner.',
                 child: Column(
                   children: [
                     for (final eatery in tripFood) ...[
@@ -121,13 +114,11 @@ class _DiningScreenState extends State<DiningScreen> {
             const SizedBox(height: AppSpacing.lg),
             PlannerSection(
               title: 'Food spots in the catalog',
-              caption: 'Rates are maintained by the Admin.',
               child: eateries.isEmpty
                   ? PlannerEmpty(
                       icon: Icons.restaurant_rounded,
                       title: 'No restaurants listed',
-                      message: 'Add a restaurant or cafe in Admin and set its '
-                          'average meal cost to price a meal.',
+                      message: 'Add a restaurant or cafe in Admin.',
                       action: AppButton(
                         label: 'Reload',
                         icon: Icons.refresh_rounded,

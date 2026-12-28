@@ -29,8 +29,7 @@ class TripHistoryScreen extends StatelessWidget {
               const PlannerEmpty(
                 icon: Icons.history_rounded,
                 title: 'No trips yet',
-                message: 'A trip you save from the budget screen appears here '
-                    'with the server\'s estimate.',
+                message: 'Saved trips appear here.',
               )
             else
               for (final plan in plans) ...[
@@ -101,8 +100,7 @@ class _HistoryCard extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.sm),
           Text(
-            'Fuel cost snapshot for ${plan.vehicle.type} · '
-            '${plan.fuelType.label}',
+            '${plan.vehicle.type} · ${plan.fuelType.label}',
             style: context.text.captionMuted,
           ),
         ],

@@ -92,7 +92,7 @@ class _PlaceClaimScreenState extends State<PlaceClaimScreen> {
       if (!mounted) return;
       showAppSnack(
         context,
-        'Request sent for ${place.name}. A reviewer will check your documents.',
+        'Request sent for ${place.name}.',
       );
     } on ApiException catch (error) {
       if (mounted) showAppSnack(context, error.message);
@@ -118,9 +118,7 @@ class _PlaceClaimScreenState extends State<PlaceClaimScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Tell the reviewer how you are connected to this place and '
-                    'attach proof of ownership or authorization. At least one '
-                    'document is required.',
+                    'Attach proof of ownership or authorization.',
                     style: context.text.caption,
                   ),
                   const SizedBox(height: AppSpacing.md),
@@ -191,7 +189,7 @@ class _PlaceClaimScreenState extends State<PlaceClaimScreen> {
                 if (documents.isEmpty) {
                   setDialogState(
                     () => validation =
-                        'Attach at least one supporting document.',
+                        'Attach at least one document.',
                   );
                   return;
                 }
@@ -230,9 +228,7 @@ class _PlaceClaimScreenState extends State<PlaceClaimScreen> {
               children: [
                 const AppPageHeader(
                   title: 'Find a place',
-                  subtitle:
-                      'These approved places have no owner yet. Request one '
-                      'and an Admin will review the transfer.',
+                  subtitle: 'Unowned places you can request.',
                 ),
                 const SizedBox(height: AppSpacing.lg),
                 AppSearchField(
@@ -261,9 +257,7 @@ class _PlaceClaimScreenState extends State<PlaceClaimScreen> {
                   const AppEmptyState(
                     icon: Icons.search_off_rounded,
                     title: 'No unowned places found',
-                    message:
-                        'Try a broader search. Places already managed by '
-                        'another owner do not appear here.',
+                    message: 'Try a broader search.',
                   )
                 else
                   for (final place in places)
@@ -376,7 +370,7 @@ class _ClaimableCard extends StatelessWidget {
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
                   child: Text(
-                    'An Admin is reviewing your request.',
+                    'Under review',
                     style: context.text.captionMuted,
                   ),
                 ),

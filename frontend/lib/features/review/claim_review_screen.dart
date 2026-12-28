@@ -78,12 +78,9 @@ class _ClaimReviewScreenState extends State<ClaimReviewScreen> {
       context,
       title: _isLgu ? 'Accept this claim?' : 'Approve this claim?',
       message: _isLgu
-          ? 'The proof from ${_claim?.requesterName ?? 'the claimant'} looks '
-              'valid. The claim moves to the oneVenture Admin for the final '
-              'approval; ownership changes only then.'
+          ? 'This claim goes to the Admin for final approval.'
           : '“${widget.placeName}” will move to '
-              '${_claim?.requesterName ?? 'the claimant'}\'s account. The '
-              'listing itself is not duplicated.',
+              '${_claim?.requesterName ?? 'the claimant'}\'s account.',
       confirmLabel: _isLgu ? 'Accept' : 'Approve',
     );
     if (confirmed) await _decide('approved');
@@ -162,11 +159,11 @@ class _ClaimReviewScreenState extends State<ClaimReviewScreen> {
         context,
         _isLgu
             ? status == 'approved'
-                ? 'Claim accepted. The super admin will review it next.'
-                : 'Claim rejected. The claimant received your remarks.'
+                ? 'Accepted. Sent to the Admin for final approval.'
+                : 'Rejected. Claimant notified.'
             : status == 'approved'
-                ? 'Claim approved. The place is on the claimant\'s account.'
-                : 'Claim rejected. The claimant received your remarks.',
+                ? 'Approved. Place transferred.'
+                : 'Rejected. Claimant notified.',
       );
       Navigator.of(context).pop(true);
     } on ApiException catch (error) {
@@ -235,12 +232,8 @@ class _ClaimReviewScreenState extends State<ClaimReviewScreen> {
                               children: [
                                 Text(
                                   _isLgu
-                                      ? 'Accepting sends this claim to the '
-                                          'oneVenture Admin for the final '
-                                          'approval. Ownership is not '
-                                          'transferred yet.'
-                                      : 'Approving transfers the place to the '
-                                          'claimant.',
+                                      ? 'Goes to the Admin for final approval.'
+                                      : 'Transfers the place to the claimant.',
                                   style: context.text.captionMuted,
                                 ),
                                 const SizedBox(height: AppSpacing.sm),
@@ -274,17 +267,12 @@ class _ClaimReviewScreenState extends State<ClaimReviewScreen> {
                             AppCard(
                               child: Text(
                                 claim.isApproved
-                                    ? 'This claim was approved. The place is on '
-                                        'the claimant\'s account.'
+                                    ? 'Approved. The place is on the claimant\'s account.'
                                     : claim.isRejected
-                                        ? 'This claim was rejected. The claimant '
-                                            'was notified with the remarks.'
+                                        ? 'Rejected. The claimant was notified.'
                                         : claim.isAwaitingAdmin
-                                            ? 'Accepted by the LGU office. '
-                                                'Waiting for the super admin\'s '
-                                                'final approval.'
-                                            : 'Waiting for the LGU office to '
-                                                'accept this claim first.',
+                                            ? 'Accepted by the LGU. Waiting for Admin approval.'
+                                            : 'Waiting for LGU acceptance.',
                                 style: context.text.captionMuted,
                               ),
                             ),
@@ -415,8 +403,7 @@ class _ClaimReviewScreenState extends State<ClaimReviewScreen> {
           ),
           const SizedBox(height: AppSpacing.xs),
           Text(
-            'Proof of ownership or authorization. Private to the claimant and '
-            'authorized reviewers.',
+            'Private to the claimant and reviewers.',
             style: context.text.captionMuted,
           ),
           const SizedBox(height: AppSpacing.sm),

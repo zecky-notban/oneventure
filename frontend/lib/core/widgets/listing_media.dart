@@ -78,8 +78,7 @@ Future<PendingDocument?> pickSupportingDocument(BuildContext context) async {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'What is this document? Examples: business permit, BIR '
-            'registration, mayor\'s permit, proof of ownership.',
+            'Type or choose a category.',
             style: context.text.caption,
           ),
           const SizedBox(height: AppSpacing.md),
@@ -170,8 +169,7 @@ class ListingImagesEditor extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.xs),
           Text(
-            'Add several clear photos. JPG, PNG, or WebP, up to 5 MB each. '
-            'The first photo is the cover travelers see.',
+            'JPG, PNG, or WebP · 5 MB max. First photo is the cover.',
             style: context.text.captionMuted,
           ),
           const SizedBox(height: AppSpacing.md),
@@ -259,9 +257,7 @@ class ListingDocumentsEditor extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.xs),
           Text(
-            'Attach at least one: business permit, BIR registration, mayor\'s '
-            'permit, DTI or SEC registration, or another government-issued '
-            'document. These stay private and are shown only to the reviewers.',
+            'At least one document. Only reviewers can see it.',
             style: context.text.captionMuted,
           ),
           const SizedBox(height: AppSpacing.md),
@@ -295,7 +291,7 @@ class ListingDocumentsEditor extends StatelessWidget {
                 ),
               ),
               child: Text(
-                'A place cannot be submitted without at least one document.',
+                'At least one document is required to submit.',
                 style: context.text.captionIn(context.appColors.amber),
               ),
             ),

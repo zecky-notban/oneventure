@@ -94,9 +94,9 @@ class _PlaceClaimsAdminState extends State<PlaceClaimsAdmin> {
         context,
         status == 'approved'
             ? _isLgu
-                ? '${claim.placeName} accepted. The super admin will review it next.'
+                ? '${claim.placeName} accepted. Sent to Admin.'
                 : '${claim.placeName} transferred to ${claim.requesterName}.'
-            : 'Request for ${claim.placeName} rejected.',
+            : '${claim.placeName} request rejected.',
       );
       await _load();
       unawaited(AppStore.instance.syncWithServer());
@@ -131,13 +131,11 @@ class _PlaceClaimsAdminState extends State<PlaceClaimsAdmin> {
               title: _isLgu ? 'Ownership claims' : 'Place claims',
               subtitle: pending == 0
                   ? _isLgu
-                      ? 'No ownership requests are waiting for your municipality.'
-                      : 'No claims are waiting for final approval.'
+                      ? 'No pending requests.'
+                      : 'No pending claims.'
                   : _isLgu
-                      ? '$pending ${pending == 1 ? 'request' : 'requests'} '
-                          'waiting for your municipality\'s acceptance.'
-                      : '$pending ${pending == 1 ? 'claim' : 'claims'} accepted '
-                          'by the LGU, waiting for final approval.',
+                      ? '$pending waiting for your municipality.'
+                      : '$pending waiting for final approval.',
             ),
             const SizedBox(height: AppSpacing.md),
             Row(
@@ -178,14 +176,11 @@ class _PlaceClaimsAdminState extends State<PlaceClaimsAdmin> {
                 title: _pendingOnly ? 'Nothing to review' : 'No claims yet',
                 message: _isLgu
                     ? _pendingOnly
-                        ? 'Ownership requests from Place Owners in your '
-                            'municipality will appear here.'
-                        : 'Place Owners can ask to take over places in your '
-                            'municipality that have no owner yet.'
+                        ? 'Ownership requests appear here.'
+                        : 'Unowned places in your municipality can be requested.'
                     : _pendingOnly
-                        ? 'Claims accepted by an LGU Admin appear here for the '
-                            'final approval.'
-                        : 'No ownership requests have reached this stage yet.',
+                        ? 'LGU-accepted claims appear here.'
+                        : 'No claims yet.',
               )
             else
               for (final claim in claims)
@@ -350,7 +345,7 @@ class _ClaimReviewCard extends StatelessWidget {
           ] else if (claim.isAwaitingAdmin && isLgu) ...[
             const SizedBox(height: AppSpacing.sm),
             Text(
-              'Accepted. Waiting for the super admin.',
+              'Accepted. Waiting for Admin.',
               style: context.text.captionIn(context.appColors.amber),
             ),
           ] else if (claim.isRejected) ...[

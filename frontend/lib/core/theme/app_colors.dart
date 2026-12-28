@@ -46,33 +46,29 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.cardBorder,
   });
 
-  /// Light "paper" edition — the original oneVenture look.
+   /// Light edition: the logo's blue on cool white surfaces.
   const AppColors.light()
       : this(
-          background: const Color(0xFFFDF1F5),
-          surface: const Color(0xFFFFF9FB),
-          surfaceAlt: const Color(0xFFF9E7EE),
-          surfaceBorder: const Color(0xFFEFD6DF),
-          // Kept dark enough to be legible as text on the light surfaces as
-          // well as a button fill (5.2:1 against onPrimary).
-          primary: const Color(0xFFC42A61),
-          primarySoft: const Color(0xFFE0618F),
-          primaryDeep: const Color(0xFFA61E4D),
-          onPrimary: const Color(0xFFFFF7FA),
-          // All three clear the 4.5:1 floor for small text on the paper
-          // background, because they are used as badge labels, not just fills.
+          background: const Color(0xFFF5F8FF),
+          surface: const Color(0xFFFFFFFF),
+          surfaceAlt: const Color(0xFFE9EFFC),
+          surfaceBorder: const Color(0xFFD5DFF5),
+          primary: const Color(0xFF2456D6),
+          primarySoft: const Color(0xFF4A7BEA),
+          primaryDeep: const Color(0xFF1F3A8A),
+          onPrimary: const Color(0xFFFFFFFF),
           coral: const Color(0xFFBC4306),
           coralDeep: const Color(0xFF9E3604),
           amber: const Color(0xFF9A6412),
           green: const Color(0xFF2F7D5B),
-          textPrimary: const Color(0xFF2E1A24),
-          textSecondary: const Color(0xFF5A4350),
-          textFaint: const Color(0xFF755B68),
-          focusRing: const Color(0xFFE0618F),
+          textPrimary: const Color(0xFF14213D),
+          textSecondary: const Color(0xFF3F4C6B),
+          textFaint: const Color(0xFF5B6785),
+          focusRing: const Color(0xFF1482C5),
           primaryGradient: const LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [Color(0xFFA61E4D), Color(0xFFC42A61)],
+            colors: [Color(0xFF1F3A8A), Color(0xFF2456D6)],
           ),
           coralGradient: const LinearGradient(
             begin: Alignment.topLeft,
@@ -81,55 +77,50 @@ class AppColors extends ThemeExtension<AppColors> {
           ),
           shadowLow: const [
             BoxShadow(
-                color: Color(0x142E1020), blurRadius: 10, offset: Offset(0, 3)),
+                color: Color(0x14101C3D), blurRadius: 10, offset: Offset(0, 3)),
           ],
           shadowHigh: const [
             BoxShadow(
-                color: Color(0x242E1020),
+                color: Color(0x24101C3D),
                 blurRadius: 26,
                 offset: Offset(0, 10)),
           ],
           accentGlow: const [
             BoxShadow(
-                color: Color(0x33C42A61), blurRadius: 18, offset: Offset(0, 6)),
+                color: Color(0x332456D6), blurRadius: 18, offset: Offset(0, 6)),
           ],
-          cardBorder: const Color(0xFFF0DBE2),
+          cardBorder: const Color(0xFFDCE5F7),
         );
 
-  /// Dark "plum" edition — the same rose identity at night: deep plum-tinted
-  /// surfaces, the primary lifted toward soft rose so fills stay vivid and
-  /// text roles stay readable, and semantic hues lightened to clear the
-  /// contrast floor against the dark canvas.
+  /// Dark edition: deep navy surfaces with a lighter blue for contrast.
   const AppColors.dark()
       : this(
-          background: const Color(0xFF170F14),
-          surface: const Color(0xFF221720),
-          surfaceAlt: const Color(0xFF2E1F2A),
-          surfaceBorder: const Color(0xFF3B2936),
-          primary: const Color(0xFFE96A97),
-          primarySoft: const Color(0xFFF093B4),
-          primaryDeep: const Color(0xFFC42A61),
-          onPrimary: const Color(0xFF33041A),
+          background: const Color(0xFF0D111C),
+          surface: const Color(0xFF151B2A),
+          surfaceAlt: const Color(0xFF1D2539),
+          surfaceBorder: const Color(0xFF2A344D),
+          primary: const Color(0xFF7DA2FF),
+          primarySoft: const Color(0xFFA3BDFF),
+          primaryDeep: const Color(0xFF2456D6),
+          onPrimary: const Color(0xFF07143A),
           coral: const Color(0xFFF2925C),
           coralDeep: const Color(0xFFD96A2E),
           amber: const Color(0xFFE3B364),
           green: const Color(0xFF77C79B),
-          textPrimary: const Color(0xFFF6E8EE),
-          textSecondary: const Color(0xFFD0B7C2),
-          textFaint: const Color(0xFFA98D99),
-          focusRing: const Color(0xFFF093B4),
+          textPrimary: const Color(0xFFEAF0FF),
+          textSecondary: const Color(0xFFB9C5E0),
+          textFaint: const Color(0xFF8D9AB8),
+          focusRing: const Color(0xFF5BB8EE),
           primaryGradient: const LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [Color(0xFFC42A61), Color(0xFFE96A97)],
+            colors: [Color(0xFF5C86F2), Color(0xFF7DA2FF)],
           ),
           coralGradient: const LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [Color(0xFFD96A2E), Color(0xFFF2925C)],
           ),
-          // On dark surfaces a shadow barely reads; borders carry the depth
-          // instead, so the shadows stay but tighter and darker.
           shadowLow: const [
             BoxShadow(
                 color: Color(0x66000000), blurRadius: 8, offset: Offset(0, 2)),
@@ -142,9 +133,9 @@ class AppColors extends ThemeExtension<AppColors> {
           ],
           accentGlow: const [
             BoxShadow(
-                color: Color(0x59E96A97), blurRadius: 18, offset: Offset(0, 6)),
+                color: Color(0x597DA2FF), blurRadius: 18, offset: Offset(0, 6)),
           ],
-          cardBorder: const Color(0xFF382634),
+          cardBorder: const Color(0xFF263048),
         );
 
   // Canvas and surfaces

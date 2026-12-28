@@ -70,7 +70,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
       context,
       email: email,
       title: 'Verify your email',
-      message: 'Enter the 6-digit code we sent. It expires in 10 minutes.',
+      message: 'Enter the 6-digit code sent to your email.',
       devMode: devMode,
       onResend: () => AuthService.instance.requestSignupCode(email),
       onVerify: (code) => AuthService.instance.signUp(
@@ -117,7 +117,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           selected: _accountType == UserRole.traveler,
                           icon: Icons.person_pin_circle_outlined,
                           title: 'Traveler',
-                          subtitle: 'Plan and track trips',
+                          subtitle: 'Plan trips',
                           onTap: _busy
                               ? null
                               : () => setState(
@@ -131,7 +131,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           selected: _accountType == UserRole.placeOwner,
                           icon: Icons.storefront_outlined,
                           title: 'Place owner',
-                          subtitle: 'Manage a restaurant or transient',
+                          subtitle: 'Manage a place',
                           onTap: _busy
                               ? null
                               : () => setState(

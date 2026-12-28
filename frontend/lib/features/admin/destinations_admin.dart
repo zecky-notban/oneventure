@@ -71,8 +71,7 @@ class _DestinationsAdminState extends State<DestinationsAdmin> {
       context,
       title: 'Remove destination?',
       message:
-          '“${destination.name}” will be removed from Explore and from future '
-          'trip planning.',
+          '“${destination.name}” will be removed from Explore and future trips.',
       confirmLabel: 'Remove',
       destructive: true,
     );
@@ -503,8 +502,7 @@ class _DestinationFormSheetState extends State<DestinationFormSheet> {
                 Text('Itinerary estimates (optional)', style: context.text.label),
                 const SizedBox(height: 4),
                 Text(
-                  'Leave blank to use the labelled category default. These '
-                  'values price the auto-itinerary budget.',
+                  'Leave blank to use the category default.',
                   style: context.text.captionMuted,
                 ),
                 const SizedBox(height: AppSpacing.md),
@@ -583,7 +581,7 @@ class _DestinationFormSheetState extends State<DestinationFormSheet> {
                 AppTextField(
                   controller: _fuelPriceCtrl,
                   labelText: 'Fuel price ₱ / litre',
-                  hintText: 'Gas stations only, e.g. 62.50',
+                  hintText: 'e.g. 62.50',
                   keyboardType: const TextInputType.numberWithOptions(
                     decimal: true,
                   ),
@@ -595,8 +593,7 @@ class _DestinationFormSheetState extends State<DestinationFormSheet> {
                 ),
                 const SizedBox(height: AppSpacing.xs),
                 Text(
-                  'Shown on Track so the Traveler can compare stations along '
-                  'the route. Leave empty for other categories.',
+                  'Gas stations only. Used on Track.',
                   style: context.text.captionMuted,
                 ),
                 const SizedBox(height: AppSpacing.xl),

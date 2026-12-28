@@ -85,7 +85,7 @@ class _LguReviewScreenState extends State<LguReviewScreen> {
       showAppSnack(
         context,
         status == 'approved'
-            ? '“${place.name}” accepted. The super admin will review it next.'
+            ? '“${place.name}” accepted. Sent to Admin.'
             : '“${place.name}” rejected.',
       );
     } on ApiException catch (error) {
@@ -119,9 +119,8 @@ class _LguReviewScreenState extends State<LguReviewScreen> {
             AppPageHeader(
               title: 'LGU review',
               subtitle: municipality == null || municipality.isEmpty
-                  ? 'Places submitted in your municipality appear here.'
-                  : '$pending ${pending == 1 ? 'place' : 'places'} waiting for '
-                      '$municipality approval.',
+                  ? 'Places in your municipality.'
+                  : '$pending waiting for $municipality approval.',
             ),
             const SizedBox(height: AppSpacing.md),
             Row(
@@ -161,8 +160,8 @@ class _LguReviewScreenState extends State<LguReviewScreen> {
                 icon: Icons.fact_check_outlined,
                 title: _pendingOnly ? 'Nothing to review' : 'No submissions yet',
                 message: _pendingOnly
-                    ? 'New places in your municipality will appear here.'
-                    : 'Places submitted in your municipality appear here.',
+                    ? 'New places appear here.'
+                    : 'Places in your municipality appear here.',
               )
             else
               for (final place in visible)
@@ -242,7 +241,7 @@ class _ReviewCard extends StatelessWidget {
           TextButton.icon(
             onPressed: onOpen,
             icon: const Icon(Icons.open_in_new_rounded, size: 16),
-            label: const Text('Review details, photos, and documents'),
+            label: const Text('Review details'),
           ),
           if (place.description.trim().isNotEmpty) ...[
             const SizedBox(height: AppSpacing.sm),
@@ -278,7 +277,7 @@ class _ReviewCard extends StatelessWidget {
           ] else if (place.isAwaitingAdmin) ...[
             const SizedBox(height: AppSpacing.sm),
             Text(
-              'Accepted. Waiting for the super admin.',
+              'Accepted. Waiting for Admin.',
               style: context.text.captionIn(context.appColors.amber),
             ),
           ],

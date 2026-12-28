@@ -272,7 +272,7 @@ class _TrackScreenState extends State<TrackScreen> {
   Future<void> _startSimulation() async {
     final stops = _sessionStops;
     if (stops.isEmpty) {
-      showAppSnack(context, 'Pick a trip in the Planner first.');
+      showAppSnack(context, 'Pick a trip first.');
       return;
     }
     if (_simulating) return;
@@ -663,15 +663,15 @@ class _TrackScreenState extends State<TrackScreen> {
   Future<void> _startSession() async {
     final stops = _sessionStops;
     if (stops.isEmpty) {
-      showAppSnack(context, 'Pick a trip in the Planner first.');
+      showAppSnack(context, 'Pick a trip first.');
       return;
     }
     final vehicleId = _activeVehicle.serverId;
     if (vehicleId == null && !_simulating) {
       showAppSnack(
         context,
-        'This vehicle is not in the oneVenture catalog yet. Pick another '
-        'vehicle in the Planner.',
+        'This vehicle is not available yet. Pick another vehicle in the '
+        'Planner.',
       );
       return;
     }
@@ -725,8 +725,8 @@ class _TrackScreenState extends State<TrackScreen> {
       if (!_simulating) {
         showAppSnack(
           context,
-          'This vehicle is not in the oneVenture catalog yet. Pick another '
-          'vehicle in the Planner.',
+          'This vehicle is not available yet. Pick another vehicle in the '
+          'Planner.',
         );
       }
       return false;
@@ -1182,9 +1182,8 @@ class _TrackScreenState extends State<TrackScreen> {
     }
     final picks = PlannerStore.instance.selectedCount;
     return picks == 0
-        ? 'Select a trip in the Planner to start tracking.'
-        : '$picks ${picks == 1 ? 'place' : 'places'} picked · '
-              'oneVenture will route them';
+        ? 'Select a trip to start tracking.'
+        : '$picks ${picks == 1 ? 'place' : 'places'} picked';
   }
 
   double? get _remainingKm {
@@ -1259,7 +1258,7 @@ class _TrackScreenState extends State<TrackScreen> {
                     ? 'Stop ${math.min(_stopIndex + 1, _sessionStops.length)} '
                           'of ${_sessionStops.length}'
                     : _sessionStops.isEmpty
-                    ? 'Pick a trip in the Planner'
+                    ? 'Pick a trip'
                     : destination == null
                     ? 'Choose a destination to track'
                     : 'Heading to ${destination.name}',
@@ -1296,8 +1295,7 @@ class _TrackScreenState extends State<TrackScreen> {
                       ),
                       const SizedBox(height: AppSpacing.xs),
                       Text(
-                        'Choose destinations and build a trip in the Planner, '
-                        'then come back here to follow the route.',
+                        'Build a trip in the Planner to follow it here.',
                         style: context.text.caption,
                       ),
                       const SizedBox(height: AppSpacing.md),
@@ -1429,18 +1427,15 @@ class _TrackScreenState extends State<TrackScreen> {
               const SizedBox(height: AppSpacing.md),
               if (!_simulating && _gpsDenied)
                 _GpsNotice(
-                  message:
-                      'Location permission is off. Enable it in system settings '
-                      'to see your position and the route line.',
+                  message: 'Location permission is off. Enable it in settings.',
                   actionLabel: 'Try again',
                   onAction: _startGps,
                 )
               else if (!_simulating && _gpsFix == null)
                 _GpsNotice(
                   message: _gpsStarting
-                      ? 'Waiting for the first GPS fix…'
-                      : 'No position yet. Move into the open and try again, '
-                            'or run the simulated trip.',
+                      ? 'Waiting for GPS…'
+                      : 'No position yet. Try again or use simulation.',
                   actionLabel: 'Refresh',
                   onAction: _startGps,
                 ),
@@ -1623,8 +1618,7 @@ class _SessionCard extends StatelessWidget {
               ),
               const SizedBox(height: AppSpacing.xs),
               Text(
-                'Simulation moves a demo position along the route, so tracking '
-                'still works without driving or a location signal.',
+                'Simulates GPS along the route.',
                 style: context.text.captionMuted,
               ),
             ],
@@ -1773,8 +1767,8 @@ class _PendingFuelCard extends StatelessWidget {
           const SizedBox(height: AppSpacing.xs),
           Text(
             pending.saved
-                ? 'The stop was not advanced after the save. Continue when ready.'
-                : 'The save did not complete. Retry it before the next leg.',
+                ? 'Stop not advanced after saving.'
+                : 'Save failed. Retry before the next leg.',
             style: context.text.captionMuted,
           ),
           const SizedBox(height: AppSpacing.sm),

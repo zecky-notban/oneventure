@@ -141,8 +141,7 @@ class _MonitoringScreenState extends State<MonitoringScreen> {
               const PlannerEmpty(
                 icon: Icons.near_me_rounded,
                 title: 'No active trip',
-                message: 'Select a trip in the Planner, or build an '
-                    'itinerary, then monitoring follows its stops.',
+                message: 'Select or build a trip to monitor it.',
               ),
             ],
           );
@@ -181,7 +180,7 @@ class _MonitoringScreenState extends State<MonitoringScreen> {
 
         return PlannerScaffold(
           title: 'Travel monitoring',
-          subtitle: 'Simulated GPS · trip in progress',
+          subtitle: 'Simulated trip',
           actions: [
             IconButton(
               tooltip:
@@ -239,7 +238,6 @@ class _MonitoringScreenState extends State<MonitoringScreen> {
                         child: PlannerStat(
                           label: 'Distance left',
                           value: km(remainingKm),
-                          note: 'To the starting location',
                         ),
                       ),
                       Expanded(
@@ -260,8 +258,7 @@ class _MonitoringScreenState extends State<MonitoringScreen> {
                   ? const PlannerEmpty(
                       icon: Icons.check_circle_outline_rounded,
                       title: 'Nothing completed yet',
-                      message: 'Stops appear here as the simulated trip '
-                          'reaches them.',
+                      message: 'Reached stops appear here.',
                       compact: true,
                     )
                   : Wrap(
@@ -284,7 +281,7 @@ class _MonitoringScreenState extends State<MonitoringScreen> {
                   ? const PlannerEmpty(
                       icon: Icons.flag_rounded,
                       title: 'Trip complete',
-                      message: 'Every stop on the itinerary has been reached.',
+                      message: 'Every stop has been reached.',
                       compact: true,
                     )
                   : Wrap(
@@ -304,11 +301,7 @@ class _MonitoringScreenState extends State<MonitoringScreen> {
               onTap: () => Navigator.of(context).pop(),
             ),
             const SizedBox(height: AppSpacing.lg),
-            const PlannerDemoNote(
-              label: 'The position, progress, and notifications above are '
-                  'simulated. Real GPS tracking replaces them when the '
-                  'tracking integration lands.',
-            ),
+            const PlannerDemoNote(label: 'Simulated trip.'),
           ],
         );
       },

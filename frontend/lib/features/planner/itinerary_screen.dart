@@ -56,9 +56,7 @@ class _ItineraryScreenState extends State<ItineraryScreen> {
               PlannerEmpty(
                 icon: Icons.route_rounded,
                 title: 'Nothing planned yet',
-                message:
-                    'Pick destinations first, then oneVenture builds the '
-                    'day-by-day route.',
+                message: 'Pick destinations to build your route.',
                 action: AppButton(
                   label: 'Build the itinerary',
                   icon: Icons.auto_awesome_rounded,
@@ -91,14 +89,12 @@ class _ItineraryScreenState extends State<ItineraryScreen> {
                         child: PlannerStat(
                           label: 'Total distance',
                           value: km(itinerary.distanceKm),
-                          note: 'Every leg, including the return home',
                         ),
                       ),
                       Expanded(
                         child: PlannerStat(
                           label: 'Travel time',
                           value: minutes(itinerary.travelTimeMin),
-                          note: 'Driving time on the road',
                         ),
                       ),
                     ],
@@ -110,7 +106,7 @@ class _ItineraryScreenState extends State<ItineraryScreen> {
                         child: PlannerStat(
                           label: 'Fuel',
                           value: litres(itinerary.fuelLitres),
-                          note: vehicle?.type ?? 'Server prediction',
+                          note: vehicle?.type ?? 'Estimated',
                         ),
                       ),
                       Expanded(
@@ -126,8 +122,8 @@ class _ItineraryScreenState extends State<ItineraryScreen> {
                   ),
                   if (itinerary.usedFallback) ...[
                     const SizedBox(height: AppSpacing.md),
-                    AppBadge(
-                      label: 'Fuel uses the labelled formula fallback',
+                    const AppBadge(
+                      label: 'Estimated fuel use',
                       tone: BadgeTone.warning,
                       icon: Icons.info_outline_rounded,
                     ),
@@ -137,12 +133,6 @@ class _ItineraryScreenState extends State<ItineraryScreen> {
                       spacing: AppSpacing.sm,
                       runSpacing: AppSpacing.xs,
                       children: [
-                        if (itinerary.builtWithDecisionTree)
-                          const AppBadge(
-                            label: 'Plan built with the Decision Tree',
-                            tone: BadgeTone.success,
-                            icon: Icons.account_tree_rounded,
-                          ),
                         if (itinerary.pricedAtRouteStation &&
                             itinerary.fuelPrice?.stationName != null)
                           AppBadge(
@@ -187,9 +177,7 @@ class _ItineraryScreenState extends State<ItineraryScreen> {
     return [
       PlannerSection(
         title: 'Fuel along the route',
-        caption:
-            'Gas stations within a short detour of the drive, in driving '
-            'order. Prices are the per-station pump prices the Admin sets.',
+        caption: 'In driving order',
         child: Column(
           children: [
             for (final fuelStop in fuelStops)
@@ -221,14 +209,12 @@ class _ItineraryScreenState extends State<ItineraryScreen> {
                     child: PlannerStat(
                       label: 'Total distance',
                       value: km(trip.totalDistanceKm),
-                      note: 'Every leg in the saved trip',
                     ),
                   ),
                   Expanded(
                     child: PlannerStat(
                       label: 'Travel time',
                       value: minutes(trip.travelTimeMin),
-                      note: 'Driving time on the road',
                     ),
                   ),
                 ],
@@ -258,9 +244,6 @@ class _ItineraryScreenState extends State<ItineraryScreen> {
         const SizedBox(height: AppSpacing.lg),
         PlannerSection(
           title: 'Trip per day',
-          caption: days.isEmpty
-              ? 'Build a new plan to add stops to this trip.'
-              : 'The saved stops, in order, spread over the days of the trip.',
           child: days.isEmpty
               ? const PlannerEmpty(
                   icon: Icons.route_rounded,

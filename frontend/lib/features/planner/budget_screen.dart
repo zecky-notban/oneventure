@@ -84,10 +84,7 @@ class _BudgetScreenState extends State<BudgetScreen> {
               PlannerEmpty(
                 icon: Icons.payments_rounded,
                 title: 'No budget yet',
-                message:
-                    'Build the itinerary first, then every planned cost '
-                    'appears here — fuel, meals, rooms, fees, and the return '
-                    'journey.',
+                message: 'Build an itinerary to see the trip cost.',
                 action: AppButton(
                   label: 'Build the itinerary',
                   icon: Icons.auto_awesome_rounded,
@@ -101,6 +98,10 @@ class _BudgetScreenState extends State<BudgetScreen> {
 
         final prefs = _store.preferences;
         final over = budget.overBudget;
+        final warnings = [
+          for (final warning in itinerary.warnings)
+            plannerWarningText(warning),
+        ];
         return PlannerScaffold(
           title: 'Budget breakdown',
           subtitle: '${budget.travelers} travelers · ${budget.days} days',
@@ -179,7 +180,6 @@ class _BudgetScreenState extends State<BudgetScreen> {
             const SizedBox(height: AppSpacing.lg),
             PlannerSection(
               title: 'Where the money goes',
-              caption: 'Every leg counts: the drive home is included in fuel.',
               child: AppCard(
                 child: Column(
                   children: [
@@ -196,19 +196,16 @@ class _BudgetScreenState extends State<BudgetScreen> {
               const SizedBox(height: AppSpacing.lg),
               PlannerSection(
                 title: 'Where the fuel price came from',
-                caption:
-                    'Pump prices differ by municipality, so the plan is priced '
-                    'at a station on the drive when one is published there.',
                 child: _FuelPriceCard(price: itinerary.fuelPrice!),
               ),
             ],
-            if (itinerary.warnings.isNotEmpty) ...[
+            if (warnings.isNotEmpty) ...[
               const SizedBox(height: AppSpacing.lg),
               PlannerSection(
                 title: 'Before you go',
                 child: Column(
                   children: [
-                    for (final warning in itinerary.warnings)
+                    for (final warning in warnings)
                       Padding(
                         padding: const EdgeInsets.only(bottom: AppSpacing.sm),
                         child: AppCard(
@@ -232,36 +229,6 @@ class _BudgetScreenState extends State<BudgetScreen> {
                   ],
                 ),
               ),
-            ],
-            const SizedBox(height: AppSpacing.lg),
-            Wrap(
-              spacing: AppSpacing.sm,
-              runSpacing: AppSpacing.xs,
-              children: [
-                AppBadge(
-                  label: itinerary.method,
-                  tone: itinerary.usedFallback
-                      ? BadgeTone.warning
-                      : BadgeTone.success,
-                  icon: itinerary.usedFallback
-                      ? Icons.science_rounded
-                      : Icons.account_tree_rounded,
-                ),
-                if (itinerary.modelVersion != null)
-                  AppBadge(label: 'model ${itinerary.modelVersion}'),
-                if (itinerary.planMethod.isNotEmpty)
-                  AppBadge(
-                    label: itinerary.planMethod,
-                    tone: itinerary.builtWithDecisionTree
-                        ? BadgeTone.success
-                        : BadgeTone.warning,
-                    icon: Icons.route_rounded,
-                  ),
-              ],
-            ),
-            if (itinerary.planSelectedReason.isNotEmpty) ...[
-              const SizedBox(height: AppSpacing.sm),
-              Text(itinerary.planSelectedReason, style: context.text.captionMuted),
             ],
             const SizedBox(height: AppSpacing.lg),
             AppButton(
@@ -339,11 +306,6 @@ class _BudgetScreenState extends State<BudgetScreen> {
                 style: context.text.numeric.copyWith(color: context.appColors.primary),
               ),
               const SizedBox(height: AppSpacing.xs),
-              Text(
-                'Fuel is the saved cost. Food and transient are estimates from '
-                'the catalog rates.',
-                style: context.text.caption,
-              ),
               const SizedBox(height: AppSpacing.md),
               Row(
                 children: [
@@ -367,7 +329,6 @@ class _BudgetScreenState extends State<BudgetScreen> {
         const SizedBox(height: AppSpacing.lg),
         PlannerSection(
           title: 'Where the money goes',
-          caption: 'Recorded fuel plus the estimated food and transient cost.',
           child: AppCard(
             child: Column(
               children: [
@@ -402,31 +363,6 @@ class _BudgetScreenState extends State<BudgetScreen> {
                 ],
               ],
             ),
-          ),
-        ),
-        const SizedBox(height: AppSpacing.lg),
-        AppCard(
-          color: context.appColors.surfaceAlt,
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Icon(
-                Icons.info_outline_rounded,
-                size: 18,
-                color: context.appColors.amber,
-              ),
-              const SizedBox(width: AppSpacing.sm),
-              Expanded(
-                child: Text(
-                  'A saved trip records its fuel cost. The food cost uses the '
-                  'meal rates of its food stops and the daily meal allowance. '
-                  'The transient cost uses the cheapest nightly rate of its '
-                  'lodging stops, or the default nightly rate. Both estimates '
-                  'use the traveler count in the Planner settings.',
-                  style: context.text.caption,
-                ),
-              ),
-            ],
           ),
         ),
         const SizedBox(height: AppSpacing.lg),
@@ -579,7 +515,7 @@ class _FuelPriceCard extends StatelessWidget {
           if (station && price.districtPrice > 0) ...[
             const SizedBox(height: AppSpacing.xs),
             Text(
-              'The district table lists '
+              'The district-wide price is '
               '₱${price.districtPrice.toStringAsFixed(2)}/L; this plan uses the '
               'station instead.',
               style: context.text.captionMuted,

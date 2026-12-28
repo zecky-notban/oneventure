@@ -85,7 +85,7 @@ class _AdminSubmissionsScreenState extends State<AdminSubmissionsScreen> {
       showAppSnack(
         context,
         status == 'approved'
-            ? '“${place.name}” is now visible to travelers.'
+            ? '“${place.name}” approved.'
             : '“${place.name}” rejected.',
       );
     } on ApiException catch (error) {
@@ -113,11 +113,8 @@ class _AdminSubmissionsScreenState extends State<AdminSubmissionsScreen> {
             AppPageHeader(
               title: 'Submissions',
               subtitle: _items.isEmpty
-                  ? 'Places accepted by an LGU Admin appear here for final '
-                      'approval.'
-                  : '${_items.length} '
-                      '${_items.length == 1 ? 'place' : 'places'} waiting for '
-                      'final approval.',
+                  ? 'Places accepted by an LGU Admin.'
+                  : '${_items.length} waiting for final approval.',
             ),
             const SizedBox(height: AppSpacing.lg),
             if (_loading && _items.isEmpty)
@@ -140,7 +137,7 @@ class _AdminSubmissionsScreenState extends State<AdminSubmissionsScreen> {
               const AppEmptyState(
                 icon: Icons.fact_check_outlined,
                 title: 'Nothing to review',
-                message: 'Places accepted by their LGU Admin will appear here.',
+                message: 'LGU-accepted places appear here.',
               )
             else
               for (final place in _items)
@@ -213,7 +210,7 @@ class _SubmissionCard extends StatelessWidget {
           TextButton.icon(
             onPressed: onOpen,
             icon: const Icon(Icons.open_in_new_rounded, size: 16),
-            label: const Text('Review details, photos, and documents'),
+            label: const Text('Review details'),
           ),
           if (place.description.trim().isNotEmpty) ...[
             const SizedBox(height: AppSpacing.sm),
@@ -244,11 +241,6 @@ class _SubmissionCard extends StatelessWidget {
                 ),
               ),
             ],
-          ),
-          const SizedBox(height: AppSpacing.xs),
-          Text(
-            'Approving makes this place visible to travelers.',
-            style: context.text.captionMuted,
           ),
         ],
       ),

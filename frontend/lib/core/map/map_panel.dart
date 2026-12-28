@@ -94,7 +94,7 @@ class MapPanelState extends State<MapPanel> {
           return _MapMessage(
             icon: Icons.map_outlined,
             title: 'Map unavailable',
-            body: 'The offline map could not be loaded.',
+            body: 'Could not load the map.',
             actionLabel: 'Retry',
             onAction: () => setState(() {
               MapDataLoader.clearCache();
@@ -107,7 +107,7 @@ class MapPanelState extends State<MapPanel> {
           return const _MapMessage(
             icon: Icons.map_outlined,
             title: 'Loading map',
-            body: 'Preparing offline cartography…',
+            body: 'Loading…',
             showSpinner: true,
           );
         }

@@ -50,10 +50,8 @@ class _PlaceListScreenState extends State<PlaceListScreen> {
     showAppSnack(
       context,
       switch (result) {
-        'submitted' =>
-          'Place submitted. Your LGU Admin will review it first.',
-        'draft' =>
-          'Saved as a draft. Attach a supporting document to submit it.',
+        'submitted' => 'Sent for LGU review.',
+        'draft' => 'Saved as draft. Attach a document to submit.',
         _ => 'Place updated.',
       },
     );
@@ -65,9 +63,7 @@ class _PlaceListScreenState extends State<PlaceListScreen> {
     final confirmed = await showConfirmDialog(
       context,
       title: 'Remove place?',
-      message:
-          '"${place.name}" will be removed from the traveler map and Explore. '
-          'The menu or room rates attached to it are removed too.',
+      message: '"${place.name}" and its menu or rates will be removed.',
       confirmLabel: 'Remove',
       destructive: true,
       icon: Icons.delete_outline_rounded,
@@ -103,10 +99,9 @@ class _PlaceListScreenState extends State<PlaceListScreen> {
                 AppPageHeader(
                   title: 'My places',
                   subtitle: places.isEmpty
-                      ? 'Add the restaurant, stay, or attraction you operate.'
+                      ? null
                       : '${places.length} '
-                          '${places.length == 1 ? 'place' : 'places'} on your '
-                          'account.',
+                          '${places.length == 1 ? 'place' : 'places'}',
                   trailing: AppButton.icon(
                     icon: Icons.add_rounded,
                     tooltip: 'Add place',
@@ -134,10 +129,7 @@ class _PlaceListScreenState extends State<PlaceListScreen> {
                   AppEmptyState(
                     icon: Icons.storefront_rounded,
                     title: 'No places yet',
-                    message:
-                        'Add the first restaurant, transient, or attraction you '
-                        'operate, or request to take over a place that is '
-                        'already on the map.',
+                    message: 'Add a place or request an existing one.',
                     action: Column(
                       children: [
                         AppButton(
@@ -216,7 +208,7 @@ class _PlaceCard extends StatelessWidget {
 
   String get _detail {
     if (place.isRestaurant) {
-      if (place.menu.isEmpty) return 'No menu published yet — tap to add dishes.';
+      if (place.menu.isEmpty) return 'No menu yet — tap to add dishes.';
       final average = place.avgMealCostPhp ??
           place.menu.fold<double>(0, (sum, item) => sum + item.pricePhp) /
               place.menu.length;
@@ -226,7 +218,7 @@ class _PlaceCard extends StatelessWidget {
     }
     if (place.isTransient) {
       if (place.rates.isEmpty) {
-        return 'No room rates published yet — tap to add options.';
+        return 'No room rates yet — tap to add options.';
       }
       final cheapest = place.rates
           .map((rate) => rate.pricePerNightPhp)
@@ -236,7 +228,7 @@ class _PlaceCard extends StatelessWidget {
           '₱${cheapest.toStringAsFixed(2)} / night';
     }
     return place.description.trim().isEmpty
-        ? 'No description yet — tap to add details.'
+        ? 'No description yet.'
         : place.description;
   }
 

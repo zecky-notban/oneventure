@@ -11,13 +11,12 @@ import 'package:oneventure/features/planner/budget_screen.dart';
 
 import 'fake_backend.dart';
 
-/// The budget screen discloses how the plan was generated and where the fuel
-/// price came from — compliance items 1 and 6, visible to the traveler.
+/// The budget screen shows where the fuel price came from and keeps the copy
+/// focused on features instead of internal plan metadata.
 ///
-/// Item 1: the backend prices whole route options with the Decision Tree and
-/// the screen says so (`decision-tree plan search` badge and the selection
-/// reason). Item 6: the fuel line names the station on the planned drive whose
-/// pump price was used, with the corridor range it was compared against.
+/// The fuel line names the station on the planned drive whose pump price was
+/// used, with the corridor range it was compared against. Model names, plan
+/// methods, and fallback details never appear in the UI.
 void main() {
   final app = AppStore.instance;
 
@@ -40,7 +39,7 @@ void main() {
     AuthService.instance.signOut();
   });
 
-  testWidgets('budget shows the Decision Tree plan method and route fuel price',
+  testWidgets('budget shows the route fuel price without plan metadata',
       (tester) async {
     tester.view.physicalSize = const Size(1170, 2532);
     tester.view.devicePixelRatio = 3.0;
@@ -70,21 +69,13 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
 
-    // Item 1: how the plan was generated.
-    await _scrollUntil(tester, find.text('decision-tree plan search'));
-    expect(find.text('decision-tree plan search'), findsOneWidget);
-    expect(
-      find.textContaining('Priced 2 route options with the fuel model'),
-      findsOneWidget,
-    );
-
     // The fuel line itself names the station that set the price.
     expect(
       find.textContaining('at ₱62.50/L · Shell Bantay'),
       findsOneWidget,
     );
 
-    // Item 6: the price source card, with the corridor comparison.
+    // The price source card, with the corridor comparison.
     await _scrollUntil(tester, find.text('Where the fuel price came from'));
     expect(find.text('Shell Bantay'), findsOneWidget);
     expect(find.text('Route station'), findsOneWidget);
@@ -94,7 +85,14 @@ void main() {
     );
     expect(find.textContaining('62.10'), findsOneWidget);
     expect(find.textContaining('62.80'), findsOneWidget);
-    expect(find.textContaining('district table lists'), findsOneWidget);
+    expect(find.textContaining('district-wide price is'), findsOneWidget);
+
+    // Internal plan metadata stays out of the UI.
+    await _scrollUntil(tester, find.text('View the itinerary'));
+    expect(find.textContaining('decision-tree'), findsNothing);
+    expect(find.textContaining('fuel model'), findsNothing);
+    expect(find.textContaining('model dt-2026.1'), findsNothing);
+    expect(find.text('decision_tree'), findsNothing);
   });
 
   testWidgets(
@@ -127,18 +125,19 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
 
-    // The fallback plan is labelled, never passed off as a Decision Tree run.
-    await _scrollUntil(
-      tester,
-      find.text('fuel-model plan search (Decision Tree unavailable)'),
-    );
-    expect(
-      find.text('fuel-model plan search (Decision Tree unavailable)'),
-      findsOneWidget,
-    );
+    // The fuel warning and price stay user-facing; internal method labels do not.
+    await _scrollUntil(tester, find.text('Before you go'));
+    expect(find.textContaining('Fuel use is estimated'), findsOneWidget);
+    expect(find.textContaining('formula fallback'), findsNothing);
+    expect(find.textContaining('Decision Tree'), findsNothing);
+
     await _scrollUntil(tester, find.text('District price'));
     expect(find.textContaining('No priced station sits on this drive'),
         findsOneWidget);
+
+    await _scrollUntil(tester, find.text('View the itinerary'));
+    expect(find.textContaining('fuel-model'), findsNothing);
+    expect(find.textContaining('Decision Tree'), findsNothing);
   });
 }
 
@@ -199,6 +198,10 @@ class _DistrictPlanService extends _PlanService {
           'corridor_average_php': null,
         },
         planMethod: 'fuel-model plan search (Decision Tree unavailable)',
+        warnings: const [
+          'Fuel uses the labelled formula fallback because the Decision Tree '
+              'model is not available.',
+        ],
       ),
     );
   }
@@ -228,6 +231,7 @@ Map<String, dynamic> _routeStationPrice() => {
 Map<String, dynamic> _planJson({
   required Map<String, dynamic> fuelPrice,
   String planMethod = 'decision-tree plan search',
+  List<String> warnings = const [],
 }) =>
     {
       'stops': [
@@ -290,6 +294,6 @@ Map<String, dynamic> _planJson({
       'method': 'decision_tree',
       'model_version': 'dt-2026.1',
       'fallback_reason': null,
-      'warnings': <String>[],
+      'warnings': warnings,
       'request': {'travelers': 2, 'days': 1},
     };

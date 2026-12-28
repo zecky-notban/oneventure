@@ -581,7 +581,7 @@ class _NoSpotsNotice extends StatelessWidget {
           compact: true,
           icon: Icons.location_off_outlined,
           title: 'No mapped places yet',
-          message: 'These listings do not carry coordinates yet.',
+          message: 'No coordinates available.',
         ),
       ),
     );

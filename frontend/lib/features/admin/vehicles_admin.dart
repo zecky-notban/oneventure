@@ -77,8 +77,7 @@ class _VehiclesAdminState extends State<VehiclesAdmin> {
     final confirmed = await showConfirmDialog(
       context,
       title: 'Remove vehicle?',
-      message:
-          '“${vehicle.type}” will no longer be selectable when planning a trip.',
+      message: '“${vehicle.type}” will be removed from trip planning.',
       confirmLabel: 'Remove',
       destructive: true,
     );

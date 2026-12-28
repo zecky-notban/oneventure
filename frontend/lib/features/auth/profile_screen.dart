@@ -77,8 +77,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               context,
               email: email,
               title: 'Verify your new email',
-              message: 'Enter the 6-digit code we sent to this new address. '
-                  'It expires in 10 minutes.',
+              message: 'Enter the 6-digit code sent to the new address.',
               devMode: devMode,
               onResend: () =>
                   AuthService.instance.requestEmailChangeCode(email),
@@ -193,7 +192,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
             const SizedBox(height: AppSpacing.xl),
             const AppSubpageHeader(
               title: 'Account details',
-              subtitle: 'Update the name and email tied to your trips',
             ),
             const SizedBox(height: AppSpacing.md),
             Form(
@@ -248,7 +246,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
             const SizedBox(height: AppSpacing.xl),
             const AppSubpageHeader(
               title: 'Change password',
-              subtitle: 'Enter your current password, then choose a new one',
             ),
             const SizedBox(height: AppSpacing.md),
             Form(

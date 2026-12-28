@@ -64,7 +64,7 @@ class _LocationFieldState extends State<LocationField> {
     if (fix == null || fix.latitude.isNaN) {
       showAppSnack(
         context,
-        'Location unavailable. Turn on GPS and allow access, then try again.',
+        'Location unavailable. Turn on GPS and allow access.',
       );
       return;
     }
@@ -116,7 +116,7 @@ class _LocationFieldState extends State<LocationField> {
             _hasPin
                 ? '${widget.latitude!.toStringAsFixed(5)}, '
                     '${widget.longitude!.toStringAsFixed(5)}'
-                : 'No pin yet — choose the exact spot on the map.',
+                : 'No pin yet.',
             style: _hasPin ? context.text.numeric : context.text.captionMuted,
           ),
           if (error != null) ...[

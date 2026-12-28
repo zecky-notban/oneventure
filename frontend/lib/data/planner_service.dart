@@ -162,7 +162,7 @@ class PlannerStore extends ChangeNotifier {
   void toggleDestination(Object id) {
     final serverId = _serverIdOf(id);
     if (serverId == null) {
-      _error = 'This destination is not synced yet. Reload and try again.';
+      _error = 'This destination is not available yet. Reload and try again.';
       notifyListeners();
       return;
     }

@@ -57,8 +57,7 @@ class _PlannerSettingsScreenState extends State<PlannerSettingsScreen> {
     final confirmed = await showConfirmDialog(
       context,
       title: 'Reset the draft plan?',
-      message: 'The unsaved itinerary, its budget, and the candidates are '
-          'discarded. Saved trips are kept on the server.',
+      message: 'Unsaved changes will be discarded.',
       confirmLabel: 'Reset draft',
       destructive: true,
       icon: Icons.restart_alt_rounded,
@@ -83,7 +82,6 @@ class _PlannerSettingsScreenState extends State<PlannerSettingsScreen> {
       children: [
         PlannerSection(
           title: 'Default party',
-          caption: 'Used each time a new plan starts.',
           child: AppCard(
             child: Column(
               children: [
@@ -98,7 +96,6 @@ class _PlannerSettingsScreenState extends State<PlannerSettingsScreen> {
                 PlannerCounter(
                   label: 'Travel days',
                   value: _days,
-                  helper: 'A 3-day trip sleeps two nights',
                   min: 1,
                   max: 6,
                   onChanged: (value) => setState(() => _days = value),
@@ -110,8 +107,6 @@ class _PlannerSettingsScreenState extends State<PlannerSettingsScreen> {
         const SizedBox(height: AppSpacing.lg),
         PlannerSection(
           title: 'Default budget range',
-          caption: 'Only destinations whose whole trip fits under the top of '
-              'the range are proposed.',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -210,9 +205,6 @@ class _PlannerSettingsScreenState extends State<PlannerSettingsScreen> {
                   onChanged: (value) =>
                       setState(() => _tripNotifications = value),
                   title: const Text('Travel notifications'),
-                  subtitle: const Text(
-                    'Approaching stops, meal breaks, and the return home',
-                  ),
                 ),
               ],
             ),
@@ -221,7 +213,6 @@ class _PlannerSettingsScreenState extends State<PlannerSettingsScreen> {
         const SizedBox(height: AppSpacing.lg),
         PlannerSection(
           title: 'Current fuel prices',
-          caption: 'Maintained by the Admin and used by the server estimate.',
           child: AppCard(
             child: Column(
               children: [

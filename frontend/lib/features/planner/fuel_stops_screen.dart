@@ -70,18 +70,12 @@ class FuelStopsScreen extends StatelessWidget {
                 const PlannerEmpty(
                   icon: Icons.local_gas_station_rounded,
                   title: 'No stations on this drive',
-                  message:
-                      'None of the catalog stations sit within a short detour '
-                      'of the planned route. Add one in Admin with its pump '
-                      'price.',
+                  message: 'No stations near this route.',
                 )
               else
                 PlannerSection(
                   title: 'Along the planned route',
-                  caption:
-                      'In driving order from $startName. '
-                      'The backend keeps stations out of the stop list — '
-                      'these are refuelling options, not destinations.',
+                  caption: 'From $startName',
                   child: Column(
                     children: [
                       for (final fuelStop in alongRoute)
@@ -97,17 +91,12 @@ class FuelStopsScreen extends StatelessWidget {
             ],
             PlannerSection(
               title: hasPlan ? 'Elsewhere in the catalog' : 'All stations',
-              caption: hasPlan
-                  ? 'Stations outside the planned corridor, cheapest first.'
-                  : 'Build an itinerary and the stations along that drive '
-                      'appear here in driving order. Cheapest first for now.',
+              caption: hasPlan ? 'Outside the planned route · cheapest first' : 'Cheapest first',
               child: others.isEmpty
                   ? const PlannerEmpty(
                       icon: Icons.local_gas_station_rounded,
                       title: 'No stations in the catalog',
-                      message:
-                          'Add gas stations in Admin — name, location, and '
-                          'the pump price to compare.',
+                      message: 'Add gas stations in Admin.',
                       compact: true,
                     )
                   : Column(
@@ -122,12 +111,7 @@ class FuelStopsScreen extends StatelessWidget {
                     ),
             ),
             const SizedBox(height: AppSpacing.sm),
-            const PlannerDemoNote(
-              label:
-                  'Pump prices are the per-station values the Admin sets — '
-                  'dummy values for now, replaced whenever real prices land '
-                  'in the database.',
-            ),
+            const PlannerDemoNote(label: 'Pump prices are set by the Admin.'),
           ],
         );
       },

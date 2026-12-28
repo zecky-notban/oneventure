@@ -226,8 +226,7 @@ class _DetailBody extends StatelessWidget {
           navigateButton,
           const SizedBox(height: AppSpacing.xl),
           const AppInfoNote(
-            message: 'The map uses OpenStreetMap data. Location details are '
-                'maintained by the oneVenture team.',
+            message: 'Map data © OpenStreetMap contributors.',
           ),
         ],
       );
@@ -274,8 +273,7 @@ class _DetailBody extends StatelessWidget {
                 mapStrip,
                 const SizedBox(height: AppSpacing.md),
                 const AppInfoNote(
-                  message: 'The map uses OpenStreetMap data. Location '
-                      'details are maintained by the oneVenture team.',
+                  message: 'Map data © OpenStreetMap contributors.',
                 ),
               ],
             ),
@@ -710,13 +708,6 @@ class _RateCard extends StatelessWidget {
               if (myRating != null)
                 AppBadge(label: 'You: $myRating★', tone: BadgeTone.warning),
             ],
-          ),
-          const SizedBox(height: AppSpacing.xs),
-          Text(
-            myRating == null
-                ? 'Been here? Tap a star to add your rating.'
-                : 'Tap another star to change your rating.',
-            style: context.text.caption,
           ),
           const SizedBox(height: AppSpacing.sm),
           AppStarInput(value: myRating ?? 0, onChanged: onRate),

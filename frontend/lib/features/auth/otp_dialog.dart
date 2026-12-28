@@ -71,7 +71,7 @@ class _OtpDialogState extends State<_OtpDialog> {
   }
 
   static const _devNotice =
-      'Dev mode: the code is printed in the backend log, not emailed.';
+      'Email delivery is unavailable. Ask the Admin for your code.';
 
   @override
   void initState() {
@@ -114,7 +114,7 @@ class _OtpDialogState extends State<_OtpDialog> {
       if (mounted) {
         setState(
           () => _notice = widget.devMode
-              ? 'Dev mode: the new code is in the backend log.'
+              ? 'A new code is ready. Ask the Admin if it does not arrive.'
               : 'A new code was sent.',
         );
       }

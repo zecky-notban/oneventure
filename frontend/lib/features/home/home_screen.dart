@@ -96,9 +96,7 @@ class HomeScreen extends StatelessWidget {
                 const AppEmptyState(
                   icon: Icons.cloud_off_rounded,
                   title: "Destinations aren't loaded yet",
-                  message:
-                      'Connect to the internet once and oneVenture will load the'
-                      'destination for offline use.',
+                  message: 'Connect to the internet, then try again.',
                 )
               else
                 _DestinationRow(
@@ -280,7 +278,7 @@ class _ProfileButton extends StatelessWidget {
           onTap: () async {
             final allowed = await ensureSignedIn(
               context,
-              reason: 'Log in to manage your profile and keep your trips.',
+              reason: 'Log in to manage your profile.',
             );
             if (!allowed || !context.mounted) return;
             await Navigator.of(context)
@@ -654,19 +652,12 @@ class _StartPlanCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const AppBadge(
-            label: 'Recommender',
+            label: 'Trip planner',
             tone: BadgeTone.accent,
             icon: Icons.auto_awesome_rounded,
           ),
           const SizedBox(height: AppSpacing.sm),
           Text('No trip planned yet', style: context.text.title),
-          const SizedBox(height: 2),
-          Text(
-            'Tell oneVenture your budget, party, and interests. It recommends '
-            'destinations and builds the whole trip — fuel, meals, rooms, and '
-            'the return home.',
-            style: context.text.caption,
-          ),
           const SizedBox(height: AppSpacing.md),
           AppButton(
             label: 'Plan a trip',
@@ -710,12 +701,6 @@ class _RecommendationPrompt extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('Not sure where to go?', style: context.text.bodyStrong),
-                const SizedBox(height: 2),
-                Text(
-                  'oneVenture scores destinations against your budget, party, '
-                  'and interests, then explains why each one fits.',
-                  style: context.text.caption,
-                ),
                 const SizedBox(height: AppSpacing.sm),
                 AppButton(
                   label: 'Get recommendations',

@@ -75,10 +75,8 @@ class _SubmissionReviewScreenState extends State<SubmissionReviewScreen> {
       context,
       title: 'Approve this submission?',
       message: widget.stage == ReviewStage.lgu
-          ? '“${widget.listingName}” will go to the oneVenture Admin for final '
-              'approval. The owner is notified.'
-          : '“${widget.listingName}” will become visible to travelers. The '
-              'owner is notified.',
+          ? '“${widget.listingName}” goes to the Admin for final approval.'
+          : '“${widget.listingName}” will be visible to travelers.',
       confirmLabel: 'Approve',
     );
     if (!confirmed) return;
@@ -104,8 +102,7 @@ class _SubmissionReviewScreenState extends State<SubmissionReviewScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'The owner receives your reason. Be specific so the listing '
-                'can be corrected and submitted again.',
+                'The owner will see this reason.',
                 style: context.text.caption,
               ),
               const SizedBox(height: AppSpacing.md),
@@ -172,9 +169,9 @@ class _SubmissionReviewScreenState extends State<SubmissionReviewScreen> {
         context,
         status == 'approved'
             ? widget.stage == ReviewStage.lgu
-                ? 'Approved. The owner is notified and the Admin reviews next.'
-                : 'Approved. The listing is now visible to travelers.'
-            : 'Rejected. The owner received your remarks.',
+                ? 'Approved. Sent to Admin for final approval.'
+                : 'Approved. Now visible to travelers.'
+            : 'Rejected. Owner notified.',
       );
       Navigator.of(context).pop(true);
     } on ApiException catch (error) {
@@ -275,8 +272,7 @@ class _SubmissionReviewScreenState extends State<SubmissionReviewScreen> {
               else
                 AppCard(
                   child: Text(
-                    'This submission has already been reviewed. The owner can '
-                    'see the current status and any remarks in their account.',
+                    'This submission has already been reviewed.',
                     style: context.text.captionMuted,
                   ),
                 ),
@@ -429,11 +425,6 @@ class _SubmissionReviewScreenState extends State<SubmissionReviewScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Listing photos', style: context.text.bodyStrong),
-          const SizedBox(height: AppSpacing.xs),
-          Text(
-            'Public images travelers will see.',
-            style: context.text.captionMuted,
-          ),
           const SizedBox(height: AppSpacing.sm),
           if (images.isEmpty)
             Text('No photos uploaded.', style: context.text.captionMuted)
@@ -492,8 +483,7 @@ class _SubmissionReviewScreenState extends State<SubmissionReviewScreen> {
           ),
           const SizedBox(height: AppSpacing.xs),
           Text(
-            'Private to the owner and authorized reviewers. These are never '
-            'shown on the public listing.',
+            'Private to the owner and reviewers.',
             style: context.text.captionMuted,
           ),
           const SizedBox(height: AppSpacing.sm),
