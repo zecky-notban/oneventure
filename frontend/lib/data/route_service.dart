@@ -1,46 +1,26 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
-/// Where the map gets its road geometry.
-///
-/// The map tiles already come from the network, so a route line is asked of a
-/// routing engine instead of being drawn as a straight chord between two
-/// points. The default is OSRM's public demo server because it needs no API
-/// key; it is a shared demo instance with no uptime or rate-limit guarantee, so
-/// point this at a self-hosted OSRM or the project's own backend before
-/// shipping. Set it in `frontend/.env` (gitignored) and pass that file at build
-/// time:
-///
-/// ```sh
-/// flutter run --dart-define-from-file=.env
-/// ```
-///
-/// A base URL is only configuration. If a provider needs an API key, the key
-/// must stay on the server (a backend endpoint that proxies the route request),
-/// because anything compiled into the app can be extracted from it.
+/// Defaults to OSRM's public demo server (no API key, no uptime guarantee);
+/// override in `frontend/.env` at build time, and keep any API key server-side
+/// since anything compiled into the app can be extracted.
 abstract final class RoutingConfig {
   static const String baseUrl = String.fromEnvironment(
     'ONEVENTURE_ROUTE_BASE',
     defaultValue: 'https://router.project-osrm.org',
   );
 
-  /// Travel mode. The thesis scope is private and rented road vehicles.
+  /// Driving only: the thesis scope is private and rented road vehicles.
   static const String profile = 'driving';
 }
 
-/// A driveable path between waypoints.
 class RoutePath {
-  /// Ordered points along the road, in degrees.
+  /// Latitude/longitude in degrees.
   final List<({double latitude, double longitude})> points;
 
-  /// Road distance covered by [points], in kilometres.
-  ///
-  /// Not used for the trip estimate, which is deliberately a great-circle
-  /// model (see `TripEstimator`); it is here so a caller can show the length of
-  /// the route it is actually drawing.
+  /// Road distance in km; not used for the trip estimate, which is a great-circle model.
   final double distanceKm;
 
   final int durationMin;
@@ -52,41 +32,27 @@ class RoutePath {
   });
 }
 
-/// Fetches road geometry for map polylines.
-///
-/// A waypoint that is not on the road network (a house, a field, a beach) is
-/// moved to the nearest driveable point by the engine's `nearest` service, so an
-/// off-road start still produces a road-following line instead of a straight
-/// chord. Failures are normal — offline, a captive portal, a rate-limited engine
-/// — and always end in `null` so the caller can draw no line instead of
-/// showing an error over a map that still works.
+/// Draws road-following route lines, snapping off-road waypoints; failures return null so the map still works.
 class RouteService {
   static const Duration timeout = Duration(seconds: 8);
 
-  /// Route requests are keyed by waypoint and kept for the session: the same
-  /// trip re-opened, or a rebuild after a bottom sheet closes, should not cost
-  /// another request.
+  /// Kept per session so reopening a trip does not cost another request.
   static const int _maxCacheEntries = 48;
 
   static RouteService? _instance;
 
   static RouteService get instance => _instance ??= RouteService();
 
-  /// Test seam: swap in a service backed by a mock transport.
-  @visibleForTesting
-  static set debugInstance(RouteService? service) => _instance = service;
-
   final String baseUrl;
   final http.Client _client;
   final Map<String, RoutePath> _cache = {};
 
-  /// Nearest-road answers, keyed by the coordinate they were asked for.
   final Map<String, ({double latitude, double longitude})> _snapped = {};
 
   RouteService({this.baseUrl = RoutingConfig.baseUrl, http.Client? client})
       : _client = client ?? http.Client();
 
-  /// The road path through [waypoints], or null when no engine answered.
+  /// Returns null when no engine answered.
   Future<RoutePath?> route(
     List<({double latitude, double longitude})> waypoints,
   ) async {
@@ -104,27 +70,13 @@ class RouteService {
     return path;
   }
 
-  void clearCache() {
-    _cache.clear();
-    _snapped.clear();
-  }
-
   static String _keyFor(List<({double latitude, double longitude})> waypoints) =>
       waypoints
           .map((p) =>
               '${p.latitude.toStringAsFixed(5)},${p.longitude.toStringAsFixed(5)}')
           .join(';');
 
-  /// Routes through [waypoints], snapping them onto the road network first when
-  /// the engine refuses the exact coordinates.
-  ///
-  /// A device is often **not** on a road — a house, a farm, a beach, a parking
-  /// lot — and OSRM answers `NoRoute` for such a waypoint, which used to end in
-  /// a straight line. Instead the engine's own `nearest` service is asked for
-  /// the closest driveable point and the route is retried from there, so an
-  /// off-road start still gets a line that follows the roads. The snapped
-  /// geometry is what is returned: the drawn line stays entirely on the road
-  /// network, and the GPS marker simply sits beside it.
+  /// Snaps waypoints via the engine's `nearest` service when OSRM refuses them, so off-road starts still follow roads.
   Future<RoutePath?> _fetch(
     List<({double latitude, double longitude})> waypoints,
   ) async {
@@ -140,8 +92,7 @@ class RouteService {
       if (retried != null) return retried;
     }
 
-    // The stops themselves can be off the network too (a beach, a trailhead),
-    // so snap every waypoint before giving up on a road route.
+    // Stops can be off-road too, so snap every waypoint before giving up.
     final snapped = <({double latitude, double longitude})>[];
     for (final point in waypoints) {
       final nearest = point == waypoints.first
@@ -153,11 +104,7 @@ class RouteService {
     return _request(snapped);
   }
 
-  /// Moves [point] onto the closest road the engine can drive on.
-  ///
-  /// Returns the snapped coordinate, or null when no engine answered — the
-  /// caller then draws no line. Results are cached because
-  /// the map re-asks for the same origin while it moves slowly.
+  /// Snaps [point] to the nearest driveable road (cached: the map re-asks for the same origin); null when no engine answered.
   Future<({double latitude, double longitude})?> nearestRoad(
     ({double latitude, double longitude}) point,
   ) async {
@@ -190,7 +137,6 @@ class RouteService {
     return snapped;
   }
 
-  /// One `/route` attempt, with no snapping.
   Future<RoutePath?> _request(
     List<({double latitude, double longitude})> waypoints,
   ) async {
@@ -219,7 +165,6 @@ class RouteService {
     }
   }
 
-  /// Reads OSRM's `/nearest` answer: the closest driveable coordinate.
   static ({double latitude, double longitude})? _parseNearest(String body) {
     final decoded = jsonDecode(body);
     if (decoded is! Map<String, dynamic>) return null;
@@ -236,7 +181,6 @@ class RouteService {
     return (latitude: lat.toDouble(), longitude: lon.toDouble());
   }
 
-  /// Reads OSRM's GeoJSON route into ordered latitude/longitude points.
   static RoutePath? _parse(String body) {
     final decoded = jsonDecode(body);
     if (decoded is! Map<String, dynamic>) return null;

@@ -1,9 +1,4 @@
-"""Location categories shared by the curated catalogue and the Flutter app.
-
-The first two are the original thesis categories and stay exactly as they were,
-so the seeded rows and the app keep working unchanged. The rest are the
-additional POI groups the hand-curated catalogue uses.
-"""
+"""Location categories shared by the curated catalogue and the Flutter app."""
 
 from __future__ import annotations
 
@@ -33,14 +28,11 @@ CATEGORIES = (
     OTHER,
 )
 
-#: Categories that should read as food in the app (badge, icon, filter).
 FOOD_CATEGORIES = (RESTAURANT, CAFE)
 
-#: Categories a Place Owner can create/manage. Gas stations stay with the
-#: LGU station shell, so they are deliberately excluded here.
+# Gas stations stay under the LGU station shell, not Place Owner management.
 PLACE_CATEGORIES = tuple(
     category for category in CATEGORIES if category != GAS_STATION
 )
 
-#: Categories that publish per-room/per-person rates instead of a menu.
 LODGING_CATEGORIES = (HOTEL, TRANSIENT)

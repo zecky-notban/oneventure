@@ -1,24 +1,14 @@
 import 'dart:math';
 import 'dart:typed_data';
 
-/// The blob shipped as a Flutter asset. Regenerate with:
-///
-/// ```
-/// python tools/build_map.py map -o frontend/assets/map/ilocos_sur.stmp \
-///     --bounds 120.340,17.495,120.528,17.890 --bounds-margin 0
-/// ```
-///
-/// The bounds are what keeps the asset at the eleven municipalities the app is
-/// about. Omitting them falls back to the extract's own `<bounds>`, which runs
-/// ~10 km further south into Santa Maria and Ilocos Sur South.
+/// Offline map blob; regenerate with `python tools/build_map.py map -o frontend/assets/map/ilocos_sur.stmp --bounds 120.340,17.495,120.528,17.890 --bounds-margin 0` (bounds keep it to the eleven municipalities).
 const String kMapAssetPath = 'assets/map/ilocos_sur.stmp';
 
 /// One drawable OSM layer (buildings, highway, water, ...).
 class MapLayer {
   final String name;
 
-  /// Ordinal of this layer in [MapData.layers]. Every feature stores this in
-  /// `featureLayer`, so painting can skip foreign features without a lookup.
+  /// Ordinal of this layer in [MapData.layers]; features store it in `featureLayer` for fast filtering.
   final int index;
 
   /// Index of this layer's first feature in [MapData]'s flat feature arrays.
@@ -42,10 +32,7 @@ class MapLayer {
   String toString() => 'MapLayer($name, $featureCount features)';
 }
 
-/// A tagged standalone point — a place, amenity, shop, peak, and so on.
-///
-/// oneVenture's own tourist spots are **not** in this file; they come from the
-/// backend at runtime and are drawn as a separate overlay.
+/// A tagged standalone point (place, amenity, shop, peak, ...); oneVenture's tourist spots come from the backend at runtime.
 class MapPoi {
   final int pointIndex;
 
@@ -60,12 +47,7 @@ class MapPoi {
   });
 }
 
-/// Decoded contents of a `.stmp` map blob produced by `tools/build_map.py`.
-///
-/// Geometry lives in one shared point pool; features reference a contiguous
-/// slice of it. Everything is held in typed lists rather than objects because
-/// this is 425k points and 96k features — a list of small objects would cost
-/// an order of magnitude more memory and build far slower.
+/// Decoded `.stmp` map blob; geometry uses flat typed lists because 425k points and 96k features would cost an order of magnitude more memory as objects.
 class MapData {
   /// Geographic bounds of the extract, in degrees.
   final double minLon;
@@ -73,8 +55,7 @@ class MapData {
   final double maxLon;
   final double maxLat;
 
-  /// Point coordinates, normalised to 0..1 across [minLon..maxLon] (x) and
-  /// north-to-south across the Mercator-projected latitude range (y).
+  /// Point coordinates normalised to 0..1 across [minLon..maxLon] (x) and north-to-south across Mercator-projected latitude (y).
   final Float64List nx;
   final Float64List ny;
 
@@ -96,33 +77,18 @@ class MapData {
   final List<MapPoi> pois;
   final List<String> strings;
 
-  /// Which layer each feature belongs to, as an index into [layers].
-  /// Precomputed because hit testing needs it per candidate.
+  /// Layer index per feature, precomputed for hit testing.
   final Uint8List featureLayer;
 
   MapIndex? _index;
   List<MapPoi>? _poisByLabelPriority;
 
-  /// Spatial index, built on first use.
-  ///
-  /// Lazy rather than eager so that a [MapData] which arrived over an isolate
-  /// boundary can still be reconstructed — isolate transfer would otherwise
-  /// deliver an object whose `late final` field had never been assigned.
+  /// Spatial index built lazily; eager construction breaks reconstruction across isolate boundaries.
   MapIndex get index => _index ??= MapIndex.build(this);
 
-  /// Labelled POIs ordered by how much they deserve a label.
-  ///
-  /// [MapPainter] has a per-frame label budget and draws POIs in this order, so
-  /// the order decides who gets a name. Raw blob order is whatever order
-  /// Overpass emitted, which is not meaningful: in the shipped asset it put ten
-  /// of the eleven municipalities at indices 0-9 and Santo Tomas — also a real
-  /// municipality — at 692 of 1103, so it could never be labelled at any zoom.
-  /// Ranking by kind puts every town ahead of every shop.
-  ///
-  /// Built once and cached; the blob does not change after decode.
+  /// Labelled POIs ranked so towns win the per-frame label budget over shops, unlike blob order.
   List<MapPoi> get poisByLabelPriority => _poisByLabelPriority ??= () {
-        // Unlabelled POIs can never draw, so keeping them would only push the
-        // labelled ones further down the list.
+        // Unlabelled POIs cannot draw and would push labelled ones down the list.
         final indices = <int>[
           for (var i = 0; i < pois.length; i++)
             if ((pois[i].label ?? '').isNotEmpty) i,
@@ -175,10 +141,8 @@ class MapData {
     required this.featureLayer,
   });
 
-  /// Layer name owning a feature index.
   String layerNameOf(int feature) => layers[featureLayer[feature]].name;
 
-  /// Minimum zoom at which a feature's class is drawn.
   int minZoomOf(int feature) {
     final layer = layers[featureLayer[feature]];
     final cls = featureClass[feature];
@@ -203,12 +167,7 @@ class MapData {
     return text.isEmpty ? null : text;
   }
 
-  /// True when the feature carries a usable `name` tag.
-  ///
-  /// This is the "registered" predicate. The extract holds ~90k building
-  /// footprints but only a handful have a name, and an unnamed footprint has
-  /// nothing to show or say — so oneVenture neither draws it nor lets the user
-  /// select it.
+  /// True when the feature has a usable `name` tag; unnamed footprints are neither drawn nor selectable.
   bool featureIsRegistered(int i) =>
       featureHasLabel(i) && featureLabelText(i) != null;
 
@@ -221,12 +180,7 @@ class MapData {
     return null;
   }
 
-  // ---------------------------------------------------------------- parsing
-
-  /// Decodes a blob produced by `tools/build_map.py`.
-  ///
-  /// Throws [FormatException] on a bad magic number, an unsupported version, or
-  /// a truncated buffer, rather than returning a half-built map.
+  /// Decodes a blob produced by `tools/build_map.py`; throws [FormatException] on bad magic, version, or truncation.
   static MapData parse(Uint8List bytes) {
     final r = _Reader(bytes);
 
@@ -259,8 +213,7 @@ class MapData {
       r.pos += len;
     }
 
-    // Features are written layer by layer and contiguously, so each layer is a
-    // range into the flat arrays below.
+    // Features are stored layer by layer and contiguously.
     final layerCount = r.u8();
     final layerNames = <String>[];
     final layerOffsets = <int>[];
@@ -268,9 +221,7 @@ class MapData {
     final layerZooms = <Uint8List>[];
 
     var totalFeatures = 0;
-    // First pass over the feature section just to size the flat arrays. The
-    // section is walked twice: once to count, once to fill. Both passes are
-    // cheap next to the point pool.
+    // First pass sizes the flat arrays; both passes are cheap next to the point pool.
     final featureStart = r.pos;
     for (var l = 0; l < layerCount; l++) {
       final nameIdx = r.u16();
@@ -346,7 +297,6 @@ class MapData {
       ny[i] = (rawY[i] + _intMax) * scale;
     }
 
-    // Points of interest.
     final poiCount = r.u32();
     final pois = <MapPoi>[];
     for (var i = 0; i < poiCount; i++) {
@@ -428,21 +378,14 @@ class MapData {
 
   static int _zigzagDecode(int u) => (u >> 1) ^ -(u & 1);
 
-  // ------------------------------------------------------- geo conversions
-
-  /// Mercator y in metres for a latitude, matching the projection the blob was
-  /// built with.
+  /// Mercator y in metres, matching the blob's projection.
   static double mercatorY(double lat) {
     final clamped = lat.clamp(-85.05112878, 85.05112878).toDouble();
     return log(tan(pi / 4 + clamped * pi / 180.0 / 2)) * 6378137.0;
   }
 
-  /// Normalised 0..1 x back to longitude.
   double toLon(double nx) => minLon + nx * (maxLon - minLon);
 
-  /// Normalised 0..1 y back to latitude in degrees, undoing the Mercator
-  /// projection. The inverse of [mercatorY] yields radians, hence the
-  /// conversion.
   double toLat(double ny) {
     const earthRadius = 6378137.0;
     final spanY = mercatorY(maxLat) - mercatorY(minLat);
@@ -450,7 +393,6 @@ class MapData {
     return (2 * atan(exp(my / earthRadius)) - pi / 2) * 180 / pi;
   }
 
-  /// Longitude to normalised 0..1 x.
   double nxForLon(double lon) =>
       ((lon - minLon) / (maxLon - minLon)).clamp(0.0, 1.0);
 
@@ -463,14 +405,10 @@ class MapData {
   }
 }
 
-/// Uniform-grid spatial index over the feature bounding boxes.
-///
-/// Two jobs, both of which need to avoid touching all 96k features on every
-/// frame or every tap: finding what is visible, and finding what was tapped.
+/// Uniform-grid spatial index for visible-feature queries and hit testing without scanning all 96k features.
 class MapIndex {
   final MapData data;
 
-  /// Cells per axis.
   final int cells;
 
   /// CSR layout: feature indices sorted by cell, with [cellStart] offsets.
@@ -531,14 +469,7 @@ class MapIndex {
     return c.clamp(0, cells - 1);
   }
 
-  /// Invokes [visit] once per feature whose bounding box overlaps the given
-  /// normalised rect. Features are not filtered further, so callers should
-  /// still check the precise rect if they need exactness.
-  ///
-  /// When [layerIndex] is given, features belonging to any other layer are
-  /// skipped. Painting always passes it: without it every one of the six layer
-  /// painters would walk — and trace into a path — the entire viewport,
-  /// buildings included, six times over.
+  /// Visits features overlapping the normalised rect once; [layerIndex] skips other layers, which painting passes to avoid walking the whole viewport per layer.
   void forEachInRect(
     double minX,
     double minY,
@@ -587,8 +518,6 @@ class MapIndex {
     }
   }
 }
-
-// ------------------------------------------------------------------ helpers
 
 /// Minimal LEB128 reader over a [Uint8List].
 class _Reader {

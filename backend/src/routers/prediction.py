@@ -1,11 +1,4 @@
-"""Fuel and expense prediction for Itinerary Planning and Trip Tracking.
-
-The authoritative model is the Decision Tree in
-``src/services/ml_prediction.py``.  ``src/services/fuel_estimation.py`` calls
-it first and only falls back to the formula (distance / rated efficiency) when
-no trained artifact exists, labelling the response so callers can tell the
-difference.
-"""
+"""Fuel and expense prediction; Decision Tree first, labelled formula fallback."""
 
 from __future__ import annotations
 
@@ -53,8 +46,7 @@ def _vehicle(cur, vehicle_id: int) -> dict | None:
         "fuel_type": row[2],
         "rated_efficiency": float(row[3]),
         "vehicle_name": row[4],
-        # Optional specs the Decision Tree can use when it was trained with
-        # them. NULL is fine: the training pipeline imputes a median.
+        # Optional specs; NULL is fine because the training pipeline imputes.
         "engine_displacement_cc": row[5],
         "model_year": row[6],
         "transmission": row[7],
@@ -99,11 +91,7 @@ def _destinations(cur, destination_ids: list[int]) -> list[dict]:
 
 @router.post("/predict")
 def predict(body: PredictRequest, conn=Depends(get_conn)) -> dict:
-    """Fuel prediction for an explicit distance.
-
-    The Decision Tree is authoritative; the response's ``method`` and
-    ``fallback_reason`` say whether the labelled formula ran instead.
-    """
+    """Fuel prediction for an explicit distance; method and fallback_reason report which ran."""
     cur = conn.cursor()
     vehicle = _vehicle(cur, body.vehicle_id)
     if vehicle is None:
@@ -132,8 +120,7 @@ def predict(body: PredictRequest, conn=Depends(get_conn)) -> dict:
 
 @router.post("/estimate")
 def estimate_route(body: EstimateRequest, conn=Depends(get_conn)) -> dict:
-    """Order the stops (route optimization) and produce the full estimate,
-    optionally measuring from a starting location."""
+    """Optimize stop order and estimate the trip, optionally from a start point."""
     cur = conn.cursor()
     vehicle = _vehicle(cur, body.vehicle_id)
     if vehicle is None:

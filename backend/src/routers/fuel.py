@@ -1,5 +1,4 @@
-"""Fuel prices — Admin-maintained PHP per litre for gasoline and diesel
-(thesis Table 5: Update Fuel Prices; Table 13)."""
+"""Admin-maintained district fuel prices in PHP per litre."""
 
 from __future__ import annotations
 

@@ -1,18 +1,7 @@
-"""Train the oneVenture Decision Tree fuel model.
+"""Train the Decision Tree fuel model and write ``models/fuel_decision_tree.*``.
 
-The model predicts a fuel *rate* (litres per 100 km) from vehicle efficiency and
-specifications.  Route distance is applied later by the API, so a tree never has
-to extrapolate a distance trend outside its training range.
-
-Example::
-
-    cd backend
-    .venv/bin/python -m ml.train_fuel_model --csv data/raw/fuel_training.csv
-
-The command writes ``models/fuel_decision_tree.joblib`` and
-``models/fuel_decision_tree.metadata.json``.  It refuses to overwrite the
-artifact when the CSV has too few usable rows, so a broken export cannot take
-the prediction endpoint down.
+Predicts L/100km; refuses to overwrite the artifact when the CSV has too few
+usable rows. Run: ``python -m ml.train_fuel_model --csv <dataset.csv>``.
 """
 
 from __future__ import annotations
@@ -42,7 +31,6 @@ TARGET = "fuel_l_per_100km"
 NUMERIC_FEATURES = ("rated_efficiency", "engine_displacement_cc", "model_year")
 CATEGORICAL_FEATURES = ("vehicle_type", "fuel_type", "transmission")
 
-# Column aliases accepted from public datasets. The first match wins.
 ALIASES: dict[str, tuple[str, ...]] = {
     "distance_km": ("distance_km", "distance", "trip_distance_km", "km"),
     "fuel_used_l": (
@@ -89,6 +77,7 @@ def _canonicalise(frame: pd.DataFrame) -> pd.DataFrame:
 
 def _numeric(series: pd.Series) -> pd.Series:
     return pd.to_numeric(series, errors="coerce")
+
 
 
 def _prepare(frame: pd.DataFrame) -> tuple[pd.DataFrame, list[str], list[str], dict]:
@@ -146,7 +135,6 @@ def _prepare(frame: pd.DataFrame) -> tuple[pd.DataFrame, list[str], list[str], d
         data[column] = data[column].astype("string").str.strip().str.lower()
         data.loc[data[column].isin(["", "nan", "none"]), column] = pd.NA
 
-    # Keep a row if at least one feature is present.
     feature_frame = data[numeric + categorical]
     data = data[feature_frame.notna().any(axis=1)]
     report["usable_rows"] = int(len(data))
@@ -263,8 +251,7 @@ def train(
         "cv_mae_l_per_100km_std": float(cv_scores.std()),
     }
 
-    # The formula baseline is only comparable when the rated efficiency is
-    # present and is not the same column as the target.
+    # Formula baseline needs rated_efficiency as a separate input feature.
     if "rated_efficiency" in numeric:
         baseline = 100.0 / X_test["rated_efficiency"].astype(float)
         valid = baseline.notna()

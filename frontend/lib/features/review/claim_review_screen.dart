@@ -18,11 +18,7 @@ import '../../data/app_store.dart';
 import '../../data/auth_service.dart';
 import '../../data/models.dart';
 
-/// Reviewer detail for one ownership claim: claimant, destination, every
-/// supporting document, and the stage-appropriate accept/reject actions.
-///
-/// The municipal LGU Admin decides first; only after that acceptance can the
-/// super admin give the final approval that transfers ownership.
+/// LGU Admin decides first; only then can the super admin give final approval.
 class ClaimReviewScreen extends StatefulWidget {
   final int requestId;
   final String placeName;
@@ -45,7 +41,6 @@ class _ClaimReviewScreenState extends State<ClaimReviewScreen> {
 
   bool get _isLgu => AuthService.instance.isLguAdmin;
 
-  /// Whether the signed-in reviewer can act on this claim at its stage.
   bool get _canAct {
     final claim = _claim;
     if (claim == null) return false;

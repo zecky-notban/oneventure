@@ -18,9 +18,7 @@ import '../../data/auth_service.dart';
 import '../../data/models.dart';
 import '../review/submission_review_screen.dart';
 
-/// First review stage: places submitted inside the signed-in LGU Admin's
-/// municipality. Accepting a place does not publish it yet — the super admin
-/// still has to give the final approval.
+/// First review stage for the LGU's municipality; acceptance still awaits super admin approval.
 class LguReviewScreen extends StatefulWidget {
   const LguReviewScreen({super.key});
 

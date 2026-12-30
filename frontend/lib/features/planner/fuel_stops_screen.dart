@@ -11,12 +11,6 @@ import '../../data/planner_service.dart';
 import 'planner_ui.dart';
 import 'trip_setup_screen.dart';
 
-/// The planner's refuelling view.
-///
-/// With a built itinerary it lists every gas station along the planned drive,
-/// in driving order, with each station's pump price. Without one it lists the
-/// Admin's stations by price, so the surface still explains what refuelling
-/// will cost before a route exists.
 class FuelStopsScreen extends StatelessWidget {
   const FuelStopsScreen({super.key});
 
@@ -130,7 +124,6 @@ class FuelStopsScreen extends StatelessWidget {
   }
 }
 
-/// A station with no route context yet: what it charges, not where it sits.
 class _CatalogStationCard extends StatelessWidget {
   final Destination station;
 

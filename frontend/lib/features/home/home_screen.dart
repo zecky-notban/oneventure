@@ -23,8 +23,6 @@ import '../planner/planner_ui.dart';
 import '../planner/recommendations_screen.dart';
 import '../planner/trip_setup_screen.dart';
 
-/// Home dashboard: the planner's draft or next saved trip, recommendations,
-/// quick actions, and destination discovery.
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -59,8 +57,7 @@ class HomeScreen extends StatelessWidget {
                 name: AuthService.instance.current?.name,
               ),
               const SizedBox(height: AppSpacing.lg),
-              // The trip selected in the Planner is the one both this screen
-              // and the Track tab follow.
+              // The Planner's selected trip is followed by Home and Track.
               if (savedPlan != null) ...[
                 _SavedPlanCard(plan: savedPlan),
                 const SizedBox(height: AppSpacing.lg),
@@ -121,15 +118,11 @@ class HomeScreen extends StatelessWidget {
   }
 }
 
-/// Opens a planner route from the Home tab.
 void _open(BuildContext context, Widget screen) {
   Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => screen));
 }
 
-/// Starts a fresh plan with the recommender's four setup steps.
-///
-/// A new plan clears the previous inputs, so the start defaults to where the
-/// Traveler is now instead of reusing the last trip's start.
+/// Starts a fresh plan, clearing inputs so start defaults to the Traveler's location.
 void openPlanSetup(BuildContext context) {
   PlannerStore.instance.resetDraft(keepPreferences: false);
   _open(context, const TripSetupScreen());
@@ -149,7 +142,6 @@ String _greeting(String? name) {
   return '$salutation, $first';
 }
 
-/// Full-width hero with greeting, tagline, and the Plan Trip CTA.
 class _HeroBanner extends StatelessWidget {
   final bool signedIn;
   final String? name;
@@ -253,10 +245,7 @@ class _HeroBanner extends StatelessWidget {
   }
 }
 
-/// Avatar + label pill; tap opens the profile screen.
-///
-/// The label matters: on the light hero a bare initial is easy to miss, and
-/// the Traveler needs an obvious way into Manage Profile.
+/// Avatar + label pill; label keeps Manage Profile discoverable on the light hero.
 class _ProfileButton extends StatelessWidget {
   final bool signedIn;
 
@@ -328,7 +317,6 @@ class _ProfileButton extends StatelessWidget {
   }
 }
 
-/// Four shortcuts to the thesis's main traveler flows.
 class _QuickActions extends StatelessWidget {
   final VoidCallback onPlan;
   const _QuickActions({required this.onPlan});
@@ -362,10 +350,7 @@ class _QuickActions extends StatelessWidget {
       ),
     ];
 
-    // Four shortcuts read as a 2x2 grid on a phone; wider windows add
-    // columns only while a cell keeps the ~240 px the icon-plus-caption
-    // card needs. (Home's body is clamped to the reading width, so this
-    // tops out at three.)
+    // 2x2 on phones; extra columns only while cells keep ~240 px (clamped body caps at three).
     return LayoutBuilder(builder: (context, constraints) {
       final columns =
           (constraints.maxWidth / 240).floor().clamp(2, 4).toInt();
@@ -426,7 +411,6 @@ class _QuickActions extends StatelessWidget {
   }
 }
 
-/// Horizontal destination cards.
 class _DestinationRow extends StatelessWidget {
   final List<Destination> destinations;
   const _DestinationRow({required this.destinations});
@@ -528,7 +512,6 @@ class _DestinationCard extends StatelessWidget {
   }
 }
 
-/// Food-spot carousel.
 class _FoodRow extends StatelessWidget {
   final List<Destination> restaurants;
   const _FoodRow({required this.restaurants});
@@ -587,7 +570,6 @@ class _FoodRow extends StatelessWidget {
   }
 }
 
-/// A saved planner trip, shown on Home so it is easy to find after a restart.
 class _SavedPlanCard extends StatelessWidget {
   final Trip plan;
   const _SavedPlanCard({required this.plan});
@@ -639,7 +621,6 @@ class _SavedPlanCard extends StatelessWidget {
   }
 }
 
-/// The empty state for an account with no draft and no saved plans.
 class _StartPlanCard extends StatelessWidget {
   final VoidCallback onStart;
   const _StartPlanCard({required this.onStart});
@@ -670,7 +651,6 @@ class _StartPlanCard extends StatelessWidget {
   }
 }
 
-/// Invitation to run the recommender before any destinations are scored.
 class _RecommendationPrompt extends StatelessWidget {
   final VoidCallback onStart;
   const _RecommendationPrompt({required this.onStart});
@@ -717,7 +697,6 @@ class _RecommendationPrompt extends StatelessWidget {
   }
 }
 
-/// A horizontal strip of the planner's current recommendations.
 class _RecommendationRow extends StatelessWidget {
   final List<ItineraryCandidate> recommendations;
   final VoidCallback onOpen;

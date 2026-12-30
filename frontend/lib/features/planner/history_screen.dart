@@ -9,7 +9,6 @@ import '../../data/app_store.dart';
 import '../../data/models.dart';
 import 'planner_ui.dart';
 
-/// The trips saved on the backend.
 class TripHistoryScreen extends StatelessWidget {
   const TripHistoryScreen({super.key});
 

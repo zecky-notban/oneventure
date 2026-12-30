@@ -1,20 +1,4 @@
-"""Location-aware fuel prices for a planned drive.
-
-The district-wide ``fuel_prices`` table is only a fallback. Every LGU Admin
-publishes a price per product on each gas station they own
-(``station_fuel_prices``), and those prices genuinely differ by municipality.
-This module turns that per-station data into the single price the itinerary
-budget should use:
-
-1. collect the approved stations that sell the vehicle's fuel type;
-2. keep the ones that sit within a short detour of the planned route;
-3. price the drive at the cheapest of those stations.
-
-The corridor is measured against the same straight chords the recommender
-already uses for distance, so the price and the route can never disagree. When
-no priced station is near the route, the district price is used and labelled as
-such instead of being silently presented as a station price.
-"""
+"""Location-aware fuel price: cheapest priced station near the route, else district price."""
 
 from __future__ import annotations
 
@@ -23,12 +7,9 @@ from dataclasses import dataclass
 
 from src.services.route_planner import haversine_km
 
-#: A station this close to the driven line is treated as "along the route".
-#: Wider than Track's 800 m because the planner measures straight chords, not
-#: the road geometry the routing engine returns.
+# Wider than Track's 800 m because the planner measures straight chords, not roads.
 DEFAULT_CORRIDOR_KM = 2.5
 
-#: Source labels carried all the way to the API response and the UI.
 ROUTE_STATION_SOURCE = "route-station"
 DISTRICT_PRICE_SOURCE = "district-price"
 
@@ -122,12 +103,7 @@ def select_route_price(
     fallback_price: float,
     max_detour_km: float = DEFAULT_CORRIDOR_KM,
 ) -> RoutePrice:
-    """Pick the cheapest station priced along [points], else the district price.
-
-    ``points`` are lat/lon dicts in driving order (including the return leg
-    when a start is known). ``stations`` are the approved stations that sell
-    the vehicle's fuel type.
-    """
+    """Pick the cheapest station within the corridor, else the district price."""
     fallback = district_price(fallback_price)
     if not stations or len(points) < 2:
         return fallback
@@ -194,12 +170,7 @@ def _point_to_segment_km(
     lat: float,
     lon: float,
 ) -> float:
-    """Project a point onto one short segment in a local flat frame.
-
-    At district scale (a few kilometres) an equirectangular frame is accurate
-    well below the 100 m the budget needs, and it keeps the helper dependency
-    free.
-    """
+    """Project a point onto a short segment in a flat frame (accurate at district scale)."""
     meters_per_deg_lat = 110_574.0
     meters_per_deg_lon = 111_320.0 * math.cos(math.radians(lat1))
 
@@ -213,7 +184,6 @@ def _point_to_segment_km(
     px, py = offset(lat, lon)
     length_sq = bx * bx + by * by
     if length_sq <= 0:
-        # The two segment endpoints coincide; fall back to great-circle.
         return haversine_km(lat1, lon1, lat, lon)
     t = max(0.0, min(1.0, (px * bx + py * by) / length_sq))
     dx = px - t * bx

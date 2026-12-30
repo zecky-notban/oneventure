@@ -7,12 +7,7 @@ import 'app_store.dart';
 import 'auth_service.dart';
 import 'models.dart';
 
-/// In-memory state for the Place Owner shell.
-///
-/// The owner sees only the places on their own account (``GET /places/mine``),
-/// the approved unowned places they can ask to manage, and their own claim
-/// requests. Writes go straight to the backend; a successful write re-syncs
-/// [AppStore] so the traveler catalogue sees the change immediately.
+/// Owner sees only their own places, claimable places, and their claims; writes re-sync [AppStore].
 class PlaceStore extends ChangeNotifier {
   PlaceStore._() {
     _accountEmail = AuthService.instance.current?.email;
@@ -49,7 +44,6 @@ class PlaceStore extends ChangeNotifier {
   bool get claimsLoading => _claimsLoading;
   String? get error => _error;
 
-  /// The owner's pending or approved request for [destinationId], if any.
   PlaceClaim? claimFor(int destinationId) {
     for (final claim in _claims) {
       if (claim.destinationId == destinationId && !claim.isRejected) {
@@ -57,16 +51,6 @@ class PlaceStore extends ChangeNotifier {
       }
     }
     return null;
-  }
-
-  @visibleForTesting
-  void resetForTest() {
-    _places = const [];
-    _claimable = const [];
-    _claims = const [];
-    _loading = false;
-    _claimsLoading = false;
-    _error = null;
   }
 
   Future<void> loadMine() async {
@@ -176,7 +160,6 @@ class PlaceStore extends ChangeNotifier {
   Future<void> deleteDocument(int placeId, int documentId) =>
       ApiClient.instance.deletePlaceDocument(placeId, documentId);
 
-  /// Uploads one public image and adds it to the local copy of the place.
   Future<Destination> uploadImage(
     int placeId,
     UploadFileData file, {
@@ -225,8 +208,7 @@ class PlaceStore extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Sends a draft to the LGU queue. The backend refuses it when no supporting
-  /// document is attached, so the form shows that error inline.
+  /// Backend refuses drafts without a supporting document; the form shows that error inline.
   Future<Destination> submit(int placeId) async {
     final row = await ApiClient.instance.submitPlace(placeId);
     return _absorb(row);

@@ -4,11 +4,7 @@ import 'map_camera.dart';
 import 'map_data.dart';
 import 'map_style.dart';
 
-/// An optional marker drawn on top of the base cartography.
-///
-/// This is how oneVenture's own tourist spots appear on the map: they arrive from
-/// the backend at runtime and are **not** baked into the `.stmp` blob, so the
-/// team can add places without regenerating the asset.
+/// Marker drawn over the base cartography for runtime backend places not baked into the `.stmp` asset.
 @immutable
 class MapMarkerOverlay {
   /// Normalised 0..1 world position.
@@ -27,65 +23,17 @@ class MapMarkerOverlay {
   });
 }
 
-/// Per-frame counters, for tests and the debug overlay. Not read in release.
-@immutable
-class MapPaintStats {
-  /// Features whose bounding box overlapped the viewport.
-  final int visited;
-
-  /// Features actually traced into a path.
-  final int drawn;
-
-  /// `drawPath` calls issued. This is the number that determines cost: with
-  /// batching it stays proportional to style buckets, not to feature count.
-  final int drawCalls;
-
-  /// Labels laid out or reused this frame.
-  final int labels;
-
-  const MapPaintStats({
-    required this.visited,
-    required this.drawn,
-    required this.drawCalls,
-    required this.labels,
-  });
-
-  @override
-  String toString() =>
-      'visited=$visited drawn=$drawn drawCalls=$drawCalls labels=$labels';
-}
-
-/// Draws the base cartography.
-///
-/// Performance shape, which is the whole point of this class:
-///
-///  * **Never iterates all 96k features.** Each frame it asks [MapIndex] for
-///    the features whose bounding box overlaps the viewport, filtered by the
-///    zoom at which each class becomes visible.
-///  * **Batches.** Every feature in a style bucket is appended to one compound
-///    [Path] and the whole bucket is issued as a single `drawPath`. Drawing
-///    4,000 buildings is one draw call, not 8,000 (fill *and* stroke each).
-///  * **Caches text layout.** Label [TextPainter]s are laid out once per unique
-///    string, not once per frame.
+/// Draws base cartography, batching features into one path per style bucket and caching label layout for performance.
 class MapPainter extends CustomPainter {
   final MapData data;
   final MapCamera camera;
   final List<MapMarkerOverlay> markers;
   final bool showLabels;
 
-  /// Low-detail mode, used for every frame of a pan, pinch or fling.
-  ///
-  /// Trims the two costs that scale with feature count — building outlines and
-  /// anti-aliasing — because a frame that lands late is worse than one that is
-  /// briefly softer.
+  /// Low-detail mode during gestures: skips building outlines and anti-aliasing to keep frames on time.
   final bool fast;
 
-  /// Cartography colours for this painter, chosen by the theme the map lives
-  /// in (see [MapPalette.of]).
   final MapPalette palette;
-
-  /// Reports per-frame counters. Set by tests and the debug overlay.
-  final void Function(MapPaintStats stats)? onStats;
 
   MapPainter({
     required this.data,
@@ -94,11 +42,7 @@ class MapPainter extends CustomPainter {
     this.showLabels = true,
     this.fast = false,
     this.palette = MapPalette.light,
-    this.onStats,
-  })  : // Cached paints: building these per frame allocated dozens of objects
-        // and showed up in profile traces. Everything here is immutable per
-        // style, so building them once per painter instance is safe to share
-        // across frames.
+  })  : // Cached paints: per-frame allocation showed up in profile traces.
         _backdropPaint = Paint()..color = palette.backdrop,
         _landusePaint = _fillPaint(palette.landuseFill),
         _greenPaint = _fillPaint(palette.greenFill),
@@ -126,12 +70,7 @@ class MapPainter extends CustomPainter {
     ..style = PaintingStyle.fill
     ..isAntiAlias = true;
 
-  /// Stroked paint whose width depends on zoom; built lazily and refreshed
-  /// only when the width actually changes.
-  ///
-  /// [antialias] is off in [MapPainter.fast] mode: it roughly doubles the
-  /// rasterisation cost of every stroke, which is the wrong trade while the
-  /// map is moving under a finger.
+  /// Stroked paint cached per colour/width; anti-aliasing is off in [MapPainter.fast] mode to save rasterisation cost.
   static Paint _strokePaint(Color color, double width, {bool antialias = true}) {
     final key = (color.toARGB32() * 2 + (antialias ? 0 : 1)) * 1000 +
         (width * 10).round();
@@ -151,18 +90,8 @@ class MapPainter extends CustomPainter {
 
   static final Map<int, Paint> _strokeCache = {};
 
-  int _visited = 0;
-  int _drawn = 0;
-  int _drawCalls = 0;
-  int _labelCount = 0;
-
   @override
   void paint(Canvas canvas, Size size) {
-    _visited = 0;
-    _drawn = 0;
-    _drawCalls = 0;
-    _labelCount = 0;
-
     final rect = Rect.fromLTWH(0, 0, size.width, size.height);
     canvas.save();
     canvas.clipRect(rect);
@@ -171,7 +100,6 @@ class MapPainter extends CustomPainter {
     final zoom = camera.zoom;
     final visible = camera.visibleRect(size);
 
-    // One transform for the whole map: world (0..1) -> screen pixels.
     canvas.translate(size.width / 2, size.height / 2);
     canvas.scale(camera.scale);
     canvas.translate(-camera.centerX, -camera.centerY);
@@ -204,19 +132,9 @@ class MapPainter extends CustomPainter {
     for (final marker in markers) {
       _paintMarker(canvas, size, marker);
     }
-
-    onStats?.call(MapPaintStats(
-      visited: _visited,
-      drawn: _drawn,
-      drawCalls: _drawCalls,
-      labels: _labelCount,
-    ));
   }
 
-  // ------------------------------------------------------------- by layer
-
-  /// Fills every visible area in one call. Areas within a layer share a fill
-  /// colour, so a single compound path is enough.
+  /// Fills every visible area in one call using a single compound path per layer.
   void _fillLayer(
     Canvas canvas,
     MapLayer layer,
@@ -235,10 +153,8 @@ class MapPainter extends CustomPainter {
       visible.right,
       visible.bottom,
       (f) {
-        _visited++;
         if (!data.featureIsArea(f)) return;
         if (_appendPath(path, f)) {
-          _drawn++;
           any = true;
         }
       },
@@ -246,7 +162,6 @@ class MapPainter extends CustomPainter {
     );
     if (!any) return;
     canvas.drawPath(path, fillPaint);
-    _drawCalls++;
   }
 
   void _paintBuildings(Canvas canvas, MapLayer layer, Rect visible, double zoom) {
@@ -255,8 +170,7 @@ class MapPainter extends CustomPainter {
     final minZoom = _layerMinZoom(layer);
     if (zoom < minZoom) return;
 
-    // Two batched paths: one fill, one stroke. Stroking each building
-    // separately was costing as much as the fill itself.
+    // One batched fill path and one stroke path; stroking each building separately cost as much as the fill.
     final fillPath = Path();
     final strokePath = Path();
     var any = false;
@@ -269,17 +183,12 @@ class MapPainter extends CustomPainter {
       visible.right,
       visible.bottom,
       (f) {
-        // Unnamed footprints are not registered places, so they are not part
-        // of the map. Skipping them here rather than after the fact is what
-        // keeps this loop cheap: the extract has ~90k of them and a couple of
-        // hundred worth showing.
+        // Unnamed footprints are not registered, and skipping ~90k of them keeps this loop cheap.
         if (!data.featureIsRegistered(f)) return;
-        _visited++;
         if (!data.featureIsArea(f)) return;
         if (drawn >= budget) return;
         if (_appendPath(fillPath, f)) {
           _appendPath(strokePath, f);
-          _drawn++;
           drawn++;
           any = true;
         }
@@ -289,13 +198,11 @@ class MapPainter extends CustomPainter {
     if (!any) return;
 
     canvas.drawPath(fillPath, _buildingFillPaint);
-    _drawCalls++;
 
     if (!fast && zoom >= MapStyle.buildingStrokeZoom) {
       final strokeWidth = 0.7 / camera.scale;
       _buildingStrokePaint.strokeWidth = strokeWidth;
       canvas.drawPath(strokePath, _buildingStrokePaint);
-      _drawCalls++;
     }
   }
 
@@ -307,12 +214,11 @@ class MapPainter extends CustomPainter {
       visible.right,
       visible.bottom,
       (f) {
-        _visited++;
         final cls = data.featureClass[f];
         if (cls < layer.classMinZoom.length && zoom < layer.classMinZoom[cls]) {
           return;
         }
-        if (_appendPath(byClass.putIfAbsent(cls, () => Path()), f)) _drawn++;
+        _appendPath(byClass.putIfAbsent(cls, () => Path()), f);
       },
       layerIndex: layer.index,
     );
@@ -326,13 +232,11 @@ class MapPainter extends CustomPainter {
           antialias: !fast,
         ),
       );
-      _drawCalls++;
     }
   }
 
   void _paintRoads(Canvas canvas, MapLayer layer, Rect visible, double zoom) {
-    // One path per class: 12 classes means at most 24 draw calls regardless of
-    // how many road segments are on screen.
+    // One path per class: at most 24 draw calls regardless of road segment count on screen.
     final byClass = <int, Path>{};
     data.index.forEachInRect(
       visible.left,
@@ -340,12 +244,11 @@ class MapPainter extends CustomPainter {
       visible.right,
       visible.bottom,
       (f) {
-        _visited++;
         final cls = data.featureClass[f];
         if (cls < layer.classMinZoom.length && zoom < layer.classMinZoom[cls]) {
           return;
         }
-        if (_appendPath(byClass.putIfAbsent(cls, () => Path()), f)) _drawn++;
+        _appendPath(byClass.putIfAbsent(cls, () => Path()), f);
       },
       layerIndex: layer.index,
     );
@@ -355,9 +258,7 @@ class MapPainter extends CustomPainter {
       ..sort((a, b) => MapStyle.roadWidth(a, zoom)
           .compareTo(MapStyle.roadWidth(b, zoom)));
 
-    // Two passes: every casing first, then every road surface. Drawing each
-    // class as casing-then-surface instead would let a major road's casing
-    // paint over the minor roads meeting it.
+    // Casing pass first for all classes, then surfaces, so major casings don't paint over minor roads.
     for (final roadClass in classes) {
       canvas.drawPath(
         byClass[roadClass]!,
@@ -367,7 +268,6 @@ class MapPainter extends CustomPainter {
           antialias: !fast,
         ),
       );
-      _drawCalls++;
     }
 
     for (final roadClass in classes) {
@@ -379,14 +279,10 @@ class MapPainter extends CustomPainter {
           antialias: !fast,
         ),
       );
-      _drawCalls++;
     }
   }
 
-  /// Appends a feature's vertices to [path]. Returns false if it was skipped.
-  ///
-  /// Areas are closed implicitly here rather than being stored with a repeated
-  /// closing vertex, which is how the blob stores rings.
+  /// Appends a feature's vertices to [path] and returns false if skipped; rings are closed implicitly rather than stored with a repeated vertex.
   bool _appendPath(Path path, int feature) {
     final start = data.featureStart[feature];
     final count = data.featureCount[feature];
@@ -404,8 +300,6 @@ class MapPainter extends CustomPainter {
       ? 12.0
       : layer.classMinZoom.reduce((a, b) => a < b ? a : b).toDouble();
 
-  // ------------------------------------------------------------- labels
-
   void _paintLabels(Canvas canvas, Size size, Rect visible, double zoom) {
     if (zoom < MapStyle.labelMinZoom) return;
     final maxLabels = zoom >= MapStyle.labelDenseZoom
@@ -413,14 +307,10 @@ class MapPainter extends CustomPainter {
         : MapStyle.labelBudgetSparse;
 
     var drawn = 0;
-    // Screen-space boxes already occupied by a label. Without this the budget
-    // fills up with names stacked on the same few pixels: plenty of labels
-    // drawn, none of them readable.
+    // Screen-space boxes already occupied by a label, so names don't stack unreadably.
     final placed = <Rect>[];
 
-    // Ordered by label rank, not blob order: a town name must beat a shop for
-    // the budget, otherwise whichever Overpass happened to emit first wins and
-    // most of the district goes unnamed.
+    // Ordered by label rank so towns beat shops for the label budget, unlike blob order.
     for (final poi in data.poisByLabelPriority) {
       if (drawn >= maxLabels) break;
       final label = poi.label!;
@@ -439,12 +329,10 @@ class MapPainter extends CustomPainter {
         poi.kind == 'place' ? FontWeight.w600 : FontWeight.w500,
         occupied: placed,
       );
-      // A label nobody can read is worse than a missing one: it hides the good
-      // ones underneath it. Rejected labels return null and cost no budget.
+      // A label nobody can read is worse than a missing one; rejected labels return null and cost no budget.
       if (rect == null) continue;
       placed.add(rect);
       drawn++;
-      _labelCount++;
     }
 
     final roads = data.layerNamed('highway');
@@ -467,16 +355,10 @@ class MapPainter extends CustomPainter {
       if (rect == null) continue;
       placed.add(rect);
       drawn++;
-      _labelCount++;
     }
   }
 
-  /// Lays out and paints one label, returning the screen-space box it occupies.
-  ///
-  /// Returns null — without painting — when the box would overlap something in
-  /// [occupied], so the caller can try the next candidate instead of drawing a
-  /// name on top of a name. Pass null for [occupied] to always paint, which is
-  /// what marker labels want.
+  /// Lays out and paints one label, returning its screen box or null if it overlaps [occupied]; pass null [occupied] to always paint.
   Rect? _drawLabel(
     Canvas canvas,
     Size size,
@@ -516,8 +398,7 @@ class MapPainter extends CustomPainter {
     return box;
   }
 
-  /// Lays out each unique string once and reuses the result. Text layout is
-  /// expensive enough that doing it per frame was a major cost while panning.
+  /// Lays out each unique string once and reuses it; per-frame layout was a major panning cost.
   static TextPainter _textPainterFor(
     String text,
     Color color,
@@ -542,13 +423,6 @@ class MapPainter extends CustomPainter {
     _textCache[key] = painter;
     return painter;
   }
-
-  @visibleForTesting
-  static void clearTextCache() => _textCache.clear();
-
-  static int get textCacheSize => _textCache.length;
-
-  // ------------------------------------------------------------- markers
 
   void _paintMarker(Canvas canvas, Size size, MapMarkerOverlay marker) {
     final screen = camera.toScreen(marker.x, marker.y, size);

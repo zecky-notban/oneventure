@@ -4,23 +4,16 @@ import '../../data/api_client.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 
-/// Displays a network image that fades in when loaded and degrades to a themed
-/// placeholder when offline or the URL is unreachable.
-///
-/// Image URLs from the API are backend paths (`/media/images/4`); they are
-/// resolved against the configured API base here, so every card and gallery
-/// shows the same listing image.
+/// Network image that fades in and falls back to a themed placeholder; resolves backend media paths against the API base.
 class SmartImage extends StatelessWidget {
   final String? url;
   final BoxFit fit;
   final IconData fallbackIcon;
   final Map<String, String>? headers;
 
-  /// Decode budget for small cards. It lowers memory without changing the
-  /// requested file, and is ignored when null.
+  /// Decode width for small cards; lowers memory use without changing the file.
   final int? cacheWidth;
 
-  /// Placeholder tint; resolved from the theme when null.
   final Color? baseColor;
 
   const SmartImage({

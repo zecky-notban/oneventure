@@ -1,8 +1,4 @@
-"""oneVenture backend configuration.
-
-Reads environment variables from ``backend/.env`` (gitignored). Never hardcode
-secrets here — the database URL and token secret live only in that file.
-"""
+"""Backend configuration loaded from ``backend/.env`` (gitignored)."""
 
 from __future__ import annotations
 
@@ -23,9 +19,7 @@ class Settings:
         self.token_algorithm = "HS256"
         self.token_expire_hours = int(os.environ.get("TOKEN_EXPIRE_HOURS", "336"))
 
-        # Email one-time codes for signup and password reset, sent over SMTP.
-        # Without a host the API answers 503 and never pretends a code was
-        # sent. OTP_DEV_CONSOLE prints codes in the log for local development.
+        # Without SMTP_HOST, OTP endpoints answer 503 rather than pretend a code was sent.
         self.smtp_host = os.environ.get("SMTP_HOST", "").strip()
         # Public app address put in the LGU invitation email.
         self.app_login_url = os.environ.get(
@@ -40,8 +34,7 @@ class Settings:
             "true",
             "yes",
         )
-        # Local file storage for listing images (public) and supporting
-        # documents (private). UPLOAD_DIR must be writable by the API process.
+        # UPLOAD_DIR holds public listing images and private supporting documents.
         self.upload_dir = Path(
             os.environ.get("UPLOAD_DIR", str(BASE_DIR / "data" / "uploads"))
         )
@@ -51,16 +44,9 @@ class Settings:
         )
         self.otp_ttl_minutes = int(os.environ.get("OTP_TTL_MINUTES", "10"))
         self.otp_resend_seconds = int(os.environ.get("OTP_RESEND_SECONDS", "60"))
-        # Development only: print codes (and account invitations) to the
-        # server log instead of emailing them, so the flow works without a
-        # mail server. Never turn this on in production.
+        # Development only: log codes instead of emailing; never enable in production.
         self.otp_dev_console = os.environ.get(
             "OTP_DEV_CONSOLE", "false"
-        ).lower() in ("1", "true", "yes")
-        # Tests switch this off so their many signup fixtures do not need a
-        # mailbox. Production keeps it on.
-        self.require_signup_otp = os.environ.get(
-            "REQUIRE_SIGNUP_OTP", "true"
         ).lower() in ("1", "true", "yes")
 
         if not self.database_url:

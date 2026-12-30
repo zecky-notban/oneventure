@@ -1,23 +1,7 @@
 """Decision-Tree-guided auto-itinerary recommendation.
 
-The recommender is deliberately backend-only and explainable:
-
-1. filter approved destinations by area / interests;
-2. rank them with TF-IDF text similarity, community rating, category match
-   and the fuel the Decision Tree predicts for the drive there and back;
-3. build several candidate stop sets (content-first, fuel-thrifty, compact);
-4. order each set with the shared route planner and let the fuel model choose
-   the cheapest driving order;
-5. price every option with the Decision Tree and the cheapest station price
-   found along that option's actual route;
-6. select the option with the best content value per peso of predicted fuel;
-7. drop the weakest stop from an automatic plan until it fits the budget.
-
-The Decision Tree is therefore part of generating the plan, not just a
-standalone fuel widget: it ranks destinations, chooses the stop order, scores
-the plan options, and prices the route-level fuel budget. ``fuel_estimation``
-still supplies the labelled formula fallback when the artifact is missing, and
-the response says which path ran.
+The model ranks destinations, chooses stop order, prices options, and trims
+to budget; ``fuel_estimation`` supplies a labelled formula fallback.
 """
 
 from __future__ import annotations
@@ -46,13 +30,8 @@ DEFAULT_VISIT_MINUTES = 60
 MAX_STOPS = 12
 MIN_STOPS = 2
 
-#: How strongly predicted fuel pulls a destination down the ranking. Small
-#: enough that relevance still leads, large enough that a long detour loses to
-#: a comparable destination closer to the traveler.
+# Small enough that relevance still leads, large enough that detours lose.
 FUEL_RANK_WEIGHT = 0.10
-
-#: Plan-option ordering weight: how much a fuel-thrifty variant discounts a
-#: destination for the fuel its round trip would burn.
 FUEL_THRIFTY_WEIGHT = 0.35
 
 # Categories that should not become sightseeing stops.
@@ -198,13 +177,10 @@ class ItineraryResult:
                     else None
                 )
             ),
-            # Where the per-litre figure came from: a station on the drive or
-            # the district-wide fallback. The UI explains this, so a route price
-            # is never mistaken for a district price.
+            # Provenance so a route station price is never mistaken for district price.
             "fuel_price": (
                 self.fuel_price.as_dict() if self.fuel_price is not None else None
             ),
-            # How the plan itself was generated, not just how fuel was priced.
             "plan_method": self.plan_method,
             "plan_options_evaluated": self.plan_options_evaluated,
             "plan_selected_reason": self.plan_selected_reason,
@@ -311,13 +287,7 @@ def score_candidates(
     price_per_liter: float | None = None,
     fuel_stations: list[FuelStation] | None = None,
 ) -> list[dict]:
-    """Rank candidates in place-safe copies, highest score first.
-
-    When a vehicle and start point are known, the Decision Tree's predicted
-    round-trip fuel becomes a ranking term, so a long detour has to earn its
-    place on content. Route station prices are folded in too, which means two
-    equally distant stops can still differ by the pump price along the way.
-    """
+    """Rank candidates in place-safe copies, highest score first."""
     if not candidates:
         return []
 
@@ -373,8 +343,7 @@ def score_candidates(
             + 0.18 * match
             + area_bonus
         )
-        # A neutral 0.10 when there is no start/vehicle keeps the score scale
-        # stable; otherwise the cheapest-to-reach stop gets the full term.
+        # Neutral weight without a start/vehicle keeps the score scale stable.
         fuel_term = (
             FUEL_RANK_WEIGHT * (1.0 - fuel_costs[index] / peak_fuel_cost)
             if peak_fuel_cost > 0
@@ -407,13 +376,7 @@ def candidate_recommendations(
     start: dict | None = None,
     fuel_stations: list[FuelStation] | None = None,
 ) -> list[dict]:
-    """Rank destinations for the picker without building an itinerary.
-
-    Each row carries the reasons and the whole round-trip cost the Traveler
-    needs to choose: distance from the start, entrance for the party, one meal
-    each, the Decision Tree's fuel for the drive there and back, and the
-    station price found along that round trip.
-    """
+    """Rank destinations for the picker with round-trip costs and reasons."""
     usable = [
         candidate
         for candidate in candidates
@@ -529,11 +492,7 @@ def _diverse_selection(scored: list[dict], *, max_stops: int, interests: list[st
 
 
 def _points(ordered: list[dict], start: dict | None) -> list[dict]:
-    """Route points, including the drive home when a start is known.
-
-    A trip is not over at the last stop: the Traveler still has to drive back.
-    Counting the return leg keeps the fuel figure and the budget honest.
-    """
+    """Route points including the return leg when a start is known."""
     points = list(ordered)
     if start is not None:
         points = [start, *points, start]
@@ -568,9 +527,7 @@ def _costs(
     food_stops = [
         stop for stop in ordered if (stop.get("category") or "") in categories.FOOD_CATEGORIES
     ]
-    # A selected food stop prices one meal for the party. A multi-day trip
-    # still needs meals every day, so never let the explicit stops undercut
-    # the labelled per-day allowance.
+    # Multi-day trips need meals daily; never undercut the per-day allowance.
     meals = sum(stop_cost(stop).meal_cost for stop in food_stops) * travelers
     meals = max(meals, days * travelers * DEFAULT_MEAL_PER_DAY_PER_TRAVELER)
     lodging = 0.0
@@ -605,13 +562,7 @@ def _best_ordering(
     lodging_per_night_php: float | None,
     start: dict | None,
 ) -> tuple[list[dict], RouteCost]:
-    """Order a stop set, letting the fuel model choose the cheapest drive.
-
-    The route planner's nearest-neighbour order is compared with the traveler's
-    content order (and the reversed anchor order for longer lists). The option
-    that burns the least predicted fuel wins, so the Decision Tree decides the
-    driving order as well as the fuel bill.
-    """
+    """Pick the candidate order that burns the least predicted fuel."""
     orders = [optimize(selected, start), list(selected)]
     if len(selected) >= 3:
         orders.append(optimize(list(reversed(selected)), start))
@@ -694,13 +645,7 @@ def _selection_variants(
     start: dict | None,
     vehicle: dict,
 ) -> list[tuple[str, list[dict]]]:
-    """Stop sets worth pricing with the Decision Tree.
-
-    Content-first is the baseline the thesis describes. The fuel-thrifty
-    variant discounts a stop for the fuel its round trip burns, and the compact
-    variant keeps only relevant stops before ordering them by predicted fuel.
-    Every variant still honours the interest rules and the food stop.
-    """
+    """Candidate stop sets: content-first, fuel-thrifty, and compact."""
     variants: list[tuple[str, list[dict]]] = [
         (
             "content-first",
@@ -759,12 +704,7 @@ def _selection_variants(
 
 
 def _plan_rank(option: PlanOption, budget_php: float) -> tuple[float, float, float, float]:
-    """Content value per peso of fuel the Decision Tree predicts.
-
-    Content still leads, but a route that burns materially more fuel is worth
-    less. The denominator uses the budget, so the penalty only becomes decisive
-    when the trip is tight relative to what the traveler can spend.
-    """
+    """Content value per peso of predicted fuel (penalty scales with budget)."""
     content = sum(
         float(candidate.get("_content_score") or candidate.get("_score") or 0.0)
         for candidate in option.selected
@@ -801,13 +741,7 @@ def recommend_itinerary(
     selected_destination_ids: list[int] | None = None,
     fuel_stations: list[FuelStation] | None = None,
 ) -> ItineraryResult:
-    """Build the best feasible itinerary for one structured request.
-
-    With ``selected_destination_ids`` the Traveler's own picks are priced and
-    ordered; otherwise the recommender prices several Decision-Tree-scored
-    stop sets and keeps the best one. Manual picks are never silently dropped
-    — an over-budget result is returned with a warning instead.
-    """
+    """Build the best feasible itinerary; manual picks are never silently dropped."""
     usable = [
         candidate
         for candidate in candidates
@@ -961,8 +895,7 @@ def recommend_itinerary(
             }
         )
 
-    # Legs come from the same ordered points the fuel figure uses, so the
-    # itinerary, distance, and budget can never disagree.
+    # Same points as the fuel figure so itinerary, distance, and budget agree.
     points = _points(ordered, start)
     legs: list[dict] = []
     for first, second in zip(points, points[1:]):
@@ -984,8 +917,7 @@ def recommend_itinerary(
     day_groups = []
     for day in range(1, days + 1):
         day_stops = [stop for stop in stops if stop["day"] == day]
-        # A leg belongs to the day of the stop it arrives at; the final drive
-        # home belongs to the last day.
+        # A leg belongs to the day it arrives; the final drive home is last day.
         day_legs = [
             leg
             for leg in legs

@@ -18,7 +18,6 @@ import '../../data/app_store.dart';
 import '../../data/models.dart';
 import '../../data/poi_categories.dart';
 
-/// Admin CRUD for the destination and restaurant table.
 class DestinationsAdmin extends StatefulWidget {
   const DestinationsAdmin({super.key});
 
@@ -253,10 +252,7 @@ class _DestinationRow extends StatelessWidget {
   }
 }
 
-/// Bottom-sheet form used for both create and edit.
-///
-/// Public so the OSM review queue can reuse the same editor when an imported
-/// POI arrives with incomplete fields.
+/// Create/edit form; public so the OSM review queue can reuse it for incomplete imported POIs.
 class DestinationFormSheet extends StatefulWidget {
   final Destination? destination;
 
@@ -275,8 +271,7 @@ class _DestinationFormSheetState extends State<DestinationFormSheet> {
   late final TextEditingController _addressCtrl;
   late final TextEditingController _descriptionCtrl;
 
-  /// Pinned on the map through [LocationField]; a new destination starts with
-  /// no pin and cannot be saved until one is dropped.
+  /// Pinned via [LocationField]; new destinations must drop a pin before saving.
   double? _latitude;
   double? _longitude;
   String? _locationError;
@@ -380,8 +375,7 @@ class _DestinationFormSheetState extends State<DestinationFormSheet> {
       avgMealCostPhp: _optionalDouble(_mealCtrl.text),
       lodgingCostPerNightPhp: _optionalDouble(_lodgingCtrl.text),
       fuelPricePhp: _optionalDouble(_fuelPriceCtrl.text),
-      // Review metadata survives an Admin edit: only the human-readable fields
-      // above are being corrected.
+      // Admin edits preserve review metadata; only human-readable fields change.
       verificationStatus: existing?.verificationStatus,
       serverId: existing?.serverId,
     );

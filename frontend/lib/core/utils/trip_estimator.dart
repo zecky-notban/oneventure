@@ -2,17 +2,11 @@ import 'dart:math' as math;
 
 import '../../data/models.dart';
 
-/// Pure trip-estimate helpers.
-///
-/// The thesis estimates fuel from travel distance and the selected vehicle's
-/// rated efficiency, then multiplies by the current price of the selected fuel.
-/// Keeping this side-effect free makes it testable and keeps a clearly labelled
-/// formula fallback while the backend's Decision Tree artifact is unavailable.
+/// Side-effect free trip helpers with a formula fallback while the backend's
+/// Decision Tree artifact is unavailable.
 abstract final class TripEstimator {
-  /// Average district driving speed used for the travel-time estimate.
   static const double averageSpeedKmh = 40;
 
-  /// Great-circle distance between two destinations, in kilometres.
   static double distanceKm(Destination a, Destination b) {
     const earthRadiusKm = 6371.0088;
     final lat1 = _radians(a.latitude);
@@ -25,13 +19,8 @@ abstract final class TripEstimator {
     return 2 * earthRadiusKm * math.asin(math.min(1, math.sqrt(h)));
   }
 
-  /// Orders stops with a nearest-neighbour heuristic.
-  ///
-  /// With a [start] point, the first stop is the one nearest to it — the trip
-  /// begins where the Traveler actually is — and every following stop is the
-  /// nearest unvisited one from the stop before it. Without a start, the first
-  /// selected destination stays the anchor so the route the Traveler built
-  /// stays recognisable while the remaining stops are shortened.
+  /// Nearest-neighbour ordering; [start] anchors near the traveler, otherwise
+  /// the first selected stop stays fixed so the chosen route stays recognisable.
   static List<Destination> optimize(List<Destination> stops, {Destination? start}) {
     if (stops.length <= 2) return List<Destination>.of(stops);
 
@@ -68,11 +57,8 @@ abstract final class TripEstimator {
     return ordered;
   }
 
-  /// Builds the complete estimate for a set of selected destinations.
-  ///
-  /// The distance is the sum of every leg: start→first stop (when [start] is
-  /// provided), then each stop to the next — A→B plus B→C — so the fuel and
-  /// expense cover the whole itinerary, never a single hop.
+  /// Sums every leg — start→first stop and each stop to the next — so fuel and
+  /// expense cover the whole itinerary.
   static TripEstimate estimate({
     required List<Destination> stops,
     required Vehicle vehicle,
@@ -108,7 +94,6 @@ abstract final class TripEstimator {
     );
   }
 
-  /// Consumption per kilometre (L/km) for the selected vehicle.
   static double litresPerKm(double ratedKmPerLitre) {
     if (ratedKmPerLitre <= 0) return 0;
     return 1 / ratedKmPerLitre;

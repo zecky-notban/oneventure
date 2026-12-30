@@ -18,11 +18,7 @@ import '../../data/app_store.dart';
 import '../../data/models.dart';
 import '../../data/vehicle_body_types.dart';
 
-/// Admin CRUD for the vehicle reference table.
-///
-/// The catalog is large, so it narrows the same way Destinations does: body
-/// type chips (Motorcycle / Sedan / SUV / MPV / Van / Pickup) plus a search that matches the
-/// model, fuel type, or body type.
+/// Vehicle reference CRUD; body-type chips and search narrow the large catalog like Destinations.
 class VehiclesAdmin extends StatefulWidget {
   const VehiclesAdmin({super.key});
 
@@ -530,7 +526,6 @@ class _VehicleFormSheetState extends State<_VehicleFormSheet> {
   }
 }
 
-/// Selectable icon tile used by the vehicle form.
 class AppIconChoice extends StatelessWidget {
   final IconData icon;
   final String label;

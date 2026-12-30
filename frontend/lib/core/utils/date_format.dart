@@ -1,6 +1,4 @@
-/// Date formatting shared by trip cards, trip details, and the Admin screens.
-///
-/// Kept in one place so "Mar 4, 2026" is spelled the same on every surface.
+/// Shared so "Mar 4, 2026" is spelled the same on every surface.
 const List<String> _months = [
   'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
   'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',

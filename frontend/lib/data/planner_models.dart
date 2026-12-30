@@ -2,11 +2,7 @@ import 'app_store.dart';
 import 'itinerary_models.dart';
 import 'models.dart';
 
-/// What the Traveler tells oneVenture before planning.
-///
-/// This is input only. Every decision — ranking, routing, fuel, and budget —
-/// is made by the backend; the screens send these fields and render the
-/// response.
+/// Planner input only; all ranking, routing, fuel, and budget decisions happen on the backend.
 class TripPreferences {
   final String startName;
   final double startLat;
@@ -14,19 +10,17 @@ class TripPreferences {
   final int travelers;
   final int days;
 
-  /// The most the Traveler will spend. Every plan cost is measured against it.
   final double budget;
 
-  /// The bottom of the budget range. Zero means no floor is set.
+  /// Lower bound when > 0; zero means no floor.
   final double budgetMin;
 
-  /// Canonical interest keys understood by the backend recommender.
   final Set<String> interests;
 
-  /// Free-form note that the backend folds into the TF-IDF query.
+  /// Free-form note folded into the backend's TF-IDF query.
   final String notes;
 
-  /// Id of a vehicle in the Admin catalog ([Vehicle.id]).
+  /// Admin catalog [Vehicle.id].
   final String vehicleId;
 
   final DateTime startDate;
@@ -47,7 +41,6 @@ class TripPreferences {
     this.startFromCurrentLocation = false,
   });
 
-  /// The default plan: two travelers, two days, ₱12,000, starting in Vigan.
   factory TripPreferences.defaults() {
     final vehicles = AppStore.instance.vehicles;
     return TripPreferences(
@@ -60,8 +53,7 @@ class TripPreferences {
     );
   }
 
-  /// The catalog vehicle for [vehicleId], falling back to the first synced
-  /// vehicle so a stale id never leaves the planner without a vehicle.
+  /// Catalog vehicle for [vehicleId], falling back to the first so a stale id never leaves no vehicle.
   Vehicle? get vehicle {
     final app = AppStore.instance;
     final match = app.vehicleById(vehicleId);
@@ -70,7 +62,6 @@ class TripPreferences {
     return vehicles.isEmpty ? null : vehicles.first;
   }
 
-  /// Overnight stays a trip of this length needs: a 3-day trip sleeps twice.
   int get nights => days <= 1 ? 0 : days - 1;
 
   bool get hasBudgetRange => budgetMin > 0 && budgetMin < budget;
@@ -106,7 +97,6 @@ class TripPreferences {
     );
   }
 
-  /// Request body for `/itinerary/candidates` and `/itinerary/recommend`.
   Map<String, dynamic> toRequest({
     required int vehicleId,
     List<int>? destinationIds,
@@ -127,7 +117,6 @@ class TripPreferences {
   }
 }
 
-/// One line of the backend's budget breakdown, prepared for display.
 class BudgetLine {
   final String label;
   final double amount;
@@ -136,9 +125,7 @@ class BudgetLine {
   const BudgetLine({required this.label, required this.amount, this.note});
 }
 
-/// Display projection of [ItineraryPlan] costs.
-///
-/// This is formatting only: every figure comes from the backend response.
+/// Formats [ItineraryPlan] costs; every figure comes from the backend response.
 class BudgetBreakdown {
   final List<BudgetLine> lines;
   final double fuel;
@@ -180,7 +167,7 @@ class BudgetBreakdown {
 
   bool get overBudget => remaining < -0.5;
 
-  /// Share of the budget already committed, 0–1+. Zero budget reports 0.
+  /// Fraction of budget committed; zero budget reports 0.
   double get utilisation => budget <= 0 ? 0 : total / budget;
 
   double get perTraveler => travelers <= 0 ? total : total / travelers;
@@ -239,7 +226,6 @@ class BudgetBreakdown {
   }
 }
 
-/// Canonical interest tags the backend understands.
 const plannerInterests = <String, String>{
   'historical': 'Historical',
   'culture': 'Culture',

@@ -1,27 +1,7 @@
-"""Self-service places for Place Owner accounts.
+"""Place Owner self-service: places, menus/rates, and ownership claims.
 
-A Place Owner can create a restaurant, cafe, transient/lodging, or another
-non-gas destination, or request to take over an existing unowned place. The
-place itself stays a normal ``destinations`` row (``owner_user_id``), so the
-traveler map, Explore and the planner keep using one catalogue.
-
-Every new place goes through two reviews before travelers see it:
-
-1. the LGU Admin of the place's municipality approves it
-   (``lgu_status = 'approved'``);
-2. the Admin / super admin approves it (``verification_status = 'approved'``).
-
-A new row therefore starts with both statuses at ``pending``.
-
-Category-specific details live in two child tables:
-
-* ``place_menu_items`` — a restaurant/cafe menu;
-* ``place_rates`` — transient/lodging options such as "Solo" or "For two".
-
-Both are replaced wholesale by ``PUT .../menu`` and ``PUT .../rates``. A claim
-is written to ``place_claim_requests`` and becomes an ownership transfer only
-after the municipal LGU Admin accepts it (``lgu_status = 'approved'``) and the
-super admin gives the final approval.
+New places and claims need LGU review then final Admin approval; menus and
+rates are replaced wholesale.
 """
 
 from __future__ import annotations
@@ -264,12 +244,7 @@ def list_claims(
     user: dict = Depends(get_current_user),
     conn=Depends(get_conn),
 ) -> list[dict]:
-    """Claim review queue, scoped by role and stage.
-
-    The LGU Admin only sees claims inside their municipality, including the
-    ones already accepted for the final stage. The super admin only sees
-    claims the LGU has accepted, so a claim cannot skip the municipal review.
-    """
+    """Claim review queue scoped by role: LGU sees its town, Admin only LGU-approved claims."""
     if user["role"] not in ("Admin", "LGU Admin"):
         raise HTTPException(
             status.HTTP_403_FORBIDDEN, "Reviewer account required."
@@ -326,13 +301,7 @@ def review_claim(
     user: dict = Depends(get_current_user),
     conn=Depends(get_conn),
 ) -> dict:
-    """Review a claim at the municipal stage or the final stage.
-
-    * The LGU Admin accepts or rejects the proof of ownership. Accepting only
-      moves the claim to the super admin's queue; ownership does not change.
-    * The super admin gives the final approval, which transfers ownership, or
-      rejects an already accepted claim.
-    """
+    """Review a claim: LGU accepts/rejects proof, Admin transfers ownership."""
     cur = conn.cursor()
     claim = _fetch_claim(cur, request_id)
     if claim is None:
@@ -379,7 +348,7 @@ def review_claim(
                 related_entity_id=claim["destination_id"],
             )
         else:
-            # A municipal rejection is final; the owner may claim again later.
+            # LGU rejection is final for this claim; the owner may reapply.
             cur.execute(
                 """
                 UPDATE place_claim_requests
@@ -464,13 +433,7 @@ def create_place(
     user: dict = Depends(require_place_owner),
     conn=Depends(get_conn),
 ) -> dict:
-    """Create a place draft.
-
-    A draft is invisible to reviewers and travelers. The owner adds the
-    required supporting document (and optional images) and then calls
-    ``POST /places/{id}/submit``. A submission without a supporting document is
-    refused, so no incomplete paperwork reaches an LGU queue.
-    """
+    """Create a private place draft; submit only after attaching a document."""
     category = _validate_category(body.category)
     town = (body.town or "").strip()
     if not town:
@@ -523,11 +486,7 @@ def request_claim(
     user: dict = Depends(require_place_owner),
     conn=Depends(get_conn),
 ) -> dict:
-    """Ask for ownership of an unowned, approved place.
-
-    At least one supporting document is required. A claim without proof of
-    ownership never reaches a reviewer.
-    """
+    """Claim an unowned approved place; requires supporting documents."""
     cur = conn.cursor()
     place = fetch_destination(cur, place_id)
     if (
@@ -616,11 +575,7 @@ def submit_place(
     user: dict = Depends(require_place_owner),
     conn=Depends(get_conn),
 ) -> dict:
-    """Send a completed draft to the LGU review queue.
-
-    This is the validation gate: without at least one supporting document the
-    submission is refused, and the place stays a private draft.
-    """
+    """Send a draft to LGU review; refuses without at least one document."""
     cur = conn.cursor()
     place = _owned_place(cur, place_id, user)
     if place["lgu_status"] not in ("draft", "rejected"):
@@ -791,8 +746,7 @@ def update_place(
             place_id,
         ),
     )
-    # Changing category retires the details that no longer apply, so a diner
-    # turned into a transient does not keep a hidden menu behind it.
+    # Drop details that no longer apply after a category change.
     if category not in categories.FOOD_CATEGORIES:
         cur.execute(
             "DELETE FROM place_menu_items WHERE destination_id = %s", (place_id,)

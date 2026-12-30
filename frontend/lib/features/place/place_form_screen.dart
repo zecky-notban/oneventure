@@ -17,11 +17,6 @@ import '../../data/models.dart';
 import '../../data/place_service.dart';
 import '../../data/poi_categories.dart';
 
-/// Add or edit one Place Owner listing.
-///
-/// The form changes with the category: a restaurant or cafe publishes a menu,
-/// a transient or hotel publishes room/rate options, and every other category
-/// keeps only the shared place details.
 class PlaceFormScreen extends StatefulWidget {
   final Destination? place;
 
@@ -42,8 +37,7 @@ class _PlaceFormScreenState extends State<PlaceFormScreen> {
   late final TextEditingController _hoursCtrl;
   late final TextEditingController _descriptionCtrl;
 
-  /// Pinned on the map through [LocationField]; a new place starts with no
-  /// pin and cannot be saved until the owner drops one.
+  /// New places start unpinned; saving requires a pin via [LocationField].
   double? _latitude;
   double? _longitude;
   String? _locationError;
@@ -159,8 +153,7 @@ class _PlaceFormScreenState extends State<PlaceFormScreen> {
     super.dispose();
   }
 
-  /// A food/lodging form always shows at least one editable row, so switching
-  /// category never leaves the owner staring at an empty section.
+  /// Keeps at least one editable row so switching category never shows an empty section.
   void _ensureRows() {
     if (_isFood && _menuRows.isEmpty) _menuRows.add(_MenuRow());
     if (_isLodging && _rateRows.isEmpty) _rateRows.add(_RateRow());
@@ -210,8 +203,7 @@ class _PlaceFormScreenState extends State<PlaceFormScreen> {
             : _descriptionCtrl.text.trim(),
       };
 
-  /// Parses the menu rows, returning null (and setting [_error]) when a
-  /// partially filled row is invalid.
+  /// Sets [_error] and returns null when a partially filled row is invalid.
   List<MenuItem>? _menuItems() {
     final items = <MenuItem>[];
     for (final row in _menuRows) {
@@ -241,7 +233,6 @@ class _PlaceFormScreenState extends State<PlaceFormScreen> {
     return items;
   }
 
-  /// Parses the room/rate rows. See [_menuItems] for the error convention.
   List<PlaceRate>? _rates() {
     final rates = <PlaceRate>[];
     for (final row in _rateRows) {
@@ -317,8 +308,7 @@ class _PlaceFormScreenState extends State<PlaceFormScreen> {
       if (_isFood) await _store.setMenu(id, menu ?? const []);
       if (_isLodging) await _store.setRates(id, rates ?? const []);
 
-      // Media goes up after the row exists. Supporting documents are uploaded
-      // before the submit call so the backend can validate them in one step.
+      // Media uploads after the row exists; documents upload before submit so the backend validates them together.
       for (final file in _newImages) {
         await _store.uploadImage(id, file);
       }

@@ -1,7 +1,4 @@
-/// Route names for the auth screens.
-///
-/// Keeping them in one place lets the sign-up screen pop both itself and the
-/// login screen it was opened from, without importing the login screen.
+/// Auth route names, kept together so sign-up can pop the login screen without importing it.
 abstract final class AuthRoutes {
   static const String login = 'auth/login';
   static const String signup = 'auth/signup';

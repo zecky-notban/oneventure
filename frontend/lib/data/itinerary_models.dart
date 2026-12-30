@@ -1,8 +1,4 @@
-/// Backend responses for the auto-itinerary recommender.
-///
-/// These are transport models only: the backend decides the ranking, route,
-/// fuel and budget. The planner screens render these values; they never
-/// recompute them.
+/// Transport models for backend itinerary responses; ranking and cost decisions stay on the backend.
 library;
 
 double _num(Object? value, [double fallback = 0]) =>
@@ -14,7 +10,6 @@ int _int(Object? value, [int fallback = 0]) =>
 String _text(Object? value, [String fallback = '']) =>
     value is String ? value : fallback;
 
-/// One ranked destination in the picker.
 class ItineraryCandidate {
   final int destinationId;
   final String name;
@@ -79,7 +74,6 @@ class ItineraryCandidate {
       );
 }
 
-/// One stop in the backend's ordered itinerary.
 class ItineraryStop {
   final int destinationId;
   final String name;
@@ -128,7 +122,6 @@ class ItineraryStop {
       );
 }
 
-/// One road leg between two points.
 class ItineraryLeg {
   final String from;
   final String to;
@@ -150,12 +143,7 @@ class ItineraryLeg {
       );
 }
 
-/// Where the plan's per-litre fuel price came from.
-///
-/// The backend prices fuel at the cheapest gas station that sits on the planned
-/// drive (LGU Admin pump prices differ by municipality) and falls back to the
-/// district-wide table when no priced station is on the route. [source] is
-/// `route-station` or `district-price`.
+/// Backend prices at the cheapest station on the planned drive, falling back to the district table.
 class ItineraryFuelPrice {
   final double pricePerLitre;
   final String source;
@@ -203,7 +191,6 @@ class ItineraryFuelPrice {
       );
 }
 
-/// One day of the backend's itinerary.
 class ItineraryDay {
   final int day;
   final List<ItineraryStop> stops;
@@ -243,7 +230,6 @@ class ItineraryDay {
       );
 }
 
-/// The complete backend plan: ordered stops, days, fuel, and budget.
 class ItineraryPlan {
   final List<ItineraryStop> stops;
   final List<ItineraryDay> days;
@@ -265,14 +251,10 @@ class ItineraryPlan {
   final int? vehicleId;
   final double? pricePerLitre;
 
-  /// Where [pricePerLitre] came from: a station on the drive or the district
-  /// table. Null on older backend responses.
+  /// Source of [pricePerLitre]; null on older backend responses.
   final ItineraryFuelPrice? fuelPrice;
 
-  /// How the plan itself was generated, e.g. `decision-tree plan search`.
   final String planMethod;
-
-  /// How many stop-set/order options the fuel model priced before choosing.
   final int planOptionsEvaluated;
   final String planSelectedReason;
   final String method;
@@ -312,10 +294,8 @@ class ItineraryPlan {
 
   bool get usedFallback => fallbackReason != null;
 
-  /// The plan was generated with the Decision Tree, not the labelled fallback.
   bool get builtWithDecisionTree => planMethod.startsWith('decision-tree');
 
-  /// Fuel is priced at a station that actually sits on the planned drive.
   bool get pricedAtRouteStation => fuelPrice?.usedStation ?? false;
 
   factory ItineraryPlan.fromJson(Map<String, dynamic> json) {

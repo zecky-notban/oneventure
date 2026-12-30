@@ -2,7 +2,6 @@ import 'dart:math' as math;
 
 import 'gps_service.dart';
 
-/// A stop the tracking session has to reach, in itinerary order.
 class SessionStop {
   final String name;
   final double latitude;
@@ -17,20 +16,7 @@ class SessionStop {
   });
 }
 
-/// Decides when a destination has genuinely been reached.
-///
-/// Three conditions must all hold before arrival is declared:
-///
-/// * [requiredFixes] consecutive accurate readings inside [radiusM], with the
-///   radius widened by the fix's own accuracy (at most 30 m) so a noisy but
-///   honest fix is not thrown away;
-/// * the device stays there for [dwell] — driving past a place produces a few
-///   hits but not a dwell, and a fix with poor accuracy resets everything;
-/// * no duplicate: the caller resets the detector once it has fired.
-///
-/// [tick] lets the screen confirm the dwell from the last known fix, because a
-/// stationary phone stops delivering updates (the OS distance filter only
-/// reports movement).
+/// Requires consecutive accurate fixes inside [radiusM] for [dwell], so merely driving past does not trigger arrival.
 class ArrivalDetector {
   final double radiusM;
   final double maxAccuracyM;
@@ -41,21 +27,17 @@ class ArrivalDetector {
   DateTime? _insideSince;
 
   ArrivalDetector({
-    // Wide enough to fire from the destination's car park or the road beside
-    // it — demanding the exact pin is unusable on the ground.
+    // Wide enough to fire from a car park or adjacent road; the exact pin is unusable on the ground.
     this.radiusM = 150,
     this.maxAccuracyM = 50,
     this.requiredFixes = 3,
     this.dwell = const Duration(seconds: 6),
   });
 
-  /// Consecutive qualifying readings so far.
   int get hits => _hits;
 
-  /// True once enough readings have landed inside the radius (dwell aside).
   bool get hasStreak => _hits >= requiredFixes;
 
-  /// Feed one fix; true once arrival is confirmed.
   bool add({
     required GpsFix fix,
     required double latitude,
@@ -86,7 +68,7 @@ class ArrivalDetector {
     return _reached(now);
   }
 
-  /// Confirms the dwell without a new reading.
+  /// Advances dwell from the last fix because a stationary phone stops sending updates.
   bool tick({DateTime? at}) {
     if (!hasStreak) return false;
     return _reached(at ?? DateTime.now());
@@ -105,13 +87,11 @@ class ArrivalDetector {
   }
 }
 
-/// Estimate as a formula output: distance / vehicle efficiency.
 double estimateFuelLiters(double distanceKm, double kmPerL) {
   if (distanceKm <= 0 || kmPerL <= 0) return 0;
   return distanceKm / kmPerL;
 }
 
-/// Accumulates one segment's track: points, GPS distance, and timing.
 class SegmentRecorder {
   final List<Map<String, dynamic>> points = [];
   double distanceKm = 0;

@@ -4,10 +4,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_type.dart';
 
-/// Read-only star row with an optional review count.
-///
-/// Half stars are drawn when the average sits between two whole values, so a
-/// 4.6 average reads as 4½ stars rather than rounding away the detail.
+/// Read-only star row; half stars preserve detail between whole values.
 class AppStarRating extends StatelessWidget {
   final double rating;
   final int count;
@@ -61,7 +58,6 @@ class AppStarRating extends StatelessWidget {
   }
 }
 
-/// Five tappable stars for submitting a rating.
 class AppStarInput extends StatelessWidget {
   final int value;
   final ValueChanged<int> onChanged;

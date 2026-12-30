@@ -9,8 +9,7 @@ import '../../core/widgets/app_text_field.dart';
 import '../../data/api_client.dart';
 import '../../data/auth_service.dart';
 
-/// Asks the Admin for the new LGU Admin details, then shows the one-time
-/// temporary password. The API also emails the same details to the office.
+/// Asks for new LGU Admin details, shows the one-time password, and the API emails them too.
 Future<void> showAddLguAdminDialog(BuildContext context) {
   return showDialog<void>(
     context: context,

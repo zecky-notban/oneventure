@@ -16,8 +16,7 @@ import '../../data/app_store.dart';
 import '../../data/models.dart';
 import '../review/submission_review_screen.dart';
 
-/// Final review stage. Only places already accepted by their municipal LGU
-/// Admin are listed here; approving one makes it visible to travelers.
+/// Final review stage for LGU-accepted places; approval makes them visible to travelers.
 class AdminSubmissionsScreen extends StatefulWidget {
   const AdminSubmissionsScreen({super.key});
 

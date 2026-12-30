@@ -9,23 +9,15 @@ import '../widgets/app_snack_bar.dart';
 import 'district_bounds.dart';
 import 'location_picker_screen.dart';
 
-/// Form control that replaces hand-typed latitude/longitude.
-///
-/// Shows the pinned coordinates, opens the full-screen [LocationPickerScreen]
-/// to change them, and offers a one-shot "my location" shortcut for an owner
-/// standing at their place. The owning form holds the state — this widget
-/// reports choices through [onChanged] and shows [errorText] when saving was
-/// attempted without a pin.
+/// Form control that replaces hand-typed latitude/longitude, reporting picks through [onChanged].
 class LocationField extends StatefulWidget {
-  /// Coordinate already on record (editing); null for a new record.
+  /// Existing coordinates when editing; null for a new record.
   final double? latitude;
   final double? longitude;
 
-  /// Called with the chosen coordinates after the map picker confirms or the
-  /// current-location fix lands inside the district.
+  /// Called with chosen coordinates after the picker confirms or the current-location fix lands in the district.
   final ValueChanged<PickedLocation> onChanged;
 
-  /// Rendered under the coordinates, e.g. "Pin the location on the map."
   final String? errorText;
 
   const LocationField({

@@ -10,12 +10,6 @@ import 'admin_submissions_screen.dart';
 import 'place_claims_admin.dart';
 import 'vehicles_admin.dart';
 
-/// Separate shell for the Admin account.
-///
-/// The thesis gives the Admin maintenance jobs — destinations, vehicle
-/// reference data, place claims, and the final review stage — so those are the
-/// tabs, with an overview in front of them. Navigation adapts to the window:
-/// bottom bar on phones, rail on tablets, sidebar on desktop.
 class AdminShell extends StatefulWidget {
   const AdminShell({super.key});
 

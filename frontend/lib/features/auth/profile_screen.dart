@@ -15,7 +15,6 @@ import '../../data/auth_service.dart';
 import '../../data/models.dart';
 import 'otp_dialog.dart';
 
-/// Manage Profile and Change Password.
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
 

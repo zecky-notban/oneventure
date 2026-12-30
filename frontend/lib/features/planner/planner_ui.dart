@@ -18,20 +18,13 @@ import '../../data/itinerary_models.dart';
 import '../../data/models.dart';
 import '../../data/planner_models.dart';
 
-/// Currency, distance, and duration strings shared by the planner screens.
 String peso(double amount) => TripEstimator.peso(amount);
 String km(double value) => TripEstimator.distance(value);
 String minutes(int value) => TripEstimator.duration(value);
 String litres(double value) => TripEstimator.litres(value);
 String planDate(DateTime date) => formatShortDate(date);
 
-/// Every gas station that sits within a short detour of [itinerary]'s drive,
-/// ordered by how far along the route it sits.
-///
-/// The corridor is measured against the straight chords between the start and
-/// the stops — the same model Track uses — so the list is stable and needs no
-/// routing request. Gas stations are never trip stops (the backend excludes
-/// the category), so this is purely refuelling information.
+/// Gas stations near [itinerary]'s drive, in route order; straight-chord corridor matches Track and needs no routing request.
 List<RouteFuelStop> routeFuelStops(ItineraryPlan itinerary) {
   final stations = [
     for (final destination in AppStore.instance.destinations)
@@ -52,8 +45,6 @@ List<RouteFuelStop> routeFuelStops(ItineraryPlan itinerary) {
   return fuelStopsNearRoute(path: path, stations: stations);
 }
 
-/// Every gas station within a short detour of a saved trip's start-and-stops
-/// path, in driving order.
 List<RouteFuelStop> tripRouteFuelStops(Trip trip) {
   final stations = [
     for (final destination in AppStore.instance.destinations)
@@ -76,10 +67,7 @@ List<RouteFuelStop> tripRouteFuelStops(Trip trip) {
   return fuelStopsNearRoute(path: path, stations: stations);
 }
 
-/// The number of days a saved trip covers.
-///
-/// A saved trip keeps its stops but not its day split. The trip name carries
-/// the count ("2-day trip"); [fallbackDays] stands in when the name has none.
+/// Saved trips lack a day split; the trip name ("2-day trip") carries it, [fallbackDays] covers older names.
 int savedTripDays(Trip trip, {required int fallbackDays}) {
   final named = RegExp(r'^(\d+)-day').firstMatch(trip.name.trim());
   return int.tryParse(named?.group(1) ?? '') ?? fallbackDays;
@@ -91,23 +79,17 @@ const double defaultMealPerDayPerTraveler = 250;
 /// Default nightly lodging allowance, matching the backend.
 const double defaultLodgingPerNight = 1200;
 
-/// The estimated food and transient cost of a saved trip.
 class SavedTripCost {
   final int travelers;
   final int days;
   final int nights;
 
-  /// Meals for the whole trip, estimated from the food stops and the daily
-  /// allowance.
   final double food;
 
-  /// Lodging for the trip's nights, estimated from the catalog nightly rates.
   final double transient;
 
-  /// The nightly rate behind [transient].
   final double nightly;
 
-  /// True when no catalog rate priced the nights and the default rate did.
   final bool usesDefaultRate;
 
   const SavedTripCost({
@@ -123,13 +105,7 @@ class SavedTripCost {
   double get total => food + transient;
 }
 
-/// Estimates the food and transient cost of [trip].
-///
-/// A saved trip keeps its fuel cost, but not its meal, room, or traveler
-/// figures. The estimate follows the backend's rule so it matches a fresh plan
-/// of the same stops: a food stop prices one meal per traveler, the trip never
-/// pays less than the labelled daily meal allowance, and a trip of N days pays
-/// N - 1 nights at the cheapest known nightly rate.
+/// Matches the backend's rule: meal allowance floor, N-1 nights at the cheapest catalog rate.
 SavedTripCost estimateSavedTripCost(
   Trip trip, {
   required int travelers,
@@ -191,15 +167,10 @@ String plannerWarningText(String warning) {
   return warning;
 }
 
-/// Slider bounds and step for the whole-trip budget range, in pesos.
 const double budgetSliderMin = 2000;
 const double budgetSliderMax = 50000;
 const double budgetSliderStep = 500;
 
-/// The plan's budget as a slider range, kept inside the slider's bounds.
-///
-/// The ceiling is [TripPreferences.budget]; the floor is the bottom of the
-/// range when one is set, otherwise the ceiling itself.
 RangeValues budgetRangeFor(TripPreferences prefs) {
   final ceiling = prefs.budget
       .clamp(budgetSliderMin, budgetSliderMax)
@@ -210,8 +181,6 @@ RangeValues budgetRangeFor(TripPreferences prefs) {
   return RangeValues(floor, ceiling);
 }
 
-/// Screen frame for a pushed planner route: back button, title, and the
-/// standard page gutter.
 class PlannerScaffold extends StatelessWidget {
   final String title;
   final String? subtitle;
@@ -259,8 +228,7 @@ class PlannerScaffold extends StatelessWidget {
       ),
       body: SafeArea(
         bottom: false,
-        // Planner screens are reading-first; on a wide window the column
-        // centres instead of stretching cards edge to edge.
+        // Reading-first: on a wide window the column centres instead of stretching cards edge to edge.
         child: ContentClamp(
           maxWidth: ContentWidth.reading,
           child: ListView(
@@ -284,9 +252,7 @@ class PlannerScaffold extends StatelessWidget {
                 AppSpacing.screenH,
                 AppSpacing.md + bottomInset,
               ),
-              // Shrink-wrapped: the Scaffold measures its bottom bar with a
-              // loose height, and an expanding child inside AppButton would
-              // otherwise fill the whole screen and leave the body at 0 px.
+              // Shrink-wrapped: Scaffold measures its bottom bar loosely, so an expanding child would fill the screen.
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -297,7 +263,6 @@ class PlannerScaffold extends StatelessWidget {
   }
 }
 
-/// A titled block inside a planner screen.
 class PlannerSection extends StatelessWidget {
   final String title;
   final String? actionLabel;
@@ -335,7 +300,6 @@ class PlannerSection extends StatelessWidget {
   }
 }
 
-/// Loading state shared by every planner screen.
 class PlannerLoading extends StatelessWidget {
   final String message;
   const PlannerLoading({super.key, required this.message});
@@ -358,7 +322,6 @@ class PlannerLoading extends StatelessWidget {
   }
 }
 
-/// Error state with a retry, so a failed mock call is never a dead end.
 class PlannerError extends StatelessWidget {
   final String message;
   final VoidCallback onRetry;
@@ -394,7 +357,6 @@ class PlannerError extends StatelessWidget {
   }
 }
 
-/// The empty state shared by the planner screens.
 class PlannerEmpty extends StatelessWidget {
   final IconData icon;
   final String title;
@@ -423,8 +385,7 @@ class PlannerEmpty extends StatelessWidget {
   }
 }
 
-/// The estimate disclosure. Every planner screen that shows numbers has one,
-/// so no figure is mistaken for a verified real-world cost.
+/// Estimate disclosure so no figure reads as a verified real-world cost.
 class PlannerDemoNote extends StatelessWidget {
   final String label;
   const PlannerDemoNote({
@@ -449,7 +410,6 @@ class PlannerDemoNote extends StatelessWidget {
   }
 }
 
-/// A number with its label, used in summary strips.
 class PlannerStat extends StatelessWidget {
   final String label;
   final String value;
@@ -487,11 +447,9 @@ class PlannerStat extends StatelessWidget {
   }
 }
 
-/// A horizontal progress bar for the budget utilisation.
 class PlannerProgress extends StatelessWidget {
   final double value;
 
-  /// Bar colour; defaults to the theme's primary when null.
   final Color? color;
   const PlannerProgress({
     super.key,
@@ -513,7 +471,6 @@ class PlannerProgress extends StatelessWidget {
   }
 }
 
-/// The step indicator above the planner wizard.
 class PlannerStepDots extends StatelessWidget {
   final int count;
   final int current;
@@ -544,7 +501,6 @@ class PlannerStepDots extends StatelessWidget {
   }
 }
 
-/// A labelled counter with minus and plus buttons.
 class PlannerCounter extends StatelessWidget {
   final String label;
   final String helper;
@@ -601,10 +557,6 @@ class PlannerCounter extends StatelessWidget {
   }
 }
 
-/// Confirms, deletes, and reports. The Planner then follows the next saved
-/// trip, so every planning tool switches at once.
-///
-/// Returns true when the trip is gone.
 Future<bool> deleteSavedTrip(BuildContext context, Trip trip) async {
   final confirmed = await showDialog<bool>(
     context: context,
@@ -632,10 +584,6 @@ Future<bool> deleteSavedTrip(BuildContext context, Trip trip) async {
   return true;
 }
 
-/// Marks a saved trip done after a confirmation.
-///
-/// A done trip moves to History and keeps its saved figures. The Planner and
-/// the Track tab still follow it until another trip is selected.
 Future<void> markTripDone(BuildContext context, Trip trip) async {
   if (trip.status == TripStatus.completed) {
     showAppSnack(context, '"${trip.name}" is already done.');
@@ -665,8 +613,6 @@ Future<void> markTripDone(BuildContext context, Trip trip) async {
   }
 }
 
-/// One refuelling option on a planned drive: the station, how far along the
-/// route it sits, and its per-station pump price.
 class FuelStopCard extends StatelessWidget {
   final RouteFuelStop fuelStop;
 

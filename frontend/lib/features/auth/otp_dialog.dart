@@ -5,12 +5,7 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_type.dart';
 import '../../core/widgets/app_text_field.dart';
 
-/// Asks for the six-digit code sent by email.
-///
-/// [onVerify] runs inside the dialog so a wrong code shows its message there,
-/// next to the field. The dialog closes and returns `true` only after
-/// [onVerify] succeeds. [devMode] tells the user the code was printed in the
-/// server log instead of emailed.
+/// Prompts for the emailed code; closes true only after [onVerify] succeeds.
 Future<bool> showOtpDialog(
   BuildContext context, {
   required String email,

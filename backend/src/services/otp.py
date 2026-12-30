@@ -1,16 +1,7 @@
-"""Email one-time codes for signup and password reset.
+"""Email one-time codes for signup, password reset, and email change.
 
-A six-digit code is generated with a cryptographically secure random source,
-hashed with bcrypt, stored in ``email_otp_codes``, and sent by SMTP. The code
-is never stored in plaintext and never returned by an API response.
-
-Rules:
-
-* one active code per email + purpose;
-* a new code can be requested after a short cooldown;
-* a code expires after ``OTP_TTL_MINUTES``;
-* a code is consumed on the first successful check;
-* five wrong guesses retire the code.
+Codes are hashed at rest, expire after OTP_TTL_MINUTES, allow five attempts,
+and are consumed on first success. One active code per email and purpose.
 """
 
 from __future__ import annotations
@@ -55,12 +46,7 @@ class EmailNotConfigured(OtpError):
 
 
 class EmailDeliveryFailed(OtpError):
-    """The mail server was reached but could not deliver the message.
-
-    Carries an actionable explanation (bad login, unreachable host, refused
-    sender) instead of a bare SMTP error, because the person who has to fix
-    it is reading the API error in the app.
-    """
+    """Mail server failure carrying an actionable explanation for the operator."""
 
 
 def _check_purpose(purpose: str) -> None:
@@ -216,9 +202,7 @@ def _send_with_smtp(email: str, subject: str, text: str) -> None:
 
 
 def _deliver(email: str, subject: str, text: str) -> None:
-    # Development escape hatch: print the message (including the code or the
-    # temporary password) to the server log instead of sending it. Off by
-    # default; never enable it on a server real users can reach.
+    # Dev escape hatch; never enable on a server real users can reach.
     if settings.otp_dev_console:
         logger.warning(
             "[OTP-DEV] Not emailed — showing it here because "

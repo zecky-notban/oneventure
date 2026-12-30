@@ -17,9 +17,6 @@ import '../../data/models.dart';
 import '../../data/station_service.dart';
 import 'station_form_screen.dart';
 
-/// The LGU Admin's station list: every station in their municipality, with the
-/// prices they publish, plus the actions to add, edit, or remove one. A new
-/// station still needs the final Admin approval before travelers see it.
 class StationListScreen extends StatefulWidget {
   const StationListScreen({super.key});
 

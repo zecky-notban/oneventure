@@ -2,11 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_type.dart';
 
-/// The app's search input.
-///
-/// Owns the clear button so every search surface behaves the same: typing
-/// shows a clear affordance, tapping it empties the field and reports the
-/// empty query through [onChanged].
+/// Search input that owns its clear button and reports the empty query through [onChanged].
 class AppSearchField extends StatelessWidget {
   final TextEditingController controller;
   final ValueChanged<String> onChanged;

@@ -1,5 +1,4 @@
-"""Route planning helpers: great-circle distance, nearest-neighbour ordering,
-and travel-time estimation. Shared by Itinerary Planning and Trip Tracking."""
+"""Route helpers: distance, nearest-neighbour ordering, and travel time."""
 
 from __future__ import annotations
 
@@ -7,7 +6,6 @@ import math
 
 EARTH_RADIUS_KM = 6371.0088
 
-#: Average district driving speed used for travel-time estimates.
 AVERAGE_SPEED_KMH = 40.0
 
 
@@ -23,14 +21,7 @@ def haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
 
 
 def optimize(stops: list[dict], start: dict | None = None) -> list[dict]:
-    """Nearest-neighbour ordering.
-
-    With a ``start`` point, the first stop is the one nearest to it — the
-    route begins where the Traveler actually is — and every following stop is
-    the nearest unvisited one from the stop before it (A→B, then B→C, …).
-    Without a start, the traveler's first pick stays the anchor so the route
-    they built stays recognisable.
-    """
+    """Nearest-neighbour ordering; without ``start`` the first pick stays the anchor."""
     if len(stops) <= 2:
         return list(stops)
     remaining = list(stops)

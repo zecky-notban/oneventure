@@ -2,25 +2,17 @@ import 'package:flutter/material.dart';
 
 import 'theme/app_spacing.dart';
 
-/// Window-width breakpoints, matching the app's three layout classes.
-///
-/// Layout is decided by available width — never by platform detection — so a
-/// narrow desktop window gets the phone layout and a tablet in landscape gets
-/// the desktop one.
+/// Width breakpoints driven by available width, never platform detection.
 abstract final class AppBreakpoints {
-  /// Below this a single-column, bottom-nav layout.
+  /// Below this: single-column, bottom-nav layout.
   static const double compact = 600;
 
-  /// At or above this, the full multi-column layout with a labelled sidebar.
-  /// Between [compact] and this is the tablet range: rail navigation, larger
-  /// grids, two-column forms where they fit.
+  /// At or above this: multi-column layout with labelled sidebar.
   static const double expanded = 1024;
 }
 
-/// The three responsive classes a window can fall into.
 enum WindowSize { compact, medium, expanded }
 
-/// The responsive class for a width in logical pixels.
 WindowSize windowSizeForWidth(double width) {
   if (width >= AppBreakpoints.expanded) return WindowSize.expanded;
   if (width >= AppBreakpoints.compact) return WindowSize.medium;
@@ -28,26 +20,19 @@ WindowSize windowSizeForWidth(double width) {
 }
 
 extension WindowSizeContext on BuildContext {
-  /// The current window's responsive class, tracked with MediaQuery so a
-  /// browser or desktop resize rebuilds only the listeners that need it.
+  /// Tracked with MediaQuery so resizes only rebuild listeners that need it.
   WindowSize get windowSize =>
       windowSizeForWidth(MediaQuery.sizeOf(this).width);
 
-  /// True in the phone layout (< 600 px).
   bool get isCompact => windowSize == WindowSize.compact;
 
-  /// True in the tablet layout (600–1023 px) or wider.
   bool get isMediumOrWider => windowSize != WindowSize.compact;
 
-  /// True in the desktop layout (>= 1024 px).
   bool get isExpanded => windowSize == WindowSize.expanded;
 }
 
-/// Rebuilds [builder] whenever the window crosses a breakpoint.
-///
-/// Prefer reading [WindowSizeContext.windowSize] inside an existing build when
-/// the whole subtree rebuilds anyway; use this when a screen should switch
-/// between structurally different layouts without extra rebuild pressure.
+/// Rebuilds [builder] when the window crosses a breakpoint; prefer
+/// [WindowSizeContext.windowSize] when the subtree already rebuilds anyway.
 class ResponsiveBuilder extends StatelessWidget {
   final Widget Function(BuildContext context, WindowSize size) builder;
 
@@ -62,29 +47,19 @@ class ResponsiveBuilder extends StatelessWidget {
   }
 }
 
-/// Comfortable width ceilings for content that must not stretch on wide
-/// windows. Screens wrap their scrollable bodies in these so phone-first
-/// layouts stay readable on a desktop without a global frame cap.
+/// Width ceilings for content that must not stretch on wide windows.
 abstract final class ContentWidth {
-  /// Long-form reading columns: Home, Planner tools, Track details.
-  static const double reading = AppSpacing.readingWidth; // 760
+  static const double reading = AppSpacing.readingWidth;
 
-  /// Dashboards and admin workspace bodies.
   static const double workspace = 1180;
 
-  /// Wide two-column workspaces (map + panel splits).
   static const double wide = 1400;
 
-  /// Centered forms (login, signup, profile).
   static const double form = 560;
 
-  /// Multi-section listing editors (place, station) that benefit from the
-  /// extra width for two-column sections.
   static const double editor = 880;
 }
 
-/// Centres [child] with a maximum width, keeping it flush when the window is
-/// narrower than [maxWidth].
 class ContentClamp extends StatelessWidget {
   final double maxWidth;
   final Widget child;
@@ -106,10 +81,8 @@ class ContentClamp extends StatelessWidget {
   }
 }
 
-/// Horizontal gutter that centres a [contentWidth]-wide column in the window.
-///
-/// For screens that lay out with symmetric ListView padding instead of a
-/// clamp; below the target width it falls back to the standard screen gutter.
+/// Centres a [contentWidth] column for screens using ListView padding instead
+/// of [ContentClamp]; falls back to the standard gutter below that width.
 double centeredGutter(
   BuildContext context, {
   double contentWidth = ContentWidth.editor,

@@ -1,27 +1,8 @@
-"""Generate a **dummy** fuel-training dataset for debugging the Decision Tree.
+"""Generate a synthetic fuel-training CSV for debugging the Decision Tree.
 
-The real training data is a public CSV the team still has to supply. Until it
-arrives, this script synthesises plausible trip rows from the seed data the
-app already uses:
-
-* **Vehicles** come from ``data/seed/vehicles_ph_catalog.csv`` (the Philippine
-  market catalog). Engine displacement is parsed from the model name
-  (``Click 125i`` → 125 cc, ``Vios 1.3`` → 1300 cc); model year and
-  transmission are assigned deterministically per row.
-* **Destinations** come from ``data/seed/destinations_seed.csv``. Trips are
-  random loops over those real district coordinates, so the distances look
-  like the routes the app actually plans.
-
-The fuel figure is the rated consumption adjusted by age, transmission and
-per-trip traffic/load factors plus noise — enough structure for the tree to
-learn something, clearly labelled as **dummy data**, never as a measurement.
-
-Output: ``data/raw/fuel_training_dummy.csv`` (canonical column names the
-trainer accepts directly). Replace it with the real dataset when available::
-
-    cd backend
-    .venv/bin/python -m ml.make_dummy_dataset          # write the dummy CSV
-    .venv/bin/python -m ml.train_fuel_model --csv data/raw/fuel_training_dummy.csv
+Uses real seed vehicles/destinations; output is labelled dummy data and should
+be replaced with the real dataset before drawing conclusions.
+Run: ``python -m ml.make_dummy_dataset``.
 """
 
 from __future__ import annotations
@@ -53,7 +34,6 @@ OUTPUT_COLUMNS = (
     "transmission",
 )
 
-# Displacement fallbacks when the model name carries no figure.
 DEFAULT_CC = {
     "motorcycle": 125,
     "sedan": 1500,
@@ -67,9 +47,7 @@ SCOOTERS = ("Click", "Dio", "Beat", "Mio", "NMAX", "Aerox", "Skydrive")
 
 
 def parse_displacement(name: str, vehicle_type: str) -> int:
-    """Engine size from the model name: litres with a decimal point first,
-    so ``L300 2.5`` is not fooled by the model number, then a bare cc figure
-    (``Click 125i`` → 125)."""
+    """Engine size from the model name (``Vios 1.3`` → 1300 cc)."""
     match = re.search(r"(\d+\.\d+)", name)
     if match:
         return int(float(match.group(1)) * 1000)
@@ -150,7 +128,6 @@ def load_vehicles() -> list[dict]:
 
 
 def loop_distance(destinations: list[dict], stops: list[dict]) -> float:
-    """Return-trip distance over the chosen stops, in kilometres."""
     start = destinations[0]
     points = [start, *stops, start]
     return sum(
@@ -167,13 +144,7 @@ def loop_distance(destinations: list[dict], stops: list[dict]) -> float:
 def simulate_trip(
     vehicle: dict, distance_km: float, rng: random.Random
 ) -> float:
-    """Fuel used for the trip, in litres.
-
-    The true rate is a learnable function of the model's feature columns —
-    rated efficiency, engine size, age, transmission, fuel type — so the
-    Decision Tree has real structure to find. Traffic, load, and noise stay
-    small (a few percent) so unlearnable variance does not drown the signal.
-    """
+    """Simulate trip fuel in litres with learnable structure plus small noise."""
     base_rate = 100.0 / vehicle["rated_efficiency"]  # L/100km
     # Bigger engines burn more per 100 km even at the same rated figure.
     displacement_factor = 1.0 + 0.06 * (
@@ -202,9 +173,7 @@ def simulate_trip(
     return max(0.05, rate * distance_km / 100.0)
 
 
-#: Shortest plausible recorded trip. Several seed destinations sit within a
-#: few hundred metres of each other, and a sub-kilometre loop would turn the
-#: CSV's rounding into absurd per-100-km rates.
+# Avoid tiny loops whose rounding produces absurd per-100-km rates.
 MIN_TRIP_KM = 3.0
 
 
@@ -232,8 +201,7 @@ def generate(
                     break
             if distance < MIN_TRIP_KM:
                 continue
-            # Some trips drive well beyond the stop-to-stop loop: detours,
-            # exploring, a second pass through a cluster.
+            # Some trips detour beyond the stop-to-stop loop.
             distance = round(
                 distance * rng.choice([1.0, 1.0, 1.0, 1.5, 2.0]), 2
             )

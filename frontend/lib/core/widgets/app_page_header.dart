@@ -4,12 +4,10 @@ import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_type.dart';
 
-/// The title block at the top of a screen.
 class AppPageHeader extends StatelessWidget {
   final String title;
   final String? subtitle;
 
-  /// Optional trailing control.
   final Widget? trailing;
 
   const AppPageHeader({
@@ -46,7 +44,6 @@ class AppPageHeader extends StatelessWidget {
   }
 }
 
-/// The smaller title block used by pushed routes and wizard steps.
 class AppSubpageHeader extends StatelessWidget {
   final String title;
   final String? subtitle;
@@ -72,7 +69,6 @@ class AppSubpageHeader extends StatelessWidget {
   }
 }
 
-/// Standard horizontal page gutter, so every screen lines up on the same axis.
 class PageGutter extends StatelessWidget {
   final Widget child;
   const PageGutter({super.key, required this.child});
@@ -84,7 +80,6 @@ class PageGutter extends StatelessWidget {
       );
 }
 
-/// A small eyebrow label used above page titles.
 class AppEyebrow extends StatelessWidget {
   final String text;
   const AppEyebrow(this.text, {super.key});

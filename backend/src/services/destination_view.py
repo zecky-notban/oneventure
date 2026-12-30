@@ -1,10 +1,4 @@
-"""Shared serialisation for destination rows.
-
-The traveler-facing destination endpoints and map discovery both return the
-same location shape. Keeping the column list and the dictionary builder here
-means a new column (review status, website) cannot be exposed by one endpoint
-and forgotten by the other.
-"""
+"""Shared column list and serialisation for destination rows."""
 
 from __future__ import annotations
 
@@ -43,10 +37,7 @@ DESTINATION_COLUMN_NAMES = (
     "created_at",
 )
 
-#: Folds a station's per-product price rows into one JSON object so a single
-#: destination query carries them all: ``{"gasoline": 62.3, "diesel": 60.7}``.
-#: Empty for every non-station row. Referencing the outer table by name is safe
-#: because every caller uses ``FROM destinations`` (no alias).
+# Correlated subqueries reference unaliased ``destinations``; all callers keep that name.
 _STATION_PRICES_COLUMN = (
     "COALESCE(("
     "SELECT jsonb_object_agg(p.fuel_type, p.price_per_liter) "
@@ -55,8 +46,6 @@ _STATION_PRICES_COLUMN = (
     "), '{}'::jsonb) AS station_prices"
 )
 
-#: Restaurant/cafe menu rows, folded into one JSON array ordered the way the
-#: owner arranged them.
 _MENU_COLUMN = (
     "COALESCE(("
     "SELECT jsonb_agg(jsonb_build_object("
@@ -72,7 +61,6 @@ _MENU_COLUMN = (
     "), '[]'::jsonb) AS menu"
 )
 
-#: Transient/lodging rate rows, same treatment as the menu.
 _RATES_COLUMN = (
     "COALESCE(("
     "SELECT jsonb_agg(jsonb_build_object("
@@ -89,8 +77,7 @@ _RATES_COLUMN = (
     "), '[]'::jsonb) AS rates"
 )
 
-#: Public listing images. Supporting documents are deliberately absent: they
-#: are confidential and served only by the authorised document endpoint.
+# Public images only; confidential documents go through the authorised endpoint.
 _IMAGES_COLUMN = (
     "COALESCE(("
     "SELECT jsonb_agg(jsonb_build_object("
@@ -104,7 +91,6 @@ _IMAGES_COLUMN = (
     "), '[]'::jsonb) AS images"
 )
 
-#: Kept as a single SQL fragment so every query selects the same columns.
 DESTINATION_COLS = (
     ",\n    ".join(DESTINATION_COLUMN_NAMES)
     + ",\n    "
@@ -117,15 +103,13 @@ DESTINATION_COLS = (
     + _IMAGES_COLUMN
 )
 
-#: Number of columns in :data:`DESTINATION_COLS`. A nearby query appends one
-#: distance column, so it can slice the row back to this width.
+# Nearby queries append a distance column and slice back to this width.
 DESTINATION_COLUMN_COUNT = len(DESTINATION_COLUMN_NAMES) + 4
 
 
 def destination_dict(row, my_rating: int | None = None) -> dict:
     destination_id, name, category = row[0], row[1], row[2]
     result = {
-        # MapPlace identity is a string; prefix keeps it distinct in the app.
         "id": f"destination-{destination_id}",
         "destination_id": destination_id,
         "name": name,
@@ -148,39 +132,26 @@ def destination_dict(row, my_rating: int | None = None) -> dict:
         "website": row[17],
         "phone": row[18],
         "osm_tags": row[19],
-        # Auto-itinerary cost/duration fields. NULL means "use the labelled
-        # category default in the recommender", never "free".
+        # NULL means use the labelled category default, never "free".
         "estimated_visit_minutes": row[20],
         "entrance_fee_php": float(row[21]) if row[21] is not None else None,
         "avg_meal_cost_php": float(row[22]) if row[22] is not None else None,
         "lodging_cost_per_night_php": (
             float(row[23]) if row[23] is not None else None
         ),
-        # Gas stations only; NULL elsewhere. Track compares pump prices along
-        # the route, the estimates keep using the district fuel_prices table.
+        # Gas-station pump price only; Track uses per-product station_prices.
         "fuel_price_php": float(row[24]) if row[24] is not None else None,
-        # LGU Admin / submitting account that manages this row.
         "owner_user_id": row[25],
-        # First review stage: the municipal LGU Admin decision. The Admin
-        # still gives the final `verification_status` approval.
         "lgu_status": row[26],
-        # What a reviewer wrote when rejecting or requesting a correction.
         "lgu_remarks": row[27],
         "admin_remarks": row[28],
         "created_at": row[29].isoformat() if row[29] else None,
-        # Per-product pump prices, e.g. {"gasoline": 62.3, "diesel": 60.7}.
-        # Empty for every non-station and for stations that only carry the
-        # legacy single price.
         "station_prices": {
             fuel_type: float(price)
             for fuel_type, price in (row[30] or {}).items()
         },
-        # Restaurant/cafe menu and transient/lodging rates. Empty arrays for
-        # every category that does not use them.
         "menu": row[31] or [],
         "rates": row[32] or [],
-        # Public images only. Supporting documents stay on their protected
-        # endpoint and never appear in a traveler-facing payload.
         "images": row[33] or [],
         "kind": "restaurant" if category in categories.FOOD_CATEGORIES else "custom",
     }

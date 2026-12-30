@@ -22,12 +22,7 @@ def database_url() -> str:
 
 
 def _ipv4_hostaddr(url: str) -> str | None:
-    """Resolve the database host to an IPv4 address.
-
-    Supabase hosts are dual-stack; on networks without an IPv6 route the
-    resolver may return an unreachable IPv6 address first. libpq's ``hostaddr``
-    pins the TCP destination to IPv4 while ``host`` keeps the hostname for TLS.
-    """
+    """Resolve the DB host to IPv4 so networks without IPv6 can reach Supabase."""
     from urllib.parse import urlsplit
 
     host = urlsplit(url).hostname
@@ -41,7 +36,7 @@ def _ipv4_hostaddr(url: str) -> str | None:
 
 
 def connect():
-    """Open a new connection. Import psycopg lazily so non-DB tests run without it."""
+    """Open a new connection, importing psycopg lazily."""
     try:
         import psycopg
     except ImportError as error:  # pragma: no cover - environment guard

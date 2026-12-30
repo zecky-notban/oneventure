@@ -6,9 +6,6 @@ import '../theme/app_colors.dart';
 import '../theme/app_type.dart';
 
 /// Branded startup screen shown while the session and data are restored.
-///
-/// The logo mark pops in and then floats gently, the wordmark fades up, and a
-/// thin bar shows that loading is in progress.
 class LoadingScreen extends StatefulWidget {
   const LoadingScreen({super.key});
 

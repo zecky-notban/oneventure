@@ -12,7 +12,6 @@ import '../../data/models.dart';
 import '../../data/planner_service.dart';
 import 'planner_ui.dart';
 
-/// Defaults and notifications for the planner.
 class PlannerSettingsScreen extends StatefulWidget {
   const PlannerSettingsScreen({super.key});
 

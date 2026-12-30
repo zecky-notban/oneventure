@@ -8,20 +8,7 @@ import 'auth_service.dart';
 import 'gps_service.dart';
 import 'models.dart';
 
-/// Frontend state for oneVenture: the destinations, vehicles, fuel prices, and
-/// trips the screens render.
-///
-/// **Fully online.** The store holds only what the FastAPI backend reports —
-/// nothing is cached on the device. [initialize] fetches everything over the
-/// network, and every [syncWithServer] makes the server win: a row the server
-/// no longer has disappears from the app immediately. With no connection the
-/// screens show their error states and a retry, never stale data.
-///
-/// **Writes go to the server.** Mutations apply optimistically so taps feel
-/// instant, then push straight to the backend. A push that fails is not
-/// queued: the next sync re-reads the server's truth. Saving a new trip is
-/// the one strict case — [saveTrip] awaits the server and fails loudly,
-/// because an itinerary that did not reach the backend does not exist.
+/// Server is the source of truth (no device cache); writes push optimistically except [saveTrip].
 class AppStore extends ChangeNotifier {
   AppStore._() {
     AuthService.instance.addListener(_onAuthChanged);
@@ -38,9 +25,7 @@ class AppStore extends ChangeNotifier {
   final Map<String, int> _myRatings = {};
   Trip? _currentTrip;
 
-  /// Id of the vehicle used for fuel estimates in both Itinerary Planning and
-  /// Trip Tracking. Session-only: nothing is persisted, so it resets when the
-  /// app restarts.
+  /// Session-only: resets when the app restarts.
   String? _selectedVehicleId;
   bool _loading = false;
 
@@ -63,11 +48,9 @@ class AppStore extends ChangeNotifier {
   List<Trip> get trips => List.unmodifiable(_trips);
   Trip? get currentTrip => _currentTrip;
 
-  /// Trips that are still planned, shown under Saved.
   List<Trip> get activeTrips =>
       _trips.where((t) => t.status == TripStatus.planned).toList(growable: false);
 
-  /// Completed and cancelled trips, shown under History.
   List<Trip> get tripHistory =>
       _trips.where((t) => t.status.isHistory).toList(growable: false);
 
@@ -103,20 +86,14 @@ class AppStore extends ChangeNotifier {
         updatedAt: DateTime.now(),
       );
 
-  /// Pump price at [station] for the selected vehicle's fuel type.
-  ///
-  /// Falls back to the legacy single price only when the station has no
-  /// per-product prices at all, so a diesel vehicle never shows the price of
-  /// regular gasoline as if it were diesel.
+  /// Falls back to the legacy single price only when the station has no per-product prices.
   double? stationPriceFor(Destination station) =>
       station.priceForFuelType(selectedVehicle?.fuelType ?? FuelType.gasoline);
 
-  /// Price used to sort stations: the selected vehicle's fuel when the station
-  /// carries it, otherwise its cheapest product.
+  /// Price used to sort stations: the selected vehicle's fuel, otherwise the cheapest product.
   double? stationSortPrice(Destination station) =>
       stationPriceFor(station) ?? station.lowestStationPrice;
 
-  /// Keyword search across name, category, and town.
   List<Destination> search(String query) {
     final q = query.trim().toLowerCase();
     if (q.isEmpty) return destinations;
@@ -131,21 +108,14 @@ class AppStore extends ChangeNotifier {
         .toList(growable: false);
   }
 
-  // ---------------------------------------------------------------------------
-  // Startup and server sync
-  // ---------------------------------------------------------------------------
-
-  /// Fetches everything from the backend. There is no device cache: until the
-  /// sync answers, the store is empty and the screens show their loading
-  /// states.
+  /// Fetches all data from the backend (no device cache).
   Future<void> initialize() async {
     _loading = true;
     notifyListeners();
     await syncWithServer();
   }
 
-  /// Pulls reference data — and trips when signed in. Concurrent callers
-  /// share the in-flight sync.
+  /// Concurrent callers share the in-flight sync.
   Future<void> syncWithServer() {
     final inFlight = _syncInFlight;
     if (inFlight != null) return inFlight;
@@ -172,8 +142,7 @@ class AppStore extends ChangeNotifier {
       }
       notifyListeners();
     } on ApiException {
-      // Unreachable server: the store keeps whatever it last fetched. The
-      // screens decide how to present that (loading, empty, or error states).
+      // Unreachable server: keep the last fetched data and let screens show the error.
     } finally {
       _syncInFlight = null;
       _loading = false;
@@ -206,17 +175,14 @@ class AppStore extends ChangeNotifier {
     final server = [
       for (final row in rows) AppStore.destinationFromServer(row),
     ];
-    // Sync the signed-in traveler's own ratings from the server. Merge (not
-    // replace) so an in-flight local rating is not clobbered by a sync that
-    // started before the push landed.
+    // Merge (not replace) ratings so an in-flight local rating is not clobbered by a stale sync.
     for (final row in rows) {
       final sid = (row['destination_id'] as num).toInt();
       if (row['my_rating'] != null) {
         _myRatings['destination-$sid'] = (row['my_rating'] as num).toInt();
       }
     }
-    // Keep local-only rows (created offline / before sync) but drop local rows
-    // the server also has — the server wins for matching places.
+    // Keep local-only rows, but let the server win for matching places.
     final localOnly = [
       for (final destination in _destinations)
         if (destination.serverId == null &&
@@ -227,10 +193,7 @@ class AppStore extends ChangeNotifier {
     _relinkTrips();
   }
 
-  /// Rebuilds a [Destination] from an API row.
-  ///
-  /// Public so the LGU Admin screens can parse the same shape the traveler
-  /// catalogue uses without duplicating the field list.
+  /// Public so LGU Admin screens can parse the same API row shape.
   static Destination destinationFromServer(Map<String, dynamic> row) {
     final serverId = (row['destination_id'] as num).toInt();
     return Destination(
@@ -249,9 +212,7 @@ class AppStore extends ChangeNotifier {
       closedDays: row['closed_days'] as String?,
       website: row['website'] as String?,
       phone: row['phone'] as String?,
-      // Auto-itinerary cost fields: the server is the source of truth for
-      // these, so the parser must not silently drop them (the strip's pump
-      // price and the planner's per-stop costs read them from here).
+      // Server is the source of truth for auto-itinerary cost fields; do not drop them.
       estimatedVisitMinutes:
           (row['estimated_visit_minutes'] as num?)?.toInt(),
       entranceFeePhp: (row['entrance_fee_php'] as num?)?.toDouble(),
@@ -289,13 +250,7 @@ class AppStore extends ChangeNotifier {
     );
   }
 
-  /// Adds approved POIs fetched for the map to the in-memory store.
-  ///
-  /// Explore's map can ask for the visible viewport, which may include places
-  /// beyond the first page of the browse list. Registering them here is what
-  /// makes a marker tappable through to the detail screen and selectable in
-  /// the trip planner. Existing rows win, so a server-synced rating or a manual
-  /// edit is never replaced by a discovery payload.
+  /// Adds map-discovered places so markers stay tappable/selectable; existing rows win.
   void registerDiscoveredDestinations(Iterable<Destination> discovered) {
     final known = {for (final destination in _destinations) destination.id};
     final additions = <Destination>[];
@@ -324,7 +279,6 @@ class AppStore extends ChangeNotifier {
   Vehicle _vehicleFromServer(Map<String, dynamic> row) {
     final serverId = (row['vehicle_id'] as num).toInt();
     final type = row['vehicle_type'] as String;
-    // Catalog rows show their model name; fall back to the generic type.
     final displayName =
         (row['vehicle_name'] as String?) ?? _vehicleDisplayType(type);
     return Vehicle(
@@ -373,8 +327,7 @@ class AppStore extends ChangeNotifier {
   }
 
   void _mergeTrips(List<Map<String, dynamic>> rows) {
-    // The server wins, full stop: a trip it does not list no longer exists on
-    // this device.
+    // The server wins: trips it does not list are removed locally.
     final serverTrips = <Trip>[];
     for (final row in rows) {
       final trip = _tripFromServer(row);
@@ -386,12 +339,9 @@ class AppStore extends ChangeNotifier {
     _ensureCurrentTrip();
   }
 
-  /// Rebuilds a saved trip from a server response, resolving the stops against
-  /// the local destination and vehicle lists. Returns null when a referenced
-  /// row is missing locally (the trip stays pending until the next sync).
+  /// Returns null when a referenced destination or vehicle is missing locally.
   Trip? _tripFromServer(Map<String, dynamic> data) {
-    // The real backend returns an integer id; the test fake echoes the client
-    // id, so accept either.
+    // Accept backend integer ids or client id strings.
     final id = data['trip_id'].toString();
     final vehicle =
         _vehicleByServerId((data['vehicle_id'] as num).toInt());
@@ -405,8 +355,7 @@ class AppStore extends ChangeNotifier {
       if (destination == null) return null;
       stops.add(TripStop(
         destination: destination,
-        // stop_order is NOT NULL on the server, but a missing value must not
-        // crash the sync — fall back to the stop's list position.
+        // stop_order is NOT NULL on the server, but fall back to list position if missing.
         order: (map['stop_order'] as num?)?.toInt() ?? stops.length + 1,
       ));
     }
@@ -419,9 +368,7 @@ class AppStore extends ChangeNotifier {
         (f) => f.name == (data['fuel_type'] as String? ?? 'gasoline'),
         orElse: () => FuelType.gasoline,
       ),
-      // Snapshot numbers are never null from the backend, but a null here must
-      // degrade to a 0 figure rather than kill the whole sync (one malformed
-      // row used to break every screen at startup).
+      // Degrade missing snapshot numbers to 0 instead of failing the whole sync.
       fuelPricePerLitre: _num(data, 'fuel_price_per_litre'),
       totalDistanceKm: _num(data, 'total_distance_km'),
       travelTimeMin: _int(data, 'travel_time_min'),
@@ -444,8 +391,7 @@ class AppStore extends ChangeNotifier {
       (data[key] as num?)?.toInt() ?? 0;
 
   Destination? _startFromServer(Map<String, dynamic> data) {
-    // The API now sends flat start keys; the older nested "start" object is
-    // still accepted for responses cached or served by older deployments.
+    // Accept legacy nested start object from older deployments/cached responses.
     final lat = _doubleOf(data['start_lat']) ??
         _doubleOf((data['start'] as Map<String, dynamic>?)?['latitude']);
     final lon = _doubleOf(data['start_lon']) ??
@@ -463,10 +409,7 @@ class AppStore extends ChangeNotifier {
     );
   }
 
-  /// Numbers from the API may arrive as `num` or as a numeric *string* —
-  /// Postgres NUMERIC columns pass through JSON encoding as strings in some
-  /// FastAPI paths. Accepting both keeps one odd value from throwing a cast
-  /// error in the middle of a trip save.
+  /// Postgres NUMERIC may arrive as strings; accept both to avoid cast errors during trip save.
   static double? _doubleOf(Object? value) {
     if (value == null) return null;
     if (value is num) return value.toDouble();
@@ -474,8 +417,7 @@ class AppStore extends ChangeNotifier {
     return null;
   }
 
-  /// Points every saved trip's stops at the current destination instances so
-  /// pushes always carry fresh server ids.
+  /// Relinks stops to current destination instances so pushes carry fresh server ids.
   void _relinkTrips() {
     Destination resolve(Destination candidate) {
       if (candidate.serverId != null) {
@@ -483,7 +425,7 @@ class AppStore extends ChangeNotifier {
       }
       final byId = destinationById(candidate.id);
       if (byId != null) return byId;
-      // The sync replaced local ids with server ids; re-match by name.
+      // Sync replaced local ids with server ids; re-match by name.
       for (final destination in _destinations) {
         if (destination.name == candidate.name) return destination;
       }
@@ -520,18 +462,8 @@ class AppStore extends ChangeNotifier {
     }
   }
 
-  /// Rebuilds a saved trip's starting location from a server response. The
-  /// backend stores coordinates + label, not a destination row, so a synthetic
-  /// read-only Destination carries them into the shared UI.
-
-  // ---------------------------------------------------------------------------
-  // Ratings (device-local)
-  // ---------------------------------------------------------------------------
-
-  /// The rating the signed-in traveler gave, if any.
   int? myRatingFor(String destinationId) => _myRatings[destinationId];
 
-  /// Community average (server-side, includes every traveler's rating).
   double ratingFor(Destination destination) => destination.rating;
 
   int ratingCountFor(Destination destination) => destination.ratingCount;
@@ -581,7 +513,6 @@ class AppStore extends ChangeNotifier {
     }
   }
 
-  /// Removes the traveler's own rating for a destination, if any.
   void clearRating(String destinationId) {
     if (_myRatings.remove(destinationId) == null) return;
     notifyListeners();
@@ -591,10 +522,6 @@ class AppStore extends ChangeNotifier {
       unawaited(syncWithServer());
     }
   }
-
-  // ---------------------------------------------------------------------------
-  // Destinations
-  // ---------------------------------------------------------------------------
 
   void addDestination(Destination destination) {
     _destinations = [..._destinations, destination];
@@ -610,8 +537,7 @@ class AppStore extends ChangeNotifier {
           isDestination: true,
         );
       } on ApiException {
-        // The next sync re-reads the server's catalog; this optimistic row
-        // simply does not survive it.
+        // Next sync re-reads the catalog; this optimistic row will not survive it.
       }
     }());
   }
@@ -646,10 +572,6 @@ class AppStore extends ChangeNotifier {
     );
   }
 
-  // ---------------------------------------------------------------------------
-  // Vehicles
-  // ---------------------------------------------------------------------------
-
   void addVehicle(Vehicle vehicle) {
     _vehicles = [..._vehicles, vehicle];
     notifyListeners();
@@ -662,7 +584,7 @@ class AppStore extends ChangeNotifier {
           isDestination: false,
         );
       } on ApiException {
-        // Corrected by the next sync, same as destinations.
+        // Corrected by the next sync.
       }
     }());
   }
@@ -694,10 +616,6 @@ class AppStore extends ChangeNotifier {
     );
   }
 
-  // ---------------------------------------------------------------------------
-  // Fuel prices
-  // ---------------------------------------------------------------------------
-
   void updateFuelPrice(FuelType fuelType, double pricePerLitre) {
     _fuelPrices = {
       ..._fuelPrices,
@@ -717,17 +635,7 @@ class AppStore extends ChangeNotifier {
     }());
   }
 
-  // ---------------------------------------------------------------------------
-  // Trips
-  // ---------------------------------------------------------------------------
-
-  /// Saves a trip and pushes it to the backend before reporting success.
-  ///
-  /// The app is fully online: a trip that never reached the server does not
-  /// exist, so on failure the optimistic copy is rolled back and the error is
-  /// rethrown for the caller to show. One network failure is retried
-  /// automatically — the server keys trips on the client id, so a retry after
-  /// an abandoned attempt returns the original trip instead of duplicating it.
+  /// Awaits the server and rolls back on failure; retries once because trips are keyed by client id.
   Future<void> saveTrip(Trip trip) async {
     _trips.insert(0, trip);
     _currentTrip = trip;
@@ -760,8 +668,7 @@ class AppStore extends ChangeNotifier {
     _trips[index] = trip;
     if (_currentTrip?.id == trip.id) _currentTrip = trip;
     notifyListeners();
-    // Optimistic: an edit that fails to push is corrected by the next sync,
-    // which re-reads the server's version.
+    // Optimistic: failed pushes are corrected by the next sync.
     unawaited(_pushTripUpdate(trip).catchError((_) {}));
   }
 
@@ -783,8 +690,7 @@ class AppStore extends ChangeNotifier {
     );
   }
 
-  /// A read-only stop that stands in for the device position, so an estimate
-  /// can start where the Traveler actually is instead of at the first stop.
+  /// Read-only stop standing in for the device position as a route start.
   static Destination currentLocationStop(GpsFix fix) => Destination(
         id: 'current-location',
         name: 'Current location',
@@ -794,13 +700,7 @@ class AppStore extends ChangeNotifier {
         longitude: fix.longitude,
       );
 
-  /// Re-runs a saved trip's estimate starting from [start] — normally the
-  /// device position — keeping the stop order the Traveler chose.
-  ///
-  /// This is the explicit "Estimate" action: it refreshes distance, time,
-  /// fuel, and expense against today's fuel price and records where the route
-  /// was measured from, so the number does not drift afterwards. Historical
-  /// trips are never re-estimated; their saved snapshot is what they report.
+  /// Re-estimates from [start] against today's fuel price; historical trips are never re-estimated.
   Trip? estimateTripFrom(String tripId, Destination start) {
     final trip = tripById(tripId);
     if (trip == null || trip.stops.isEmpty) return null;
@@ -829,8 +729,7 @@ class AppStore extends ChangeNotifier {
     return updated;
   }
 
-  /// Rebuilds the stop order and estimates from the trip's destinations,
-  /// preserving the current order rather than re-optimizing it.
+  /// Rebuilds stops and estimates, preserving the current order rather than re-optimizing.
   Trip _withDestinations(Trip trip, List<Destination> destinations) {
     if (destinations.isEmpty) return trip;
     final vehicle = vehicleById(trip.vehicle.id) ?? trip.vehicle;
@@ -856,8 +755,6 @@ class AppStore extends ChangeNotifier {
     );
   }
 
-  /// Removes one stop and refreshes the estimate. Returns false when the trip
-  /// would be left with no stops.
   bool removeStopFromTrip(String tripId, String destinationId) {
     final trip = tripById(tripId);
     if (trip == null || trip.stops.length <= 1) return false;
@@ -869,8 +766,6 @@ class AppStore extends ChangeNotifier {
     return true;
   }
 
-  /// Moves a stop from [oldIndex] to [newIndex] and refreshes the estimate.
-  /// Used by the itinerary editor to rearrange destinations.
   void reorderTrip(String tripId, int oldIndex, int newIndex) {
     final trip = tripById(tripId);
     if (trip == null) return;
@@ -886,7 +781,6 @@ class AppStore extends ChangeNotifier {
     replaceTrip(_withDestinations(trip, destinations));
   }
 
-  /// Moves a trip between planned, completed, and cancelled.
   void setTripStatus(String tripId, TripStatus status) {
     final trip = tripById(tripId);
     if (trip == null) return;
@@ -897,7 +791,6 @@ class AppStore extends ChangeNotifier {
     }
   }
 
-  /// Re-runs the heuristic and refreshes the distance/fuel/expense figures.
   Trip optimizeTrip(Trip trip) {
     final vehicle = vehicleById(trip.vehicle.id) ?? trip.vehicle;
     final price = FuelPrice(
@@ -921,12 +814,6 @@ class AppStore extends ChangeNotifier {
     );
   }
 
-  // ---------------------------------------------------------------------------
-  // Push helpers
-  // ---------------------------------------------------------------------------
-
-  /// Backend vehicle id for a push: the row's own server id, else the server id
-  /// of the vehicle matching type + fuel.
   int? _serverVehicleId(Vehicle vehicle) {
     if (vehicle.serverId != null) return vehicle.serverId;
     final slug = _vehicleTypeSlug(vehicle);
@@ -955,8 +842,6 @@ class AppStore extends ChangeNotifier {
     return 'sedan';
   }
 
-  /// Ordered backend destination ids for a trip's stops, or null when any stop
-  /// has not been synced yet.
   List<int>? _serverDestinationIds(Trip trip) {
     final ids = <int>[];
     for (final stop in trip.stops) {
@@ -974,8 +859,7 @@ class AppStore extends ChangeNotifier {
   }) {
     final synced = _tripFromServer(data);
     if (synced == null) {
-      // The server's trip references a row this device has not fetched yet;
-      // leave the local copy until the next sync resolves it.
+      // Trip references an unfetched row; keep the local copy until the next sync.
       return;
     }
     final index = _trips.indexWhere((t) => t.id == previousId);
@@ -999,8 +883,7 @@ class AppStore extends ChangeNotifier {
       'name': trip.name,
       'status': trip.status.name,
       'optimize': false,
-      // Idempotency hint: the real backend ignores it and returns its own
-      // id; the test fake echoes it so local references stay stable.
+      // Idempotency hint for the backend.
       'client_trip_id': trip.id,
     };
     if (trip.start != null) {

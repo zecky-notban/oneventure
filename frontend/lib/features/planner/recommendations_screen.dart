@@ -12,11 +12,6 @@ import '../../data/planner_service.dart';
 import 'itinerary_screen.dart';
 import 'planner_ui.dart';
 
-/// Step 2 of planning: the destinations the backend proposes.
-///
-/// A proposal is not a decision. The Traveler selects and deselects each one,
-/// and the plan is only built from the selected list. Alternatively the
-/// backend can choose a diverse, budget-fitting set with Auto-plan.
 class RecommendationsScreen extends StatefulWidget {
   final bool pickedOnly;
 
@@ -63,7 +58,6 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
     );
   }
 
-  /// The counter pop-up for a plan past the budget ceiling.
   Future<bool?> _showOverBudget() {
     final prefs = _store.preferences;
     final budget = _store.budget;
@@ -257,7 +251,6 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
     );
   }
 
-  /// The stops of the trip the Planner follows.
   Widget _savedTripView(Trip trip) {
     return PlannerScaffold(
       title: 'Your destinations',
@@ -290,7 +283,6 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
   }
 }
 
-/// One stop of the trip the Planner follows.
 class _SavedStopCard extends StatelessWidget {
   final Destination destination;
   final int index;

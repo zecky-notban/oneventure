@@ -16,9 +16,7 @@ import '../../data/planner_service.dart';
 import 'itinerary_screen.dart';
 import 'planner_ui.dart';
 
-/// The backend's complete cost of the trip: fuel, meals, rooms, and fees.
 class BudgetScreen extends StatefulWidget {
-  /// Shows the cost recorded with the trip selected in the Planner.
   final bool showSavedTrip;
 
   const BudgetScreen({super.key, this.showSavedTrip = false});
@@ -50,9 +48,7 @@ class _BudgetScreenState extends State<BudgetScreen> {
         showAppSnack(context, 'Nothing to save yet.');
         return;
       }
-      // Saved: say where it landed, then leave the planning flow. The
-      // Planner tab's trip dropdown shows the saved trip the moment this
-      // lands there, because the trip now lives on the backend.
+      // Saved: announce it, then leave; the Planner dropdown picks up the backend trip immediately.
       showAppSnack(
         context,
         'Saved "${plan.name}" — it is now the selected trip in the Planner.',
@@ -256,8 +252,6 @@ class _BudgetScreenState extends State<BudgetScreen> {
     );
   }
 
-  /// The saved trip's cost. Fuel is the recorded figure; food and transient
-  /// (lodging) are estimated from the catalog rates.
   Widget _savedTripView(Trip trip) {
     final cost = estimateSavedTripCost(
       trip,
@@ -372,7 +366,6 @@ class _BudgetScreenState extends State<BudgetScreen> {
   }
 }
 
-/// One labelled fact of a saved trip.
 class _SavedFact extends StatelessWidget {
   final String label;
   final String value;
@@ -439,9 +432,6 @@ class _LineRow extends StatelessWidget {
   }
 }
 
-/// Explains the per-litre figure behind the fuel line: the station on the
-/// planned drive that set it, the prices it was compared against, and the
-/// district price it replaces.
 class _FuelPriceCard extends StatelessWidget {
   final ItineraryFuelPrice price;
 

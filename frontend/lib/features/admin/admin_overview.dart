@@ -10,13 +10,7 @@ import '../../data/api_client.dart';
 import '../../data/app_store.dart';
 import 'lgu_admin_dialog.dart';
 
-/// Admin landing screen: place counts by review state, tourist accounts, and
-/// vehicle reference data.
-///
-/// The numbers come from `GET /admin/overview` in one round trip; the store
-/// supplies live fallbacks while that request is in flight or offline. The
-/// screen listens to the store so counts refresh after the Admin approves a
-/// submission or edits a place.
+/// Admin overview; one request with store fallbacks, refreshed on store changes.
 class AdminOverview extends StatefulWidget {
   final ValueChanged<int> onNavigate;
 
@@ -45,9 +39,7 @@ class _AdminOverviewState extends State<AdminOverview> {
   }
 
   void _onStoreChanged() {
-    // Approving submissions and editing rows all sync through the store;
-    // refresh the dashboard counts then. The in-flight guard keeps a burst of
-    // store notifications from stacking up requests.
+    // Store syncs refresh counts; in-flight guard prevents request bursts.
     if (!_fetchInFlight) _loadOverview();
   }
 
@@ -58,8 +50,7 @@ class _AdminOverviewState extends State<AdminOverview> {
       if (!mounted) return;
       setState(() => _overview = data);
     } catch (_) {
-      // Offline or not signed in as Admin yet: the store fallbacks below keep
-      // the screen meaningful, and the next store change retries.
+      // Offline or not admin yet: store fallbacks keep the screen useful; next store change retries.
     } finally {
       _fetchInFlight = false;
     }
@@ -113,8 +104,7 @@ class _AdminOverviewState extends State<AdminOverview> {
             children: [
               const AppPageHeader(title: 'Admin Overview'),
               const SizedBox(height: AppSpacing.lg),
-              // Two cards per row on a phone; four across once the window
-              // keeps them near their phone width.
+              // Two cards per row on a phone; four once the window keeps phone width.
               LayoutBuilder(builder: (context, constraints) {
                 final columns = constraints.maxWidth >= 720 ? 4 : 2;
                 final cards = [
@@ -232,8 +222,7 @@ class _StatCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // The overview grid places this inside an Expanded; keep the card itself
-    // parent-data free so it can also be used in other rows.
+    // Parent supplies Expanded; keep card parent-data free for reuse in other rows.
     return AppCard(
       onTap: onTap,
       padding: const EdgeInsets.all(AppSpacing.md),

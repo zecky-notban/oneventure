@@ -17,8 +17,7 @@ import 'app_dialog.dart';
 import 'app_snack_bar.dart';
 import 'smart_image.dart';
 
-/// Common document categories offered as suggestions. The field is free text,
-/// so an owner is never limited to this list.
+/// Suggested document categories; the field is free text so owners are not limited to these.
 const List<String> commonDocumentTypes = [
   'Business permit',
   "Mayor's permit",
@@ -29,7 +28,6 @@ const List<String> commonDocumentTypes = [
   'Other supporting document',
 ];
 
-/// A document the owner picked but has not uploaded yet.
 class PendingDocument {
   final UploadFileData file;
   final String documentType;
@@ -47,14 +45,12 @@ const XTypeGroup _documentTypes = XTypeGroup(
   extensions: ['jpg', 'jpeg', 'png', 'webp', 'pdf'],
 );
 
-/// Picks one image or PDF from the device.
 Future<UploadFileData?> pickListingFile() async {
   final picked = await openFile(acceptedTypeGroups: const [_documentTypes]);
   if (picked == null) return null;
   return UploadFileData(name: picked.name, bytes: await picked.readAsBytes());
 }
 
-/// Picks several listing images at once.
 Future<List<UploadFileData>> pickListingImages() async {
   final picked = await openFiles(acceptedTypeGroups: const [_imageTypes]);
   final files = <UploadFileData>[];
@@ -64,7 +60,6 @@ Future<List<UploadFileData>> pickListingImages() async {
   return files;
 }
 
-/// Asks for a document category after a file is picked.
 Future<PendingDocument?> pickSupportingDocument(BuildContext context) async {
   final file = await pickListingFile();
   if (file == null || !context.mounted) return null;
@@ -124,7 +119,6 @@ Future<PendingDocument?> pickSupportingDocument(BuildContext context) async {
   return PendingDocument(file: file, documentType: type);
 }
 
-/// Optional image editor used by the place and station forms.
 class ListingImagesEditor extends StatelessWidget {
   final List<ListingImage> existing;
   final List<UploadFileData> pending;
@@ -209,7 +203,6 @@ class ListingImagesEditor extends StatelessWidget {
   }
 }
 
-/// The mandatory supporting-document editor.
 class ListingDocumentsEditor extends StatelessWidget {
   final List<SupportingDocument> existing;
   final List<PendingDocument> pending;
@@ -470,7 +463,6 @@ class _DocumentRow extends StatelessWidget {
   }
 }
 
-/// Full-screen preview of an approved listing's public images.
 class ListingGallery extends StatelessWidget {
   final List<ListingImage> images;
   final IconData fallbackIcon;
@@ -530,7 +522,6 @@ class ListingGallery extends StatelessWidget {
   }
 }
 
-/// Opens one image with pinch/scroll zoom.
 Future<void> openImagePreview(
   BuildContext context, {
   required String imageUrl,
@@ -589,8 +580,6 @@ Future<void> openImagePreview(
   );
 }
 
-/// A confidential document card. Image documents open in a zoomable viewer;
-/// PDFs show their metadata, with an authorised download action.
 class SecureDocumentTile extends StatelessWidget {
   final SupportingDocument document;
 
@@ -698,7 +687,6 @@ class SecureDocumentTile extends StatelessWidget {
   }
 }
 
-/// Confirmation dialog used before an approval or rejection.
 Future<bool> confirmReviewAction(
   BuildContext context, {
   required String title,

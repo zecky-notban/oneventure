@@ -1,9 +1,6 @@
-"""Listing images, confidential documents, and protected file delivery.
+"""Listing images, confidential documents, and protected delivery.
 
-Public images are attached to a listing and shown to travelers. Supporting
-documents are a separate one-to-many table and are only served after an
-authorisation check: the owner, an LGU Admin of that municipality, or the
-super Admin. The download URL is never part of a public listing payload.
+Documents are only served to the owner, the town's LGU Admin, or an Admin.
 """
 
 from __future__ import annotations
@@ -27,9 +24,6 @@ from src.services import storage
 from src.services.destination_view import fetch_destination
 
 router = APIRouter(tags=["media"])
-
-
-# --- Shared lookups ----------------------------------------------------------
 
 
 def _place(cur, place_id: int) -> dict:
@@ -136,9 +130,6 @@ def claim_documents_for(cur, request_id: int) -> list[dict]:
         (request_id,),
     )
     return [_document_dict(row) for row in cur.fetchall()]
-
-
-# --- Listing images ----------------------------------------------------------
 
 
 def _add_image(cur, listing_id: int, user: dict, upload, caption, order) -> dict:
@@ -319,9 +310,6 @@ def delete_station_image(
     storage.remove(row[0])
 
 
-# --- Supporting documents ----------------------------------------------------
-
-
 @router.get("/places/{place_id}/documents")
 def list_place_documents(
     place_id: int,
@@ -402,9 +390,6 @@ def delete_place_document(
     storage.remove(row[0])
 
 
-# --- Protected file delivery -------------------------------------------------
-
-
 @router.get("/media/images/{image_id}")
 def read_image(
     image_id: int,
@@ -434,7 +419,7 @@ def read_image(
             or _lgu_in_town(user, {"town": row[5], "owner_user_id": row[4]})
         )
     if not allowed:
-        # A pending image is not public; do not confirm it exists.
+        # Do not confirm a pending image exists.
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Image not found.")
     return FileResponse(
         storage.served_file(row[0]),

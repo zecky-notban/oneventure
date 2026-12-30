@@ -1,16 +1,10 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 import 'api_config.dart';
 
-/// Thrown by [ApiClient] when a backend call fails.
-///
-/// [isNetworkError] distinguishes "the server is unreachable" (the app should
-/// keep its local data and retry later) from a real rejection such as a wrong
-/// password or a duplicate email (the app should show [message]).
 class ApiException implements Exception {
   final String message;
   final bool isNetworkError;
@@ -21,8 +15,6 @@ class ApiException implements Exception {
   String toString() => message;
 }
 
-/// One file picked by the owner, ready to upload. Keeping bytes here means the
-/// data layer does not depend on a platform file picker.
 class UploadFileData {
   final String name;
   final List<int> bytes;
@@ -30,13 +22,7 @@ class UploadFileData {
   const UploadFileData({required this.name, required this.bytes});
 }
 
-/// Typed HTTP client for the oneVenture FastAPI backend.
-///
-/// Every backend endpoint the app uses has a method here. The bearer token is
-/// held in memory — [AuthService] loads it from [LocalCache] at startup and
-/// updates it on login/logout — so a session survives an app restart.
 class ApiClient {
-  /// Base URL used by the app. See [ApiConfig] for the override switch.
   static String get defaultBaseUrl => ApiConfig.baseUrl;
 
   static const Duration timeout = Duration(seconds: 6);
@@ -45,28 +31,12 @@ class ApiClient {
 
   static ApiClient get instance => _instance ??= ApiClient._();
 
-  /// Test seam: swap in a client backed by a mock transport.
-  @visibleForTesting
-  static set debugInstance(ApiClient? api) => _instance = api;
-
   final String baseUrl;
   final http.Client _client;
   String? _token;
 
   ApiClient._() : baseUrl = defaultBaseUrl, _client = http.Client();
 
-  @visibleForTesting
-  ApiClient.forTest({required http.Client httpClient})
-      : baseUrl = defaultBaseUrl,
-        _client = httpClient;
-
-  /// Test seam: a client whose every request fails immediately with a network
-  /// error — the offline path without waiting on sockets.
-  @visibleForTesting
-  static ApiClient offlineForTest() =>
-      ApiClient.forTest(httpClient: _OfflineClient());
-
-  /// Sets (or clears) the bearer token used for authenticated calls.
   void setToken(String? token) => _token = (token?.isEmpty ?? true) ? null : token;
 
   Map<String, String> _headers({bool auth = true}) => {
@@ -74,13 +44,12 @@ class ApiClient {
         if (auth && _token != null) 'Authorization': 'Bearer $_token',
       };
 
-  /// Headers for an authenticated image request. Public approved images load
-  /// without them; this lets an owner preview a pending listing's image.
+  /// Adds auth for owner previews; public approved images load without it.
   Map<String, String> get authHeaders => {
         if (_token != null) 'Authorization': 'Bearer $_token',
       };
 
-  /// Media URLs come back as backend paths such as `/media/images/4`.
+  /// Resolves backend media paths such as `/media/images/4` to full URLs.
   static String resolveMediaUrl(String? url) {
     if (url == null || url.isEmpty) return '';
     if (url.startsWith('http://') || url.startsWith('https://')) return url;
@@ -193,8 +162,7 @@ class ApiClient {
     }
   }
 
-  /// Keeps server error details out of the UI while preserving API validation
-  /// messages for client mistakes.
+  /// Keeps server error details out of the UI while preserving validation messages.
   static String _errorMessage({
     required int statusCode,
     required dynamic detail,
@@ -203,8 +171,6 @@ class ApiClient {
     if (statusCode >= 500) return fallback;
     return detail is String ? detail : fallback;
   }
-
-  // --- Auth ----------------------------------------------------------------
 
   Future<Map<String, dynamic>> login({
     required String email,
@@ -239,7 +205,6 @@ class ApiClient {
         auth: false,
       ) as Map<String, dynamic>;
 
-  /// `POST /auth/signup/code` — email a six-digit verification code.
   Future<Map<String, dynamic>> requestSignupCode(String email) async =>
       await _send(
         'POST',
@@ -248,7 +213,6 @@ class ApiClient {
         auth: false,
       ) as Map<String, dynamic>;
 
-  /// `POST /auth/password/forgot` — email a password-reset code.
   Future<Map<String, dynamic>> requestPasswordReset(String email) async =>
       await _send(
         'POST',
@@ -257,8 +221,6 @@ class ApiClient {
         auth: false,
       ) as Map<String, dynamic>;
 
-  /// `POST /auth/password/reset` — check the emailed code and set a new
-  /// password.
   Future<Map<String, dynamic>> resetPassword({
     required String email,
     required String code,
@@ -289,7 +251,6 @@ class ApiClient {
         body: {'name': name, 'email': email, 'code': code},
       ) as Map<String, dynamic>;
 
-  /// `POST /auth/email/code` — send a code to the new email address.
   Future<Map<String, dynamic>> requestEmailChangeCode(String email) async =>
       await _send(
         'POST',
@@ -306,15 +267,10 @@ class ApiClient {
         'new_password': newPassword,
       });
 
-  // --- Reference data --------------------------------------------------------
-
   Future<List<dynamic>> getDestinations() async =>
       await _send('GET', '/destinations', auth: true) as List<dynamic>;
 
-  /// Paginated destination fetch for the Explore browse list.
-  ///
-  /// Returns a record of `{items, hasMore}`. [search]/[category] are applied
-  /// server-side; [offset] continues a previous page.
+  /// Paginated browse fetch; search/category are applied server-side.
   Future<({List<dynamic> items, bool hasMore})> getDestinationsPage({
     int limit = 10,
     int offset = 0,
@@ -341,12 +297,10 @@ class ApiClient {
     return (items: items, hasMore: hasMore);
   }
 
-  /// Submit (or update) the signed-in traveler's rating for a destination.
   Future<Map<String, dynamic>> rateDestination(int destinationId, int stars) async =>
       await _send('POST', '/destinations/$destinationId/rating',
           body: {'stars': stars}) as Map<String, dynamic>;
 
-  /// Remove the signed-in traveler's rating for a destination.
   Future<void> clearDestinationRating(int destinationId) async =>
       await _send('DELETE', '/destinations/$destinationId/rating');
 
@@ -362,9 +316,6 @@ class ApiClient {
   Future<void> deleteDestination(int serverId) =>
       _send('DELETE', '/destinations/$serverId');
 
-  // --- LGU Admin station management ------------------------------------------
-
-  /// `GET /stations/mine` — stations added by the signed-in LGU Admin.
   Future<List<dynamic>> getMyStations() async =>
       await _send('GET', '/stations/mine') as List<dynamic>;
 
@@ -381,7 +332,6 @@ class ApiClient {
   Future<void> deleteStation(int stationId) =>
       _send('DELETE', '/stations/$stationId');
 
-  /// `PUT /stations/{id}/prices` — replaces the station's price list.
   Future<Map<String, dynamic>> setStationPrices(
     int stationId,
     List<Map<String, dynamic>> prices,
@@ -389,9 +339,6 @@ class ApiClient {
       await _send('PUT', '/stations/$stationId/prices',
           body: {'prices': prices}) as Map<String, dynamic>;
 
-  // --- Place Owner self-service ----------------------------------------------
-
-  /// `GET /places/mine` — places owned by the signed-in Place Owner.
   Future<List<dynamic>> getMyPlaces() async =>
       await _send('GET', '/places/mine') as List<dynamic>;
 
@@ -408,7 +355,6 @@ class ApiClient {
   Future<void> deletePlace(int placeId) =>
       _send('DELETE', '/places/$placeId');
 
-  /// `PUT /places/{id}/menu` — replaces a restaurant/cafe menu.
   Future<Map<String, dynamic>> setPlaceMenu(
     int placeId,
     List<Map<String, dynamic>> items,
@@ -416,7 +362,6 @@ class ApiClient {
       await _send('PUT', '/places/$placeId/menu',
           body: {'items': items}) as Map<String, dynamic>;
 
-  /// `PUT /places/{id}/rates` — replaces transient/lodging options.
   Future<Map<String, dynamic>> setPlaceRates(
     int placeId,
     List<Map<String, dynamic>> rates,
@@ -424,7 +369,7 @@ class ApiClient {
       await _send('PUT', '/places/$placeId/rates',
           body: {'rates': rates}) as Map<String, dynamic>;
 
-  /// Approved, still-unowned places a Place Owner can ask to manage.
+  /// Approved, still-unowned places a Place Owner can claim.
   Future<List<dynamic>> getClaimablePlaces({String? search}) async {
     final query = (search ?? '').trim();
     final path = query.isEmpty
@@ -433,8 +378,7 @@ class ApiClient {
     return await _send('GET', path) as List<dynamic>;
   }
 
-  /// `POST /places/{id}/claim` — multipart, because at least one supporting
-  /// document is mandatory before a reviewer sees the request.
+  /// Multipart because at least one supporting document is required.
   Future<Map<String, dynamic>> requestPlaceClaim(
     int placeId, {
     String? message,
@@ -454,14 +398,12 @@ class ApiClient {
         ],
       ) as Map<String, dynamic>;
 
-  /// One claim with its supporting documents (claimant or reviewer).
   Future<Map<String, dynamic>> getPlaceClaim(int requestId) async =>
       await _send('GET', '/places/claims/$requestId') as Map<String, dynamic>;
 
   Future<List<dynamic>> getMyPlaceClaims() async =>
       await _send('GET', '/places/claims/mine') as List<dynamic>;
 
-  /// Admin review queue.
   Future<List<dynamic>> getPlaceClaims() async =>
       await _send('GET', '/places/claims') as List<dynamic>;
 
@@ -474,10 +416,7 @@ class ApiClient {
           body: {'status': status, 'remarks': remarks})
           as Map<String, dynamic>;
 
-  // --- Listing media ----------------------------------------------------------
-
-  /// `GET /places/{id}/documents` — confidential metadata for the owner or a
-  /// reviewer. Never called from a traveler-facing screen.
+  /// Confidential metadata; never call from a traveler-facing screen.
   Future<List<dynamic>> getPlaceDocuments(int placeId) async =>
       await _send('GET', '/places/$placeId/documents') as List<dynamic>;
 
@@ -522,8 +461,7 @@ class ApiClient {
   Future<void> deletePlaceDocument(int placeId, int documentId) =>
       _send('DELETE', '/places/$placeId/documents/$documentId');
 
-  /// `POST /places/{id}/submit` — validates that at least one supporting
-  /// document is attached, then sends the draft to the LGU queue.
+  /// Validates a supporting document is attached, then sends the draft to the LGU queue.
   Future<Map<String, dynamic>> submitPlace(int placeId) async =>
       await _send('POST', '/places/$placeId/submit') as Map<String, dynamic>;
 
@@ -542,13 +480,7 @@ class ApiClient {
   Future<void> deleteStationImage(int stationId, int imageId) =>
       _send('DELETE', '/stations/$stationId/images/$imageId');
 
-  // --- Map discovery ---------------------------------------------------------
-
-  /// `GET /osm/pois` — approved places for the visible map area.
-  ///
-  /// The backend clamps [south]/[west]/[north]/[east] to the First District,
-  /// so an over-wide viewport can never pull in province-wide data. Only
-  /// Admin-approved rows are returned.
+  /// Approved places for a map viewport; the backend clamps bounds to the First District.
   Future<({List<dynamic> items, int total, bool hasMore, int? nextOffset})>
       discoverPlaces({
     String? search,
@@ -588,9 +520,6 @@ class ApiClient {
     );
   }
 
-  // --- Two-stage place approval ----------------------------------------------
-
-  /// `GET /lgu/submissions` — submissions in the LGU Admin's municipality.
   Future<List<dynamic>> getLguSubmissions({String status = 'pending'}) async {
     final decoded = await _send(
       'GET',
@@ -599,7 +528,6 @@ class ApiClient {
     return (decoded['items'] as List<dynamic>?) ?? const [];
   }
 
-  /// `PUT /lgu/submissions/{id}` — first review stage.
   Future<Map<String, dynamic>> reviewLguSubmission(
     int destinationId,
     String status, {
@@ -609,17 +537,15 @@ class ApiClient {
           body: {'status': status, 'remarks': remarks})
           as Map<String, dynamic>;
 
-  /// `GET /lgu/submissions/{id}` — full detail with documents.
   Future<Map<String, dynamic>> getLguSubmission(int destinationId) async =>
       await _send('GET', '/lgu/submissions/$destinationId')
           as Map<String, dynamic>;
 
-  /// `GET /admin/submissions/{id}` — full detail with documents.
   Future<Map<String, dynamic>> getAdminSubmission(int destinationId) async =>
       await _send('GET', '/admin/submissions/$destinationId')
           as Map<String, dynamic>;
 
-  /// `GET /admin/submissions` — the final review queue (LGU already accepted).
+  /// Final review queue (already accepted by LGU).
   Future<List<dynamic>> getPendingSubmissions({String status = 'pending'}) async {
     final decoded = await _send(
       'GET',
@@ -628,7 +554,6 @@ class ApiClient {
     return (decoded['items'] as List<dynamic>?) ?? const [];
   }
 
-  /// `PUT /admin/submissions/{id}` — final super-admin approval.
   Future<Map<String, dynamic>> reviewSubmission(
     int destinationId,
     String status, {
@@ -637,8 +562,6 @@ class ApiClient {
       await _send('PUT', '/admin/submissions/$destinationId',
           body: {'status': status, 'remarks': remarks})
           as Map<String, dynamic>;
-
-  // --- Notifications ----------------------------------------------------------
 
   Future<List<dynamic>> getNotifications({bool unreadOnly = false}) async =>
       await _send(
@@ -658,7 +581,6 @@ class ApiClient {
   Future<void> markAllNotificationsRead() =>
       _send('PUT', '/notifications/read-all');
 
-  /// Fetch a confidential document with the signed-in account's token.
   Future<List<int>> downloadDocument(String url) async {
     final uri = Uri.parse(resolveMediaUrl(url));
     final response = await _client.get(uri, headers: authHeaders);
@@ -668,13 +590,11 @@ class ApiClient {
     throw ApiException('You cannot download this document.');
   }
 
-  /// `GET /admin/overview` — aggregated Admin dashboard counts (places by
-  /// review state, tourist accounts, vehicles, fuel types) in one round trip.
+  /// Aggregated dashboard counts in one round trip.
   Future<Map<String, dynamic>> getAdminOverview() async =>
       await _send('GET', '/admin/overview') as Map<String, dynamic>;
 
-  /// `POST /admin/lgu-admins` — make a municipal LGU Admin account. The reply
-  /// has the user, the one-time temporary password, and whether email worked.
+  /// Reply includes the user, one-time temporary password, and whether email worked.
   Future<Map<String, dynamic>> createLguAdmin({
     required String name,
     required String email,
@@ -714,24 +634,15 @@ class ApiClient {
       await _send('PUT', '/fuel-prices/$fuelType',
           body: {'price_per_liter': pricePerLiter}) as Map<String, dynamic>;
 
-  // --- Fuel estimates ----------------------------------------------------------
-  // `POST /predict` and `POST /estimate` exist on the backend and are covered
-  // by its tests, but the app's estimates flow through `/estimate`-shaped
-  // responses in Track and the itinerary recommender, so no typed wrapper is
-  // needed here.
+  // Backend also has /predict and /estimate, but no typed wrapper is needed here.
 
-  // --- Itinerary recommendation ----------------------------------------------
-
-  /// The recommender ranks, routes, prices, and predicts fuel server-side, so
-  /// these calls get a longer budget than the default six seconds.
+  /// Server-side recommendation is heavy, so allow more than the 6s default.
   static const Duration _itineraryTimeout = Duration(seconds: 45);
 
-  /// `GET /itinerary/defaults` — labelled category cost defaults.
   Future<Map<String, dynamic>> getItineraryDefaults() async =>
       await _send('GET', '/itinerary/defaults', auth: false)
           as Map<String, dynamic>;
 
-  /// `POST /itinerary/candidates` — ranked destinations for the picker.
   Future<Map<String, dynamic>> getItineraryCandidates(
     Map<String, dynamic> body,
   ) async =>
@@ -742,7 +653,6 @@ class ApiClient {
         timeout: _itineraryTimeout,
       ) as Map<String, dynamic>;
 
-  /// `POST /itinerary/recommend` — the backend's ordered, priced itinerary.
   Future<Map<String, dynamic>> recommendItinerary(
     Map<String, dynamic> body,
   ) async =>
@@ -753,14 +663,7 @@ class ApiClient {
         timeout: _itineraryTimeout,
       ) as Map<String, dynamic>;
 
-  // --- Trips -----------------------------------------------------------------
-
-  /// Trips are estimate-heavy endpoints: creating or updating one re-runs the
-  /// route over the remote database (vehicle, stops, price, insert, reload ≈
-  /// a dozen round-trips), so they get a generous timeout instead of
-  /// [ApiClient.timeout]'s 6 seconds. A 6s budget made the app give up while
-  /// the server was still writing — the trip saved even though the app said
-  /// it could not reach oneVenture.
+  /// Trip writes re-run route calculations server-side, so allow more than the 6s default.
   static const Duration _tripTimeout = Duration(seconds: 60);
 
   Future<List<dynamic>> getTrips({String? status}) async {
@@ -782,9 +685,6 @@ class ApiClient {
 
   Future<void> deleteTrip(int tripId) => _send('DELETE', '/trips/$tripId');
 
-  // --- Trip segments ---------------------------------------------------------
-
-  /// `POST /trip-segments` — opens a recorded journey segment.
   Future<Map<String, dynamic>> startTripSegment({
     required String clientSegmentId,
     required int vehicleId,
@@ -829,7 +729,7 @@ class ApiClient {
   ) =>
       _send('POST', '/trip-segments/$segmentId/points', body: {'points': points});
 
-  /// `POST /trip-segments/{id}/finish` — closes a segment. Idempotent.
+  /// Closes a segment; idempotent.
   Future<Map<String, dynamic>> finishTripSegment(
     int segmentId, {
     String status = 'completed',
@@ -853,9 +753,3 @@ class ApiClient {
 
 }
 
-class _OfflineClient extends http.BaseClient {
-  @override
-  Future<http.StreamedResponse> send(http.BaseRequest request) async {
-    throw http.ClientException('Offline');
-  }
-}

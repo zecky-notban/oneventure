@@ -4,9 +4,6 @@ import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_type.dart';
 
-/// A centred progress indicator with an optional caption.
-///
-/// Shared so startup and long-running screens show the same loading treatment.
 class AppLoading extends StatelessWidget {
   final String? label;
   final double size;

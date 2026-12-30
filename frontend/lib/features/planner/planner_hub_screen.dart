@@ -22,7 +22,6 @@ import 'settings_screen.dart';
 import 'stays_screen.dart';
 import 'trip_setup_screen.dart';
 
-/// The planner tab: one selected trip, and every planning tool for it.
 class PlannerHubScreen extends StatefulWidget {
   const PlannerHubScreen({super.key});
 
@@ -166,8 +165,7 @@ class _PlannerHubScreenState extends State<PlannerHubScreen> {
               PlannerSection(
                 title: 'Planning tools',
                 caption: selected?.name,
-                // Two tiles per row on a phone, four across once the window
-                // keeps them near their phone width.
+                // Two tiles per row on a phone, four once the window keeps them near phone width.
                 child: LayoutBuilder(builder: (context, constraints) {
                   final columns = constraints.maxWidth >= 720 ? 4 : 2;
                   final tools = [
@@ -263,7 +261,6 @@ class _PlannerHubScreenState extends State<PlannerHubScreen> {
   }
 }
 
-/// Facts of the trip the dropdown selected.
 class _TripSummary extends StatelessWidget {
   final Trip trip;
 

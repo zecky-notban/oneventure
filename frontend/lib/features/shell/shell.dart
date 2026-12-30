@@ -8,7 +8,6 @@ import '../home/home_screen.dart';
 import '../planner/planner_hub_screen.dart';
 import '../track/track_screen.dart';
 
-/// Tab bodies, in nav order.
 const _screens = <Widget>[
   HomeScreen(),
   ExploreScreen(),
@@ -23,9 +22,6 @@ const _navTargets = [
   AdaptiveDestination('Planner', Icons.travel_explore_rounded),
 ];
 
-/// Hosts the four traveler tabs with navigation that adapts to the window:
-/// a floating bottom bar on phones, a rail on tablets, and a sidebar on
-/// desktop.
 class OneVentureShell extends StatefulWidget {
   const OneVentureShell({super.key});
 
@@ -33,11 +29,7 @@ class OneVentureShell extends StatefulWidget {
   State<OneVentureShell> createState() => _OneVentureShellState();
 }
 
-/// Built once, on first activation, then kept for the life of the app.
-///
-/// Two tabs contain a `MapLibreMap`, and a MapLibre map is a native view
-/// running its own render loop. Deferring the build until the tab is first
-/// opened keeps the cost to the map the user is actually looking at.
+/// Defers building map-backed tabs until first opened to avoid their native render loops.
 class _LazyTab extends StatefulWidget {
   final bool built;
   final Widget Function() builder;
@@ -63,7 +55,6 @@ class _LazyTabState extends State<_LazyTab> {
 }
 
 class _OneVentureShellState extends State<OneVentureShell> {
-  /// Tabs the user has actually opened.
   final Set<int> _visited = {0};
 
   @override
@@ -88,9 +79,7 @@ class _OneVentureShellState extends State<OneVentureShell> {
       currentIndex: AppNav.instance.index,
       onSelect: AppNav.instance.go,
       showAppBar: false,
-      // Explore manages its own width for the responsive grid. The other
-      // tabs are phone-first reading columns that clamp instead of
-      // stretching their cards across a monitor.
+      // Explore manages its own grid width; other tabs clamp to a reading column.
       body: IndexedStack(
         index: AppNav.instance.index,
         children: [

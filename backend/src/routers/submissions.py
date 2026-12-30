@@ -1,19 +1,7 @@
-"""Two-stage review for places and stations submitted by business accounts.
+"""Two-stage review for manual place/station submissions.
 
-A submission is a normal ``destinations`` row. Two columns track the review:
-
-* ``lgu_status`` — the municipal LGU Admin decision;
-* ``verification_status`` — the final Admin / super admin decision. Travelers
-  only ever see rows where this is ``approved``.
-
-The LGU Admin only reviews rows in their own municipality
-(``users.municipality``), matched case-insensitively against the row's town.
-The super admin only sees rows the LGU has already approved, so a submission
-cannot skip the municipal stage.
-
-Each decision writes a notification for the owner, with the reviewer's remarks
-when the submission is rejected. A unique database index makes a repeated
-decision a no-op instead of a duplicate inbox entry.
+The town's LGU Admin reviews first; final Admin approval sets visibility.
+Review decisions notify the owner.
 """
 
 from __future__ import annotations
@@ -169,7 +157,7 @@ def review_lgu_submission(
         )
 
     if body.status == "approved":
-        # Keep the final stage pending: the super admin decides visibility.
+        # Final Admin stage still decides visibility.
         cur.execute(
             "UPDATE destinations SET lgu_status = 'approved', lgu_remarks = %s "
             "WHERE destination_id = %s",

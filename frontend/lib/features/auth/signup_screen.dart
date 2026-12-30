@@ -11,7 +11,6 @@ import '../../data/auth_service.dart';
 import '../../data/models.dart';
 import 'otp_dialog.dart';
 
-/// Sign-up screen — creates an account and signs in immediately.
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});
 
@@ -29,8 +28,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
   bool _busy = false;
   String? _error;
 
-  /// Public sign-up makes Travelers and Place Owners. LGU Admin accounts are
-  /// created by the oneVenture Admin.
+  /// Sign-up allows only Travelers and Place Owners; LGU Admins are created by the Admin.
   UserRole _accountType = UserRole.traveler;
 
   @override
@@ -81,8 +79,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
         code: code,
       ),
     );
-    // Sign-up lands signed in; pop back to Login, which then closes itself
-    // so the action the Traveler started can continue.
+    // Sign-up signs in; pop back to Login so the action the Traveler started can continue.
     if (!mounted || !verified) return;
     Navigator.of(context).pop(true);
   }
@@ -242,7 +239,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
   }
 }
 
-/// Live password strength meter (length + variety heuristic).
 class _PasswordStrength extends StatelessWidget {
   final String password;
   const _PasswordStrength({required this.password});
@@ -303,8 +299,7 @@ class _PasswordStrength extends StatelessWidget {
     );
   }
 }
-/// Selectable card for the account type. Two options fit side by side, so the
-/// sign-up screen stays one short column on a phone.
+
 class _AccountTypeOption extends StatelessWidget {
   final bool selected;
   final IconData icon;

@@ -17,14 +17,8 @@ import '../../core/widgets/smart_image.dart';
 import '../../data/api_client.dart';
 import '../../data/models.dart';
 
-/// Which review stage opened the detail screen.
 enum ReviewStage { lgu, admin }
 
-/// Full reviewer view of one submission.
-///
-/// It shows every stored field, the owner and contact details, all public
-/// images, and the confidential documents with their category, upload date and
-/// secure download. Approval and rejection are separated and confirmed.
 class SubmissionReviewScreen extends StatefulWidget {
   final int destinationId;
   final ReviewStage stage;

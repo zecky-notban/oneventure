@@ -15,12 +15,7 @@ import '../../data/planner_service.dart';
 import 'budget_screen.dart';
 import 'planner_ui.dart';
 
-/// The backend's multi-day itinerary.
-///
-/// Every day shows its own road legs — including the drive home and the next
-/// morning's drive out — so the distance and fuel cover the whole trip.
 class ItineraryScreen extends StatefulWidget {
-  /// Shows the trip selected in the Planner instead of the draft plan.
   final bool showSavedTrip;
 
   const ItineraryScreen({super.key, this.showSavedTrip = false});
@@ -163,13 +158,6 @@ class _ItineraryScreenState extends State<ItineraryScreen> {
     );
   }
 
-  /// Every gas station that sits within a short detour of the planned drive,
-  /// ordered by how far along the route it sits.
-  ///
-  /// The corridor is measured against the straight chords between the start
-  /// and the stops — the same model Track uses — so the list is stable and
-  /// needs no routing request. Gas stations are never trip stops (the backend
-  /// excludes them), so this section is purely refuelling information.
   List<Widget> _fuelStopSection(ItineraryPlan itinerary) {
     final fuelStops = routeFuelStops(itinerary);
     if (fuelStops.isEmpty) return const [];
@@ -192,8 +180,6 @@ class _ItineraryScreenState extends State<ItineraryScreen> {
     ];
   }
 
-  /// The saved trip selected in the Planner: its days, with the figures the
-  /// backend stored when the plan was saved.
   Widget _savedTripView(Trip trip) {
     final days = _savedDays(trip);
     return PlannerScaffold(
@@ -267,7 +253,6 @@ class _ItineraryScreenState extends State<ItineraryScreen> {
   }
 }
 
-/// One driving leg between two points of a saved trip.
 class _SavedLeg {
   final String from;
   final String to;
@@ -282,19 +267,16 @@ class _SavedLeg {
   });
 }
 
-/// One day of a saved trip.
 class _SavedDay {
   final int day;
   final List<Destination> stops;
 
-  /// The leg that arrives at each stop, in the same order as [stops]. Null on
-  /// the first stop when the trip has no start point.
+  /// Leg arriving at each stop in [stops] order; null for the first when there is no start point.
   final List<_SavedLeg?> legs;
   final double distanceKm;
   final bool returnsHome;
   final String? overnightTown;
 
-  /// Order number of the first stop, kept global across the days.
   final int firstOrder;
 
   const _SavedDay({
@@ -308,11 +290,7 @@ class _SavedDay {
   });
 }
 
-/// The stops of a saved trip, spread over its days.
-///
-/// A saved trip keeps its stops but not its day split. The trip name carries
-/// the day count ("2-day trip"), and the Planner days stand in when it does
-/// not. A trip never shows more days than it has stops.
+/// Spreads a saved trip's stops over the day count in its name, capped at the stop count.
 List<_SavedDay> _savedDays(Trip trip) {
   final destinations = trip.destinations;
   if (destinations.isEmpty) return const [];
@@ -342,8 +320,6 @@ List<_SavedDay> _savedDays(Trip trip) {
     );
   }
 
-  /// Stops are spread evenly and in order, the same way the backend splits a
-  /// generated itinerary.
   int dayOf(int index) =>
       math.min(days - 1, index * days ~/ destinations.length);
 
@@ -376,7 +352,6 @@ List<_SavedDay> _savedDays(Trip trip) {
   return result;
 }
 
-/// One day of a saved trip, with the legs that arrive at its stops.
 class _SavedDayCard extends StatelessWidget {
   final _SavedDay day;
 
@@ -434,7 +409,6 @@ class _SavedDayCard extends StatelessWidget {
   }
 }
 
-/// The road leg that arrives at the next stop.
 class _SavedLegRow extends StatelessWidget {
   final _SavedLeg leg;
 
@@ -469,7 +443,6 @@ class _SavedLegRow extends StatelessWidget {
   }
 }
 
-/// One stop of a saved trip, in planner order.
 class _SavedStopRow extends StatelessWidget {
   final Destination destination;
   final int index;
@@ -569,7 +542,6 @@ class _DayCard extends StatelessWidget {
     );
   }
 
-  /// The road leg that arrives at [stop], if the day has one.
   Widget _legBefore(BuildContext context, ItineraryDay day, ItineraryStop stop) {
     ItineraryLeg? leg;
     for (final candidate in day.legs) {

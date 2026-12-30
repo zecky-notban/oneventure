@@ -17,7 +17,6 @@ import '../../data/models.dart';
 import '../../data/notification_service.dart';
 import '../explore/destination_detail_screen.dart';
 
-/// The owner's notification inbox: LGU and Admin decisions with their remarks.
 class NotificationsScreen extends StatefulWidget {
   const NotificationsScreen({super.key});
 

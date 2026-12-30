@@ -1,19 +1,10 @@
 import 'local_cache.dart';
 
-/// A destination the Traveler reached while its segment save was still owed.
-///
-/// Written to the device as soon as an arrival is detected, so closing or
-/// restarting the app cannot lose the completed segment. A normal arrival is
-/// saved and advanced immediately; this store is only replayed when that save
-/// failed or the app stopped before the next leg began. It carries everything
-/// needed to finish the segment again (the client id makes the replay
-/// idempotent).
+/// Device-persisted arrival whose segment save may still be owed; replayed after restart and idempotent via [clientSegmentId].
 class PendingFuelConfirmation {
-  /// Idempotency key of the segment, reused when a lost start response has to
-  /// be replayed.
+  /// Idempotency key reused when a lost start response is replayed.
   final String clientSegmentId;
 
-  /// Server segment row, once it has been opened.
   final int? segmentId;
   final int? tripId;
   final int? destinationId;
@@ -35,8 +26,7 @@ class PendingFuelConfirmation {
   final double? accuracyM;
   final DateTime arrivedAt;
 
-  /// True once the segment row is closed on the server. A false value means the
-  /// save is still owed and has to be retried before confirming.
+  /// False means the segment is not closed on the server yet and must be retried.
   final bool saved;
 
   const PendingFuelConfirmation({
@@ -90,8 +80,7 @@ class PendingFuelConfirmation {
         saved: saved ?? this.saved,
       );
 
-  /// Adopts the numbers the server computed from the stored track. These are
-  /// authoritative: the client distance is only a fallback.
+  /// Adopts server-computed numbers; they are authoritative over client fallback.
   PendingFuelConfirmation mergeServer(Map<String, dynamic> row) => copyWith(
         segmentId: (row['segment_id'] as num?)?.toInt(),
         distanceKm: (row['gps_distance_km'] as num?)?.toDouble(),
@@ -148,7 +137,6 @@ class PendingFuelConfirmation {
       );
 }
 
-/// Device storage for the one arrival awaiting confirmation.
 class PendingArrivalStore {
   PendingArrivalStore({LocalCache? cache})
       : _cache = cache ?? LocalCache.instance;

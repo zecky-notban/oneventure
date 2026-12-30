@@ -18,29 +18,20 @@ import '../../data/models.dart';
 import '../../data/poi_categories.dart';
 import '../../data/oneventure_api.dart';
 
-/// Explore's map: OpenFreeMap tiles with the team's curated places as labels,
-/// plus a marker per listed spot that has coordinates.
-///
-/// Two independent layers, on purpose. The curated places come from `GET /places`
-/// and are editorial — the team decides which ones appear and what they are
-/// called. The spot markers come from the destination catalog and, when
-/// [discover] is on, from `GET /osm/pois` for the visible map area.
+/// Explore's map: curated OpenFreeMap place labels plus markers for listed spots with coordinates.
 class ExploreMap extends StatefulWidget {
   final List<Destination> spots;
   final String? selectedId;
   final ValueChanged<String?> onSelect;
   final OneVentureApi api;
 
-  /// Load approved POIs for the visible viewport. Off for the small locator
-  /// map on the destination detail screen, which should show only that place.
+  /// Load approved POIs for the visible viewport; off for the small detail-screen locator map.
   final bool discover;
 
-  /// Active search and category, forwarded to the discovery endpoint. The
-  /// category is the exact backend string (null means everything).
+  /// Active search and exact backend category forwarded to discovery (null means everything).
   final String? search;
   final String? category;
 
-  /// Opens the full destination detail screen.
   final ValueChanged<Destination>? onOpenDetails;
 
   ExploreMap({
@@ -221,8 +212,7 @@ class _ExploreMapState extends State<ExploreMap> {
     final located = _located;
     final selected = _selected;
 
-    // With no located spots there is nothing to mark, but the map itself is
-    // still worth showing — it is the district, not an error state.
+    // With no located spots the map still shows the district rather than an error state.
     final palette = context.appColors;
     return CuratedMapPanel(
       api: widget.api,
@@ -233,7 +223,7 @@ class _ExploreMapState extends State<ExploreMap> {
             latitude: spot.latitude,
             longitude: spot.longitude,
             label: spot.name,
-            // Food stays coral, everything else uses the app's primary.
+            // Food stays coral, everything else uses primary.
             color: PoiCategories.isFoodDestination(spot)
                 ? palette.coral
                 : palette.primary,
@@ -280,8 +270,7 @@ class _ExploreMapState extends State<ExploreMap> {
               left: AppSpacing.sm,
               right: AppSpacing.sm,
               bottom: AppSpacing.xxl,
-              // A wide map should not stretch the card into a letterbox
-              // banner; a phone-width card stays scannable.
+              // Cap the card width so a wide map does not turn it into a letterbox banner.
               child: Center(
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 480),
@@ -308,9 +297,7 @@ class _ExploreMapState extends State<ExploreMap> {
   }
 
   void _onPlaceTap(MapPlace place) {
-    // Tapping a curated label selects a listing when one shares the name, and
-    // otherwise just surfaces which place it is. The curated layer is allowed
-    // to name things the listings do not carry.
+    // A curated label selects a listing with the same name; it may name things the listings do not carry.
     setState(() {
       _tappedPlaceId = _tappedPlaceId == place.id ? null : place.id;
     });
@@ -320,10 +307,7 @@ class _ExploreMapState extends State<ExploreMap> {
     }
   }
 
-  /// Frames the located spots, or the whole district when there are none.
-  ///
-  /// Solved from real coordinates so it cannot drift the way a hardcoded
-  /// normalised centre did when the map's clip box changed.
+  /// Frames the located spots, or the whole district when there are none, from real coordinates.
   static ({double latitude, double longitude, double zoom}) _cameraFor(
     List<Destination> spots,
   ) {
@@ -346,8 +330,7 @@ class _ExploreMapState extends State<ExploreMap> {
       minLon = lon < minLon ? lon : minLon;
       maxLon = lon > maxLon ? lon : maxLon;
     }
-    // A couple of kilometres of padding, floored at town zoom so a single spot
-    // does not slam the camera all the way out to the district view.
+    // A little padding, floored at town zoom so a single spot does not zoom out to the district.
     final latSpan = maxLat - minLat;
     final lonSpan = maxLon - minLon;
     final span = latSpan > lonSpan ? latSpan : lonSpan;

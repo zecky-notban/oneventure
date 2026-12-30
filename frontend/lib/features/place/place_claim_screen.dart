@@ -19,9 +19,6 @@ import '../../data/models.dart';
 import '../../data/place_service.dart';
 import '../../data/poi_categories.dart';
 
-/// Search the approved places that still have no owner and ask an Admin to
-/// hand one over. A request is not ownership: the place only moves onto the
-/// owner's account when the Admin approves it.
 class PlaceClaimScreen extends StatefulWidget {
   const PlaceClaimScreen({super.key});
 
@@ -39,8 +36,7 @@ class _PlaceClaimScreenState extends State<PlaceClaimScreen> {
   @override
   void initState() {
     super.initState();
-    // Deferred one frame: the shell's IndexedStack builds every tab at once,
-    // and a store notification raised mid-build would mark a sibling dirty.
+    // Deferred one frame: IndexedStack builds every tab at once, and a store notification mid-build would dirty a sibling.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) unawaited(_load());
     });

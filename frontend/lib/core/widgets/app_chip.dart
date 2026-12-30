@@ -4,7 +4,6 @@ import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_type.dart';
 
-/// One option inside an [AppSegmented] control.
 class AppSegment extends StatelessWidget {
   final String label;
   final bool active;
@@ -66,7 +65,6 @@ class AppSegment extends StatelessWidget {
   }
 }
 
-/// A two-or-more-option pill switcher.
 class AppSegmented extends StatelessWidget {
   final List<AppSegment> segments;
 
@@ -86,15 +84,13 @@ class AppSegmented extends StatelessWidget {
   }
 }
 
-/// A selectable filter pill — day filters, category filters, town pickers.
 class AppFilterChip extends StatelessWidget {
   final String label;
   final bool selected;
   final VoidCallback? onTap;
   final IconData? icon;
 
-  /// When true the chip grows to fill its parent, for use inside a `Row` of
-  /// equally-weighted categories.
+  /// When true, grows to fill its parent for equal-width chips in a Row.
   final bool expand;
 
   const AppFilterChip({

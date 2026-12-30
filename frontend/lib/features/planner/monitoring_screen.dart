@@ -15,14 +15,9 @@ import '../../data/models.dart';
 import '../../data/planner_service.dart';
 import 'planner_ui.dart';
 
-/// One leg of the simulated route.
 typedef _MonitorLeg = ({String to, double km, int minutes});
 
-/// Active travel monitoring, driven by a simulated GPS for now.
-///
-/// The simulation advances along the backend's planned legs, so the screen
-/// shows the same state a real GPS will later: the current leg, the distance
-/// left, the stops completed, and the stops still ahead.
+/// Active travel monitoring, simulated from the backend's planned legs until real GPS arrives.
 class MonitoringScreen extends StatefulWidget {
   const MonitoringScreen({super.key});
 
@@ -67,11 +62,7 @@ class _MonitoringScreenState extends State<MonitoringScreen> {
     });
   }
 
-  /// Legs of the saved trip, in stop order.
-  ///
-  /// The saved trip stores the stops and the total distance, not the road
-  /// geometry. The total is spread across the legs in proportion to the
-  /// straight-line chords, so the progress bar still ends at the saved total.
+  /// Saved trips store only total distance; spread it across legs by straight chord so progress ends at the saved total.
   List<_MonitorLeg> _tripLegs(Trip trip) {
     final stops = trip.destinations;
     if (stops.isEmpty) return const [];

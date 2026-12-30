@@ -5,21 +5,15 @@ import '../theme/app_spacing.dart';
 import '../theme/app_type.dart';
 import 'app_card.dart';
 
-/// The app's empty-state block: a quiet icon, a heading, supporting copy, and
-/// an optional action.
-///
-/// Used by the Planner, Explore, and Track so every "nothing here yet"
-/// state reads the same.
 class AppEmptyState extends StatelessWidget {
   final IconData icon;
   final String title;
   final String message;
   final Widget? action;
 
-  /// Smaller icon and body-weight title, for empty panels inside a map or card.
+  /// Smaller variant for empty panels inside a map or card.
   final bool compact;
 
-  /// Wrap the content in the standard [AppCard].
   final bool card;
 
   final EdgeInsetsGeometry padding;

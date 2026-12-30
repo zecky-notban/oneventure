@@ -11,10 +11,6 @@ import '../../data/models.dart';
 import '../../data/planner_service.dart';
 import 'planner_ui.dart';
 
-/// Overnight costs for the trip's nights.
-///
-/// Lodging is a backend cost: the itinerary reports the nightly allowance and
-/// the Admin can set a per-destination rate. This screen explains both.
 class StaysScreen extends StatefulWidget {
   const StaysScreen({super.key});
 

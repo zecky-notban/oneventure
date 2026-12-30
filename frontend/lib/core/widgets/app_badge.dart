@@ -4,8 +4,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_type.dart';
 
-/// Semantic tone for an [AppBadge]. Each maps to a colour that carries meaning
-/// rather than decoration.
+/// Semantic tone for an [AppBadge]; each maps to a meaningful colour.
 enum BadgeTone {
   /// Categories, counts, neutral metadata.
   neutral,
@@ -23,7 +22,6 @@ enum BadgeTone {
   food,
 }
 
-/// A small tinted pill used for categories, status, and completion markers.
 class AppBadge extends StatelessWidget {
   final String label;
   final BadgeTone tone;
@@ -81,7 +79,6 @@ class AppBadge extends StatelessWidget {
   }
 }
 
-/// Compact status dot plus label, e.g. the GPS status indicator.
 class StatusDot extends StatelessWidget {
   final String label;
   final Color color;

@@ -1,14 +1,4 @@
-"""Convert oneVenture's raw vehicle data into thesis-ready CSVs.
-
-The thesis needs four things per vehicle: name, fuel type, vehicle type, and
-consumption (km/L). One row per model in ``data/processed/vehicles.csv``, and
-a curated one-row-per-type/fuel seed in ``data/seed/vehicles_seed.csv`` that
-loads into the ``vehicles`` table.
-
-Run from ``backend/``::
-
-    python etl/convert_raw.py
-"""
+"""Convert raw vehicle data into ``data/processed/vehicles.csv`` and the seed CSV."""
 
 from __future__ import annotations
 
@@ -19,10 +9,9 @@ import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 
-MPG_TO_KM_PER_LITRE = 1.609344 / 3.785411784  # 1 US mpg = 0.425144 km/L
+MPG_TO_KM_PER_LITRE = 1.609344 / 3.785411784
 
-# EPA "Veh Class" -> thesis vehicle type. Pickup is out of scope: the thesis
-# covers private/rented motorcycle, sedan, SUV, and van only.
+# EPA "Veh Class" -> thesis vehicle type; pickup is out of scope.
 VEHICLE_CLASS_MAP: dict[str, str] = {
     "small car": "sedan",
     "midsize car": "sedan",
@@ -34,11 +23,9 @@ VEHICLE_CLASS_MAP: dict[str, str] = {
     "van": "van",
 }
 
-# Thesis scope is gasoline and diesel only (no EV/hybrid/hydrogen rows).
 FUELS: dict[str, str] = {"Gasoline": "gasoline", "Diesel": "diesel"}
 
-# No raw file in this project contains real motorcycle fuel economy (see the
-# rejected moto-specs file), so the motorcycle uses a published value.
+# No raw file has real motorcycle fuel economy, so use a published value.
 MOTORCYCLE_KM_PER_LITRE = 40.0
 MOTORCYCLE_NAME = "Motorcycle (typical private 4-stroke)"
 MOTORCYCLE_SOURCE = (
@@ -46,9 +33,6 @@ MOTORCYCLE_SOURCE = (
     "(~40 km/L); Biona & Culaba (2007) measured 24.4 km/L for Metro Manila "
     "tricycles; UTM AEJ (2023) measured 31.8 km/L for 4-stroke tricycles."
 )
-
-
-# --- Raw parsing -----------------------------------------------------------
 
 
 def load_epa_vehicles(xlsx_path: Path) -> list[dict[str, str]]:
@@ -91,9 +75,6 @@ def first_number(raw: str) -> float | None:
         return None
 
 
-# --- Vehicle rows ----------------------------------------------------------
-
-
 def vehicle_rows(
     epa_rows: list[dict[str, str]],
     *,
@@ -101,11 +82,7 @@ def vehicle_rows(
     vehicle_class_map: dict[str, str] | None = None,
     fuels: dict[str, str] | None = None,
 ) -> tuple[list[dict[str, str]], dict[str, int]]:
-    """Turn EPA rows into the four-column thesis table.
-
-    One row per unique (model, fuel, class); trims (transmission/drive variants
-    and CA vs Federal certification copies) are averaged into that row.
-    """
+    """One row per (model, fuel, class), averaging trim variants and cert copies."""
     class_map = vehicle_class_map or VEHICLE_CLASS_MAP
     class_map = {key.strip().lower(): value for key, value in class_map.items()}
     fuel_map = fuels or FUELS
@@ -170,8 +147,6 @@ def motorcycle_row() -> dict[str, str]:
     }
 
 
-# --- Curated seed (what the app and the LR model actually consume) ----------
-
 SEED_HEADER = [
     "vehicle_type",
     "fuel_type",
@@ -186,19 +161,7 @@ SEED_HEADER = [
 def build_vehicle_seed(
     model_rows: list[dict[str, str]],
 ) -> list[dict[str, str]]:
-    """Curated ``vehicles`` seed matching the thesis schema.
-
-    The thesis stores one ``rated_efficiency`` per (vehicle_type, fuel_type)
-    that the Admin maintains (Tables 11–12), so the seed keeps one row per
-    type/fuel the app offers, each with its provenance. Values follow the
-    thesis samples where they exist and measured EPA data where available:
-
-      motorcycle/gasoline 40.00  thesis sample + literature
-      sedan/gasoline     14.00   thesis sample (EPA US 2027 avg is ~10.6)
-      suv/gasoline       10.00   admin reference (EPA avg ~9.5)
-      suv/diesel         mean of the measured diesel SUVs (~9.6–9.8)
-      van/diesel          8.00   admin reference (no diesel-van source data)
-    """
+    """Curated one-row-per-type/fuel seed with provenance for each value."""
     diesel_suv = [
         float(row["consumption_km_per_l"])
         for row in model_rows
@@ -264,11 +227,7 @@ def build_vehicle_seed(
 
 
 def summarize_moto_specs(csv_path: Path) -> tuple[int, int]:
-    """Validate the scraped "motorcycle" file: (rows, usable).
-
-    Real motorcycle engines are well under 1 L; every row in this file is
-    1.5 L or larger with car body styles, so all of them are rejected.
-    """
+    """Count rows in the scraped "motorcycle" file that look like actual motorcycles."""
     with csv_path.open(newline="", encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
     usable = 0
@@ -286,11 +245,6 @@ def summarize_moto_specs(csv_path: Path) -> tuple[int, int]:
             usable += 1
     return len(rows), usable
 
-
-
-
-
-# --- Output ----------------------------------------------------------------
 
 VEHICLE_HEADER = [
     "vehicle_name",
@@ -343,8 +297,6 @@ def main(argv: list[str] | None = None) -> int:
     vehicle_path = out / "vehicles.csv"
     write_csv(vehicle_path, VEHICLE_HEADER, vehicles)
 
-    # Curated app/DB seed: one rated_efficiency per type/fuel (thesis Tables
-    # 11-12), with provenance per row.
     seed = build_vehicle_seed(vehicles)
     seed_path = args.seed_dir / "vehicles_seed.csv"
     write_csv(seed_path, SEED_HEADER, seed)

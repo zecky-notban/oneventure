@@ -8,21 +8,7 @@ import 'package:maplibre_gl/maplibre_gl.dart';
 import '../theme/app_colors.dart';
 import 'district_bounds.dart';
 
-/// oneVenture's map: OpenFreeMap vector tiles through MapLibre, locked to the
-/// district, with the team's curated places drawn as annotations.
-///
-/// What changed and why it is faster than the renderer this replaced:
-///
-///  * Tiles come from the network and are rasterised on the GPU. The old stack
-///    walked a spatial index and traced `Path`s on the CPU for every frame,
-///    which is what made panning stutter over dense areas.
-///  * Only the dozen-odd tiles on screen exist at any moment, so there is no
-///    per-frame cost proportional to how much of the district is visible.
-///  * Curated places are annotations in the GL scene, not Flutter widgets over
-///    a platform view. Flutter widgets on top of a map visibly lag it while
-///    scrolling, because each frame has to cross the platform-view boundary.
-///
-/// The camera cannot leave [DistrictBounds], so there is no void to pan into.
+/// oneVenture's map: OpenFreeMap vector tiles via MapLibre, locked to [DistrictBounds], with curated places as annotations.
 class OneVentureMap extends StatefulWidget {
   /// Curated places, from `GET /places`.
   final List<MapPlace> places;
@@ -39,30 +25,16 @@ class OneVentureMap extends StatefulWidget {
   /// Camera target on first frame. Defaults to the whole district.
   final ({double latitude, double longitude, double zoom})? initialCamera;
 
-  /// Called after the camera settles, with the visible geographic box. Explore
-  /// uses this to load only the POIs inside the viewport instead of the whole
-  /// district on every frame.
+  /// Called after the camera settles with the visible geographic box, so Explore loads only viewport POIs.
   final ValueChanged<MapViewport>? onViewportChanged;
 
-  /// Called when the user taps bare map surface — not an annotation. The
-  /// location picker uses this to drop a pin exactly where the user tapped.
-  /// Annotation taps keep going to [onPlaceTap]/[onMarkerTap].
+  /// Called when the user taps bare map surface, not an annotation; annotation taps keep going to [onPlaceTap]/[onMarkerTap].
   final void Function(double latitude, double longitude)? onMapTap;
 
   final bool interactive;
 
-  /// Child widgets drawn over the map. A platform view cannot contain Flutter
-  /// children, so controls and selection cards go here in a `Stack`.
+  /// Child widgets drawn over the map; a platform view cannot contain Flutter children, so controls go here.
   final Widget? overlay;
-
-  /// Replaces the native map surface.
-  ///
-  /// [MapLibreMap] is a platform view backed by a method channel, so it cannot
-  /// be constructed in a widget test — the channel is never initialised and
-  /// the widget throws on dispose. Tests install a painted placeholder here so
-  /// the rest of the screen (navigation, cards, overlays) stays under test
-  /// instead of every test that happens to touch a map failing.
-  static WidgetBuilder? debugSurfaceBuilder;
 
   const OneVentureMap({
     super.key,
@@ -85,15 +57,12 @@ class OneVentureMap extends StatefulWidget {
 class OneVentureMapState extends State<OneVentureMap> {
   static const String _styleAsset = 'assets/map/style/oneventure_light.json';
 
-  /// Halo behind curated labels, so a name stays readable over a pale road or
-  /// a busy photograph. Warm paper rather than a dark outline.
+  /// Halo behind curated labels so names stay readable over pale roads; warm paper rather than dark outline.
   static const Color _labelHalo = Color(0xE6FFF9FB);
 
   MapLibreMapController? _controller;
 
-  /// Places whose annotations are currently on the map, so they can be removed
-  /// and re-added when the curated list changes. Re-adding everything on each
-  /// rebuild would flicker the whole district.
+  /// Currently added place annotations, tracked so changes remove/re-add instead of flickering the whole district.
   final List<Symbol> _placeSymbols = [];
   final List<Circle> _markerCircles = [];
   final List<Line> _routeLines = [];
@@ -128,7 +97,6 @@ class OneVentureMapState extends State<OneVentureMap> {
     super.dispose();
   }
 
-  /// Moves the camera, if the map has finished loading.
   bool flyTo(double latitude, double longitude, {double? zoom}) {
     final controller = _controller;
     if (controller == null) return false;
@@ -141,28 +109,13 @@ class OneVentureMapState extends State<OneVentureMap> {
     return true;
   }
 
-  /// Widget-test hook: simulates a tap on the map surface at a coordinate.
-  ///
-  /// The native map is a platform view that cannot be constructed under the
-  /// test binding (tests stub it with [debugSurfaceBuilder]), so a test cannot
-  /// tap the real surface. This calls [OneVentureMap.onMapTap] directly, which is
-  /// everything the picker needs from a tap.
-  @visibleForTesting
-  void debugTapAt(double latitude, double longitude) {
-    widget.onMapTap?.call(latitude, longitude);
-  }
-
   void _onMapCreated(MapLibreMapController controller) {
     _controller = controller;
     controller.onSymbolTapped.add(_onSymbolTapped);
     controller.onCircleTapped.add(_onCircleTapped);
   }
 
-  /// Annotations are added here rather than in [_onMapCreated].
-  ///
-  /// `onMapCreated` fires while the style is still loading, and `addSymbol` /
-  /// `addCircle` against an unloaded style are dropped on the native side — the
-  /// map would come up with cartography but no labels or markers.
+  /// Adds annotations after style load; `addSymbol`/`addCircle` called from `onMapCreated` are dropped before the style finishes.
   void _onStyleLoaded() {
     if (!mounted) return;
     unawaited(_syncPlaces());
@@ -175,9 +128,7 @@ class OneVentureMapState extends State<OneVentureMap> {
     unawaited(_emitViewport());
   }
 
-  /// Reports the visible box after the camera settles. `getVisibleRegion` is
-  /// asynchronous because it crosses the platform channel; failures are
-  /// ignored so a transient channel error never breaks panning.
+  /// Reports the visible box after the camera settles; platform-channel failures are ignored so panning never breaks.
   Future<void> _emitViewport() async {
     final controller = _controller;
     final listener = widget.onViewportChanged;
@@ -207,8 +158,7 @@ class OneVentureMapState extends State<OneVentureMap> {
   }
 
   MapPlace? _placeFor(Symbol symbol) {
-    // `data` is what the caller passed to addSymbol; the id is a random string
-    // generated by the plugin, so it cannot be the lookup key.
+    // `data` is what addSymbol received; the plugin-generated id is random and cannot be the lookup key.
     final id = symbol.data?['placeId'];
     if (id is! String) return null;
     for (final place in widget.places) {
@@ -226,17 +176,12 @@ class OneVentureMapState extends State<OneVentureMap> {
     return null;
   }
 
-  /// Rebuilds the curated-place annotations.
-  ///
-  /// Zoom gating is applied in Dart rather than with style expressions because
-  /// each place carries its own min/max zoom, which is an editorial decision per
-  /// place. Filtering here means a hidden place costs nothing at render time.
+  /// Rebuilds curated-place annotations; per-place zoom gating happens in Dart so hidden places cost nothing at render time.
   Future<void> _syncPlaces() async {
     final controller = _controller;
     if (controller == null) return;
 
-    // Resolved before the first await so no context is used across an async
-    // gap while the symbol batch is being pushed to the platform view.
+    // Resolved before the first await so no context is used across an async gap.
     final townColor = context.appColors.textPrimary.toHexStringRGB();
 
     await controller.removeSymbols(_placeSymbols);
@@ -257,8 +202,7 @@ class OneVentureMapState extends State<OneVentureMap> {
           textOffset: const Offset(0, 0.55),
           textMaxWidth: 9,
           textJustify: 'center',
-          // Towns sit under the street names they are made of; heritage points
-          // sit above everything so a curated detail is never buried.
+          // Towns sit under street names; heritage points sit above so curated detail is never buried.
           zIndex: place.isTown ? 1 : 10,
         ),
         {'placeId': place.id, 'minZoom': place.minZoom, 'maxZoom': place.maxZoom},
@@ -344,20 +288,15 @@ class OneVentureMapState extends State<OneVentureMap> {
   @override
   Widget build(BuildContext context) {
     if (!_ready) {
-      // One frame before the platform view exists. Painting the backdrop avoids
-      // a white flash on cold start, which reads as a broken screen.
+      // One frame before the platform view exists; painting the backdrop avoids a white flash on cold start.
       return ColoredBox(color: context.appColors.background);
     }
 
     final initial = widget.initialCamera;
-    final surface = OneVentureMap.debugSurfaceBuilder;
     return Stack(
       fit: StackFit.expand,
       children: [
-        if (surface != null)
-          Builder(builder: surface)
-        else
-          MapLibreMap(
+        MapLibreMap(
           styleString: _styleAsset,
           initialCameraPosition: CameraPosition(
             target: initial == null
@@ -365,21 +304,13 @@ class OneVentureMapState extends State<OneVentureMap> {
                 : LatLng(initial.latitude, initial.longitude),
             zoom: initial?.zoom ?? DistrictBounds.minZoom,
           ),
-          // No `cameraTargetBounds` here. The district box is only ~20 x 44 km,
-          // but `minZoom` (9.5) frames roughly 120 km of it on a phone. Those two
-          // constraints are mutually unsatisfiable: to keep the viewport inside
-          // a 20 km box, MapLibre zooms in to ~12.1 to make the box fill the
-          // screen, and from there every pan would push the viewport outside the
-          // box, so it rejects the gesture. The map looked fine and then would
-          // not move at all. Zoom limits alone keep the view in a sane range
-          // while leaving panning to the user.
+          // No `cameraTargetBounds`: the ~20x44 km box and minZoom 9.5 (~120 km view) are unsatisfiable, making MapLibre reject every pan.
           minMaxZoomPreference: const MinMaxZoomPreference(
             DistrictBounds.minZoom,
             DistrictBounds.maxZoom,
           ),
           onMapCreated: _onMapCreated,
-          // Annotations may only be added once the style is loaded; adding them
-          // in `onMapCreated` races the style load and silently drops them.
+          // Must wait for style load; adding in `onMapCreated` silently drops annotations.
           onStyleLoadedCallback: _onStyleLoaded,
           onMapClick: widget.onMapTap == null
               ? null
@@ -393,12 +324,7 @@ class OneVentureMapState extends State<OneVentureMap> {
           zoomGesturesEnabled: widget.interactive,
           tiltGesturesEnabled: false,
           compassEnabled: false,
-          // Without this, a map that sits inside a vertical scroll view (Track
-          // puts it in a ListView) loses every drag to the ancestor: both
-          // recognisers enter the arena, the ListView's vertical drag wins, and
-          // the map never pans. An eager recogniser claims the pointer as soon
-          // as it touches the map, so the map pans and the list scrolls from
-          // everywhere else on the screen.
+          // Eager recognizer claims the pointer so the map pans inside a vertical ListView instead of losing drags to the list.
           gestureRecognizers: widget.interactive
               ? <Factory<OneSequenceGestureRecognizer>>{
                   Factory<OneSequenceGestureRecognizer>(
@@ -413,10 +339,7 @@ class OneVentureMapState extends State<OneVentureMap> {
   }
 }
 
-/// The geographic box currently visible on the map, in degrees.
-///
-/// Deliberately small and plain: Explore passes it straight to the backend's
-/// bbox filter, which clamps it to the First District.
+/// Geographic box currently visible on the map, passed to the backend bbox filter.
 class MapViewport {
   final double south;
   final double west;
@@ -444,16 +367,11 @@ class MapViewport {
   int get hashCode => Object.hash(south, west, north, east);
 }
 
-/// Flattened marker for the Track route, kept separate from the curated places
-/// because a waypoint is a trip fact, not an editorial decision.
+/// Flattened marker for the Track route, separate from curated places because a waypoint is a trip fact.
 class MapMarkerOverlay {
   final String id;
 
-  /// Degrees, not the old renderer's normalised 0..1 world coordinates.
-  /// Normalised space was tied to the offline asset's clip box and had to be
-  /// recomputed whenever that changed — which is exactly the bug that left the
-  /// Track card framing a mountainside. Degrees are what the tiles, the GPS and
-  /// the backend all speak.
+  /// Degrees, not the old renderer's normalised world coordinates tied to the offline asset's clip box.
   final double latitude;
   final double longitude;
 
@@ -522,8 +440,7 @@ class MapPlace {
   final String id;
   final String name;
 
-  /// What is drawn on the map. Deliberately separate from [name]: the label is
-  /// an editorial choice and does not have to match the name used elsewhere.
+  /// Drawn label; separate from [name] because the label is an editorial choice.
   final String label;
 
   final double latitude;
@@ -549,8 +466,7 @@ class MapPlace {
     this.color = const Color(0xFFC42A61),
   });
 
-  /// Towns get the larger, brighter treatment so the settlement hierarchy is
-  /// readable without zooming.
+  /// Towns get the larger, brighter treatment so the settlement hierarchy reads without zooming.
   bool get isTown => kind == 'town';
 
   factory MapPlace.fromJson(Map<String, dynamic> json) {
@@ -577,9 +493,7 @@ class MapPlace {
     if (value.length != 8) return fallback;
     final parsed = int.tryParse(value, radix: 16);
     if (parsed == null) return fallback;
-    // Channel-by-channel rather than `Color(int)`: which component that int
-    // means has changed between Flutter releases, and getting it wrong turns
-    // #RRGGBBAA into transparent red instead of a translucent colour.
+    // Build channel-by-channel rather than `Color(int)`: its component order has changed between Flutter releases.
     return Color.fromARGB(
       (parsed >> 24) & 0xFF,
       (parsed >> 16) & 0xFF,

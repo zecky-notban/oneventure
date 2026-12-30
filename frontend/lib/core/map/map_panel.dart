@@ -12,35 +12,24 @@ import 'map_painter.dart';
 import 'map_style.dart';
 import 'smart_map.dart';
 
-/// Loads the map asset once and renders it, with loading and error states.
-///
-/// Screens use this rather than [SmartTourMap] directly so the 3.8 MB decode
-/// only ever happens once per process and no screen has to think about the
-/// loading lifecycle.
+/// Loads the map asset once and renders it with loading and error states, avoiding repeated 3.8 MB decodes.
 class MapPanel extends StatefulWidget {
   final List<MapMarkerOverlay> markers;
 
-  /// Builds markers once the [MapData] is available.
-  ///
-  /// Preferred over [markers] when the markers depend on the projection,
-  /// which is only known after the blob decodes.
+  /// Builds markers once [MapData] is available, for markers that depend on the projection.
   final List<MapMarkerOverlay> Function(MapData data)? markerBuilder;
 
-  /// Called when an app marker is tapped.
   final ValueChanged<MapMarkerOverlay>? onMarkerTap;
 
-  /// Builds the initial camera once the [MapData] is available, for framing
-  /// on something derived from the data rather than a hardcoded point.
+  /// Builds the initial camera once [MapData] is available, for framing derived from the data.
   final MapCamera? Function(MapData data)? focusBuilder;
 
-  /// Shows a MapSelection sheet when a base feature is tapped.
   final ValueChanged<MapSelection?>? onSelect;
 
   final bool showLabels;
   final bool interactive;
 
-  /// Simple initial focus in normalised 0..1 coordinates. Ignored when
-  /// [focusBuilder] is supplied.
+  /// Simple initial focus in normalised 0..1 coordinates; ignored when [focusBuilder] is supplied.
   final ({double x, double y})? focus;
 
   final double focusZoom;
@@ -76,8 +65,7 @@ class MapPanelState extends State<MapPanel> {
     _future = MapDataLoader.load();
   }
 
-  /// Pans the map to a normalised world position. Returns false if the map is
-  /// not ready yet.
+  /// Pans to a normalised world position; returns false if the map is not ready.
   bool showAt(double x, double y, {double? zoom}) {
     final state = _mapKey.currentState;
     if (state == null || !state.mounted) return false;
@@ -200,10 +188,7 @@ class _MapMessage extends StatelessWidget {
   }
 }
 
-/// Builds a marker overlay for anything with coordinates.
-///
-/// [color] defaults to the palette's primary resolved by the caller; a null
-/// here falls back to the brand rose so the marker stays visible anywhere.
+/// Builds a marker overlay for anything with coordinates; [color] falls back to brand rose.
 MapMarkerOverlay markerFor(
   MapData data,
   double? latitude,

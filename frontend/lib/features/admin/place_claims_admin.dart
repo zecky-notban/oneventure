@@ -19,13 +19,7 @@ import '../../data/auth_service.dart';
 import '../../data/models.dart';
 import '../review/claim_review_screen.dart';
 
-/// Ownership-claim review queue, shared by the two review stages.
-///
-/// * The LGU Admin sees the claims in their municipality and accepts or
-///   rejects the proof of ownership. Accepting does not transfer the place; it
-///   sends the claim to the super admin.
-/// * The super admin sees only the claims the LGU has accepted. Approving one
-///   transfers the place to the claimant.
+/// Claim review queue: LGU acceptance forwards to super admin; super admin approval transfers the place.
 class PlaceClaimsAdmin extends StatefulWidget {
   const PlaceClaimsAdmin({super.key});
 
@@ -42,7 +36,6 @@ class _PlaceClaimsAdminState extends State<PlaceClaimsAdmin> {
 
   bool get _isLgu => AuthService.instance.isLguAdmin;
 
-  /// Whether the signed-in reviewer can decide this claim right now.
   bool _actionable(PlaceClaim claim) =>
       _isLgu ? claim.isAwaitingLgu : claim.isAwaitingAdmin;
 

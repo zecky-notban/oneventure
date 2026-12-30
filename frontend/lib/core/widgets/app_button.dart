@@ -6,23 +6,16 @@ import '../theme/app_type.dart';
 
 /// Visual weight of an [AppButton].
 enum ButtonVariant {
-  /// The single call to action on a screen. Deep teal fill.
   primary,
 
-  /// Supporting action next to a primary. Outlined, teal label.
   secondary,
 
-  /// Low-emphasis action. Text-only.
   ghost,
 
-  /// Irreversible action such as signing out. Coral label on a coral tint.
   destructive,
 }
 
-/// The app's button.
-///
-/// Built on `Material` + `InkWell`, so it gets a splash, a hover state,
-/// keyboard focus, and `Semantics(button: true)` for free.
+/// Built on Material + InkWell for splash, hover, keyboard focus, and button semantics.
 class AppButton extends StatelessWidget {
   final String label;
   final VoidCallback? onTap;
@@ -32,12 +25,11 @@ class AppButton extends StatelessWidget {
   /// Shows a spinner in place of [icon] and blocks taps.
   final bool busy;
 
-  /// Stretches to the full width of the parent.
   final bool expand;
 
   final double minHeight;
 
-  /// Shown on long-press. Only worth setting for icon-only buttons.
+  /// Long-press tooltip; intended for icon-only buttons.
   final String? tooltip;
 
   const AppButton({
@@ -52,9 +44,6 @@ class AppButton extends StatelessWidget {
     this.tooltip,
   });
 
-  /// Compact square icon button, e.g. the wizard steppers.
-  ///
-  /// Falls back to a disabled appearance when [onTap] is null.
   factory AppButton.icon({
     required IconData icon,
     required VoidCallback? onTap,

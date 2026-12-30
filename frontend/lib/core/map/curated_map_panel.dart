@@ -6,12 +6,7 @@ import '../theme/app_spacing.dart';
 import '../theme/app_type.dart';
 import 'oneventure_map.dart';
 
-/// Loads the team's curated places and hands them to [OneVentureMap].
-///
-/// Split from the map itself so the fetch, the empty state and the offline
-/// fallback live in one place. A device that cannot reach the backend still
-/// gets a working map of the district — it just has no curated labels on it,
-/// which is a far better failure than an error screen where a map should be.
+/// Loads the team's curated places and hands them to [OneVentureMap], keeping the fetch and offline fallback in one place.
 class CuratedMapPanel extends StatefulWidget {
   final OneVentureApi api;
   final List<MapMarkerOverlay> markers;
@@ -22,7 +17,6 @@ class CuratedMapPanel extends StatefulWidget {
   final ValueChanged<MapViewport>? onViewportChanged;
   final bool interactive;
 
-  /// Drawn over the map: zoom controls, legends, selection cards.
   final Widget Function(BuildContext context, List<MapPlace> places)? overlayBuilder;
 
   const CuratedMapPanel({
@@ -56,9 +50,7 @@ class _CuratedMapPanelState extends State<CuratedMapPanel> {
     return FutureBuilder<List<MapPlace>>(
       future: _places,
       builder: (context, snapshot) {
-        // The map does not wait on the labels. Showing cartography immediately
-        // and filling the labels in when they land is the whole point of tiles:
-        // the base map is never blocked on an API round trip.
+        // Labels do not block the map: show cartography immediately and fill them in when they land.
         final places = snapshot.data ?? const <MapPlace>[];
         return OneVentureMap(
           places: places,
@@ -76,10 +68,7 @@ class _CuratedMapPanelState extends State<CuratedMapPanel> {
   }
 }
 
-/// Attribution required by both OpenMapTiles and OpenStreetMap.
-///
-/// Rendered in-app rather than relying on MapLibre's default button, which sits
-/// in the bottom-right corner under our controls and gets covered by them.
+/// Attribution required by OpenMapTiles and OpenStreetMap, rendered in-app so our controls don't cover MapLibre's default button.
 class MapAttribution extends StatelessWidget {
   const MapAttribution({super.key});
 
@@ -100,9 +89,3 @@ class MapAttribution extends StatelessWidget {
     );
   }
 }
-
-/// Zoom controls used to live here, alongside a `_MapMessage` "Load map /
-/// Retry" panel for the offline renderer. Both were unreachable — no screen
-/// ever built them, because the map is now a live tile surface with its own
-/// pinch and double-tap zoom. They were dead map-only UI that read as if the
-/// map still needed loading.

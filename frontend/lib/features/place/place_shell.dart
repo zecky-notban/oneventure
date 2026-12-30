@@ -12,14 +12,6 @@ import 'place_claim_screen.dart';
 import 'place_list_screen.dart';
 import 'place_requests_screen.dart';
 
-/// Home for a Place Owner account.
-///
-/// A place owner has three jobs: keep the places they own up to date (including
-/// the restaurant menu or transient rates), find an existing place to ask for,
-/// and follow the status of those requests. Those are the three tabs; the
-/// traveler planner and the Admin maintenance screens stay out of reach.
-/// Navigation adapts to the window: bottom bar on phones, rail on tablets,
-/// sidebar on desktop.
 class PlaceShell extends StatefulWidget {
   const PlaceShell({super.key});
 

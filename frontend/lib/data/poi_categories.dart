@@ -2,12 +2,8 @@ import 'package:flutter/material.dart';
 
 import 'models.dart';
 
-/// POI categories shared by the traveler UI and the Admin review screen.
-///
-/// These strings must match `backend/src/categories.py` exactly: the backend
-/// stores them verbatim in `destinations.category`, and the discovery endpoints
-/// filter with `category = %s`. The first two are the original thesis
-/// categories and stay unchanged so existing rows keep working.
+/// Must match `backend/src/categories.py` exactly; the first two are legacy
+/// thesis categories kept unchanged so existing rows keep working.
 abstract final class PoiCategories {
   static const String touristDestination = 'Tourist Destination';
   static const String touristAttraction = 'Tourist Attraction';
@@ -40,8 +36,7 @@ abstract final class PoiCategories {
   /// Categories that publish room/rate options instead of a menu.
   static const List<String> lodging = [hotel, transient];
 
-  /// Categories a Place Owner can create. Gas stations stay with the station
-  /// shell, so they are excluded here.
+  /// Place Owner categories; gas stations stay with the station shell.
   static const List<String> placeOwner = [
     touristDestination,
     touristAttraction,
@@ -55,13 +50,9 @@ abstract final class PoiCategories {
     other,
   ];
 
-  /// Values for the shared "Category filter" dropdown used on Explore and the
-  /// Admin destination manager. `All` first, then every category exactly as
-  /// the backend stores it.
+  /// Dropdown values: `All` then every backend category verbatim.
   static const List<String> filterValues = ['All', ...all];
 
-  /// Maps a dropdown value to the `category=` query parameter: the category
-  /// itself, or null when the Admin/traveler wants everything.
   static String? apiCategoryFor(String value) =>
       value == 'All' || value.isEmpty ? null : value;
 
@@ -72,7 +63,6 @@ abstract final class PoiCategories {
   static bool isFoodDestination(Destination destination) =>
       isFood(destination.category);
 
-  /// A stable icon per category, used in cards and the admin queue.
   static IconData iconFor(String category) => switch (category) {
         touristAttraction => Icons.attractions_rounded,
         historicalLandmark => Icons.account_balance_rounded,

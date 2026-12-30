@@ -6,11 +6,7 @@ import '../theme/theme_controller.dart';
 import 'app_card.dart';
 import 'app_chip.dart';
 
-/// Appearance settings: system default, light, or dark.
-///
-/// Backed by [ThemeController], so a tap re-themes the whole app immediately
-/// and persists the choice for the next launch. Used on the Profile screen,
-/// which every role reaches.
+/// Appearance setting backed by [ThemeController], which persists the choice.
 class AppThemeSelector extends StatelessWidget {
   const AppThemeSelector({super.key});
 

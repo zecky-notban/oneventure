@@ -2,16 +2,11 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_type.dart';
 
-/// The app's text input.
-///
-/// Wraps [TextFormField] so every form field shares the same typography,
-/// decoration, validation slot, and — for password fields — the same
-/// show/hide affordance instead of each screen hand-rolling one.
+/// Text input wrapping [TextFormField] for shared styling, validation, and password toggle.
 class AppTextField extends StatefulWidget {
   final TextEditingController? controller;
 
-  /// Floating label. Use this for forms; use [hintText] for auth screens that
-  /// rely on a placeholder instead.
+  /// Floating label for forms; use [hintText] for auth screens that rely on a placeholder.
   final String? labelText;
   final String? hintText;
 
@@ -24,8 +19,7 @@ class AppTextField extends StatefulWidget {
   final Iterable<String>? autofillHints;
   final TextCapitalization textCapitalization;
 
-  /// Masks the value. When [showObscureToggle] is also true the field renders
-  /// the shared eye button that flips the mask.
+  /// Masks the value; [showObscureToggle] adds the shared eye button.
   final bool obscure;
   final bool showObscureToggle;
 

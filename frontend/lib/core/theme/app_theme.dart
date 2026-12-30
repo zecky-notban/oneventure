@@ -5,18 +5,11 @@ import 'app_colors.dart';
 import 'app_spacing.dart';
 import 'app_type.dart';
 
-/// Light edition of the oneVenture theme.
 ThemeData buildLightTheme() => buildAppTheme(const AppColors.light());
 
-/// Dark edition of the oneVenture theme.
 ThemeData buildDarkTheme() => buildAppTheme(const AppColors.dark());
 
-/// Builds the oneVenture theme for [palette].
-///
-/// Both editions are built from the same recipe so the two stay visually
-/// identical apart from the palette: every role comes from [AppColors], and
-/// the palette itself rides on the ThemeData as a [ThemeExtension] that
-/// screens read back with `context.appColors`.
+/// Builds both editions from the same recipe so only the palette differs.
 ThemeData buildAppTheme(AppColors palette) {
   final isDark = palette.background.computeLuminance() < 0.5;
   final scheme = ColorScheme(
@@ -216,8 +209,7 @@ ThemeData buildAppTheme(AppColors palette) {
     ),
     pageTransitionsTheme: PageTransitionsTheme(
       builders: {
-        // Touch platforms get their platform-native feel; desktop and web
-        // share the quick fade, which reads better in a resizable window.
+        // Touch platforms get native feel; desktop/web share the quick fade.
         TargetPlatform.android: const FadeForwardsPageTransitionsBuilder(),
         TargetPlatform.iOS: const CupertinoPageTransitionsBuilder(),
         TargetPlatform.windows: const FadeForwardsPageTransitionsBuilder(),

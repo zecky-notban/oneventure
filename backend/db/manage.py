@@ -1,11 +1,6 @@
-"""Database management commands for oneVenture.
+"""Database commands: ``smoke``, ``migrate``, ``seed``, and ``demo-accounts``.
 
-Run from ``backend/``::
-
-    python -m db.manage smoke     # read-only connectivity + table counts
-    python -m db.manage migrate   # apply db/migrations/*.sql (idempotent)
-    python -m db.manage seed      # load data/seed/*.csv (idempotent)
-    python -m db.manage demo-accounts  # refresh demo logins, retire old roles
+Run from ``backend/``: ``python -m db.manage <command>``.
 """
 
 from __future__ import annotations
@@ -21,8 +16,7 @@ DB_DIR = Path(__file__).resolve().parent
 BACKEND_DIR = DB_DIR.parent
 SEED_DIR = BACKEND_DIR / "data" / "seed"
 
-# Generic per-type placeholder rows (thesis Tables 11-12) that the per-model
-# catalogs supersede. Seeding retires them whenever no saved trip uses them.
+# Legacy per-type placeholder rows retired unless a saved trip references them.
 GENERIC_VEHICLE_NAMES = (
     "Sedan / Car",
     "SUV",
@@ -31,10 +25,7 @@ GENERIC_VEHICLE_NAMES = (
     "Motorcycle (typical private 4-stroke)",
 )
 
-# Demo accounts, matching the Flutter app's AuthService demo credentials
-# (frontend/lib/data/auth_service.dart). The passwords are public demo values
-# already printed on the login screen; they are bcrypt-hashed at seed time and
-# never stored in plaintext anywhere.
+# Matches the Flutter app's public demo credentials; hashed at seed time.
 DEMO_USERS = [
     {
         "name": "Juan Dela Cruz",
@@ -49,8 +40,6 @@ DEMO_USERS = [
         "role": "Admin",
     },
     {
-        # Municipal LGU Admin for Vigan City. Manages the seeded dummy
-        # stations in that town, so the LGU shell has data on first login.
         "name": "Vigan City LGU",
         "email": "lgu@smartour.ph",
         "password": "lgu123",
@@ -58,8 +47,7 @@ DEMO_USERS = [
         "municipality": "Vigan City",
     },
     {
-        # A second LGU Admin for Bantay: review queues are scoped by town, so
-        # this account sees only Bantay submissions.
+        # Second LGU Admin: review queues are scoped by town.
         "name": "Bantay LGU",
         "email": "lgu2@smartour.ph",
         "password": "lgu123",
@@ -67,8 +55,6 @@ DEMO_USERS = [
         "municipality": "Bantay",
     },
     {
-        # Owns no place yet: sign in to add a restaurant/transient or request
-        # to take over one of the seeded, still-unowned places.
         "name": "Ilocos Place Owners",
         "email": "place@smartour.ph",
         "password": "place123",
@@ -82,7 +68,6 @@ def _hash_password(password: str) -> str:
 
 
 def _seed_int(value: str | None) -> int | None:
-    """CSV cell -> int, or None when blank/absent (optional seed column)."""
     text = (value or "").strip()
     return int(text) if text else None
 
@@ -97,7 +82,6 @@ def _table_exists(cur, table: str) -> bool:
 
 
 def _row_count(cur, table: str) -> int | None:
-    """Row count, or None when the table does not exist yet."""
     if not _table_exists(cur, table):
         return None
     cur.execute(f"SELECT count(*) FROM {table}")
@@ -142,19 +126,7 @@ def migrate() -> None:
 
 
 def _seed_vehicles(cur) -> tuple[int, int]:
-    """Load the Philippine-market vehicle catalog and retire the legacy one.
-
-    Source: ``data/seed/vehicles_ph_catalog.csv`` — the models actually sold and
-    driven in the First Congressional District of Ilocos Sur, one row per model,
-    with a ``basis``/``source`` column recording where each km/L figure comes
-    from. (``data/processed/vehicles.csv`` stays as the raw US-EPA conversion
-    kept for the thesis appendix; it is no longer what the app loads.)
-
-    Also deletes legacy catalog rows the new catalog does not contain, so the
-    Traveler's Select Vehicle list stops offering cars nobody drives here —
-    except any row a saved trip or trip record still references, because those
-    snapshots must keep resolving (never break saved data).
-    """
+    """Load the PH vehicle catalog and retire unused legacy rows, keeping saved trips intact."""
     catalog_path = SEED_DIR / "vehicles_ph_catalog.csv"
     legacy_path = BACKEND_DIR / "data" / "processed" / "vehicles.csv"
 
@@ -172,10 +144,7 @@ def _seed_vehicles(cur) -> tuple[int, int]:
                 (vehicle_name, fuel_type, vehicle_type, rated_efficiency,
                  engine_displacement_cc, model_year, transmission)
             VALUES (%s, %s, %s, %s, %s, %s, %s)
-            -- The catalog owns the body type (a model reclassified from SUV to
-            -- MPV must move); the Admin owns the efficiency, so that is left
-            -- alone once a row exists. Specs follow the same rule, except a
-            -- NULL spec is filled from the catalog on re-seed.
+            -- Catalog owns body type; Admin owns efficiency. Fill only NULL specs.
             ON CONFLICT (vehicle_name, fuel_type) DO UPDATE
                SET vehicle_type = EXCLUDED.vehicle_type,
                    engine_displacement_cc = COALESCE(
@@ -205,8 +174,6 @@ def _seed_vehicles(cur) -> tuple[int, int]:
         )
         inserted += cur.rowcount
 
-    # Legacy names that the Philippine catalog does not carry over, plus the
-    # generic per-type placeholders it replaces.
     retire_names: set[str] = set(GENERIC_VEHICLE_NAMES)
     if legacy_path.exists():
         current = {row["vehicle_name"] for row in catalog}
@@ -240,7 +207,7 @@ def _seed_fuel_prices(cur) -> int:
     inserted = 0
     with path.open(newline="", encoding="utf-8") as handle:
         for row in csv.DictReader(handle):
-            # ON CONFLICT DO NOTHING: never overwrite a price the Admin set.
+            # Never overwrite a price the Admin set.
             cur.execute(
                 """
                 INSERT INTO fuel_prices (fuel_type, price_per_liter)
@@ -258,9 +225,7 @@ def _seed_destinations(cur, force: bool) -> int:
     existing = _row_count(cur, "destinations") or 0
     if force:
         cur.execute("DELETE FROM destinations")
-    # Optional cost columns (destination_costs migration). The seed carries
-    # labelled dummy values so the recommender's budget has something to show;
-    # the Admin's own values are never overwritten.
+    # Seed dummy costs for the recommender budget; never overwrite Admin values.
     cost_columns = (
         "estimated_visit_minutes",
         "entrance_fee_php",
@@ -277,9 +242,7 @@ def _seed_destinations(cur, force: bool) -> int:
                 for column in cost_columns
             )
             if not force and existing:
-                # Additive seed: create the curated row when it is missing
-                # and fill only NULL cost fields on the row that already
-                # exists. Nothing else is touched.
+                # Additive seed: fill only NULL cost fields on existing rows.
                 cur.execute(
                     """
                     UPDATE destinations SET
@@ -357,12 +320,8 @@ def _seed_users(cur) -> int:
     return inserted
 
 
-#: Demo accounts from the retired Station Owner role. They were replaced by the
-#: municipal LGU Admins above, but old databases still carry them (sometimes
-#: owning every seeded station). Seeding retires them safely.
+# Retired Station Owner accounts; seeding moves their stations to the LGU Admin.
 LEGACY_LGU_EMAILS = ("station@smartour.ph", "station2@smartour.ph")
-
-#: The LGU Admin that inherits the retired accounts' stations.
 LGU_ADMIN_EMAIL = "lgu@smartour.ph"
 
 
@@ -371,17 +330,7 @@ def _reconcile_lgu_accounts(
     target_email: str = LGU_ADMIN_EMAIL,
     legacy_emails: tuple[str, ...] = LEGACY_LGU_EMAILS,
 ) -> tuple[int, int]:
-    """Move retired Station Owner stations to the LGU Admin and delete them.
-
-    The demo accounts changed role names over time. A database seeded by an
-    older version can still have ``station@smartour.ph`` / ``station2@...``
-    owning the dummy stations, which leaves the documented LGU logins missing
-    or without data. This is idempotent: on a current database it does nothing.
-
-    Returns ``(reassigned, removed)``. A legacy account with saved trips is kept
-    (the trip history must not lose its owner), but its stations are still
-    reassigned.
-    """
+    """Reassign retired Station Owner stations to the LGU Admin; keep accounts with trips."""
     cur.execute(
         "SELECT user_id FROM users WHERE lower(email) = lower(%s)",
         (target_email,),
@@ -416,14 +365,7 @@ def _reconcile_lgu_accounts(
 
 
 def _seed_station_prices(cur) -> int:
-    """Give the seeded dummy stations per-product prices.
-
-    The legacy ``fuel_price_php`` column stays the single fallback, but the
-    self-service model prices each product separately. For the demo stations
-    the base price is split into a plausible gasoline/premium/diesel set; the
-    LGU Admin replaces these from the municipal shell. ``owner_user_id`` is
-    only filled when NULL, so an owner is never reassigned.
-    """
+    """Seed per-product station prices without overwriting existing owners or prices."""
     cur.execute(
         "SELECT user_id FROM users WHERE lower(email) = 'lgu@smartour.ph'"
     )
@@ -477,13 +419,7 @@ def _seed_station_prices(cur) -> int:
 
 
 def _seed_restaurant_menus(cur) -> int:
-    """Give the seeded restaurants a small demo menu.
-
-    A menu is what makes the Place Owner's restaurant form meaningful and what
-    the traveler detail screen renders. These are **dummy** dishes and prices;
-    the real owner replaces them from the Place shell. Existing menus are never
-    overwritten, so an owner's edits survive a re-seed.
-    """
+    """Seed demo restaurant menus; existing menus are never overwritten."""
     menus: dict[str, list[tuple[str, str, float, str]]] = {
         "Cafe Leona": [
             ("Bagnet with KBL", "Crispy bagnet with tomatoes and fish paste", 280, "Main"),
@@ -572,12 +508,7 @@ def seed(force_destinations: bool = False) -> None:
 
 
 def demo_accounts() -> None:
-    """Create/refresh the documented demo logins without re-seeding the rest.
-
-    Useful after a role rename: it updates the demo passwords and roles in
-    place, hands the retired Station Owner stations to the LGU Admin, and
-    removes those legacy accounts when no saved trip references them.
-    """
+    """Refresh demo logins and reconcile retired accounts without re-seeding the rest."""
     with connect() as conn, conn.cursor() as cur:
         print(f"users: {_seed_users(cur)} demo rows synced")
         reassigned, removed = _reconcile_lgu_accounts(cur)

@@ -7,12 +7,7 @@ import 'app_store.dart';
 import 'auth_service.dart';
 import 'models.dart';
 
-/// In-memory state for the LGU Admin station tab.
-///
-/// The list always comes from `GET /stations/mine`; writes go straight to the
-/// backend and the refreshed row replaces the local copy. Every successful
-/// write also re-syncs [AppStore], so the station appears (or disappears) from
-/// the traveler map, Track corridor and planner fuel list in the same session.
+/// Station list comes from the backend; every successful write re-syncs [AppStore].
 class StationStore extends ChangeNotifier {
   StationStore._() {
     _accountEmail = AuthService.instance.current?.email;
@@ -41,14 +36,6 @@ class StationStore extends ChangeNotifier {
   bool get loading => _loading;
   String? get error => _error;
 
-  /// Clears the singleton between widget tests, like [AppNav.reset].
-  @visibleForTesting
-  void resetForTest() {
-    _stations = const [];
-    _loading = false;
-    _error = null;
-  }
-
   Future<void> load() async {
     _loading = true;
     _error = null;
@@ -67,7 +54,6 @@ class StationStore extends ChangeNotifier {
     }
   }
 
-  /// Loads once per sign-in; a second call is a cheap refresh.
   Future<void> ensureLoaded() async {
     if (_stations.isEmpty && !_loading) await load();
   }
@@ -82,8 +68,7 @@ class StationStore extends ChangeNotifier {
     return _absorb(row);
   }
 
-  /// [prices] is keyed by [StationFuelTypes] slug; blank fields are omitted by
-  /// the caller, so only the products the station carries are sent.
+  /// [prices] is keyed by [StationFuelTypes] slug; callers omit blank fields.
   Future<Destination> setPrices(
     int stationId,
     Map<String, double> prices,

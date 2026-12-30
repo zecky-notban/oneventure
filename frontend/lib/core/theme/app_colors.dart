@@ -1,24 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// oneVenture design-system palette — a rose "travel field guide" that ships
-/// in two editions: the light paper edition and the dark plum edition.
-///
-/// [AppColors] is a [ThemeExtension] resolved from the ambient [Theme], so
-/// every screen automatically follows the active theme mode. Resolve it with
-/// [appColorsOf] (or the `context.appColors` getter):
-///
-/// ```dart
-/// final palette = context.appColors;
-/// Container(color: palette.surface)
-/// ```
-///
-/// Never hardcode a color: if a value is missing, add it here in BOTH the
-/// light and dark constructors so the two editions stay in lockstep.
-///
-/// Semantics of the identity, unchanged from the original light palette:
-/// soft rose-paper surfaces, a deep pink as the single interactive colour,
-/// and a warm coral reserved for live GPS and destructive confirmation.
-/// Amber and green stay semantic: heritage/ratings and completion.
+/// Never hardcode a color: add missing tokens to both light and dark editions.
 @immutable
 class AppColors extends ThemeExtension<AppColors> {
   const AppColors({
@@ -46,7 +28,6 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.cardBorder,
   });
 
-   /// Light edition: the logo's blue on cool white surfaces.
   const AppColors.light()
       : this(
           background: const Color(0xFFF5F8FF),
@@ -92,7 +73,6 @@ class AppColors extends ThemeExtension<AppColors> {
           cardBorder: const Color(0xFFDCE5F7),
         );
 
-  /// Dark edition: deep navy surfaces with a lighter blue for contrast.
   const AppColors.dark()
       : this(
           background: const Color(0xFF0D111C),
@@ -138,30 +118,25 @@ class AppColors extends ThemeExtension<AppColors> {
           cardBorder: const Color(0xFF263048),
         );
 
-  // Canvas and surfaces
   final Color background;
   final Color surface;
   final Color surfaceAlt;
   final Color surfaceBorder;
 
-  // Primary — rose pink.
   final Color primary;
   final Color primarySoft;
   final Color primaryDeep;
   final Color onPrimary;
 
-  // Semantic accents.
   final Color coral;
   final Color coralDeep;
   final Color amber;
   final Color green;
 
-  // Text
   final Color textPrimary;
   final Color textSecondary;
   final Color textFaint;
 
-  /// Visible keyboard-focus ring, drawn on top of tinted surfaces.
   final Color focusRing;
 
   final LinearGradient primaryGradient;
@@ -170,10 +145,8 @@ class AppColors extends ThemeExtension<AppColors> {
   final List<BoxShadow> shadowLow;
   final List<BoxShadow> shadowHigh;
 
-  /// Soft lift under primary actions.
   final List<BoxShadow> accentGlow;
 
-  /// Standard hairline for cards and inputs sitting on [surface].
   final Color cardBorder;
 
   @override
@@ -305,12 +278,7 @@ class AppColors extends ThemeExtension<AppColors> {
       );
 }
 
-/// Resolves the ambient palette from the closest [Theme].
-///
-/// Falls back to the static edition matching the theme's brightness when the
-/// active ThemeData carries no palette — only possible under a bare
-/// MaterialApp (as in widget tests), never in the app itself, whose themes
-/// always include the extension.
+/// Falls back to the brightness-matched static palette when ThemeData has no extension.
 AppColors appColorsOf(BuildContext context) {
   final theme = Theme.of(context);
   return theme.extension<AppColors>() ??
@@ -319,13 +287,10 @@ AppColors appColorsOf(BuildContext context) {
           : const AppColors.light());
 }
 
-/// Short accessor used across the app: `context.appColors.surface`.
 extension AppColorsContext on BuildContext {
   AppColors get appColors => appColorsOf(this);
 }
 
-/// The current brightness-aware palette for painters and other context-less
-/// code; pass one of the static editions explicitly instead of reading a
-/// global. Keeps the palette out of the data layer.
+/// Context-less palettes for painters; pass one explicitly instead of reading a global.
 const AppColors appColorsLight = AppColors.light();
 const AppColors appColorsDark = AppColors.dark();

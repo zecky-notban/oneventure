@@ -65,27 +65,21 @@ class _TrackScreenState extends State<TrackScreen> {
 
   GpsFix? _gpsFix;
 
-  /// A synthetic position stream for demos. It walks the marker along the
-  /// plan's road geometry (see [RouteService]) so tracking can be shown
-  /// without a device moving or a location service.
+  /// Synthetic demo position stream walking the plan's road geometry (see [RouteService]) without a device or location service.
   Timer? _simTimer;
   bool _simulating = false;
   double? _simLatitude;
   double? _simLongitude;
 
-  /// The road path the simulation is currently walking, and how far along it
-  /// the demo position is. Null — while the engine is asked, or when it cannot
-  /// answer — falls back to walking the straight chord to the stop.
+  /// Road path the simulation walks; null falls back to the straight chord to the stop.
   SimPath? _simPath;
 
   /// The stop the current [_simPath] leads to, so a leg change re-requests.
   String? _simPathFor;
 
-  /// Metres already walked along [_simPath].
   double _simPathMeters = 0;
 
-  /// True while the road geometry for the current leg is being fetched: the
-  /// demo holds position for that instant rather than jumping off-route.
+  /// Holds the demo position while the current leg's road geometry is fetched.
   bool _simRouting = false;
 
   /// Where the device was at the moment the destination was picked.
@@ -95,8 +89,6 @@ class _TrackScreenState extends State<TrackScreen> {
   bool _gpsDenied = false;
   bool _gpsStarting = false;
 
-  // --- Segment recording -----------------------------------------------------
-
   final ArrivalDetector _detector = ArrivalDetector();
   final SegmentRecorder _recorder = SegmentRecorder();
   final PendingArrivalStore _pendingStore = PendingArrivalStore();
@@ -105,8 +97,7 @@ class _TrackScreenState extends State<TrackScreen> {
   bool _paused = false;
   bool _busy = false;
 
-  /// A simulated session has no server row to write to. Arrivals stay local so
-  /// the demo never depends on the backend being up.
+  /// A simulated session stays local since it has no server row.
   bool _demoSession = false;
 
   /// True between arriving and setting off for the next stop.
@@ -114,9 +105,7 @@ class _TrackScreenState extends State<TrackScreen> {
   bool _awaitingDeparture = false;
   GpsFix? _departureFix;
 
-  /// Arrival whose segment save is still owed. Survives a restart; a normal
-  /// arrival saves and advances immediately, then offers the rating as an
-  /// optional action.
+  /// Arrival whose segment save is still owed; survives a restart.
   PendingFuelConfirmation? _pending;
 
   int? _segmentId;
@@ -124,8 +113,7 @@ class _TrackScreenState extends State<TrackScreen> {
   int _stopIndex = 0;
   int _savedSegments = 0;
 
-  // What the open segment was started with, kept so a lost start response can
-  // be replayed under the same client id.
+  // Start values for the open segment, kept to replay a lost start response under the same client id.
   String? _openClientId;
   int? _openVehicleId;
   double? _openStartLat;
@@ -133,7 +121,7 @@ class _TrackScreenState extends State<TrackScreen> {
   double? _openPlannedKm;
   int? _openDestinationId;
 
-  /// Points not yet accepted by the server; retried on the next flush.
+  /// Points not yet accepted by the server; retried on next flush.
   final List<Map<String, dynamic>> _queue = [];
 
   static const int _flushEvery = 8;
@@ -145,8 +133,7 @@ class _TrackScreenState extends State<TrackScreen> {
     super.initState();
     _destinationId = widget.initialDestinationId;
     if (_destinationId != null) _captureOrigin();
-    // Track follows the trip selected in the Planner; there is no selector
-    // here. A selection made while this tab is open resets the route.
+    // Track follows the Planner's selected trip; switching it while open resets the route.
     _trackedPlanId = PlannerStore.instance.selectedPlan?.id;
     PlannerStore.instance.addListener(_onPlanChanged);
     AppNav.instance.addListener(_onNavChanged);
@@ -164,8 +151,7 @@ class _TrackScreenState extends State<TrackScreen> {
     AppNav.instance.removeListener(_onNavChanged);
     _dwellTimer?.cancel();
     _simTimer?.cancel();
-    // A session left running is closed as interrupted so the partial track is
-    // kept. An arrival awaiting confirmation stays open for that confirmation.
+    // Close a running session as interrupted to keep the partial track; leave a pending arrival open for confirmation.
     if (_segmentId != null && _pending == null) {
       unawaited(_closeSegment(status: 'interrupted'));
     }
@@ -185,10 +171,7 @@ class _TrackScreenState extends State<TrackScreen> {
     AppNav.instance.clearTrackDestination();
   }
 
-  /// Follows the trip selected in the Planner.
-  ///
-  /// A running session keeps its own route; a new selection only resets the
-  /// stop position when nothing is being recorded.
+  /// Follows the Planner's selected trip; only resets the stop position when nothing is recording.
   void _onPlanChanged() {
     final id = PlannerStore.instance.selectedPlan?.id;
     if (id == _trackedPlanId) return;
@@ -219,9 +202,7 @@ class _TrackScreenState extends State<TrackScreen> {
       });
       if (_gpsDenied) return;
       _gpsSub ??= _gps.stream.listen(_applyFix);
-      // The stream only fires after ~8 m of movement, so standing still the
-      // stream never delivers. The one-shot is what actually produces a fix
-      // for "Try again" — and it falls back to the OS's last known position.
+      // Stream only fires after ~8 m of movement; the one-shot also falls back to the OS's last known position.
       final fix = await _gps.currentPosition();
       if (!mounted) return;
       _applyFix(_usableFix(fix) ?? _gps.last);
@@ -261,14 +242,7 @@ class _TrackScreenState extends State<TrackScreen> {
   static bool _inDistrict(GpsFix fix) =>
       DistrictBounds.contains(fix.latitude, fix.longitude);
 
-  // --- Simulation ------------------------------------------------------------
-
-  /// Starts a demo position that walks along the planned route.
-  ///
-  /// This is intentionally explicit rather than a hidden debug switch: it makes
-  /// the Track tab useful on a desktop/web preview and lets tracking be shown
-  /// without anyone driving. Real GPS is stopped while it runs, so the two
-  /// sources never fight over the marker.
+  /// Explicit demo position along the planned route; real GPS is stopped so the two sources never fight over the marker.
   Future<void> _startSimulation() async {
     final stops = _sessionStops;
     if (stops.isEmpty) {
@@ -286,9 +260,7 @@ class _TrackScreenState extends State<TrackScreen> {
     _simTimer?.cancel();
     _gpsSub?.cancel();
     _gpsSub = null;
-    // Stop the real stream without waiting on the platform: in a demo the GPS
-    // must never delay the first simulated fix, and a plugin that ignores the
-    // cancel call would otherwise freeze the button.
+    // Stop the real stream without awaiting the platform so a stuck plugin cannot freeze the demo.
     unawaited(_gps.stop());
     if (!mounted) return;
 
@@ -298,15 +270,13 @@ class _TrackScreenState extends State<TrackScreen> {
       _gpsStarting = false;
       _simLatitude = start.latitude;
       _simLongitude = start.longitude;
-      // Each leg asks the routing engine for the road path and walks it; until
-      // the answer arrives the demo holds position instead of cutting corners.
+      // Each leg fetches the road path; until it arrives the demo holds position instead of cutting corners.
       _simPath = null;
       _simPathFor = null;
       _simPathMeters = 0;
       _simRouting = false;
       if (!_recording && !_awaitingContinue && _pending == null) {
-        // A finished session leaves the index at the end; a new demo starts at
-        // the first stop again.
+        // A finished session leaves the index at the end; a new demo restarts at the first stop.
         _stopIndex = 0;
         _sequence = 0;
         _savedSegments = 0;
@@ -314,9 +284,7 @@ class _TrackScreenState extends State<TrackScreen> {
     });
     _applyFix(start);
 
-    // Starting the demo should also start recording, otherwise the marker moves
-    // but no segment is ever opened. A failed start leaves the simulation
-    // running so the map can still be demonstrated.
+    // Starting the demo also starts recording; a failed start leaves the simulation running so the map can still be demonstrated.
     if (!_recording && _pending == null && !_awaitingContinue) {
       await _startSession();
     }
@@ -340,16 +308,13 @@ class _TrackScreenState extends State<TrackScreen> {
     }
     if (latitude == null || longitude == null) return;
 
-    // The road geometry for this leg is on its way: hold the marker instead of
-    // cutting a chord that the route line will contradict.
+    // Hold the marker while this leg's road geometry loads instead of cutting a contradicted chord.
     if (_simRouting) return;
 
-    // 30 m every half second is ~216 km/h of wall-clock movement: fast enough
-    // to watch a leg complete, slow enough that the map does not jump.
+    // 30 m per half second (~216 km/h) is fast enough to watch a leg complete without map jumps.
     const stepMeters = 30.0;
 
-    // Follow the leg's road path when the engine answered; the straight chords
-    // below remain the offline fallback.
+    // Follow the leg's road path when available; straight chords below are the offline fallback.
     final path = _simPathFor == stop.name ? _simPath : null;
     if (path != null) {
       final nextMeters = _simPathMeters + stepMeters;
@@ -376,8 +341,7 @@ class _TrackScreenState extends State<TrackScreen> {
       return;
     }
 
-    // Ask the engine for this leg once; until it answers (or gives up) the
-    // straight-chord walk keeps the demo moving.
+    // Ask the engine for this leg once; the straight-chord walk keeps the demo moving until it answers.
     _requestSimLeg(stop);
 
     final current = GpsFix(
@@ -409,8 +373,7 @@ class _TrackScreenState extends State<TrackScreen> {
     _applyFix(next);
   }
 
-  /// Fetches the road geometry from the demo position to [stop]. The map card
-  /// requests the same two waypoints, so the answer is usually already cached.
+  /// Fetches road geometry from the demo position to [stop], usually already cached by the map card.
   Future<void> _requestSimLeg(SessionStop stop) async {
     final latitude = _simLatitude;
     final longitude = _simLongitude;
@@ -422,8 +385,7 @@ class _TrackScreenState extends State<TrackScreen> {
     try {
       path = await RouteService.instance.route([from, to]);
     } catch (_) {
-      // Routing failures are normal (offline, rate limit); the walk continues
-      // on straight chords.
+      // Routing failures are normal (offline, rate limit); continue on straight chords.
     }
     if (!mounted || !_simulating) return;
     if (_currentStop?.name != stop.name) {
@@ -440,8 +402,7 @@ class _TrackScreenState extends State<TrackScreen> {
     });
   }
 
-  /// The planner's start, or a point a couple of kilometres from [stop] when
-  /// the start is basically on top of it. A demo needs visible travel.
+  /// The planner's start, or a point ~2 km from [stop] when they coincide so the demo has visible travel.
   GpsFix _simulationOrigin(SessionStop stop) {
     final prefs = PlannerStore.instance.preferences;
     final planned = GpsFix(
@@ -465,8 +426,7 @@ class _TrackScreenState extends State<TrackScreen> {
     );
   }
 
-  /// Keeps a demo start from sitting exactly on the first stop, where the
-  /// arrival detector would fire before any movement is visible.
+  /// Keeps a demo start off the first stop so arrival cannot fire before movement is visible.
   GpsFix _nudgeOffStop(GpsFix origin, SessionStop stop) {
     final target = GpsFix(
       latitude: stop.latitude,
@@ -503,11 +463,7 @@ class _TrackScreenState extends State<TrackScreen> {
     return (latitude: prefs.startLat, longitude: prefs.startLon);
   }
 
-  /// Gas stations close to the planned route, ordered by how far ahead they
-  /// sit. Computed against the straight chords between the origin and the
-  /// stops — the district is small enough that a station within the corridor
-  /// of those lines is on the drive — so the strip never flickers or waits on
-  /// a routing request.
+  /// Gas stations near the planned route ordered by distance ahead, computed from straight chords so the strip never waits on routing.
   List<RouteFuelStop> get _nearRouteFuelStops {
     final stations = [
       for (final destination in AppStore.instance.destinations)
@@ -526,14 +482,9 @@ class _TrackScreenState extends State<TrackScreen> {
     return fuelStopsNearRoute(path: path, stations: stations);
   }
 
-  // --- Session ---------------------------------------------------------------
-
   Trip? get _selectedPlan => PlannerStore.instance.selectedPlan;
 
-  /// Stops to track, in planner order.
-  ///
-  /// The trip selected in the Planner wins; otherwise the generated itinerary
-  /// is used, and finally the places currently picked.
+  /// Stops to track in planner order: selected trip, then itinerary, then picked places.
   List<Destination> get _planAttractions {
     final plan = _selectedPlan;
     if (plan != null && plan.stops.isNotEmpty) {
@@ -558,9 +509,7 @@ class _TrackScreenState extends State<TrackScreen> {
     }
     final picks = PlannerStore.instance.selectedAttractions;
     if (picks.isNotEmpty) return picks;
-    // The demo state: with nothing picked or saved, the first catalogue
-    // destinations stand in for the route — the same stops the simulated
-    // session drives (see `_sessionStops`), so map, strip, and demo agree.
+    // Demo fallback: first catalogue destinations, matching `_sessionStops` so map, strip, and demo agree.
     return AppStore.instance.destinations.take(3).toList();
   }
 
@@ -578,8 +527,7 @@ class _TrackScreenState extends State<TrackScreen> {
           ),
       ];
     }
-    // An explicit "Navigate here" from Explore outranks the saved planner
-    // route: the Traveler asked to track that one place.
+    // An explicit "Navigate here" from Explore outranks the saved planner route.
     final destination = _destination;
     if (_destinationId != null && destination != null) {
       return [
@@ -603,8 +551,7 @@ class _TrackScreenState extends State<TrackScreen> {
           ),
       ];
     }
-    // A demo still needs somewhere to go before the Traveler saves a plan.
-    // Use the server's approved catalogue rather than bundling sample stops.
+    // A demo still needs a destination before a plan exists; use the server catalogue rather than bundled stops.
     final catalog = AppStore.instance.destinations;
     if (catalog.isNotEmpty) {
       return [
@@ -700,9 +647,7 @@ class _TrackScreenState extends State<TrackScreen> {
     });
   }
 
-  /// Seeds the recorder when a simulated session has no server row. The map,
-  /// arrival detector, and stop progression all run exactly as they do for a
-  /// real one.
+  /// Seeds the recorder for a simulated session with no server row so everything else runs as for a real one.
   void _beginLocalSegment(GpsFix fix) {
     _segmentId = null;
     _openClientId = null;
@@ -780,8 +725,7 @@ class _TrackScreenState extends State<TrackScreen> {
     }
   }
 
-  /// Saves the reached segment and advances the route without interrupting the
-  /// Traveler.
+  /// Saves the reached segment and advances the route without interrupting the Traveler.
   Future<void> _onArrived(SessionStop stop, GpsFix fix) async {
     if (_busy || _pending != null) return;
     setState(() {
@@ -815,8 +759,7 @@ class _TrackScreenState extends State<TrackScreen> {
       saved: _demoSession,
     );
 
-    // A demo session has no server row: finish the stop locally so the route
-    // still progresses all the way to the last destination.
+    // A demo session has no server row: finish the stop locally so the route reaches the last destination.
     if (_demoSession) {
       setState(() => _busy = false);
       _finishStop(pending, const {});
@@ -827,16 +770,14 @@ class _TrackScreenState extends State<TrackScreen> {
       _awaitingContinue = false;
       _awaitingDeparture = false;
     });
-    // Written before the network call so a crash cannot lose the arrival. It
-    // is not shown as a card unless the save actually fails.
+    // Written before the network call so a crash cannot lose the arrival; only shown if the save fails.
     await _pendingStore.save(pending);
 
     final error = await _ensureSaved(pending);
     if (!mounted) return;
     setState(() => _busy = false);
     if (error != null) {
-      // The segment is not saved yet, so keep the pending card for an explicit
-      // retry rather than dropping the arrival.
+      // Keep the pending card for an explicit retry rather than dropping the unsaved arrival.
       setState(() => _pending = pending);
       showAppSnack(context, 'Reached ${stop.name}. Save queued: $error');
       return;
@@ -847,8 +788,7 @@ class _TrackScreenState extends State<TrackScreen> {
     _finishStop(completed, const {});
   }
 
-  /// Ensures the segment row is closed on the server, replaying the start with
-  /// the same client id when the first response was lost.
+  /// Ensures the segment row is closed, replaying the start with the same client id if the first response was lost.
   Future<String?> _ensureSaved(PendingFuelConfirmation pending) async {
     if (pending.vehicleId <= 0) return 'No vehicle is set for this trip.';
     final points = List<Map<String, dynamic>>.from(_queue);
@@ -935,8 +875,7 @@ class _TrackScreenState extends State<TrackScreen> {
     showAppSnack(context, message);
   }
 
-  /// Retries a save that failed earlier, then advances. Used by the pending
-  /// card when an arrival was not finished.
+  /// Retries a failed save then advances; used by the pending card.
   Future<void> _finishPending() async {
     final pending = _pending;
     if (pending == null || _busy) return;
@@ -985,8 +924,7 @@ class _TrackScreenState extends State<TrackScreen> {
     setState(() => _busy = true);
     final opened = await _openSegment(stop, fix);
     if (!mounted) return;
-    // A simulated session has no server row. When the backend cannot open the
-    // next leg, keep the demo going locally so the route still reaches the end.
+    // When the backend cannot open the next demo leg, keep it local so the route still reaches the end.
     final demo = !opened && _simulating;
     if (demo) _beginLocalSegment(fix);
     setState(() {
@@ -1003,8 +941,7 @@ class _TrackScreenState extends State<TrackScreen> {
     });
   }
 
-  /// Closes the open segment. `interrupted` keeps the partial track instead of
-  /// pretending the destination was reached.
+  /// Closes the open segment; `interrupted` keeps the partial track instead of pretending arrival.
   Future<void> _closeSegment({
     required String status,
     double? endLat,
@@ -1057,11 +994,7 @@ class _TrackScreenState extends State<TrackScreen> {
     });
   }
 
-  /// The vehicle the planner is budgeting for.
-  ///
-  /// The planner now stores a real catalog vehicle, so this resolves the same
-  /// row the segment endpoint records. A missing catalog still degrades to the
-  /// selected profile instead of dead-ending tracking.
+  /// Resolves the planner's real catalog vehicle matching the segment endpoint; a missing catalog degrades to the selected profile.
   Vehicle get _activeVehicle {
     final planned = PlannerStore.instance.preferences.vehicle;
     final vehicles = AppStore.instance.vehicles;
@@ -1086,8 +1019,7 @@ class _TrackScreenState extends State<TrackScreen> {
         );
   }
 
-  /// The body-type slug a catalog row uses, falling back to its id for the
-  /// small local fixture lists used by tests.
+  /// Body-type slug for a catalog row, falling back to its id.
   static String _vehicleType(Vehicle vehicle) =>
       vehicle.vehicleType.isNotEmpty ? vehicle.vehicleType : vehicle.id;
 
@@ -1105,13 +1037,11 @@ class _TrackScreenState extends State<TrackScreen> {
     if (id == null) return null;
     final parsed = int.tryParse(id.replaceFirst('destination-', ''));
     if (parsed != null) return parsed;
-    // Planner stops use the shared destination slug; the catalog row knows
-    // the backend primary key those slugs map to.
+    // Planner stops use the shared slug; the catalog row knows the backend primary key it maps to.
     return AppStore.instance.destinationById(id)?.serverId;
   }
 
-  /// Random RFC 4122 v4 id. Sent as the segment's idempotency key, so a retried
-  /// start returns the same row instead of writing a second one.
+  /// Random RFC 4122 v4 id used as the segment idempotency key so a retried start returns the same row.
   static String _uuidV4() {
     final random = math.Random.secure();
     final bytes = List<int>.generate(16, (_) => random.nextInt(256));
@@ -1134,8 +1064,6 @@ class _TrackScreenState extends State<TrackScreen> {
     return distanceMeters(fix, target) / 1000;
   }
 
-  // --- Estimate --------------------------------------------------------------
-
   Destination? get _destination {
     final id = _destinationId;
     return id == null ? null : AppStore.instance.destinationById(id);
@@ -1156,7 +1084,6 @@ class _TrackScreenState extends State<TrackScreen> {
     return _destination;
   }
 
-  /// The stop the route line leads to.
   Destination? get _mapTarget => _currentDestination;
 
   List<Destination> get _mapStops {
@@ -1167,7 +1094,6 @@ class _TrackScreenState extends State<TrackScreen> {
     return _planAttractions;
   }
 
-  /// One-line summary of what Track is following.
   String get _planSummary {
     final plan = _selectedPlan;
     if (plan != null) {
@@ -1232,9 +1158,7 @@ class _TrackScreenState extends State<TrackScreen> {
                 )
               : null;
 
-          // Phone: one scrolling column. Desktop: a split workspace — the
-          // live map and route facts stay on one side while the plan and
-          // session controls scroll on the other.
+          // Phone: one scrolling column. Desktop: map/metrics beside plan/session controls.
           final sections = <Widget>[
               if (widget.showBack) ...[
                 Align(
@@ -1269,8 +1193,7 @@ class _TrackScreenState extends State<TrackScreen> {
                 ),
               ),
               const SizedBox(height: AppSpacing.lg),
-              // Track no longer picks a destination or a vehicle itself: it
-              // follows the planner's saved plan or the current picks.
+              // Track follows the planner's saved plan or current picks instead of picking here.
               if (PlannerStore.instance.savedPlans.isEmpty &&
                   _mapStops.isEmpty) ...[
                 AppCard(
@@ -1456,9 +1379,7 @@ class _TrackScreenState extends State<TrackScreen> {
               children: sections,
             );
           } else {
-            // The map workspace begins at the RouteMapCard; everything up to
-            // it (and the GPS notices after the metrics) is plan/session
-            // content.
+            // Map workspace starts at RouteMapCard; GPS notices after the metrics belong to the right column.
             var mapStart = sections.indexWhere((w) => w is RouteMapCard);
             if (mapStart < 0) mapStart = sections.length;
             var metricsEnd = sections.length;
@@ -1515,7 +1436,6 @@ class _TrackScreenState extends State<TrackScreen> {
   }
 }
 
-/// Recording controls and progress for the current session.
 class _SessionCard extends StatelessWidget {
   final bool recording;
   final bool paused;
@@ -1726,7 +1646,6 @@ class _SessionCard extends StatelessWidget {
   }
 }
 
-/// An arrival whose segment save/retry is still owed.
 class _PendingFuelCard extends StatelessWidget {
   final PendingFuelConfirmation pending;
   final bool busy;
@@ -1822,7 +1741,6 @@ class _GpsStatusDot extends StatelessWidget {
   }
 }
 
-/// GPS permission notice.
 class _GpsNotice extends StatelessWidget {
   final String message;
   final String actionLabel;
@@ -1867,12 +1785,7 @@ class _GpsNotice extends StatelessWidget {
   }
 }
 
-/// Quiet fuel-strip: the gas stations that sit along the planned route, with
-/// the pump price of the next one compared against the station after it.
-///
-/// Deliberately **not** a popup — it is a normal card in the scroll, and it
-/// disappears entirely when no station is near the route, so it can inform
-/// without interrupting.
+/// Gas stations along the planned route compared to the next station; a normal scroll card, not a popup.
 class _FuelStopsCard extends StatelessWidget {
   final List<RouteFuelStop> stops;
 
@@ -1950,7 +1863,6 @@ class _FuelStopsCard extends StatelessWidget {
   }
 }
 
-/// One line comparing the next station's pump price with the one after it.
 class _NextStationComparison extends StatelessWidget {
   final RouteFuelStop leading;
   final RouteFuelStop following;

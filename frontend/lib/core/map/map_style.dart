@@ -1,11 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// The colours the offline cartography is painted with, per theme brightness.
-///
-/// Deliberately muted: the map is context behind the app's content, so it sits
-/// below the pink accent in the visual hierarchy and lets the coral live-marker
-/// and the tourist-spot overlays read clearly on top. The dark edition keeps
-/// the same muted role structure on plum-night surfaces.
+/// Muted cartography colours per theme brightness so overlays and the live marker read clearly on top.
 @immutable
 class MapPalette {
   final Color backdrop;
@@ -44,7 +39,6 @@ class MapPalette {
     required this.poiOther,
   });
 
-  /// Daytime paper edition.
   static const MapPalette light = MapPalette(
     backdrop: Color(0xFFFDF1F5),
     landuseFill: Color(0xFFF7E3EB),
@@ -81,7 +75,6 @@ class MapPalette {
     poiOther: Color(0xFF755B68),
   );
 
-  /// Nighttime plum edition — same roles, lifted for dark surfaces.
   static const MapPalette dark = MapPalette(
     backdrop: Color(0xFF1C1218),
     landuseFill: Color(0xFF241820),
@@ -135,7 +128,6 @@ class MapPalette {
 
 /// Geometry and zoom rules for the cartography; colours live in [MapPalette].
 abstract final class MapStyle {
-  /// Cartography colours for [brightness].
   static MapPalette paletteOf(Brightness brightness) =>
       MapPalette.of(brightness);
 
@@ -155,46 +147,27 @@ abstract final class MapStyle {
     1.2, // 11 track/path/steps/cycleway
   ];
 
-  /// How much wider than its road surface a casing is drawn.
   static const double roadCasingExtra = 1.6;
 
-  /// Extra logical pixels a casing adds on top of [roadWidth].
   static const double roadCasingPadding = 1.2;
 
-  /// Stroke widths in logical pixels at the given zoom.
-  ///
-  /// Widths *grow* with zoom rather than shrinking: the previous taper drove
-  /// every class down to 0.5x of its base from zoom 12 upward, so a residential
-  /// street rendered at 0.75 px and footpaths at 0.6 px — below the threshold
-  /// where anti-aliasing renders them as anything but a smear. Zooming in is
-  /// how you look for roads, so that is exactly when they must be crisp.
+  /// Stroke width in logical pixels at the given zoom; widths grow with zoom so roads stay crisp when zooming in.
   static double roadWidth(int roadClass, double zoom) {
     final base = _roadBase[roadClass.clamp(0, _roadBase.length - 1)];
     return (base * roadWidthScale(zoom)).clamp(0.7, 12.0);
   }
 
-  /// Casing width for [roadClass]: the road surface plus a dark rim.
-  ///
-  /// The casing is what makes the network legible against a dark backdrop —
-  /// without it a pale 2 px road on a pale building reads as one ambiguous
-  /// shape rather than a street between blocks.
+  /// Casing width: the road surface plus a dark rim that keeps the network legible against the backdrop.
   static double roadCasingWidth(int roadClass, double zoom) =>
       roadWidth(roadClass, zoom) + roadCasingPadding;
 
-  /// Darker, cooler sibling of the palette's roads used for the casing pass.
-  ///
-  /// Derived with [Color.lerp] rather than by scaling channels, so the casing
-  /// keeps the road's hue instead of collapsing to black.
+  /// Darker, cooler road sibling for the casing pass; [Color.lerp] keeps the road's hue instead of collapsing to black.
   static Color roadCasing(MapPalette palette, int roadClass) {
     final color = palette.roadColors[roadClass % palette.roadColors.length];
     return Color.lerp(color, palette.roadCasingTint, 0.62)!;
   }
 
-  /// Multiplier applied to every class's base width at [zoom].
-  ///
-  /// Below zoom 9 roads thin out so a district overview does not turn into a
-  /// solid mat; from there they widen steadily right up to and past the zoom
-  /// ceiling, so widths never plateau inside the range a user can reach.
+  /// Width multiplier by zoom: thins below zoom 9 to avoid a solid mat, then widens steadily.
   static double roadWidthScale(double zoom) {
     final t = (zoom - 8.0).clamp(0.0, 9.0);
     return 0.62 + t * 0.085;
@@ -202,29 +175,18 @@ abstract final class MapStyle {
 
   static const double waterwayWidth = 1.8;
 
-  /// Zoom at which individual buildings start drawing.
-  ///
-  /// Below this a building is sub-pixel, so drawing 90k of them costs a lot and
-  /// shows almost nothing. Must stay in step with `Z_BUILDING` in
-  /// `tools/build_map.py`.
+  /// Zoom at which buildings start drawing; below this they are sub-pixel. Must match `Z_BUILDING` in `tools/build_map.py`.
   static const double buildingZoom = 14.0;
 
-  /// Zoom at which building outlines are added. Stroking a large compound path
-  /// is markedly more expensive than filling it, so it is only worth doing once
-  /// individual footprints are large enough to read.
+  /// Zoom at which building outlines are added; stroking is much costlier than filling.
   static const double buildingStrokeZoom = 15.5;
 
-  /// Safety valve: if more than this many buildings land in the viewport in one
-  /// frame, stop drawing the remainder. Better to show roads than to drop
-  /// frames while panning.
+  /// Frame budget for buildings; better to show fewer than to drop frames while panning.
   static const int buildingBudget = 6000;
 
-  /// Tighter cap for gesture frames. Unregistered footprints are already
-  /// filtered out upstream, so this only bites in a dense town centre — which
-  /// is exactly where a dropped frame is most noticeable.
+  /// Tighter building cap during gestures, when dropped frames are most noticeable.
   static const int buildingBudgetFast = 1200;
 
-  // Labels
   static const double labelMinZoom = 12.0;
 
   /// Above this zoom there is room for more labels.
@@ -234,12 +196,9 @@ abstract final class MapStyle {
 
   static const double tapSlop = 12.0;
 
-  /// Screen-space radius for hitting an app marker. Constant across zoom so
-  /// markers stay easy to tap when zoomed out. Sized so a thumb on a 4-inch
-  /// phone lands on a pin without needing precision.
+  /// Screen-space marker hit radius, constant across zoom and sized for a thumb on a small phone.
   static const double markerTapRadius = 32.0;
 
-  /// Human-readable description of a tapped feature, for the inspect sheet.
   static String describeLayer(String layer) => switch (layer) {
         'building' => 'Building',
         'highway' => 'Road',

@@ -14,15 +14,7 @@ import 'auth_routes.dart';
 import 'forgot_password_screen.dart';
 import 'signup_screen.dart';
 
-/// Login screen.
-///
-/// Signing in is mandatory, so this screen doubles as the app's login wall
-/// ([gate] — shown by [AuthGate] whenever no session is restored) and the
-/// pushed screen for the few flows that still ask for an account
-/// (`ensureSignedIn`). As the wall there is no route to pop back to, so a
-/// successful login simply lets the gate swap to the app shell.
 class LoginScreen extends StatefulWidget {
-  /// Why the Traveler is being asked to log in, shown as a short banner.
   final String? prompt;
 
   /// True when this screen is the app's login wall rather than a pushed route.
@@ -61,9 +53,7 @@ class _LoginScreenState extends State<LoginScreen> {
         email: _emailCtrl.text,
         password: _passwordCtrl.text,
       );
-      // As a pushed screen, popping reveals whatever asked for the login
-      // (wizard, destination, profile). As the login wall there is nothing to
-      // pop to: AuthGate rebuilds and swaps in the app shell.
+      // Pushed: pop back to caller (wizard, destination, profile); login wall swaps via AuthGate.
       if (!mounted) return;
       if (Navigator.of(context).canPop()) Navigator.of(context).pop(true);
     } on AuthException catch (e) {
@@ -93,9 +83,7 @@ class _LoginScreenState extends State<LoginScreen> {
       ),
     );
     if (!mounted) return;
-    // Sign-up signs the account in; close Login too so the action that asked
-    // for an account can continue. From the login wall there is nothing to
-    // close — the gate swaps to the shell on its own.
+    // Sign-up signs in; pop Login so the requesting action continues (login wall swaps itself).
     if (AuthService.instance.signedIn && Navigator.of(context).canPop()) {
       Navigator.of(context).pop(true);
     }
@@ -109,8 +97,7 @@ class _LoginScreenState extends State<LoginScreen> {
         backgroundColor: context.appColors.background,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
-        // The login wall is the app's entry screen: there is nothing behind
-        // it to go back to.
+        // Login wall is the app entry screen, so there is nothing to go back to.
         automaticallyImplyLeading: !widget.gate,
         leading: widget.gate ? null : const BackButton(),
       ),
@@ -221,7 +208,6 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 }
 
-/// oneVenture wordmark, used by both auth screens.
 class _Brand extends StatelessWidget {
   const _Brand();
 
@@ -250,7 +236,6 @@ class _Brand extends StatelessWidget {
   }
 }
 
-/// Explains why the Traveler was asked to log in, e.g. before saving a trip.
 class _PromptBanner extends StatelessWidget {
   final String message;
 

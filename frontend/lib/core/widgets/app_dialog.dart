@@ -4,11 +4,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_type.dart';
 
-/// Asks the Traveler to confirm an action.
-///
-/// Returns `true` only when the confirm button is tapped. Shared so every
-/// confirmation — and the "Log in required" prompt — uses the same wording,
-/// icon treatment, and colour for destructive actions.
+/// Shared confirm dialog; returns `true` only when the confirm button is tapped.
 Future<bool> showConfirmDialog(
   BuildContext context, {
   required String title,

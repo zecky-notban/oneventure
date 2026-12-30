@@ -1,8 +1,4 @@
-/// Pure helpers for following a route on foot of a polyline: the simulated
-/// trip walks a road path, and the fuel-stop strip finds stations near it.
-///
-/// Both are side-effect free so they are unit-testable without a map, a
-/// backend, or timers.
+/// Side-effect free routing helpers.
 library;
 
 import 'dart:math' as math;
@@ -15,7 +11,6 @@ typedef Waypoint = ({double latitude, double longitude});
 
 double _radians(double degrees) => degrees * math.pi / 180.0;
 
-/// Great-circle distance between two coordinates, in metres.
 double distanceBetweenMeters(Waypoint a, Waypoint b) {
   final dLat = _radians(b.latitude - a.latitude);
   final dLon = _radians(b.longitude - a.longitude);
@@ -27,24 +22,18 @@ double distanceBetweenMeters(Waypoint a, Waypoint b) {
   return 2 * _earthRadiusM * math.asin(math.min(1, math.sqrt(h)));
 }
 
-/// A polyline the simulated trip can walk.
-///
-/// Built from the road geometry the routing engine returns; when no engine
-/// answered the caller falls back to walking the straight chords between
-/// stops, which is what the simulator did before this class existed.
+/// Walks road geometry from the routing engine, or straight chords when none answered.
 class SimPath {
-  /// Ordered points along the road, in degrees.
+  /// Ordered road points, in degrees.
   final List<Waypoint> points;
 
-  /// Metres travelled from the path start at each point; `_cumulative[0]` is 0.
   final List<double> _cumulative;
 
   SimPath(this.points) : _cumulative = _accumulate(points);
 
-  /// Total length of the path, in metres.
   double get totalMeters => _cumulative.last;
 
-  /// null when fewer than two points cannot form a walkable path.
+  /// Returns null for fewer than two points.
   static SimPath? fromPoints(List<Waypoint> points) {
     if (points.length < 2) return null;
     return SimPath(points);
@@ -60,7 +49,6 @@ class SimPath {
     return cumulative;
   }
 
-  /// The position [meters] along the path, clamped to both ends.
   Waypoint positionAt(double meters) {
     if (meters <= 0) return points.first;
     if (meters >= totalMeters) return points.last;
@@ -82,14 +70,11 @@ class SimPath {
   }
 }
 
-/// A gas station that sits near a route, with where it sits.
 class RouteFuelStop {
   final Destination station;
 
-  /// How far along the route the station is, in metres from the start.
   final double alongMeters;
 
-  /// How far off the route line the station is, in metres.
   final double offsetMeters;
 
   const RouteFuelStop({
@@ -99,11 +84,8 @@ class RouteFuelStop {
   });
 }
 
-/// Gas stations whose perpendicular offset to [path] is within
-/// [corridorMeters], ordered by how far along the route they sit.
-///
-/// The projection is done in a local equirectangular frame per segment —
-/// plenty accurate at district scale (a few kilometres), and side-effect free.
+/// Stations within [corridorMeters] of [path], ordered by distance along it;
+/// local equirectangular projection is accurate at district scale.
 List<RouteFuelStop> fuelStopsNearRoute({
   required List<Waypoint> path,
   required Iterable<Destination> stations,
@@ -163,8 +145,7 @@ _Projector _equirectangular(Waypoint origin) => _Projector(origin);
 class _Projector {
   final Waypoint origin;
   static const double _metersPerDegreeLat = 110574;
-  // Cosine scaling for longitude, fixed at the origin's latitude: district
-  // scale, so a single factor per segment is plenty.
+  // Single longitude scale per segment is plenty at district scale.
   late final double _metersPerDegreeLon =
       111320 * math.cos(_radians(origin.latitude));
 

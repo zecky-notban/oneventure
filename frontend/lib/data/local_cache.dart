@@ -1,13 +1,7 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Device-local storage: the signed-in session (token + user) and the
-/// tracking write-ahead queue. Nothing else is cached — the app is fully
-/// online, so reference data and trips always come from the backend.
-///
-/// When the platform channel is unavailable (widget tests), every read/write
-/// transparently falls back to an in-memory map so the rest of the app neither
-/// knows nor cares.
+/// Persists the session and pending arrival; falls back to memory when the platform channel is unavailable.
 class LocalCache {
   LocalCache._();
 
@@ -21,7 +15,7 @@ class LocalCache {
     try {
       _prefs = await SharedPreferences.getInstance();
     } on Exception {
-      // Platform channel unavailable (tests / exotic embedders): memory only.
+      // Platform channel unavailable (e.g. non-mobile embedders): memory only.
       _prefs = null;
     }
     return _prefs;
@@ -44,9 +38,6 @@ class LocalCache {
     await prefs?.remove(key);
   }
 
-  // --- Session ---------------------------------------------------------------
-
-  /// Reads the bearer token persisted by [saveToken].
   Future<String?> readToken() => _read(LocalCacheKeys.token);
 
   Future<Map<String, dynamic>?> readUser() async {
@@ -69,8 +60,6 @@ class LocalCache {
     await _remove(LocalCacheKeys.user);
   }
 
-  // --- JSON blobs -------------------------------------------------------------
-
   Future<List<Map<String, dynamic>>> readList(String key) async {
     final raw = await _read(key);
     if (raw == null || raw.isEmpty) return const [];
@@ -88,9 +77,7 @@ class LocalCache {
       _write(key, jsonEncode(items));
 }
 
-/// Storage keys. The app is fully online, so the only persisted state is the
-/// signed-in session and the tracking write-ahead queue, which protects a
-/// completed segment from being lost if the app closes mid-save.
+/// Persisted keys; `pendingArrival` protects a completed segment if the app closes mid-save.
 abstract final class LocalCacheKeys {
   static const String token = 'auth.token';
   static const String user = 'auth.user';

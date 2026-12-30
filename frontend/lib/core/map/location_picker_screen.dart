@@ -9,21 +9,13 @@ import 'curated_map_panel.dart' show MapAttribution;
 import 'district_bounds.dart';
 import 'oneventure_map.dart';
 
-/// The coordinate a user chose on [LocationPickerScreen].
 typedef PickedLocation = ({double latitude, double longitude});
 
-/// Full-screen map for choosing where a place sits.
-///
-/// Replaces typing latitude/longitude by hand: the user pans and zooms the
-/// district map and taps the exact spot, or taps "My location" when standing
-/// at the place. The camera is not bounded to the district (see
-/// [DistrictBounds] for why that cannot work with the zoom floor), so taps
-/// outside the district are refused here — a pin the map could never frame
-/// again is worse than no pin.
+/// Full-screen district map for picking a place's coordinates; taps outside [DistrictBounds] are refused because such a pin could never be framed.
 class LocationPickerScreen extends StatefulWidget {
   final String title;
 
-  /// Coordinate already on record (editing) — starts pinned and framed.
+  /// Existing coordinates when editing; starts pinned and framed.
   final double? initialLatitude;
   final double? initialLongitude;
 
@@ -34,8 +26,7 @@ class LocationPickerScreen extends StatefulWidget {
     this.initialLongitude,
   });
 
-  /// Opens the picker and resolves with the chosen coordinates, or null when
-  /// the user backed out without confirming a pin.
+  /// Opens the picker and resolves with chosen coordinates, or null if the user backed out.
   static Future<PickedLocation?> pick(
     BuildContext context, {
     String title = 'Choose location',
@@ -107,8 +98,7 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
       return;
     }
     _setPin(fix.latitude, fix.longitude);
-    // Only flies when the map has loaded; before that the initial camera is
-    // already close enough to work from.
+    // Only flies when the map has loaded; otherwise the initial camera is close enough.
     if (_hasPin) {
       _mapKey.currentState?.flyTo(fix.latitude, fix.longitude, zoom: 16);
     }

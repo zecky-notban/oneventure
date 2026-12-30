@@ -1,8 +1,4 @@
-"""In-app notifications for listing owners and claimants.
-
-Every reply is scoped to the signed-in account; there is no endpoint that can
-read another user's inbox.
-"""
+"""In-app notifications, always scoped to the signed-in account."""
 
 from __future__ import annotations
 

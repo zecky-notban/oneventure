@@ -1,10 +1,4 @@
-"""Admin tools: overview counts and LGU Admin account creation.
-
-The Admin is the only role that creates LGU Admin accounts. The new account
-gets a random temporary password, and the API emails the login details to the
-municipal office. The password is also returned once, so the Admin can pass it
-on when email delivery is not set up.
-"""
+"""Admin tools: overview counts and LGU Admin account creation."""
 
 from __future__ import annotations
 
@@ -90,7 +84,7 @@ def create_lgu_admin(
             temporary_password=password,
         )
     except Exception:
-        # The account exists and the Admin can still hand over the password.
+        # Account exists; Admin can still hand over the password manually.
         email_sent = False
 
     return {

@@ -15,7 +15,6 @@ import '../../core/widgets/app_page_header.dart';
 import '../../data/models.dart';
 import '../../data/place_service.dart';
 
-/// The Place Owner's own claim requests and their review status.
 class PlaceRequestsScreen extends StatefulWidget {
   final VoidCallback onBrowse;
 
@@ -31,8 +30,7 @@ class _PlaceRequestsScreenState extends State<PlaceRequestsScreen> {
   @override
   void initState() {
     super.initState();
-    // Deferred one frame: the shell's IndexedStack builds every tab at once,
-    // and a store notification raised mid-build would mark a sibling dirty.
+    // Deferred one frame: IndexedStack builds every tab at once, and a store notification mid-build would dirty a sibling.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) unawaited(_store.loadClaims());
     });

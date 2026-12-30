@@ -1,5 +1,4 @@
-"""Vehicle reference data — the Traveler's Select Vehicle list, maintained by
-the Admin (thesis Table 5: Manage Vehicle Reference Data)."""
+"""Admin-maintained vehicle reference data."""
 
 from __future__ import annotations
 
@@ -22,8 +21,7 @@ _COLS = (
 class VehicleBody(BaseModel):
     vehicle_type: Literal["motorcycle", "sedan", "suv", "mpv", "van", "pickup"]
     fuel_type: Literal["gasoline", "diesel"]
-    # Mandatory, no default: a vehicle without a fuel efficiency cannot be
-    # created. `rated_efficiency` is also NOT NULL CHECK (> 0) in the schema.
+    # Mandatory; matches the schema's NOT NULL CHECK (> 0).
     rated_efficiency: float = Field(gt=0, le=100, description="km per litre")
     vehicle_name: str | None = Field(default=None, max_length=160)
     make: str | None = Field(default=None, max_length=80)

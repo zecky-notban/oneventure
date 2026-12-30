@@ -6,13 +6,12 @@ import 'api_client.dart';
 import 'local_cache.dart';
 import 'models.dart';
 
-/// A signed-in account.
 class UserAccount {
   final String name;
   final String email;
   final UserRole role;
 
-  /// Municipality an LGU Admin reviews for. Null for other roles.
+  /// Municipality an LGU Admin reviews for; null for other roles.
   final String? municipality;
 
   const UserAccount({
@@ -37,7 +36,6 @@ class UserAccount {
   }
 }
 
-/// Thrown by [AuthService] when sign-in, sign-up, or a profile change fails.
 class AuthException implements Exception {
   final String message;
   AuthException(this.message);
@@ -46,19 +44,13 @@ class AuthException implements Exception {
   String toString() => message;
 }
 
-/// Account management backed entirely by the FastAPI backend (bcrypt + JWT
-/// against the Users table).
-///
-/// The session token is persisted, so a restart restores it; an offline device
-/// keeps the *cached* session (and its cached trips) but every auth action
-/// needs the server — there is no hardcoded fallback.
+/// Backend-backed auth; cached session works offline, but auth actions require the server.
 class AuthService extends ChangeNotifier {
   AuthService._();
 
   static final AuthService instance = AuthService._();
 
-  /// Credentials advertised on the login screen. These accounts exist in the
-  /// seeded database; the strings are public by design.
+  /// Public demo credentials seeded in the database and advertised on the login screen.
   static const String demoEmail = 'juan@smartour.ph';
   static const String demoPassword = 'bagnet123';
   static const String demoAdminEmail = 'admin@smartour.ph';
@@ -66,8 +58,7 @@ class AuthService extends ChangeNotifier {
 
   UserAccount? _current;
 
-  /// Guards in-flight requests: a [signOut] / [cancelPendingAuth] bumps the
-  /// epoch so a slow response cannot resurrect a session the Traveler left.
+  /// Guards in-flight requests so a slow response cannot resurrect a signed-out session.
   int _requestEpoch = 0;
 
   bool _sessionReady = false;
@@ -80,7 +71,6 @@ class AuthService extends ChangeNotifier {
   String? get municipality => _current?.municipality;
   bool get isPlaceOwner => _current?.role == UserRole.placeOwner;
 
-  /// Drops the result of any in-flight auth request.
   void cancelPendingAuth() {
     _requestEpoch++;
   }
@@ -88,9 +78,7 @@ class AuthService extends ChangeNotifier {
   static bool isValidEmail(String value) =>
       RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(value.trim());
 
-  /// Restores a persisted session (bearer token + account) before the first
-  /// frame. The cached account is honoured immediately — an offline device
-  /// keeps its cached trips — and re-validated against the server.
+  /// Restores the persisted session; the cached account works offline and is revalidated.
   Future<void> restoreSession() async {
     if (_sessionReady) return;
     final token = await LocalCache.instance.readToken();
@@ -114,12 +102,12 @@ class AuthService extends ChangeNotifier {
         );
       } on ApiException catch (error) {
         if (!error.isNetworkError) {
-          // Token genuinely invalid: sign the account out.
+          // Token genuinely invalid: sign out.
           _current = null;
           ApiClient.instance.setToken(null);
           await LocalCache.instance.clearSession();
         }
-        // Network error: keep the cached session so the app works offline.
+        // Network error: keep cached session for offline use.
       }
     }
     _sessionReady = true;
@@ -147,10 +135,7 @@ class AuthService extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Sends the six-digit code needed before [signUp].
-  ///
-  /// Returns whether the server printed the code in its own log instead of
-  /// emailing it (`OTP_DEV_CONSOLE`), so the UI can say where to look.
+  /// Returns whether the server logged the code instead of emailing it (OTP_DEV_CONSOLE).
   Future<bool> requestSignupCode(String email) async {
     final key = email.trim().toLowerCase();
     if (!isValidEmail(key)) throw AuthException('Enter a valid email.');
@@ -162,8 +147,7 @@ class AuthService extends ChangeNotifier {
     }
   }
 
-  /// Sends a password-reset code to the account email. Returns whether the
-  /// server logged the code instead of emailing it.
+  /// Returns whether the server logged the code instead of emailing it.
   Future<bool> requestPasswordReset(String email) async {
     final key = email.trim().toLowerCase();
     if (!isValidEmail(key)) throw AuthException('Enter a valid email.');
@@ -175,7 +159,6 @@ class AuthService extends ChangeNotifier {
     }
   }
 
-  /// Sets a new password with the emailed reset code.
   Future<void> resetPassword({
     required String email,
     required String code,
@@ -253,8 +236,7 @@ class AuthService extends ChangeNotifier {
     }
   }
 
-  /// Sends a code to the new address before a profile email change. Returns
-  /// whether the server logged the code instead of emailing it.
+  /// Returns whether the server logged the code instead of emailing it.
   Future<bool> requestEmailChangeCode(String email) async {
     final key = email.trim().toLowerCase();
     if (!isValidEmail(key)) throw AuthException('Enter a valid email.');
@@ -266,8 +248,7 @@ class AuthService extends ChangeNotifier {
     }
   }
 
-  /// Updates the signed-in account's name and email. A new email needs the
-  /// code sent to that address by [requestEmailChangeCode].
+  /// A new email requires the code sent by [requestEmailChangeCode].
   Future<void> updateProfile({
     required String name,
     required String email,
@@ -299,7 +280,6 @@ class AuthService extends ChangeNotifier {
     }
   }
 
-  /// Replaces the signed-in account's password after checking the current one.
   Future<void> changePassword({
     required String currentPassword,
     required String newPassword,
@@ -320,7 +300,6 @@ class AuthService extends ChangeNotifier {
     }
   }
 
-  /// Ends the session; [AuthGate] routes back to the login screen.
   void signOut() {
     _requestEpoch++;
     ApiClient.instance.setToken(null);

@@ -5,7 +5,6 @@
 ```bash
 cd backend
 .venv/bin/python -m uvicorn app:app --reload   # docs at http://localhost:8000/docs
-.venv/bin/python -m pytest tests/ -q           # 98 tests (+3 opt-in DB checks)
 ```
 
 Endpoints (thesis Table 5):
@@ -52,10 +51,8 @@ and never pretend a code was sent.
 `OTP_DEV_CONSOLE=true` skips the mail server and prints the message (code or
 LGU temporary password) in the server log — the practical way to run the flow
 before mail credentials exist. It is off by default and must stay off anywhere
-real users can reach. `REQUIRE_SIGNUP_OTP` defaults to true; the API test suite
-turns it off for its old signup fixtures and covers the OTP path in dedicated
-tests. The
-same sender emails LGU Admin login details; `APP_LOGIN_URL` is the address
+real users can reach. The same sender emails LGU Admin login details;
+`APP_LOGIN_URL` is the address
 printed in that message. If email fails, the account is still made and the
 Admin can copy the temporary password shown in the app.
 
@@ -184,8 +181,7 @@ and writes:
 
 Both files are gitignored and generated at runtime. The script refuses to
 overwrite an artifact when the CSV has fewer than 20 usable rows, so a bad
-export cannot take the prediction endpoint down. Override the paths with
-`ONEVENTURE_FUEL_MODEL_PATH` and `ONEVENTURE_FUEL_MODEL_METADATA` (used by tests).
+export cannot take the prediction endpoint down.
 
 #### Dummy dataset (debugging only)
 
@@ -205,17 +201,9 @@ year and transmission assigned deterministically), with the rated consumption
 adjusted by age, transmission and small traffic/load factors. The rows are
 **synthetic debugging data, never a measurement** — replace the CSV with the
 real public dataset and retrain before drawing any conclusion from the model.
-`tests/test_ml_prediction.py::test_dummy_dataset_rows_are_trainable` keeps the
-generator honest.
-
-DB-backed API tests are hermetic w.r.t. the model: an autouse fixture points
-`ONEVENTURE_FUEL_MODEL_PATH` at a path that never exists, so the formula
-contract assertions hold whether or not an artifact is trained. The tree
-itself is covered by `tests/test_ml_prediction.py` with temporary artifacts.
 
 Rules: endpoints never commit — `src/database.py::get_conn` commits after a
-successful response and rolls back on error (which is also what keeps the test
-suite from dirtying the database).
+successful response and rolls back on error.
 
 ## Secrets (`backend/.env`)
 
@@ -282,11 +270,10 @@ Seeds:
 | `data/seed/destinations_seed.csv` | `destinations` | the app's 16 hand-entered places (exported from `frontend/lib/data/seed_data.dart` by `etl/export_destinations_seed.py`) with **dummy** cost columns — `estimated_visit_minutes`, `entrance_fee_php`, `avg_meal_cost_php`, `lodging_cost_per_night_php` — plus 8 **dummy gas stations** along the district highway carrying `fuel_price_php` for the Track screen's fuel-stop comparison. Gas stations are excluded from the recommender (`EXCLUDED_CATEGORIES`); the Admin edits them in the app. Seeding is additive: missing curated rows are inserted and only NULL cost fields are filled on rows that already exist — admin edits are never overwritten |
 | *(in `db/manage.py`)* | `station_fuel_prices` | per-product prices for the 8 seeded dummy stations (gasoline = base, premium = base + ₱2.40, diesel = base − ₱1.60). The Vigan City LGU Admin is assigned to any station whose `owner_user_id` is still NULL, so real owners are never reassigned; `demo-accounts` also hands over stations still owned by the retired `station@…` logins |
 | *(in `db/manage.py`)* | `place_menu_items` | a small **dummy** menu for each seeded restaurant/cafe (real dishes for Cafe Leona, Irene's Empanada, Bagnet 8065, Longganisa Row and Pinakbet Farm, a generic three-item menu elsewhere). Existing menus are never overwritten, so a real owner's edits survive a re-seed |
-| *(in `db/manage.py`)* | `users` | demo accounts matching the Flutter login screen — `juan@smartour.ph` / `bagnet123` (Traveler), `admin@smartour.ph` / `admin123` (Admin), `lgu@smartour.ph` / `lgu123` (LGU Admin for Vigan City, manages the 8 dummy stations), `lgu2@smartour.ph` / `lgu123` (LGU Admin for Bantay, for testing municipal isolation), and `place@smartour.ph` / `place123` (Place Owner, owns nothing — sign in to add a place or request one); bcrypt-hashed at seed time, never stored in plaintext |
+| *(in `db/manage.py`)* | `users` | demo accounts matching the Flutter login screen — `juan@smartour.ph` / `bagnet123` (Traveler), `admin@smartour.ph` / `admin123` (Admin), `lgu@smartour.ph` / `lgu123` (LGU Admin for Vigan City, manages the 8 dummy stations), `lgu2@smartour.ph` / `lgu123` (LGU Admin for Bantay, showing municipal isolation), and `place@smartour.ph` / `place123` (Place Owner, owns nothing — sign in to add a place or request one); bcrypt-hashed at seed time, never stored in plaintext |
 
 `trip_records` starts **empty** — real recorded trips (distance + actual fuel)
-are the Decision Tree's real-world labels. Database checks are opt-in:
-`ONEVENTURE_DB_TESTS=1 .venv/bin/python -m pytest tests/test_db.py -q`.
+are the Decision Tree's real-world labels.
 
 ## Reference data pipeline
 
@@ -307,7 +294,6 @@ First Congressional District of Ilocos Sur (Region I).
 ```bash
 cd backend
 .venv/bin/python etl/convert_raw.py            # or python etl/convert_raw.py
-.venv/bin/python -m pytest tests/ -q
 ```
 
 Reads `data/raw/`, writes `data/processed/` plus the DB seed in `data/seed/`:

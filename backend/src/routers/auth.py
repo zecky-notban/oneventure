@@ -57,11 +57,8 @@ class SignupRequest(BaseModel):
     name: str = Field(min_length=2, max_length=120)
     email: str
     password: str = Field(min_length=6, max_length=128)
-    # `traveler` (default) or `place_owner`. LGU Admin and Admin accounts are
-    # never self-service: the Admin creates an LGU Admin from the admin shell.
+    # `traveler` (default) or `place_owner`; Admin creates LGU Admin accounts.
     account_type: str = Field(default="traveler")
-    # Six-digit code sent by POST /auth/signup/code. Required unless
-    # REQUIRE_SIGNUP_OTP is off (tests only).
     code: str | None = Field(default=None, max_length=6)
 
 
@@ -100,8 +97,7 @@ _SIGNUP_ROLES = {
 
 def _otp_error(error: otp.OtpError) -> HTTPException:
     if isinstance(error, (otp.EmailNotConfigured, otp.EmailDeliveryFailed)):
-        # The message says what the operator must change (verify a domain,
-        # check the key, use SMTP); a bare "try again later" only hides it.
+        # Return the actionable operator message; a generic error hides the fix.
         return HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, str(error))
     if isinstance(error, (otp.OtpCooldown, otp.OtpTooManyAttempts)):
         return HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, str(error))
@@ -132,15 +128,13 @@ def request_signup_code(body: EmailRequest, conn=Depends(get_conn)) -> dict:
     try:
         _send_code(conn, email, otp.PURPOSE_SIGNUP)
     except otp.OtpError as error:
-        # Every delivery failure (SMTP auth, timeout, not configured) is
-        # already an OtpError; a database error must not be disguised as one.
+        # Delivery failures are OtpError; do not disguise database errors as one.
         raise _otp_error(error) from error
     return {
         "ok": True,
         "message": "Verification code sent.",
         "expires_in_minutes": settings.otp_ttl_minutes,
-        # True when OTP_DEV_CONSOLE printed the code instead of emailing it,
-        # so the app can tell the user where to look.
+        # Tells the app the code was logged rather than emailed.
         "dev_console": settings.otp_dev_console,
     }
 
@@ -209,23 +203,22 @@ def signup(body: SignupRequest, conn=Depends(get_conn)) -> dict:
     cur.execute("SELECT 1 FROM users WHERE lower(email) = %s", (email,))
     if cur.fetchone():
         raise HTTPException(status.HTTP_409_CONFLICT, "An account with that email already exists.")
-    if settings.require_signup_otp:
-        if not (body.code or "").strip():
-            raise HTTPException(
-                status.HTTP_422_UNPROCESSABLE_ENTITY,
-                "Enter the verification code sent to your email.",
-            )
-        try:
-            valid = otp.verify_code(
-                conn, email, otp.PURPOSE_SIGNUP, body.code.strip()
-            )
-        except otp.OtpError as error:
-            raise _otp_error(error) from error
-        if not valid:
-            raise HTTPException(
-                status.HTTP_422_UNPROCESSABLE_ENTITY,
-                "The code is wrong or has expired.",
-            )
+    if not (body.code or "").strip():
+        raise HTTPException(
+            status.HTTP_422_UNPROCESSABLE_ENTITY,
+            "Enter the verification code sent to your email.",
+        )
+    try:
+        valid = otp.verify_code(
+            conn, email, otp.PURPOSE_SIGNUP, body.code.strip()
+        )
+    except otp.OtpError as error:
+        raise _otp_error(error) from error
+    if not valid:
+        raise HTTPException(
+            status.HTTP_422_UNPROCESSABLE_ENTITY,
+            "The code is wrong or has expired.",
+        )
     cur.execute(
         """
         INSERT INTO users (name, email, password_hash, role)

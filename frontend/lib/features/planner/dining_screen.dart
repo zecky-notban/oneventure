@@ -11,10 +11,6 @@ import '../../data/models.dart';
 import '../../data/planner_service.dart';
 import 'planner_ui.dart';
 
-/// Meal costs planned for the trip, priced per traveler.
-///
-/// The backend prices meals from the Admin's destination rates plus a labelled
-/// per-day allowance. This screen explains the food rows in the catalog.
 class DiningScreen extends StatefulWidget {
   const DiningScreen({super.key});
 

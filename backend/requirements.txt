@@ -4,7 +4,6 @@ python-dotenv
 psycopg[binary,pool]
 bcrypt
 pyjwt
-pytest
 httpx
 scikit-learn
 joblib

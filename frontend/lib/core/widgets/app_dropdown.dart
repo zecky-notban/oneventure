@@ -2,10 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_type.dart';
 
-/// The app's labelled dropdown.
-///
-/// Wraps [DropdownButtonFormField] so every select field shares the same
-/// typography, chevron, label, and expansion behaviour.
+/// Wraps [DropdownButtonFormField] for consistent styling across select fields.
 class AppDropdown<T> extends StatelessWidget {
   final String label;
   final T? value;

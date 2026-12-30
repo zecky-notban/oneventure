@@ -5,15 +5,12 @@ import '../theme/app_spacing.dart';
 import '../theme/app_type.dart';
 import '../utils/trip_estimator.dart';
 
-/// One labelled value in a compact trip summary.
-///
-/// Shared by Itinerary Planning and Trip Tracking so both readouts use a single
-/// style instead of each screen re-declaring its own "estimate cell".
+/// Labelled value in a compact trip summary, shared by Itinerary Planning and Trip Tracking.
 class TripMetric extends StatelessWidget {
   final String label;
   final String value;
 
-  /// Optional secondary line under the value, e.g. the fuel cost in pesos.
+  /// Secondary line under the value, e.g. fuel cost in pesos.
   final String? detail;
 
   final IconData? icon;
@@ -28,11 +25,7 @@ class TripMetric extends StatelessWidget {
     this.valueColor,
   });
 
-  /// Fuel consumption and cost as a single reusable metric.
-  ///
-  /// Both Itinerary Planning and Trip Tracking feed this from the shared
-  /// [TripEstimator] / `FuelEstimate` numbers, so the presentation never drifts
-  /// from the calculation.
+  /// Fuel metric fed from [TripEstimator] so presentation never drifts from the calculation.
   factory TripMetric.fuel({
     required double litres,
     required double cost,
@@ -93,10 +86,7 @@ class TripMetric extends StatelessWidget {
   }
 }
 
-/// Lays [TripMetric]s out in a responsive grid.
-///
-/// A single row when the width allows it, wrapping to two columns on narrow
-/// phones so the values stay readable without overflowing.
+/// Lays out [TripMetric]s in a row, wrapping to columns on narrow phones so values do not overflow.
 class TripMetricGrid extends StatelessWidget {
   final List<TripMetric> metrics;
 

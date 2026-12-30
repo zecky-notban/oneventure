@@ -16,7 +16,6 @@ import 'map_data.dart';
 import 'map_painter.dart';
 import 'map_style.dart';
 
-/// A feature the user tapped, resolved to something readable.
 @immutable
 class MapSelection {
   final int featureIndex;
@@ -36,20 +35,14 @@ class MapSelection {
   });
 }
 
-/// A real, offline map of Ilocos Sur 1st District.
-///
-/// Pan with one finger, pinch or double-tap to zoom, tap a feature to inspect
-/// it. Rendering is done directly against the `.stmp` blob with a
-/// [CustomPainter]; there is no tile server and no map plugin, so it works with
-/// no network at all.
+/// Real offline map of Ilocos Sur 1st District, painted directly from the `.stmp` blob with a [CustomPainter] and no network.
 class SmartTourMap extends StatefulWidget {
   final MapData data;
 
   /// App-owned markers (backend tourist spots). Not part of the blob.
   final List<MapMarkerOverlay> markers;
 
-  /// Called when an app marker is tapped. Checked before base features, since
-  /// a marker is always drawn on top of whatever is beneath it.
+  /// Called when an app marker is tapped; checked before base features since markers draw on top.
   final ValueChanged<MapMarkerOverlay>? onMarkerTap;
 
   /// Called when a base feature is tapped. Null disables tap-to-inspect.
@@ -89,22 +82,16 @@ class SmartTourMapState extends State<SmartTourMap>
   MapSelection? _selection;
   bool _ready = false;
 
-  /// True while a pan or pinch is in flight or coasting. Labels are suppressed
-  /// during gestures: re-laying them out on every frame of a pinch is a large
-  /// cost with no benefit, since the text is unreadable while the map moves.
+  /// True during pan/pinch/fling; labels are suppressed because relayout is costly and unreadable in motion.
   bool _gesturing = false;
   Timer? _gestureSettle;
 
-  /// Fling/momentum: velocity from a finished pan gesture is applied as an
-  /// exponential decay animation, so lifting a finger doesn't stop the map
-  /// dead — it coasts as if it were a real sheet of paper.
+  /// Fling momentum state: finished pan velocity decays exponentially so the map coasts like paper.
   Ticker? _ticker;
   double _velocityX = 0;
   double _velocityY = 0;
 
-  /// Log-zoom animation state. Zoom animates in log space so the perceived
-  /// zoom speed is constant — linear zoom interleaves far-warmer pixels at the
-  /// edges and cold pixels near the centre that read as a very unnatural jump.
+  /// Log-zoom animation state; zooming in log space keeps perceived zoom speed constant.
   Ticker? _zoomTicker;
   double _zoomStart = 0;
   double _zoomTarget = 0;
@@ -154,10 +141,7 @@ class SmartTourMapState extends State<SmartTourMap>
     super.dispose();
   }
 
-  /// Starts the decaying momentum animation. Each tick advances the camera by
-  /// `velocity * e^(-decay * t) * dt`, which is the classic exponential-decay
-  /// fling used by scrollables: fast at first, then a smooth roll-out rather
-  /// than a dead stop.
+  /// Starts decaying momentum (`velocity * e^(-decay * t) * dt`), matching scrollable fling feel.
   void _startFling() {
     const decay = 5.5; // 1/seconds; tuned so a flick coasts ~1.5 viewport-widths
     _stopFling();
@@ -199,8 +183,7 @@ class SmartTourMapState extends State<SmartTourMap>
     });
   }
 
-  /// Animated jump to a world position at a given zoom. Used when a list row
-  /// or a waypoint chip asks the map to show somewhere.
+  /// Animated jump to a world position at a given zoom.
   void flyTo(double worldX, double worldY, {double? zoom}) {
     if (_size.isEmpty) return;
     final targetZoom = zoom ?? max(_camera.zoom, 14.0);
@@ -228,8 +211,6 @@ class SmartTourMapState extends State<SmartTourMap>
     widget.onSelect?.call(null);
   }
 
-  // ------------------------------------------------------------- gestures
-
   void _handleScaleStart(ScaleStartDetails details) {
     if (!widget.interactive) return;
     _flyController.stop();
@@ -242,8 +223,7 @@ class SmartTourMapState extends State<SmartTourMap>
   void _handleScaleEnd(ScaleEndDetails details) {
     if (!_gesturing || !widget.interactive) return;
 
-    // Momentum: reuse the pixel velocity of the last frames if the user was
-    // panning fast enough not to be a "just stop here" gesture.
+    // Momentum: reuse last-frame pixel velocity if the pan was fast enough.
     final v = details.velocity.pixelsPerSecond;
     _velocityX = v.dx;
     _velocityY = v.dy;
@@ -253,8 +233,7 @@ class SmartTourMapState extends State<SmartTourMap>
       return;
     }
 
-    // No meaningful velocity: restore labels after a short settle so the map
-    // does not relayout labels while it is still coasting.
+    // No meaningful velocity: restore labels after a short settle so they don't relayout while coasting.
     _gestureSettle?.cancel();
     _gestureSettle = Timer(const Duration(milliseconds: 90), () {
       if (mounted) setState(() => _gesturing = false);
@@ -275,8 +254,7 @@ class SmartTourMapState extends State<SmartTourMap>
     if (!widget.interactive || _size.isEmpty) return;
     setState(() {
       if (details.scale != 1.0) {
-        // Pinch. Flutter reports focalPointDelta relative to the previous
-        // frame, so pan and pinch can be applied in either order.
+        // Pinch: focalPointDelta is relative to the previous frame, so pan and pinch can be applied in either order.
         _camera = _camera
             .copyWith(
               centerX:
@@ -286,8 +264,7 @@ class SmartTourMapState extends State<SmartTourMap>
             )
             .zoomAround(details.localFocalPoint, _size, details.scale);
       } else {
-        // Single-finger pan: the delta arrives in logical pixels, so convert
-        // through world units.
+        // Single-finger pan: delta is in logical pixels, so convert through world units.
         _camera = _camera.copyWith(
           centerX: _camera.centerX - details.focalPointDelta.dx / _camera.scale,
           centerY: _camera.centerY - details.focalPointDelta.dy / _camera.scale,
@@ -301,8 +278,7 @@ class SmartTourMapState extends State<SmartTourMap>
     _stopFling();
     _stopZoomTicker();
 
-    // Markers win over base features: they are drawn last, so a tap that
-    // lands on one is unambiguously a marker tap.
+    // Markers win over base features: they are drawn last, so a hit is unambiguous.
     final marker = _hitTestMarker(details.localPosition);
     if (marker != null) {
       setState(() => _selection = null);
@@ -316,8 +292,7 @@ class SmartTourMapState extends State<SmartTourMap>
     widget.onSelect?.call(hit);
   }
 
-  /// Markers are hit-tested in screen space so the tap target stays a constant
-  /// size regardless of zoom.
+  /// Markers are hit-tested in screen space so the tap target stays constant across zoom.
   MapMarkerOverlay? _hitTestMarker(Offset local) {
     final radius = MapStyle.markerTapRadius;
     MapMarkerOverlay? best;
@@ -339,11 +314,7 @@ class SmartTourMapState extends State<SmartTourMap>
     _animateZoomBy(1.7, details.localPosition);
   }
 
-  // ------------------------------------------------------------ animations
-
-  /// Animates a multiplicative zoom over ~260 ms, easing out so it starts
-  /// fast and settles, and keeps [focal] — the screen point under which the
-  /// world should remain stationary — pinned.
+  /// Animates a multiplicative zoom over ~260 ms, keeping [focal] pinned.
   void _animateZoomBy(double factor, Offset focal) {
     if (!widget.interactive || _size.isEmpty) return;
     _stopFling();
@@ -363,14 +334,12 @@ class SmartTourMapState extends State<SmartTourMap>
 
   void _onZoomTick(Duration elapsed) {
     final t = (elapsed.inMilliseconds / _zoomDurationMs).clamp(0.0, 1.0);
-    // easeOutCubic is the curve iOS and Google Maps use for gesture-settled
-    // motion: fast start so it feels responsive, graceful settle.
+    // easeOutCubic matches iOS/Google Maps gesture-settled motion: fast start, graceful settle.
     final eased = 1 - pow(1 - t, 3).toDouble();
     final zoom = _zoomStart + (_zoomTarget - _zoomStart) * eased;
     final nextScale = pow(2.0, zoom).toDouble();
 
-    // The world point captured at animation start must stay under the focal
-    // screen point for the whole animation.
+    // The world point captured at start must stay under the focal screen point throughout.
     final focalWorld = _zoomFocalWorld;
     if (focalWorld == null) return;
     setState(() {
@@ -388,12 +357,7 @@ class SmartTourMapState extends State<SmartTourMap>
     }
   }
 
-  // ----------------------------------------------------------- hit testing
-
-  /// Finds the topmost feature under a local pixel position.
-  ///
-  /// Candidates come from the spatial index (a handful), then each is tested
-  /// precisely — point-in-polygon for areas, distance-to-segment for lines.
+  /// Finds topmost feature under a local pixel position using index candidates then exact geometry tests.
   MapSelection? _hitTest(Offset local) {
     final world = _camera.toWorld(local, _size);
     final slack = MapStyle.tapSlop / _camera.scale;
@@ -406,9 +370,7 @@ class SmartTourMapState extends State<SmartTourMap>
       world.dy + slack,
       (f) {
         if (_camera.zoom < data.minZoomOf(f)) return;
-        // Unnamed building footprints are not registered places. Tapping one
-        // used to pop a card reading "Building" with a blank name, which is
-        // noise rather than information — so they are not selectable at all.
+        // Unnamed building footprints are not selectable; tapping one used to show a blank "Building" card.
         if (data.layerNameOf(f) == 'building' && !data.featureIsRegistered(f)) {
           return;
         }
@@ -420,8 +382,7 @@ class SmartTourMapState extends State<SmartTourMap>
     );
     if (candidates.isEmpty) return null;
 
-    // Prefer the tightest match, so tapping a house inside a block picks the
-    // house rather than the block.
+    // Prefer the tightest match so tapping a house inside a block picks the house.
     final best =
         candidates.entries.reduce((a, b) => a.value <= b.value ? a : b).key;
     final layer = data.layerNameOf(best);
@@ -441,8 +402,7 @@ class SmartTourMapState extends State<SmartTourMap>
         _ => MapStyle.describeLayer(layer),
       };
 
-  /// Distance from a world point to a feature, or null if further than
-  /// [slack]. Areas count as a hit when the point is inside them.
+  /// Distance from a world point to a feature, or null past [slack]; areas count as a hit inside.
   double? _distanceToFeature(int feature, Offset point, {double slack = 1e9}) {
     final start = data.featureStart[feature];
     final count = data.featureCount[feature];
@@ -511,8 +471,6 @@ class SmartTourMapState extends State<SmartTourMap>
     final proj = Offset(a.dx + t * abx, a.dy + t * aby);
     return (p - proj).distance;
   }
-
-  // ------------------------------------------------------------------ build
 
   @override
   Widget build(BuildContext context) {
@@ -596,8 +554,7 @@ class SmartTourMapState extends State<SmartTourMap>
                     child: child,
                   ),
                 ),
-                // Keyed by the selection so re-tapping a different feature
-                // cross-fades instead of rebuilding.
+                // Keyed by selection so re-tapping a different feature cross-fades instead of rebuilding.
                 child: _selection == null
                     ? const SizedBox.shrink(key: ValueKey('none'))
                     : KeyedSubtree(
@@ -752,11 +709,7 @@ class _MapControl extends StatelessWidget {
   }
 }
 
-/// Loads, decodes, and caches the map blob.
-///
-/// Decoding 425k points takes long enough to be visible, so the asset is read
-/// on the main isolate and the pure decode runs on a background isolate via
-/// [compute]. The result is cached process-wide.
+/// Loads, decodes (on a background isolate via [compute]), and caches the map blob process-wide.
 class MapDataLoader {
   MapDataLoader._();
 
@@ -771,19 +724,11 @@ class MapDataLoader {
     return _pending ??= _load(assetPath);
   }
 
-  /// Test seam: install a prebuilt [MapData] without touching the asset bundle.
-  @visibleForTesting
-  static void install(MapData data) => _cached = data;
-
-  /// Drops the cached map so the next [load] decodes the asset again. Used by
-  /// the retry button when the asset failed to load.
+  /// Drops the cached map so the next [load] decodes again; used by the retry button.
   static void clearCache() {
     _cached = null;
     _pending = null;
   }
-
-  @visibleForTesting
-  static void reset() => clearCache();
 
   static Future<MapData> _load(String assetPath) async {
     try {

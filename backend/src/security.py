@@ -90,11 +90,7 @@ def require_admin(user: dict = Depends(get_current_user)) -> dict:
 
 
 def require_station_manager(user: dict = Depends(get_current_user)) -> dict:
-    """An LGU Admin managing their municipal stations, or an Admin.
-
-    The Admin is allowed through so support work does not need a second
-    endpoint; the router still scopes LGU Admin requests to rows they own.
-    """
+    """LGU Admin or Admin; routers scope LGU requests to owned rows."""
     if user["role"] not in ("LGU Admin", "Admin"):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
@@ -114,11 +110,7 @@ def require_lgu_admin(user: dict = Depends(get_current_user)) -> dict:
 
 
 def require_place_owner(user: dict = Depends(get_current_user)) -> dict:
-    """A Place Owner managing their own places, or an Admin.
-
-    Gas stations stay with LGU Admins; this guard is for restaurants,
-    cafes, transient/lodging, and the other destination categories.
-    """
+    """Place Owner or Admin; gas stations remain with LGU Admins."""
     if user["role"] not in ("Place Owner", "Admin"):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,

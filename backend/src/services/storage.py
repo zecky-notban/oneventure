@@ -1,14 +1,7 @@
-"""Secure local storage for listing images and supporting documents.
+"""Secure local storage for listing images (public) and documents (private).
 
-Two rules keep confidential paperwork out of the public web:
-
-* public listing images live under ``public/`` and get an unguessable name;
-* supporting documents live under ``private/`` and are only streamed by an
-  endpoint that checks the signed-in account.
-
-The uploaded name and declared content type are never trusted. The file is
-sniffed from its first bytes, the extension is chosen by this module, and the
-stored name is a random UUID. A failed write leaves no half file behind.
+Never trust the uploaded name or content type: sniff the bytes, choose the
+extension, store under a random UUID, and write atomically.
 """
 
 from __future__ import annotations

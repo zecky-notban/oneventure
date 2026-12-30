@@ -1,11 +1,4 @@
-"""oneVenture API — travel planning and fuel estimation for the First
-Congressional District of Ilocos Sur.
-
-Run from ``backend/``::
-
-    .venv/bin/python -m uvicorn app:app --reload
-    # interactive docs: http://localhost:8000/docs
-"""
+"""oneVenture API. Run from backend/: ``uvicorn app:app --reload``."""
 
 from contextlib import asynccontextmanager
 
@@ -50,10 +43,8 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-# Browsers send an OPTIONS preflight before cross-origin requests (Flutter
-# web, admin tools). Without this the preflight 405s and the app falls back
-# to its offline mode. allow_credentials stays off because the API uses a
-# bearer header, not cookies.
+# Without CORS the preflight 405s and Flutter web falls back to offline mode.
+# Credentials stay off because auth uses a bearer header, not cookies.
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],

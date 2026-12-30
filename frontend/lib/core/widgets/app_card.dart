@@ -4,8 +4,6 @@ import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_type.dart';
 
-/// The app's standard container: a warm white panel with a hairline border and
-/// restrained elevation.
 class AppCard extends StatelessWidget {
   final Widget child;
   final EdgeInsetsGeometry padding;
@@ -15,7 +13,6 @@ class AppCard extends StatelessWidget {
   final List<BoxShadow>? boxShadow;
   final double radius;
 
-  /// Clips children to the rounded border.
   final bool clip;
 
   const AppCard({
@@ -65,7 +62,6 @@ class AppCard extends StatelessWidget {
   }
 }
 
-/// A section title with an optional trailing text action.
 class AppSectionHeader extends StatelessWidget {
   final String title;
   final String? actionLabel;

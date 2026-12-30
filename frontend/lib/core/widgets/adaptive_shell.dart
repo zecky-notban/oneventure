@@ -5,8 +5,6 @@ import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_type.dart';
 
-/// One destination of an [AdaptiveShell]: label, icon, and an optional badge
-/// count rendered as a dot (rail) or a label (bottom bar / sidebar).
 class AdaptiveDestination {
   final String label;
   final IconData icon;
@@ -15,14 +13,7 @@ class AdaptiveDestination {
   const AdaptiveDestination(this.label, this.icon, {this.badgeCount});
 }
 
-/// Hosts a role's tabbed workspace and adapts its navigation to the window:
-///
-/// * compact (phone): floating bottom bar — the thumb-friendly pattern.
-/// * medium (tablet): [NavigationRail] with labels, body beside it.
-/// * expanded (desktop): labelled sidebar with section header, body beside it.
-///
-/// The bar/rail/sidebar all drive the same [onSelect], and the [body] (usually
-/// an `IndexedStack`) is identical at every width, so state survives resizes.
+/// Adapts navigation to the window: bottom bar, nav rail, or expanded sidebar.
 class AdaptiveShell extends StatelessWidget {
   final String title;
   final Widget? titleBadge;
@@ -31,14 +22,10 @@ class AdaptiveShell extends StatelessWidget {
   final ValueChanged<int> onSelect;
   final Widget body;
 
-  /// Leading actions in the app bar (notifications, profile, logout). On the
-  /// expanded sidebar they render under the destinations instead, where a
-  /// mouse reaches them without travelling to the window's far edge.
+  /// Leading actions; rendered under destinations on the expanded sidebar to stay reachable.
   final List<Widget> actions;
 
-  /// Whether the shell draws its own app bar. Role workspaces (Admin, Place,
-  /// LGU) do; the traveler shell hides it because its screens render their
-  /// own page headers.
+  /// Whether to draw the app bar; the traveler shell hides it because its screens render their own page headers.
   final bool showAppBar;
 
   const AdaptiveShell({
@@ -56,8 +43,7 @@ class AdaptiveShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final size = context.windowSize;
-    // On the expanded sidebar the title and actions live in the rail itself,
-    // so the app bar would duplicate them.
+    // The expanded sidebar already shows the title and actions.
     final appBarVisible = showAppBar && size != WindowSize.expanded;
     return Scaffold(
       extendBody: size == WindowSize.compact,
@@ -116,7 +102,6 @@ class AdaptiveShell extends StatelessWidget {
   }
 }
 
-/// The shell's app bar: title plus the role's actions.
 class _ShellAppBar extends StatelessWidget {
   final String title;
   final Widget? titleBadge;
@@ -153,7 +138,6 @@ class _ShellAppBar extends StatelessWidget {
   }
 }
 
-/// Phone navigation: the floating pill bar, unchanged from the original shell.
 class _BottomBar extends StatelessWidget {
   final List<AdaptiveDestination> destinations;
   final int currentIndex;
@@ -256,7 +240,6 @@ class _BarTile extends StatelessWidget {
   }
 }
 
-/// Tablet navigation: icon-plus-label rail, always visible.
 class _NavRail extends StatelessWidget {
   final List<AdaptiveDestination> destinations;
   final int currentIndex;
@@ -301,9 +284,6 @@ class _NavRail extends StatelessWidget {
   }
 }
 
-/// Desktop navigation: persistent sidebar with a labelled header, tile
-/// destinations with hover states, and the role's account actions pinned to
-/// the bottom where a pointer reaches them easily.
 class _Sidebar extends StatelessWidget {
   final String title;
   final Widget? titleBadge;
@@ -460,8 +440,6 @@ class _SideTile extends StatelessWidget {
   }
 }
 
-/// The role tag next to a shell title (e.g. "ADMIN"). Tinted to read on both
-/// the standard app bar and the expanded sidebar.
 class AdaptiveRolePill extends StatelessWidget {
   final String label;
 
@@ -489,7 +467,6 @@ class AdaptiveRolePill extends StatelessWidget {
   }
 }
 
-/// An icon with an optional count badge; shared by every nav surface.
 class _BadgeIcon extends StatelessWidget {
   final IconData icon;
   final double size;

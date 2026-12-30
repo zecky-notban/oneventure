@@ -5,12 +5,7 @@ import '../../data/auth_service.dart';
 import 'auth_routes.dart';
 import 'login_screen.dart';
 
-/// Confirms an account-gated action with a "Log in / Close" dialog.
-///
-/// Use this for actions that are pointless without an account, such as rating
-/// a place or keeping a planner trip. Returns `true` when the traveler is
-/// signed in (or just logged in), and `false` when they close the dialog or
-/// back out of Login.
+/// Confirms an account-gated action; returns true when signed in, false if dismissed or backed out.
 Future<bool> confirmLogin(
   BuildContext context, {
   required String message,
@@ -31,12 +26,7 @@ Future<bool> confirmLogin(
   return ensureSignedIn(context, reason: message);
 }
 
-/// Makes sure an account exists before an action that saves something.
-///
-/// Signing in is mandatory at app entry (the login wall), so this is a
-/// defensive checkpoint for the rare case a session dies mid-use — e.g. a
-/// revoked token. It returns `true` when the Traveler is already signed in or
-/// just logged in, and `false` when they backed out.
+/// Defensive sign-in checkpoint for a session dying mid-use, e.g. a revoked token.
 Future<bool> ensureSignedIn(BuildContext context, {String? reason}) async {
   final auth = AuthService.instance;
   if (auth.signedIn) return true;

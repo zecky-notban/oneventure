@@ -22,11 +22,7 @@ import '../planner/trip_setup_screen.dart';
 import 'destination_detail_screen.dart';
 import 'explore_map.dart';
 
-/// Browse and search destinations and restaurants, as a list or a map.
-///
-/// Destinations are loaded progressively (10 at a time) from the backend,
-/// like a social feed: scroll to the bottom to fetch the next page, pull down
-/// to refresh. Search and category changes reset pagination.
+/// Browse and search destinations and restaurants as a list or map, with paged backend loading and pull-to-refresh.
 class ExploreScreen extends StatefulWidget {
   const ExploreScreen({super.key});
 
@@ -60,7 +56,6 @@ class _ExploreScreenState extends State<ExploreScreen> {
   void initState() {
     super.initState();
     _scrollCtrl.addListener(_onScroll);
-    // Fully online: the list starts empty and fills from the backend.
     _loadFirst();
   }
 
@@ -109,8 +104,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
         _refreshing = false;
       });
     } catch (e) {
-      // No offline fallback: the app is fully online, so a failed fetch shows
-      // the error state with a retry instead of stale data.
+      // Fully online: a failed fetch shows an error with retry rather than stale data.
       if (!mounted) return;
       setState(() {
         _initialLoading = false;
@@ -236,8 +230,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     ),
                   ),
                   const SizedBox(height: AppSpacing.lg),
-                  // Wide windows: one toolbar row instead of a stacked column,
-                  // so the browse area keeps the vertical space.
+                  // Wide windows: one toolbar row instead of a stacked column to keep vertical space.
                   if (wide)
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -315,8 +308,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
           Expanded(
             child: AnimatedSwitcher(
               duration: AppDuration.med,
-              // Wide windows show the browse list and the map side by side —
-              // the phone's either/or toggle only collapses the map panel.
+              // Wide windows show list and map side by side; the phone toggle only collapses the map panel.
               child: wide
                   ? (_showMap
                       ? Row(
@@ -390,8 +382,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
     }
     return LayoutBuilder(
       builder: (context, constraints) {
-        // Phones keep the single column. Tablets and desktops use a responsive
-        // grid instead of stretching one card across the window.
+        // Phones keep the single column; tablets and desktops use a responsive grid.
         if (constraints.maxWidth < 720) {
           return ListView.separated(
             key: const ValueKey('list'),
@@ -554,7 +545,6 @@ class _ExploreCard extends StatelessWidget {
   }
 }
 
-/// The map/list switch row.
 class _MapToggle extends StatelessWidget {
   final bool value;
   final ValueChanged<bool> onChanged;

@@ -12,12 +12,7 @@ import '../shell/shell.dart';
 import '../station/station_shell.dart';
 import 'login_screen.dart';
 
-/// Top of the widget tree.
-///
-/// **Signing in is mandatory.** A signed-out app opens on the login wall; the
-/// traveler shell only exists behind an account. A persisted session token
-/// restores the signed-in state on restart, so returning users go straight to
-/// Home. The Admin still gets their own shell.
+/// Enforces the login wall; a persisted session restores straight into its role shell.
 class AuthGate extends StatefulWidget {
   const AuthGate({super.key});
 
@@ -42,10 +37,7 @@ class _AuthGateState extends State<AuthGate> {
     super.dispose();
   }
 
-  /// Restores the signed-in session and fetches everything from the server
-  /// before the first real frame, so the app opens straight onto live data.
-  /// Fully online: if the sync cannot reach the backend, the screens show
-  /// their loading and retry states rather than cached content.
+  /// Restores the session and fetches fresh data before first frame; no cached offline content.
   Future<void> _prepare() async {
     await AuthService.instance.restoreSession();
     await AppStore.instance.initialize();
@@ -61,9 +53,7 @@ class _AuthGateState extends State<AuthGate> {
     if (!mounted) return;
     setState(() {});
 
-    // Signing in from the login wall needs no navigation: the rebuild swaps
-    // this gate's child to the shell. Signing out must close any open route
-    // (e.g. Profile) and land back on the login wall.
+    // Signing in swaps the child; signing out must close open routes like Profile.
     if (!flipped || signedIn) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
@@ -84,7 +74,6 @@ class _AuthGateState extends State<AuthGate> {
     } else if (auth.isPlaceOwner) {
       child = const PlaceShell(key: ValueKey('place-shell'));
     } else if (!auth.signedIn) {
-      // The login wall: no traveler surface exists behind it.
       child = const LoginScreen(key: ValueKey('login-wall'), gate: true);
     } else {
       child = const OneVentureShell(key: ValueKey('shell'));

@@ -14,11 +14,7 @@ def notify(
     notification_type: str,
     related_entity_id: int | None = None,
 ) -> None:
-    """Insert one notification for [recipient_id].
-
-    The unique index on (recipient, type, entity) makes a repeated review
-    action a no-op instead of a duplicate inbox entry.
-    """
+    """Insert one notification; the unique index makes repeated actions a no-op."""
     if recipient_id is None:
         return
     cur.execute(

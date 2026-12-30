@@ -1,11 +1,4 @@
-"""Create Trip, View Itinerary, Save and View Trips, and Trip Records
-(thesis Table 5). Every trip snapshots the vehicle efficiency and the fuel
-price used, so later admin updates never rewrite saved trips.
-
-Fuel is priced the same way the itinerary prices it: at the cheapest station
-published on the planned drive, falling back to the district-wide row. The
-``fuel_price_id`` column keeps the district row the fallback came from, while
-``fuel_price_per_litre`` snapshots the price actually charged."""
+"""Trips and trip records. Snapshots keep saved trips immune to later Admin edits."""
 
 from __future__ import annotations
 
@@ -33,9 +26,7 @@ class TripCreate(BaseModel):
     start_lat: float | None = Field(default=None, ge=-90, le=90)
     start_lon: float | None = Field(default=None, ge=-180, le=180)
     start_name: str | None = Field(default=None, max_length=160)
-    # Idempotency key from the app. If a slow network makes the client give up
-    # while the server is still writing, the retry must return the SAME trip
-    # instead of creating a duplicate.
+    # Idempotency key so a retried create returns the same trip.
     client_trip_id: str | None = Field(default=None, max_length=120)
 
 
@@ -80,9 +71,7 @@ def _load_trip(cur, trip_id: int, user_id: int) -> dict | None:
         "fuel_price_per_litre": float(row[11]),
         "rated_efficiency_snapshot": float(row[12]),
         "created_at": row[13].isoformat() if row[13] else None,
-        # Flat keys are what the app's trip parser reads; the nested "start"
-        # stays for anything that consumed the original shape. The columns are
-        # NUMERIC — coerce to float so JSON never leaks a Decimal string.
+        # Flat keys for the parser and nested "start" for older clients; coerce Decimals.
         "start_lat": float(row[14]) if row[14] is not None else None,
         "start_lon": float(row[15]) if row[15] is not None else None,
         "start_name": row[16],
@@ -121,13 +110,7 @@ def _load_trip(cur, trip_id: int, user_id: int) -> dict | None:
 
 
 def _trip_summary(row) -> dict:
-    """Trip row for ``GET /trips``.
-
-    The app rebuilds trips from this response, so it must carry the same
-    snapshot fields as the single-trip loader: fuel type and price (the app
-    casts ``fuel_price_per_litre`` to a number — a missing key crashed the
-    whole sync), plus the starting location.
-    """
+    """Trip summary; must include snapshot fields or the app's sync crashes."""
     return {
         "trip_id": row[0], "user_id": row[1], "vehicle_id": row[2],
         "name": row[3], "status": row[4],
@@ -166,9 +149,6 @@ def _compute_and_persist(
     if trip_status not in _STATUSES:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "Unknown status.")
 
-    # Idempotent replay: the client may re-send a create whose first attempt
-    # actually landed (it gave up waiting on a slow network). Return the
-    # original trip rather than writing a duplicate.
     if trip_id is None and client_trip_id:
         cur.execute(
             """
@@ -185,8 +165,7 @@ def _compute_and_persist(
     if vehicle is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Vehicle not found.")
     stops = _destinations(cur, destination_ids)
-    # Price and its row id are the same table row — read them together instead
-    # of paying two round-trips to the remote database.
+    # Read price and row id together to avoid a second remote round-trip.
     cur.execute(
         """
         SELECT price_per_liter, fuel_price_id
@@ -217,8 +196,6 @@ def _compute_and_persist(
         vehicle["rated_efficiency"],
         vehicle=vehicle,
     )
-    # Price the drive at the cheapest station published along it — the same
-    # rule the auto-itinerary uses, so a saved plan never silently re-prices.
     route_price = select_route_price(
         points,
         load_fuel_stations(cur, vehicle["fuel_type"]),
@@ -258,8 +235,7 @@ def _compute_and_persist(
         )
         row = cur.fetchone()
         if row is None:
-            # A concurrent create with the same client id won the race; serve
-            # the trip it wrote instead of writing a second one.
+            # Concurrent create with the same client id won the race.
             cur.execute(
                 """
                 SELECT trip_id FROM trips
@@ -381,10 +357,7 @@ def list_trips(
     sql += " ORDER BY created_at DESC, trip_id DESC"
     cur.execute(sql, params)
     rows = cur.fetchall()
-    # Summaries include their stops so the app can rebuild full trips. The
-    # stops load in one query rather than one per trip — the production
-    # database is remote, and a dozen round-trips pushed this endpoint past
-    # the app's request timeout.
+    # Load all stops in one query; per-trip queries exceed the app's timeout.
     trip_ids = [row[0] for row in rows]
     stops_by_trip: dict[int, list[dict]] = {}
     if trip_ids:
@@ -484,11 +457,7 @@ def add_trip_record(
     user: dict = Depends(get_current_user),
     conn=Depends(get_conn),
 ) -> dict:
-    """Record an actual trip (distance + fuel actually used).
-
-    These rows are the real-world labels used to train and validate the
-    Decision Tree (thesis Table 19).
-    """
+    """Record an actual trip; rows are labels for training/validating the model."""
     cur = conn.cursor()
     cur.execute("SELECT 1 FROM vehicles WHERE vehicle_id = %s", (body.vehicle_id,))
     if cur.fetchone() is None:

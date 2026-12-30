@@ -14,11 +14,6 @@ import '../../data/api_client.dart';
 import '../../data/models.dart';
 import '../../data/station_service.dart';
 
-/// Add or edit one station, including the price of every fuel product it sells.
-///
-/// An LGU Admin can therefore manage every station in the municipality from
-/// one account: the list screen pushes this form per station, and the backend
-/// scopes every write to the account that submitted the row.
 class StationFormScreen extends StatefulWidget {
   final Destination? station;
 
@@ -42,8 +37,7 @@ class _StationFormScreenState extends State<StationFormScreen> {
   final List<UploadFileData> _newImages = [];
   final Set<int> _removedImageIds = {};
 
-  /// Pinned on the map through [LocationField]; a new station starts with no
-  /// pin and cannot be saved until the owner drops one.
+  /// New stations start unpinned; saving requires a pin via [LocationField].
   double? _latitude;
   double? _longitude;
   String? _locationError;

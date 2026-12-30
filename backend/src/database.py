@@ -1,9 +1,7 @@
 """Pooled database access for the API.
 
-Endpoints receive a connection via the ``get_conn`` dependency and **never
-commit themselves** — the dependency commits after a successful response and
-rolls back on error. That rule is what lets the test suite swap in a
-connection that only rolls back, keeping the real database untouched.
+Endpoints never commit themselves: ``get_conn`` commits after a successful
+response and rolls back on error.
 """
 
 from __future__ import annotations
@@ -13,6 +11,10 @@ from psycopg_pool import ConnectionPool
 from config import settings
 
 _pool: ConnectionPool | None = None
+
+# libpq has no default connect timeout; cap it so a dead endpoint cannot hang the pool.
+_CONNECT_TIMEOUT_SECONDS = 10
+_POOL_TIMEOUT_SECONDS = 10
 
 
 def get_pool() -> ConnectionPool:
@@ -24,6 +26,15 @@ def get_pool() -> ConnectionPool:
             max_size=5,
             open=True,
             name="oneventure-api",
+            timeout=_POOL_TIMEOUT_SECONDS,
+            check=ConnectionPool.check_connection,
+            kwargs={
+                "connect_timeout": _CONNECT_TIMEOUT_SECONDS,
+                "keepalives": 1,
+                "keepalives_idle": 30,
+                "keepalives_interval": 10,
+                "keepalives_count": 3,
+            },
         )
     return _pool
 

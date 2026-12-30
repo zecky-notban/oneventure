@@ -16,49 +16,28 @@ import '../../data/route_service.dart';
 import '../../data/oneventure_api.dart';
 import '../../core/utils/route_following.dart';
 
-/// The route map used by Track: real OpenFreeMap tiles of the district
-/// with the trip's stops, the live GPS position, and the route line to the next
-/// stop.
-///
-/// The line follows the road (see [RouteService]) whenever the routing engine
-/// answers. Without a live GPS fix the whole planned route is drawn between the
-/// trip's stops, so the map still shows the journey before tracking starts.
-///
-/// Some environments have no usable location (desktop, web preview, a denied
-/// permission). [fallbackToStraight] keeps a solid line on the map in that case
-/// so the route never silently disappears; Track leaves it off for the live leg
-/// unless it explicitly wants an approximate line.
+/// Route map for Track: OpenFreeMap tiles with stops, live GPS, and the road route to the next stop; without GPS it draws the whole planned route.
 class RouteMapCard extends StatefulWidget {
   final OneVentureApi api;
 
-  /// Live GPS position when tracking is active, otherwise null.
   final GpsFix? gpsFix;
 
-  /// Ordered trip stops.
   final List<Destination> stops;
 
-  /// The destination the Traveler is navigating to, when one is selected.
   final Destination? destination;
 
-  /// Where the trip starts when there is no live fix yet. This lets the card
-  /// draw the first leg from the planner's start point instead of showing an
-  /// empty map on a device with no location service.
+  /// Where the trip starts when there is no live fix yet, so the first leg can be drawn without a location service.
   final ({double latitude, double longitude})? origin;
 
-  /// Draw a solid line between the waypoints when the routing engine cannot
-  /// answer. Off by default because a straight chord is not a road; Track turns
-  /// it on so a demo/offline session still shows where it is heading.
+  /// Draws a solid chord when routing fails; off by default because a straight chord is not a road.
   final bool fallbackToStraight;
 
-  /// Gas stations near the route, drawn as small amber markers — noticeable,
-  /// but never a popup. Empty by default (no stations nearby, no clutter).
+  /// Gas stations near the route, drawn as small amber markers, never a popup.
   final List<RouteFuelStop> fuelStops;
 
   final bool showLegend;
 
-  /// Re-asks the OS for the device position. When provided, the map shows a
-  /// locate button so a missed first fix is never a dead end; the owner keeps
-  /// the GPS state.
+  /// Re-asks the OS for the device position; when set, the map shows a locate button.
   final VoidCallback? onRefreshLocation;
   final bool locating;
   final String? locationError;
@@ -78,9 +57,7 @@ class RouteMapCard extends StatefulWidget {
     this.locationError,
   }) : api = api ?? OneVentureApi.instance;
 
-  /// Frames the points the trip actually visits inside the district.
-  @visibleForTesting
-  static ({double latitude, double longitude, double zoom}) cameraFor(
+  static ({double latitude, double longitude, double zoom}) _cameraFor(
     List<Destination> stops, {
     GpsFix? gpsFix,
     Destination? destination,
@@ -152,8 +129,7 @@ class RouteMapCard extends StatefulWidget {
     return result;
   }
 
-  /// Marker label for a station: its name plus the price for the traveler's
-  /// current fuel type, when one is published.
+  /// Marker label for a station: name plus its price for the traveler's fuel type when published.
   static String _fuelLabel(Destination station) {
     final price = AppStore.instance.stationPriceFor(station);
     return price == null
@@ -172,22 +148,18 @@ class RouteMapCard extends StatefulWidget {
 }
 
 class _RouteMapCardState extends State<RouteMapCard> {
-  /// Phone cards keep the compact strip; tablets and desktops grow the map so
-  /// the route reads at a glance instead of as a letterbox.
+  /// Phones keep a compact strip; tablets and desktops grow the map so the route reads at a glance.
   static double _heightFor(WindowSize size) => switch (size) {
         WindowSize.compact => 288,
         WindowSize.medium => 360,
         WindowSize.expanded => 480,
       };
 
-  /// Degrees of movement (~275 m) before a moving origin triggers a new
-  /// request. Tracking delivers a fix every ~8 m; re-routing on each one would
-  /// hammer a shared routing server for a line that looks the same.
+  /// Movement (~275 m) before a moved origin triggers a new request; fixes arrive every ~8 m and re-routing each would hammer the server.
   static const double _originRefreshDegrees = 0.0025;
 
   RoutePath? _path;
 
-  /// The waypoints the current request was built from.
   List<({double latitude, double longitude})> _routed = const [];
   int _requestId = 0;
 
@@ -203,9 +175,7 @@ class _RouteMapCardState extends State<RouteMapCard> {
     if (_needsNewRoute()) unawaited(_resolveRoute());
   }
 
-  /// The stop this leg leads to: the navigation target, or the itinerary's
-  /// first stop. With no live position the whole planned route is drawn, so
-  /// every stop after this one still appears on the map.
+  /// The stop this leg leads to: the navigation target, or the itinerary's first stop.
   ({double latitude, double longitude})? _targetStop() {
     final destination = widget.destination;
     if (destination != null) {
@@ -216,16 +186,11 @@ class _RouteMapCardState extends State<RouteMapCard> {
     return (latitude: first.latitude, longitude: first.longitude);
   }
 
-  /// The line to draw.
-  ///
-  /// With a live fix this is the current leg: position to the next stop. Without
-  /// one it is the planned route through every stop, framed from the planner's
-  /// start when there is only a single stop.
+  /// The line to draw: the current leg with a live fix, otherwise the planned route through every stop.
   List<({double latitude, double longitude})> _waypoints() {
     final target = _targetStop();
     final gps = widget.gpsFix;
-    // A fix outside the district cannot be framed on the locked map, so treat
-    // it like no fix and fall back to the planned route.
+    // A fix outside the district cannot be framed on the locked map, so fall back to the planned route.
     final hasGps =
         gps != null &&
         !gps.latitude.isNaN &&
@@ -286,9 +251,7 @@ class _RouteMapCardState extends State<RouteMapCard> {
     if (points.isEmpty) return false;
     if (points.length == 1) return points.first != _routed.first;
 
-    // With a live fix every planned waypoint except the moving origin must
-    // match exactly. The planned route has no moving origin, so all of it must
-    // match.
+    // With a live fix every planned waypoint except the moving origin must match exactly.
     final firstFixed = _hasLiveFix() ? 1 : 0;
     for (var i = firstFixed; i < points.length; i++) {
       if (points[i] != _routed[i]) return true;
@@ -312,8 +275,7 @@ class _RouteMapCardState extends State<RouteMapCard> {
       if (_path != null) setState(() => _path = null);
       return;
     }
-    // A line for the previous stops would be misleading while the new one
-    // loads; a line for the same stops and a slightly moved origin is not.
+    // Clear the old line when fixed stops change, but keep it when only the origin moved slightly.
     if (fixedChanged && _path != null) setState(() => _path = null);
 
     final path = await RouteService.instance.route(points);
@@ -334,9 +296,7 @@ class _RouteMapCardState extends State<RouteMapCard> {
     return true;
   }
 
-  /// The road path, or an approximate chord when the card allows it and the
-  /// engine cannot answer. A straight chord is not a road, so it is only a
-  /// fallback for demos/offline sessions that would otherwise show no route.
+  /// The road path, or a straight-chord fallback for demos/offline sessions when routing fails.
   List<MapLineOverlay> _lines() {
     final path = _path;
     if (path != null && path.points.length >= 2) {
@@ -364,10 +324,7 @@ class _RouteMapCardState extends State<RouteMapCard> {
 
   @override
   Widget build(BuildContext context) {
-    // Not a ClipRRect. `MapLibreMap` is a platform view, and Flutter cannot
-    // reliably clip a platform view with a rounded rect: the clip targets a
-    // view Flutter does not own, and on Android the composited result can stop
-    // forwarding touches to the map.
+    // Not a ClipRRect: MapLibreMap is a platform view, and rounded clipping can break touch forwarding on Android.
     return Container(
       decoration: BoxDecoration(
         borderRadius: AppRadius.allLg,
@@ -385,8 +342,7 @@ class _RouteMapCardState extends State<RouteMapCard> {
               widget.origin,
               context.appColors,
             ),
-            // Station markers sit under the trip markers in z-order, so the
-            // route stays the loudest thing on the map.
+            // Station markers sit under trip markers so the route stays the loudest thing on the map.
             for (final stop in widget.fuelStops) ...[
               if (RouteMapCard._inDistrict(stop.station))
                 MapMarkerOverlay(
@@ -399,7 +355,7 @@ class _RouteMapCardState extends State<RouteMapCard> {
             ],
           ],
           lines: _lines(),
-          initialCamera: RouteMapCard.cameraFor(
+          initialCamera: RouteMapCard._cameraFor(
             widget.stops,
             gpsFix: widget.gpsFix,
             destination: widget.destination,
@@ -418,8 +374,7 @@ class _RouteMapCardState extends State<RouteMapCard> {
                   right: AppSpacing.md,
                   child: _StopCountChip(count: widget.stops.length),
                 ),
-              // Locate control: re-asks the OS for the position, so a missed
-              // first fix (or a permission granted later) is never a dead end.
+              // Locate control re-asks the OS for the position so a missed first fix is never a dead end.
               if (widget.onRefreshLocation != null)
                 Positioned(
                   top: AppSpacing.md,

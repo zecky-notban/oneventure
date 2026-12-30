@@ -1,15 +1,4 @@
-"""Export the app's hand-entered destinations to a DB seed CSV.
-
-The Flutter app ships 16 hand-entered destinations/restaurants in
-``frontend/lib/data/seed_data.dart``. This script reads that file (the source
-of truth for the demo content) and writes ``data/seed/destinations_seed.csv``
-for the ``destinations`` table. The Admin maintains destinations in the app;
-this seed is only the starting set.
-
-Run from ``backend/``::
-
-    python etl/export_destinations_seed.py
-"""
+"""Export Flutter's seed destinations to ``data/seed/destinations_seed.csv``."""
 
 from __future__ import annotations
 
@@ -35,7 +24,6 @@ HEADER = [
     "closed_days",
 ]
 
-# Keys appear in this order inside each Destination(...) block.
 KEYS = [
     "id",
     "name",

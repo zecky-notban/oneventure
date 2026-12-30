@@ -39,13 +39,9 @@ const _budgetPresets = [
   RangeValues(18000, 25000),
 ];
 
-/// Name given to the device position when it is the starting point.
 const _currentLocationName = 'Current location';
 
-/// Step 1 of planning: the whole trip's inputs, one screen at a time.
-///
-/// Trip length, party size, budget, interests, vehicle, and notes are collected
-/// here. Nothing is scored locally: the next screen asks the backend.
+/// Step 1 of planning: collects the trip inputs; scoring happens on the backend.
 class TripSetupScreen extends StatefulWidget {
   const TripSetupScreen({super.key});
 
@@ -69,8 +65,6 @@ class _TripSetupScreenState extends State<TripSetupScreen> {
   bool _locating = false;
   bool _startFromHere = false;
 
-  /// Vehicle catalog narrowing on the picker step, mirroring the Admin's
-  /// vehicle manager: body-type chips plus a keyword search.
   String _vehicleQuery = '';
   String _vehicleBodyType = 'All';
 
@@ -112,7 +106,6 @@ class _TripSetupScreenState extends State<TripSetupScreen> {
     super.dispose();
   }
 
-  /// Reads the device position and makes it the trip's starting point.
   Future<void> _locate({bool quiet = false}) async {
     if (_locating) return;
     setState(() => _locating = true);
@@ -425,10 +418,7 @@ class _TripSetupScreenState extends State<TripSetupScreen> {
         ),
         const SizedBox(height: AppSpacing.lg),
         Builder(builder: (context) {
-          // Narrow the catalog the same way the Admin's vehicle manager does:
-          // body-type chips first, then a keyword search across the model,
-          // fuel type, and body type. The picked vehicle stays picked even
-          // when filters hide its row; the review step still shows it.
+          // Mirror Admin's vehicle filters; the picked vehicle stays picked even when hidden, and Review still shows it.
           final slug = VehicleBodyTypes.slugFor(_vehicleBodyType);
           final filtered = vehicles
               .where((vehicle) => VehicleBodyTypes.matches(vehicle, slug))

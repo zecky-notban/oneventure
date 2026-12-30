@@ -14,18 +14,12 @@ Future<void> main() async {
   runApp(const OneVentureApp());
 }
 
-/// Keeps the Android status/nav bars in step with the active theme.
-///
-/// Called on every theme change so a dark app never keeps a light status bar
-/// (and vice versa). [SystemUiOverlayStyle.lerp] would animate it, but the
-/// theme switches rarely enough that an immediate swap reads cleaner.
+/// Matches Android chrome to [mode] immediately; theme switches are too rare to animate.
 void _applySystemChrome(ThemeMode mode) {
   final dark = switch (mode) {
     ThemeMode.dark => true,
     ThemeMode.light => false,
-    // The framework resolves ThemeMode.system against the platform brightness
-    // per frame; on Android the transparent status bar works for both, so the
-    // icons follow the *last known* platform brightness via the app below.
+    // System resolves per frame; icons follow the last known platform brightness.
     ThemeMode.system =>
       WidgetsBinding.instance.platformDispatcher.platformBrightness ==
           Brightness.dark,
@@ -68,8 +62,7 @@ class _OneVentureAppState extends State<OneVentureApp>
 
   @override
   void didChangePlatformBrightness() {
-    // A live OS theme flip re-themes MaterialApp on its own (ThemeMode.system
-    // resolves per frame); the system chrome, however, needs a nudge.
+    // OS theme flips re-theme MaterialApp per frame; system chrome needs a nudge.
     if (ThemeController.instance.mode == ThemeMode.system) {
       _applySystemChrome(ThemeMode.system);
     }
@@ -97,12 +90,7 @@ class _OneVentureAppState extends State<OneVentureApp>
   }
 }
 
-/// Keeps window chrome (background, dialogs, pushed routes) cohesive on
-/// desktop and web while leaving every screen free to use the full width.
-///
-/// The frame itself no longer caps the width — responsive shells and per-screen
-/// constraints own that now — it only paints the theme's canvas colour behind
-/// everything so a resize never flashes a bare surface.
+/// Paints the theme canvas behind every screen so resizes never flash a bare surface.
 class AppWindowFrame extends StatelessWidget {
   final Widget child;
 
@@ -117,13 +105,7 @@ class AppWindowFrame extends StatelessWidget {
   }
 }
 
-/// Lets a mouse drag scroll a list, which is how a browser is used.
-///
-/// Flutter's default only accepts a finger, so the horizontal carousels on Home
-/// cannot be dragged with a mouse: the wheel scrolls vertically at best. That
-/// leaves cards past the first two unreachable on a desktop. Adding the mouse,
-/// trackpad and pen keeps the finger gesture a phone already has and applies
-/// the same drag to the pointer the window actually has.
+/// Enables mouse/trackpad drag scrolling because Flutter defaults to touch only.
 class AppScrollBehavior extends MaterialScrollBehavior {
   const AppScrollBehavior();
 

@@ -1,17 +1,7 @@
-"""Gas stations managed by the municipal LGU Admin.
+"""Gas stations managed by the town's LGU Admin.
 
-An LGU Admin signs up with the municipality they serve, then adds the stations
-in that municipality here (``owner_user_id`` on the ``destinations`` row) and
-publishes a price for every fuel product each station sells
-(``station_fuel_prices``). Stations remain ordinary destination rows, so the
-traveler map, the Track fuel corridor and the planner's fuel-stop list pick
-them up without a second catalogue.
-
-A new station is approved by its own LGU Admin at the municipal stage but still
-needs the final Admin approval, so it stays pending until a super admin accepts
-it. Authorization is per row: an LGU Admin can only touch a station whose
-``owner_user_id`` matches their own account. The Admin passes every check so
-support and moderation still work through the same endpoints.
+Stations are normal destination rows; new ones still need final Admin approval.
+LGU Admins can only modify stations they own.
 """
 
 from __future__ import annotations
@@ -98,12 +88,7 @@ def create_station(
     user: dict = Depends(require_station_manager),
     conn=Depends(get_conn),
 ) -> dict:
-    """Create a station submitted by the signed-in LGU Admin.
-
-    The LGU stage is already approved because this is the municipal office
-    adding its own station. The final Admin approval is still required, so the
-    station starts invisible to travelers.
-    """
+    """Create a station; LGU stage is approved, final Admin approval still pending."""
     town = (body.town or "").strip()
     if not town:
         raise HTTPException(
@@ -187,13 +172,7 @@ def set_station_prices(
     user: dict = Depends(require_station_manager),
     conn=Depends(get_conn),
 ) -> dict:
-    """Replace the station's price list with [body.prices].
-
-    Sending an empty list clears it. The legacy single-price column is kept in
-    sync (gasoline when present, otherwise the first product) so the map,
-    Track corridor and older clients that only read ``fuel_price_php`` still
-    show a sensible number.
-    """
+    """Replace station prices and keep the legacy single-price column in sync."""
     cur = conn.cursor()
     _owned_station(cur, station_id, user)
 

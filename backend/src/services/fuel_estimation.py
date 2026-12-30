@@ -1,19 +1,11 @@
-"""Fuel estimation: Decision Tree first, labelled formula fallback.
-
-The Decision Tree is the authoritative model (``ml_prediction.py``).  Until its
-artifact exists, or if it cannot be loaded, :func:`estimate_fuel` returns the
-transparent formula estimate and records why.  Callers should use the returned
-``method``/``model_version`` metadata rather than assuming which path ran.
-"""
+"""Fuel estimation: Decision Tree first, labelled formula fallback."""
 
 from __future__ import annotations
 
 import math
 from dataclasses import dataclass
 
-# Bounds for a Traveler's own fuel entry. A segment cannot plausibly burn more
-# than 2 L/km (plus a few litres of headroom) or travel more than 100 km on a
-# litre of fuel, so anything outside that is treated as a typo.
+# Reject physically implausible self-reported fuel entries as typos.
 MAX_PLAUSIBLE_L_PER_KM = 2.0
 MAX_PLAUSIBLE_KM_PER_L = 100.0
 REPORTED_HEADROOM_L = 5.0
@@ -61,20 +53,8 @@ def estimate_fuel(
     efficiency_km_per_l: float,
     *,
     vehicle: dict | None = None,
-    method: str = "decision_tree",
-    allow_fallback: bool = True,
 ) -> FuelPrediction:
-    """Estimate fuel with the Decision Tree, falling back to the formula.
-
-    ``method="formula"`` forces the formula (used by tests and by an explicit
-    cold-start request).  ``method="decision_tree"`` is the production default.
-    """
-    if method == "formula":
-        return FuelPrediction(
-            liters=formula_liters(distance_km, efficiency_km_per_l),
-            method=FORMULA_METHOD_LABEL,
-        )
-
+    """Estimate fuel with the Decision Tree, falling back to the formula."""
     try:
         from src.services.ml_prediction import load_model, predict_liters
 
@@ -90,11 +70,8 @@ def estimate_fuel(
             model_version=loaded.version,
         )
     except Exception as error:  # noqa: BLE001 - fallback must not break the API
-        # ModelNotTrainedError / ModelSchemaError are expected cold-start
-        # states. Any other model failure is also surfaced as a fallback
-        # reason instead of taking the whole endpoint down.
-        if not allow_fallback:
-            raise
+        # Missing/invalid artifacts are cold-start states; surface the reason
+        # instead of taking the endpoint down.
         reason = str(error) or error.__class__.__name__
         return FuelPrediction(
             liters=formula_liters(distance_km, efficiency_km_per_l),
@@ -103,34 +80,11 @@ def estimate_fuel(
         )
 
 
-def estimate_liters(
-    distance_km: float,
-    efficiency_km_per_l: float,
-    *,
-    vehicle: dict | None = None,
-    method: str = "decision_tree",
-    allow_fallback: bool = True,
-) -> float:
-    """Backwards-compatible litres-only wrapper around :func:`estimate_fuel`."""
-    return estimate_fuel(
-        distance_km,
-        efficiency_km_per_l,
-        vehicle=vehicle,
-        method=method,
-        allow_fallback=allow_fallback,
-    ).liters
-
-
 def validate_reported_liters(
     liters: float | None,
     distance_km: float | None,
 ) -> float:
-    """Bounds-check a Traveler-entered fuel figure and return it rounded.
-
-    This is a sanity check on a self-reported number, not a measurement check:
-    it rejects zero, negative, non-finite and physically impossible entries so
-    a typo cannot become a training label.
-    """
+    """Bounds-check a Traveler-entered fuel figure so typos never become labels."""
     if liters is None or not math.isfinite(liters) or liters <= 0:
         raise ValueError("Enter the fuel used in litres (greater than 0).")
     if liters > MAX_REPORTED_L:
@@ -145,7 +99,3 @@ def validate_reported_liters(
                 f"{liters:.2f} L is too low for {distance_km:.1f} km driven."
             )
     return round(liters, 3)
-
-
-# Kept for older imports. New code should use FuelPrediction.method.
-ESTIMATION_METHOD_LABEL = FORMULA_METHOD_LABEL

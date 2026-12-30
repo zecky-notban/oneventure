@@ -1,14 +1,7 @@
 """Automatic trip-segment recording.
 
-One row per journey segment the Traveler actually completes: the GPS position
-where the segment started, the destination that was reached, and the recorded
-track in between. The app writes these when its arrival detector confirms a
-destination, so the table holds real travel rather than planned routes.
-
-Fuel numbers here come from the Decision Tree in ``ml_prediction.py`` when its
-artifact is available, and otherwise from the labelled formula fallback
-(`distance / efficiency × price`). Neither is a measurement — no GPS track can
-measure litres burned.
+Estimates are Decision Tree predictions or labelled formula fallbacks, never
+physical measurements.
 """
 
 from __future__ import annotations
@@ -77,21 +70,14 @@ class SegmentFinish(BaseModel):
     arrived_at: datetime | None = None
     end_lat: float | None = Field(default=None, ge=-90, le=90)
     end_lon: float | None = Field(default=None, ge=-180, le=180)
-    # Client-side cumulative distance, used only when no track points exist
-    # (a manual arrival confirmation with poor GPS).
+    # Client-side distance fallback when no track points were recorded.
     gps_distance_km: float | None = Field(default=None, ge=0)
     accuracy_m: float | None = Field(default=None, ge=0)
     points: list[SegmentPoint] = Field(default_factory=list, max_length=1000)
 
 
 class SegmentFuelConfirmation(BaseModel):
-    """The Traveler's rating of the stored estimate.
-
-    `feedback` is the app's one-tap answer: the estimate was `too_low`, `close`,
-    or `too_much`. `close` accepts the estimate as the label; the other two are
-    kept as a rating without inventing a litres figure. `status` and
-    `confirmed_fuel_l` remain for exact corrections.
-    """
+    """Traveler rating or exact correction of the stored fuel estimate."""
 
     feedback: Literal["too_low", "close", "too_much"] | None = None
     status: Literal["confirmed", "corrected", "rated"] | None = None
@@ -146,9 +132,7 @@ def _segment_dict(row) -> dict:
         "confirmed_fuel_l": _f(row[29]),
         "confirmed_at": row[30].isoformat() if row[30] else None,
         "arrival_accuracy_m": _f(row[31]),
-        # The app's one-tap rating: too low, close, or too much.
         "fuel_feedback": row[32],
-        # How the confirmed figure came about; never called a measurement.
         "fuel_confirmed_as": (
             "accepted_estimate"
             if row[28] == "confirmed"
@@ -293,11 +277,7 @@ def finish_segment(
     user: dict = Depends(get_current_user),
     conn=Depends(get_conn),
 ) -> dict:
-    """Close a segment and store its numbers.
-
-    Idempotent: finishing twice returns the stored row instead of writing a
-    second record, so a retried request cannot duplicate a journey.
-    """
+    """Close a segment idempotently and store its numbers."""
     cur = conn.cursor()
     row = _owned_row(cur, segment_id, user["user_id"])
     if row[7] != "in_progress":
@@ -325,7 +305,6 @@ def finish_segment(
         price_row = cur.fetchone()
         price = float(price_row[0]) if price_row else None
 
-    # The efficiency snapshotted when the segment started.
     efficiency = float(row[21]) if row[21] is not None else None
     if efficiency is None or efficiency <= 0:
         raise HTTPException(
@@ -385,16 +364,7 @@ def confirm_fuel(
     user: dict = Depends(get_current_user),
     conn=Depends(get_conn),
 ) -> dict:
-    """Record the Traveler's optional rating of a completed segment.
-
-    The segment is already saved and the trip has advanced; this only adds the
-    rating. The estimate is never overwritten: `close` copies it into
-    `confirmed_fuel_l` as an accepted figure, while `too_low` / `too_much`
-    store the direction alone (`rated`, no label). An exact `corrected` figure
-    is still accepted.
-    Replaying the same answer is idempotent; a different one is refused so a
-    stored answer cannot be silently rewritten.
-    """
+    """Rate or correct a segment's fuel; estimates are never overwritten."""
     cur = conn.cursor()
     segment = _segment_dict(_owned_row(cur, segment_id, user["user_id"]))
     if segment["status"] != "completed":
@@ -447,7 +417,6 @@ def confirm_fuel(
     if resolved_status == "confirmed":
         confirmed_l = estimate
     elif resolved_status == "rated":
-        # A direction with no number: never manufacture a litres label.
         confirmed_l = None
     else:
         if body.confirmed_fuel_l is None:
@@ -523,15 +492,7 @@ def export_dataset(
     _admin: dict = Depends(require_admin),
     conn=Depends(get_conn),
 ) -> dict:
-    """Completed segments with data-quality flags for ML dataset preparation.
-
-            `estimated_fuel_l` is the formula feature and is kept untouched.
-    `confirmed_fuel_l` is the Traveler's label — the accepted estimate
-    (`confirmed`) or their own entry (`corrected`). A `rated` row carries only
-    the direction (`too_low` / `too_much`) and has no numeric label. Everything
-    here is self-reported, not physically measured, and the status travels with
-    every row so the cases are never mixed up.
-    """
+    """Completed segments with quality flags for ML dataset preparation."""
     cur = conn.cursor()
     cur.execute(
         f"SELECT {_COLS} FROM trip_segments WHERE status = 'completed' "

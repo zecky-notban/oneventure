@@ -6,10 +6,7 @@ import 'api_client.dart';
 import 'auth_service.dart';
 import 'models.dart';
 
-/// The signed-in owner's in-app notification inbox.
-///
-/// Notifications are written by the backend on every LGU or Admin review
-/// decision. This store only reads them and tracks the unread badge.
+/// Read-only inbox for backend review notifications, tracking the unread badge.
 class NotificationStore extends ChangeNotifier {
   NotificationStore._() {
     _accountEmail = AuthService.instance.current?.email;
@@ -38,14 +35,6 @@ class NotificationStore extends ChangeNotifier {
     _loading = false;
     _error = null;
     notifyListeners();
-  }
-
-  @visibleForTesting
-  void resetForTest() {
-    _items = const [];
-    _unread = 0;
-    _loading = false;
-    _error = null;
   }
 
   Future<void> refresh() async {

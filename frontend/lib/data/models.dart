@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Account types. Travelers plan trips, LGU Admins manage the gas stations and
-/// review submissions in their municipality, Place Owners manage
-/// restaurants/stays, and the Admin maintains reference data.
 enum UserRole {
   traveler,
   lguAdmin,
@@ -16,7 +13,6 @@ enum UserRole {
         UserRole.admin => 'Admin',
       };
 
-  /// The role string the backend stores in `users.role`.
   String get serverValue => switch (this) {
         UserRole.traveler => 'Traveler',
         UserRole.lguAdmin => 'LGU Admin',
@@ -32,7 +28,6 @@ enum UserRole {
       };
 }
 
-/// Fuel types maintained by the Admin and used in the expense estimate.
 enum FuelType {
   gasoline,
   diesel;
@@ -42,9 +37,7 @@ enum FuelType {
   String get id => name;
 }
 
-/// The fuel products a gas station can price. Wider than [FuelType] on purpose:
-/// a station sells premium gasoline and kerosene too, even though vehicles in
-/// the catalogue only run on regular gasoline or diesel.
+/// Station products are wider than [FuelType]: stations also sell premium gasoline and kerosene.
 class StationFuelTypes {
   StationFuelTypes._();
 
@@ -53,7 +46,7 @@ class StationFuelTypes {
   static const String diesel = 'diesel';
   static const String kerosene = 'kerosene';
 
-  /// Display order used by the LGU station form and the station detail.
+  /// Display order used by the LGU station form and station detail.
   static const List<String> all = [
     gasoline,
     premiumGasoline,
@@ -72,7 +65,6 @@ class StationFuelTypes {
       labels[fuelType] ?? fuelType.replaceAll('_', ' ');
 }
 
-/// One dish or drink on a restaurant/cafe menu.
 class MenuItem {
   final int? menuItemId;
   final String name;
@@ -109,7 +101,6 @@ class MenuItem {
       };
 }
 
-/// One transient/lodging option, e.g. "Solo" or "For two".
 class PlaceRate {
   final int? placeRateId;
   final String label;
@@ -152,7 +143,6 @@ class PlaceRate {
       };
 }
 
-/// One public image attached to a listing.
 class ListingImage {
   final int imageId;
   final String url;
@@ -181,8 +171,7 @@ class ListingImage {
       };
 }
 
-/// A confidential supporting document. Only the owner and authorized
-/// reviewers receive these records; they never appear in public listing data.
+/// Confidential: only the owner and authorized reviewers receive these records.
 class SupportingDocument {
   final int documentId;
   final String documentType;
@@ -220,7 +209,6 @@ class SupportingDocument {
       );
 }
 
-/// A Place Owner's request to take over an existing unowned place.
 class PlaceClaim {
   final int requestId;
   final int destinationId;
@@ -228,11 +216,10 @@ class PlaceClaim {
   final String category;
   final String town;
 
-  /// Final decision: `pending`, `approved`, or `rejected`.
+  /// Final decision: pending, approved, or rejected.
   final String status;
 
-  /// Municipal stage: `pending`, `approved`, or `rejected`. A claim only
-  /// reaches the super admin once this is `approved`.
+  /// Municipal stage; only an approved claim reaches the super admin.
   final String lguStatus;
   final String? message;
   final DateTime? createdAt;
@@ -269,13 +256,10 @@ class PlaceClaim {
   bool get isApproved => status == 'approved';
   bool get isRejected => status == 'rejected';
 
-  /// Still waiting for the municipal LGU Admin to accept the proof.
   bool get isAwaitingLgu => status == 'pending' && lguStatus != 'approved';
 
-  /// Accepted by the LGU and now waiting for the super admin's final call.
   bool get isAwaitingAdmin => status == 'pending' && lguStatus == 'approved';
 
-  /// The LGU stage is already complete (accepted or rejected).
   bool get lguReviewed => lguStatus != 'pending';
 
   factory PlaceClaim.fromJson(Map<String, dynamic> json) => PlaceClaim(
@@ -313,10 +297,7 @@ class PlaceClaim {
       );
 }
 
-/// Lifecycle of a saved trip.
-///
-/// Planned trips appear under Saved; completed and cancelled trips move to the
-/// history so the Traveler keeps a record without losing the estimate.
+/// Planned trips appear under Saved; completed and cancelled move to History.
 enum TripStatus {
   planned,
   completed,
@@ -331,8 +312,6 @@ enum TripStatus {
   bool get isHistory => this != TripStatus.planned;
 }
 
-/// A tourist destination or restaurant in the First Congressional District of
-/// Ilocos Sur.
 class Destination {
   final String id;
   final String name;
@@ -343,77 +322,51 @@ class Destination {
   final double latitude;
   final double longitude;
 
-  /// Average community rating out of 5, seeded from the local data set.
   final double rating;
 
-  /// How many ratings make up [rating].
   final int ratingCount;
 
-  /// Human-readable opening hours, e.g. `8:00 AM – 6:00 PM`.
   final String? openingHours;
 
-  /// Optional note such as `Closed Mondays`.
   final String? closedDays;
 
-  /// Contact details, usually populated by an OpenStreetMap import.
   final String? website;
   final String? phone;
 
-  /// Estimated time a Traveler spends at this stop, in minutes. Null means
-  /// the recommender applies the labelled category default.
+  /// Estimated visit length in minutes; null uses the category default.
   final int? estimatedVisitMinutes;
 
-  /// One-off entrance fee per traveler, in pesos.
   final double? entranceFeePhp;
 
-  /// Typical meal cost per traveler at a food stop, in pesos.
   final double? avgMealCostPhp;
 
-  /// Typical nightly lodging cost, in pesos, for accommodation stops.
   final double? lodgingCostPerNightPhp;
 
-  /// Pump price per litre at a gas station, in pesos. Null on every other
-  /// category; Track compares it between stations along the route while the
-  /// estimates keep using the district fuel price.
-  ///
-  /// This is the legacy single price. Stations managed by an LGU Admin also
-  /// carry [stationPrices], one value per product.
+  /// Legacy single pump price; stations may also carry per-product [stationPrices].
   final double? fuelPricePhp;
 
-  /// Per-product pump prices at a gas station, keyed by [StationFuelTypes]
-  /// slugs (`gasoline`, `premium_gasoline`, `diesel`, `kerosene`). Empty for
-  /// non-stations and for stations that only have the legacy price.
+  /// Per-product prices keyed by [StationFuelTypes] slugs; empty for non-stations or legacy-only stations.
   final Map<String, double> stationPrices;
 
-  /// Account that manages this station, when it is self-service. Null for
-  /// Admin-curated catalog rows.
+  /// Account managing a self-service station; null for Admin-curated rows.
   final int? ownerUserId;
 
-  /// Public listing images in the owner's display order.
   final List<ListingImage> images;
 
-  /// Restaurant/cafe menu published by the owner. Empty for other categories.
   final List<MenuItem> menu;
 
-  /// Transient/lodging rate options published by the owner. Empty for other
-  /// categories.
   final List<PlaceRate> rates;
 
-  /// `pending`, `approved`, or `rejected`. Travelers only see approved rows.
+  /// pending, approved, or rejected; travelers only see approved rows.
   final String? verificationStatus;
 
-  /// First review stage: the municipal LGU Admin decision. `pending` means the
-  /// place is still waiting for its LGU; `approved` means it now waits for the
-  /// Admin / super admin final approval. `draft` means the owner has not
-  /// submitted it yet (no supporting document, or still editing).
+  /// LGU review stage: pending, approved, rejected, or draft (unsent).
   final String? lguStatus;
 
-  /// What each reviewer wrote, shown to the owner when a place is returned.
   final String? lguRemarks;
   final String? adminRemarks;
 
-  /// Primary key in the backend `destinations` table, when this row has been
-  /// synced. Local-only rows (created offline) have [serverId] == null.
+  /// Backend primary key once synced; null for local-only rows.
   final int? serverId;
 
   const Destination({
@@ -448,33 +401,24 @@ class Destination {
     this.serverId,
   });
 
-  /// Restaurants and cafes share the food treatment in the UI.
   bool get isRestaurant {
     final value = category.toLowerCase();
     return value == 'restaurant' || value == 'cafe';
   }
 
-  /// Gas stations: never trip stops, but Track shows the ones near the route
-  /// with their pump price so the Traveler can compare.
+  /// Gas stations are never trip stops; Track shows them along the route for price comparison.
   bool get isGasStation => category == 'Gas Station';
 
-  /// Transient homes and hotels publish per-room/per-person rates.
   bool get isTransient =>
       category == 'Transient / Lodging' || category == 'Hotel / Accommodation';
 
-  /// The pump price for [fuelType] at this station.
-  ///
-  /// When the LGU Admin priced products individually, the matching product
-  /// is used and a station that does not carry that fuel returns null (the UI
-  /// says "not listed" rather than showing another product's price). When no
-  /// per-product prices exist, the legacy single price is the answer.
+  /// Uses the matching product when present; legacy single price only if no product prices exist.
   double? priceForFuelType(FuelType fuelType) {
     if (stationPrices.isEmpty) return fuelPricePhp;
     return stationPrices[fuelType.name];
   }
 
-  /// The cheapest listed product, used by price sorting before a vehicle (and
-  /// therefore a fuel type) is chosen.
+  /// Cheapest listed product, used for sorting before a vehicle/fuel is chosen.
   double? get lowestStationPrice {
     if (stationPrices.isEmpty) return fuelPricePhp;
     return stationPrices.values.reduce((a, b) => a < b ? a : b);
@@ -482,23 +426,18 @@ class Destination {
 
   bool get isDraft => lguStatus == 'draft' || verificationStatus == 'draft';
 
-  /// The first uploaded image is the listing's cover.
   ListingImage? get coverImage => images.isEmpty ? null : images.first;
   String? get coverImageUrl => coverImage?.url;
 
   bool get isPendingReview => verificationStatus == 'pending';
 
-  /// Waiting for the LGU Admin of its municipality.
   bool get isAwaitingLgu => lguStatus == 'pending';
 
-  /// Already accepted by the LGU, now waiting for the super admin.
   bool get isAwaitingAdmin =>
       lguStatus == 'approved' && verificationStatus == 'pending';
 
-  /// Visible to travelers.
   bool get isLive => verificationStatus == 'approved';
 
-  /// Rejected at either review stage.
   bool get isRejected =>
       lguStatus == 'rejected' || verificationStatus == 'rejected';
 
@@ -653,8 +592,7 @@ class Destination {
         lguStatus: json['lgu_status'] as String?,
         lguRemarks: json['lgu_remarks'] as String?,
         adminRemarks: json['admin_remarks'] as String?,
-        // The API's canonical id is `destination-{destination_id}`; accept the
-        // raw primary key too so cached rows keep their server link.
+        // Accept raw destination_id too so cached rows keep their server link.
         serverId: ((json['server_id'] ?? json['destination_id']) as num?)?.toInt(),
       );
 
@@ -709,7 +647,6 @@ class Destination {
       ]);
 }
 
-/// One in-app notification written by the backend after a review decision.
 class AppNotification {
   final int notificationId;
   final String title;
@@ -747,28 +684,24 @@ class AppNotification {
       );
 }
 
-/// A vehicle in the Admin-maintained reference table.
 class Vehicle {
   final String id;
 
-  /// Display name: the model for catalog rows ('TOYOTA Corolla'), or the
-  /// generic label for per-type rows ('Sedan / Car').
+  /// Display name: model for catalog rows, generic label for per-type rows.
   final String type;
 
-  /// Body-type slug: `motorcycle`, `sedan`, `suv`, `mpv`, `van`, or `pickup`.
+  /// Body-type slug: motorcycle, sedan, suv, mpv, van, or pickup.
   final String vehicleType;
   final FuelType fuelType;
   final double ratedKmPerLitre;
   final IconData icon;
 
-  /// Optional specifications (admin form, ML dataset).
   final String? make;
   final String? model;
   final int? modelYear;
   final int? engineDisplacementCc;
   final String? transmission;
 
-  /// Primary key in the backend `vehicles` table, when synced.
   final int? serverId;
 
   const Vehicle({
@@ -858,7 +791,6 @@ class Vehicle {
       );
 }
 
-/// One row of the Fuel Prices table.
 class FuelPrice {
   final FuelType fuelType;
   final double pricePerLitre;
@@ -899,7 +831,6 @@ class FuelPrice {
       );
 }
 
-/// A stop inside a saved trip, in optimized order.
 class TripStop {
   final Destination destination;
   final int order;
@@ -917,8 +848,7 @@ class TripStop {
       );
 }
 
-/// A saved trip. Estimates are snapshots: changing fuel prices later must not
-/// rewrite a trip the Traveler already saved.
+/// Estimates are snapshots; changing fuel prices later must not rewrite a saved trip.
 class Trip {
   final String id;
   final String name;
@@ -932,11 +862,9 @@ class Trip {
   final double expense;
   final DateTime createdAt;
 
-  /// Planned, completed, or cancelled.
   final TripStatus status;
 
-  /// Optional starting location. When set, the route distance is measured
-  /// from here to the first stop and onward through every stop.
+  /// Starting location the route is measured from when set.
   final Destination? start;
 
   const Trip({
@@ -1036,7 +964,6 @@ class Trip {
       );
 }
 
-/// Pure result of an estimate, before a trip is saved.
 class TripEstimate {
   final List<TripStop> stops;
   final double distanceKm;

@@ -5,15 +5,11 @@ import '../theme/app_spacing.dart';
 import '../theme/app_type.dart';
 import 'app_card.dart';
 
-/// A tinted card holding a short explanatory note.
-///
-/// Used across Admin and the destination detail screen so supporting copy sits
-/// in the same visual container everywhere instead of being rebuilt per screen.
+/// Tinted card for a short explanatory note, shared across screens.
 class AppInfoNote extends StatelessWidget {
   final IconData icon;
   final String message;
 
-  /// Accent for the icon; defaults to the theme's primary when null.
   final Color? color;
 
   const AppInfoNote({

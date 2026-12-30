@@ -1,13 +1,4 @@
-"""Map discovery: approved places inside the visible map area.
-
-The traveler map asks for the rows in its viewport instead of loading the
-whole district, and can also ask for places near a point. Only approved
-destinations are returned, so a place still in review never leaks into
-Explore or the planner.
-
-There is no import workflow any more: the team curates the catalogue by hand,
-and OSM-sourced rows are no longer staged for review.
-"""
+"""Map discovery: approved places in a viewport, search, or near a point."""
 
 from __future__ import annotations
 
@@ -23,8 +14,7 @@ from src.services.destination_view import (
 
 router = APIRouter(tags=["discovery"])
 
-#: Columns returned by ``DESTINATION_COLS``; used to slice a nearby row that
-#: carries one extra distance column.
+# Used to slice a nearby row that carries one extra distance column.
 _DESTINATION_COLUMN_COUNT = DESTINATION_COLUMN_COUNT
 
 _NEARBY_EXPR = """

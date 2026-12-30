@@ -19,7 +19,6 @@ import '../auth/auth_prompt.dart';
 import '../track/track_screen.dart';
 import 'explore_map.dart';
 
-/// Complete information about one destination, with Navigate.
 class DestinationDetailScreen extends StatelessWidget {
   final String destinationId;
 
@@ -92,9 +91,7 @@ class DestinationDetailScreen extends StatelessWidget {
   }
 }
 
-/// The detail body: one reading column on phones, a two-column workspace on
-/// desktop — story and menu/rates on the left, logistics and the locator map
-/// on the right so both stay visible while reading.
+/// Detail body: one reading column on phones, a two-column workspace on desktop.
 class _DetailBody extends StatelessWidget {
   final Destination destination;
   final int? myRating;
@@ -202,7 +199,7 @@ class _DetailBody extends StatelessWidget {
     );
 
     if (compact) {
-      // Phone: everything in one scroll column, in reading order.
+      // Phone: everything in one scroll column in reading order.
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -232,7 +229,7 @@ class _DetailBody extends StatelessWidget {
       );
     }
 
-    // Desktop/tablet: content left, logistics + map right.
+    // Desktop/tablet: content left, logistics and map right.
     return ContentClamp(
       maxWidth: ContentWidth.workspace,
       child: Row(
@@ -284,7 +281,6 @@ class _DetailBody extends StatelessWidget {
   }
 }
 
-/// Every fuel product the station publishes, with its pump price.
 class _StationPricesCard extends StatelessWidget {
   final Destination destination;
 
@@ -350,7 +346,6 @@ class _StationPricesCard extends StatelessWidget {
   }
 }
 
-/// The menu a restaurant/cafe owner published.
 class _MenuCard extends StatelessWidget {
   final Destination destination;
 
@@ -459,7 +454,6 @@ class _MenuRow extends StatelessWidget {
   }
 }
 
-/// The room/rate options a transient or hotel owner published.
 class _RatesCard extends StatelessWidget {
   final Destination destination;
 
@@ -569,7 +563,6 @@ class _RateRow extends StatelessWidget {
   }
 }
 
-/// Opening hours and any weekly closure note.
 class _OpeningHoursCard extends StatelessWidget {
   final Destination destination;
 
@@ -621,7 +614,6 @@ class _OpeningHoursCard extends StatelessWidget {
   }
 }
 
-/// Website and phone, when the imported POI carried them.
 class _ContactCard extends StatelessWidget {
   final Destination destination;
 
@@ -676,7 +668,6 @@ class _ContactRow extends StatelessWidget {
   }
 }
 
-/// Lets the traveler submit a one-to-five-star rating.
 class _RateCard extends StatelessWidget {
   final Destination destination;
   final int? myRating;

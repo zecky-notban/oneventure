@@ -31,8 +31,7 @@ class ItineraryRequest(BaseModel):
     start_name: str | None = Field(default=None, max_length=160)
     max_stops: int | None = Field(default=None, ge=2, le=12)
     lodging_per_night_php: float | None = Field(default=None, ge=0)
-    # When present, the Traveler's own picks are priced instead of the
-    # recommender choosing a set. Manual picks are never silently dropped.
+    # When present, price these picks instead of letting the recommender choose.
     destination_ids: list[int] | None = Field(default=None, min_length=1)
 
 
@@ -69,11 +68,7 @@ def itinerary_defaults() -> dict:
 
 @router.post("/itinerary/candidates")
 def itinerary_candidates(body: ItineraryRequest, conn=Depends(get_conn)) -> dict:
-    """Rank approved destinations for the Traveler's picker.
-
-    The response is the backend's decision: each row carries the score, the
-    reason, and the whole round-trip cost. Flutter only renders the list.
-    """
+    """Rank approved destinations for the picker with score, reason, and cost."""
     cur = conn.cursor()
     vehicle = _vehicle(cur, body.vehicle_id)
     if vehicle is None:

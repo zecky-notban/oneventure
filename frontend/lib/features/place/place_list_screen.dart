@@ -19,8 +19,6 @@ import '../../data/place_service.dart';
 import '../../data/poi_categories.dart';
 import 'place_form_screen.dart';
 
-/// The Place Owner's home: every place they own, with a summary of the menu or
-/// room rates they publish and the actions to add, edit, or remove one.
 class PlaceListScreen extends StatefulWidget {
   /// Switches the shell to the "Find a place" tab.
   final VoidCallback onBrowse;

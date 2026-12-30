@@ -1,12 +1,6 @@
-"""Browse/Search/View Destinations for travelers, Manage Destinations for Admin.
+"""Destination browsing for travelers and management for Admins.
 
-``GET /places`` keeps the shape the Flutter map already consumes
-(``OneVentureApi.places()`` -> ``MapPlace.fromJson``): a JSON list with string
-``id``, ``name``/``label``, coordinates, ``kind``, and ``town``.
-
-The same table now also holds OpenStreetMap POIs imported by an Admin. They are
-stored with ``verification_status = 'pending'`` and are invisible here until
-approved. The discovery/review endpoints live in ``src/routers/osm.py``.
+``GET /places`` keeps the Flutter map's expected shape; pending rows stay hidden.
 """
 
 from __future__ import annotations
@@ -49,14 +43,12 @@ class DestinationBody(BaseModel):
     closed_days: str | None = Field(default=None, max_length=160)
     website: str | None = Field(default=None, max_length=500)
     phone: str | None = Field(default=None, max_length=80)
-    # Auto-itinerary estimates. NULL means the recommender uses its labelled
-    # category default instead of pretending the stop is free.
+    # NULL means the recommender uses its labelled category default, never "free".
     estimated_visit_minutes: int | None = Field(default=None, ge=5, le=1440)
     entrance_fee_php: float | None = Field(default=None, ge=0)
     avg_meal_cost_php: float | None = Field(default=None, ge=0)
     lodging_cost_per_night_php: float | None = Field(default=None, ge=0)
-    # Gas stations only: the pump price Track compares along the route. NULL
-    # everywhere else; estimates keep using the district fuel_prices table.
+    # Gas stations only; estimates use per-product station prices or district fallback.
     fuel_price_php: float | None = Field(default=None, ge=0)
 
 
@@ -121,11 +113,7 @@ def places(
     offset: int = Query(default=0, ge=0),
     conn=Depends(get_conn),
 ) -> list[dict]:
-    """Approved map places — the one endpoint the Flutter app already calls.
-
-    The optional bbox lets the map ask for the area it is looking at instead of
-    the whole district. A request without a bbox keeps the old behaviour.
-    """
+    """Approved map places, optionally limited to a bbox."""
     cur = conn.cursor()
     conditions, params = [_approved_condition()], []
     _search_conditions(
@@ -168,7 +156,6 @@ def list_destinations(
     )
     where = " WHERE " + " AND ".join(conditions)
 
-    # The signed-in traveler's own ratings, if any, for the rows we return.
     my_ratings: dict[int, int] = {}
     if limit is None:
         cur.execute(
@@ -227,7 +214,6 @@ def get_destination(
     if destination["verification_status"] != "approved" and (
         user is None or user.get("role") != "Admin"
     ):
-        # Pending/rejected imports are not part of the traveler-facing catalog.
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Destination not found.")
     if user is not None:
         cur.execute(
@@ -293,9 +279,7 @@ def update_destination(
     cur = conn.cursor()
     if _fetch_destination(cur, destination_id) is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Destination not found.")
-    # Review state (the LGU and final-admin decisions) is deliberately not
-    # touched here. An Admin editing a place fixes its human-readable fields;
-    # the submission is decided through the review endpoints instead.
+    # Leave review state untouched; submissions are decided via review endpoints.
     cur.execute(
         """
         UPDATE destinations SET

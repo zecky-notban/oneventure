@@ -1,51 +1,22 @@
 import '../core/utils/trip_estimator.dart';
 import 'models.dart';
 
-/// One fuel estimate, shared by Itinerary Planning and Trip Tracking.
-///
-/// Built either from the backend's `/predict` / `/estimate` response (the
-/// authoritative numbers) or, when the backend is unreachable, from the same
-/// formula locally: distance / efficiency x price per liter.
-///
-/// The backend is authoritative: it returns either the Decision Tree
-/// prediction or the labelled formula fallback. The local formula is only a
-/// clearly labelled fallback, never a second predictive model. The Decision
-/// Tree seam lives in `src/services/fuel_estimation.py`.
+/// Backend is authoritative; the local formula is only a clearly labelled offline fallback.
 class FuelEstimate {
-  /// Route length the estimate covers, in kilometres.
   final double distanceKm;
-
-  /// Driving-time estimate in minutes, when the backend supplies one.
   final int travelTimeMin;
-
-  /// Estimated consumption in litres.
   final double liters;
-
-  /// Estimated cost in Philippine pesos.
   final double cost;
-
-  /// Consumption per kilometre for the selected vehicle (L/km).
   final double litersPerKm;
-
-  /// Current fuel price used (PHP per litre).
   final double pricePerLiter;
-
-  /// Vehicle efficiency used (km/L).
   final double efficiencyKmPerL;
-
-  /// Display label of the fuel type, e.g. `Gasoline`.
   final String fuelTypeLabel;
-
-  /// Display label of the vehicle the estimate is for.
   final String vehicleLabel;
 
-  /// Backend method label, e.g. `decision_tree` or
-  /// `formula-based (distance / rated efficiency)`.
+  /// Backend method label, e.g. `decision_tree`.
   final String method;
 
-  /// True when the numbers came from the backend rather than the local copy
-  /// of the formula. The flag only records provenance; the backend decides
-  /// which method produced the figures.
+  /// True when numbers came from the backend (provenance only; backend decides the method).
   final bool fromBackend;
 
   const FuelEstimate({
@@ -62,7 +33,6 @@ class FuelEstimate {
     required this.fromBackend,
   });
 
-  /// Parses a `POST /predict` response.
   factory FuelEstimate.fromPredict(Map<String, dynamic> json) => FuelEstimate(
         distanceKm: (json['distance_km'] as num).toDouble(),
         travelTimeMin: 0,
@@ -78,7 +48,6 @@ class FuelEstimate {
         fromBackend: true,
       );
 
-  /// Parses a `POST /estimate` response (itinerary route).
   factory FuelEstimate.fromRouteEstimate(Map<String, dynamic> json) =>
       FuelEstimate(
         distanceKm: (json['distance_km'] as num).toDouble(),
@@ -95,10 +64,7 @@ class FuelEstimate {
         fromBackend: true,
       );
 
-  /// Local fallback that mirrors the backend formula exactly.
-  ///
-  /// Used when the device is offline. [travelTimeMin] may be supplied when the
-  /// caller already computed it; otherwise it is derived from the distance.
+  /// Local offline fallback mirroring the backend formula; derives travel time from distance when not supplied.
   factory FuelEstimate.formula({
     required double distanceKm,
     required Vehicle vehicle,

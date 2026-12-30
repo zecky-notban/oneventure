@@ -6,10 +6,7 @@ import 'itinerary_models.dart';
 import 'models.dart';
 import 'planner_models.dart';
 
-/// Backend-backed auto-itinerary service.
-///
-/// The backend owns the ranking, route, fuel prediction, and budget. This class
-/// only moves the structured request out and the response back in.
+/// Thin transport for planner endpoints; the backend owns ranking, routing, fuel, and budget.
 class PlannerService {
   const PlannerService();
 
@@ -47,11 +44,7 @@ class PlannerService {
       ApiClient.instance.getItineraryDefaults();
 }
 
-/// Session state for the planner: the structured inputs, the backend's ranked
-/// candidates, and the backend's generated itinerary.
-///
-/// There is no local planning math here. A selection is sent to the backend and
-/// the returned plan is rendered as-is.
+/// Session state for planner inputs, backend candidates, and generated itinerary; no local planning math.
 class PlannerStore extends ChangeNotifier {
   PlannerStore({PlannerService? service, TripPreferences? initial})
       : _service = service ?? PlannerService.instance,
@@ -59,22 +52,15 @@ class PlannerStore extends ChangeNotifier {
     AppStore.instance.addListener(notifyListeners);
   }
 
-  static PlannerStore? _debugInstance;
+  static PlannerStore? _instance;
 
-  /// The planner state the screens read. Tests swap it via [debugInstance].
-  static PlannerStore get instance => _debugInstance ??= PlannerStore();
-
-  /// Test seam: replace the singleton so a fake [PlannerService] can feed the
-  /// screens a plan without touching the network.
-  @visibleForTesting
-  static set debugInstance(PlannerStore? store) => _debugInstance = store;
+  static PlannerStore get instance => _instance ??= PlannerStore();
 
   final PlannerService _service;
 
   TripPreferences _prefs;
   final Set<int> _selected = {};
 
-  /// Id of the saved trip the Planner and the Track tab follow.
   String? _selectedPlanId;
 
   List<ItineraryCandidate> _recommendations = const [];
@@ -97,14 +83,13 @@ class PlannerStore extends ChangeNotifier {
 
   bool get hasPlan => _itinerary != null && _itinerary!.stops.isNotEmpty;
 
-  /// Backend id of the selected vehicle, or null when the catalog has none.
+  /// Backend id of [TripPreferences.vehicle], or null when catalog has none.
   int? get vehicleServerId => _prefs.vehicle?.serverId;
 
   int get selectedCount => _selected.length;
 
   List<int> get selectedIds => List.unmodifiable(_selected);
 
-  /// The Traveler's picks resolved against the synced catalog.
   List<Destination> get selectedAttractions {
     final app = AppStore.instance;
     return [
@@ -121,10 +106,7 @@ class PlannerStore extends ChangeNotifier {
     return active.isEmpty ? null : active.first;
   }
 
-  /// The saved trip the Planner and the Track tab both follow.
-  ///
-  /// The Planner sets it when a trip is selected. Until then, or when that
-  /// trip is gone, the newest saved trip is used so both tabs always agree.
+  /// Selected plan, or newest saved plan when none/gone, so Planner and Track always agree.
   Trip? get selectedPlan {
     final plans = savedPlans;
     if (plans.isEmpty) return null;
@@ -137,13 +119,12 @@ class PlannerStore extends ChangeNotifier {
     return plans.first;
   }
 
-  /// Makes [plan] the trip the Planner and the Track tab follow.
   void selectPlan(Trip? plan) {
     _selectedPlanId = plan?.id;
     notifyListeners();
   }
 
-  /// Resolves a destination slug or backend id to its primary key.
+  /// Resolves a slug or backend id to its primary key.
   int? _serverIdOf(Object id) {
     if (id is int) return id;
     if (id is String) {
@@ -199,7 +180,6 @@ class PlannerStore extends ChangeNotifier {
     }
   }
 
-  /// Asks the backend to rank destinations for the current inputs.
   Future<void> load() async {
     if (_loading) return;
     final vehicleId = vehicleServerId;
@@ -223,10 +203,7 @@ class PlannerStore extends ChangeNotifier {
     }
   }
 
-  /// Builds the itinerary on the backend.
-  ///
-  /// With [auto] the backend chooses a diverse set that fits the budget.
-  /// Otherwise the Traveler's own picks are priced and never dropped.
+  /// Builds itinerary on backend; auto lets backend pick a diverse budget-fitting set, otherwise uses picks.
   Future<void> generate({bool auto = false}) async {
     if (_generating) return;
     final vehicleId = vehicleServerId;
@@ -268,10 +245,7 @@ class PlannerStore extends ChangeNotifier {
     }
   }
 
-  /// Persists the generated plan as a backend trip.
-  ///
-  /// Throws [ApiException] when the server rejects it; the caller shows the
-  /// message. Returns the synced trip.
+  /// Saves the plan as a backend trip; throws [ApiException] so the caller can show the message.
   Future<Trip?> savePlan() async {
     final plan = _itinerary;
     final vehicle = _prefs.vehicle;
@@ -315,8 +289,7 @@ class PlannerStore extends ChangeNotifier {
       start: start,
     );
     await app.saveTrip(trip);
-    // A saved trip becomes the one both tabs follow. The newest trip sits
-    // first in the list, so clearing the id is enough after the server sync.
+    // Newest trip sits first, so clearing the id makes both tabs follow it.
     _selectedPlanId = null;
     notifyListeners();
     return app.tripById(trip.id) ?? trip;
@@ -329,7 +302,6 @@ class PlannerStore extends ChangeNotifier {
     return null;
   }
 
-  /// Clears the draft but keeps the saved plans.
   void resetDraft({bool keepPreferences = true}) {
     _selected.clear();
     _itinerary = null;
